@@ -648,13 +648,27 @@
 /* about photo: soften the poster into the section from the edges and corners */
 .about-photo .ph{box-shadow:none;border-radius:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 91%,transparent 100%);mask-composite:intersect}
 .about-photo .ph-tag{padding-top:12%;background:none}
-/* about photo: gold medal badge */
-.about-photo .seal.medal{width:136px;height:136px;right:-22px;bottom:-26px;background:none;box-shadow:none;border-radius:50%;color:oklch(22% .035 158);filter:drop-shadow(0 10px 18px rgba(0,0,0,.32))}
-.about-photo .seal.medal svg{position:absolute;inset:0;width:100%;height:100%;animation:none;overflow:visible}
-.about-photo .seal.medal .md-edge{fill:var(--saffron)}
-.about-photo .seal.medal .md-line{fill:none;stroke:currentColor;stroke-width:.9;opacity:.6}
-.about-photo .seal.medal .md-dots{fill:none;stroke:currentColor;stroke-width:1.3;stroke-dasharray:.1 3.2;stroke-linecap:round;opacity:.45}
-.about-photo .seal.medal .md-star{fill:none;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
-.about-photo .seal.medal .md-ring{transform-origin:60px 60px;animation:spin 40s linear infinite}
-@media (prefers-reduced-motion:reduce){.about-photo .seal.medal .md-ring{animation:none}}
-@media (max-width:640px){.about-photo .seal.medal{width:112px;height:112px;right:-6px;bottom:-20px}}
+/* about: award medal + layout */
+@media (min-width:901px){.about-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}}
+.about-photo .award{position:absolute;right:-40px;bottom:-92px;width:176px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.35));pointer-events:none}
+.about-photo .award svg{display:block;width:100%;height:auto}
+.about-photo .award{--g:oklch(77% .105 82);--g2:oklch(66% .1 78);--ink:oklch(22% .035 158);--rib:oklch(19% .035 158)}
+.about-photo .award .m-tail{fill:var(--rib)}
+.about-photo .award .m-tstripe{fill:var(--g);opacity:.9}
+.about-photo .award .m-rim{fill:var(--g2)}
+.about-photo .award .m-tick{stroke:var(--ink);stroke-width:1;opacity:.35}
+.about-photo .award .m-face{fill:var(--g)}
+.about-photo .award .m-line{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.5}
+.about-photo .award .m-stem{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+.about-photo .award .m-leaf{fill:var(--ink);opacity:.8}
+.about-photo .award .m-star{fill:var(--ink);stroke:none}.about-photo .award circle.m-star{fill:var(--g)}
+.about-photo .award .m-big{font:900 20px "Archivo Wide",sans-serif;fill:var(--ink)}
+.about-photo .award .m-small{font:900 5.2px "Archivo Wide",sans-serif;letter-spacing:.35px;fill:var(--ink)}
+.about-foot{grid-column:1/-1;margin-top:clamp(40px,4.5vw,64px)}
+.about-foot .facts{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+.about-foot .figs{margin-top:var(--space-xl);padding-top:var(--space-lg);border-top:1px solid var(--rule)}
+.about-foot .fig{text-align:left}
+@media (max-width:1000px){.about-foot .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.about-photo{margin-inline:auto}.about-photo .award{right:-10px;bottom:-62px;width:128px}.about-foot{margin-top:40px}}
+@media (max-width:560px){.about-foot .facts{grid-template-columns:minmax(0,1fr)}}
+html[data-theme="dark"] .about-photo .award{--rib:oklch(40% .085 158)}
