@@ -471,3 +471,6 @@ body.menu-open .top{padding:24px 0 0}
 body.menu-open .menu-btn{background:var(--btn-ink,var(--text))}
 /* Ink theme: the open page's card is cream, so its "You're on this page" line goes a deeper gold to stay readable */
 [data-theme="dark"] .mi.here .mi-t small.mi-you{color:oklch(50% .11 65)}
+
+/* popup: a stray icon can never fill the sheet */
+.lx-pop-lead svg{width:1.2em;height:1.2em;max-width:1.2em;vertical-align:-.2em}

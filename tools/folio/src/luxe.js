@@ -254,7 +254,8 @@
   }
   function cardParts(c) {
     const x = c.cloneNode(true);
-    x.querySelectorAll('mfm-more,.lx-more,svg.corner,script,style,img,canvas,video,.era-d').forEach(n => n.remove());
+    x.querySelectorAll('mfm-more,.lx-more,svg,script,style,img,canvas,video,.era-d').forEach(n => n.remove());   // card icons are decoration, never popup content
+    x.querySelectorAll('i,span,div,figure').forEach(n => { if (!n.textContent.trim() && !n.querySelector('*')) n.remove(); });
     const t = x.querySelector('h2,h3,h4,.h3') || x.querySelector('dd b,b,strong');
     const title = t ? t.textContent.trim() : (c.textContent || '').trim().slice(0, 60);
     let kicker = '';

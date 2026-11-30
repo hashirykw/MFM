@@ -972,3 +972,6 @@ ol.lx-pop-dates b{font:900 .9rem/1.3 var(--f-display);color:var(--saffron)}
 
 :root:root:root:root:root:root:root:root body .top-r .btn,:root:root:root:root:root:root:root:root body .fpp-head .btn{flex:none}
 :root:root:root:root:root:root:root:root body main :is(.card,.panel) .btn{width:max-content!important;max-width:100%!important;flex-shrink:0;letter-spacing:.08em!important;padding-inline:16px!important}
+
+/* popup: a stray icon can never fill the sheet */
+.lx-pop-lead svg{width:1.2em;height:1.2em;max-width:1.2em;vertical-align:-.2em}
