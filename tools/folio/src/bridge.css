@@ -564,3 +564,13 @@ html:root:root:root[data-theme="dark"] body.fp.fp{background-image:linear-gradie
 .fp .fp-plate-mat{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 .fp .fp-plate-mat::before,.fp .fp-plate-mat::after{display:none!important}
 :root:root:root:root:root[data-theme="dark"] body.fp.fp .fp-plate-mat.fp-plate-mat{background:none!important;border:0!important}
+
+@layer fpbridge{
+/* AI checker steps: the + sits in line with the icon, the step number sits clear of it */
+:root:root:root:root:root:root:root:root body .ai-steps .lx-card>mfm-more{inset:30px 18px auto auto!important}
+html[data-theme][data-theme] .ai-steps .ai-top{padding-right:44px!important;align-items:center!important}
+:root:root:root:root:root:root:root:root body .ai-steps li.ai-sir.lx-card>mfm-more{background:rgb(255 255 255 / .1)!important;border-color:rgb(255 255 255 / .35)!important;color:#fff!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root body .ai-steps li.ai-sir.lx-card:is(:hover,:focus-visible)>mfm-more{background:var(--saffron)!important;color:oklch(19% 0.03 158)!important;border-color:transparent!important}
+@media (max-width:760px){:root:root:root:root:root:root:root:root body .ai-steps .lx-card>mfm-more{inset:14px 14px auto auto!important}html[data-theme][data-theme] .ai-steps .ai-top{padding-right:0!important}}
+@media (max-width:760px){html[data-theme][data-theme] .ai-steps li.card :is(h3,.h3,p){padding-right:34px!important}}
+}

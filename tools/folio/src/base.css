@@ -474,3 +474,4 @@ body.menu-open .menu-btn{background:var(--btn-ink,var(--text))}
 
 /* popup: a stray icon can never fill the sheet */
 .lx-pop-lead svg{width:1.2em;height:1.2em;max-width:1.2em;vertical-align:-.2em}
+
