@@ -1,0 +1,86 @@
+/* Search (command palette) · premium, aligned, works on phones.
+   Scoped with #cmdk so the site's older rules can't reach in. */
+html body #cmdk .cmdk-box{
+  --ck-line:color-mix(in oklch,var(--text) 16%,transparent);
+  width:min(720px,calc(100vw - 24px))!important;max-width:none!important;
+  max-height:min(78vh,720px)!important;display:flex!important;flex-direction:column!important;
+  padding:0!important;overflow:hidden!important;border-radius:24px!important;
+  border:1.5px solid var(--ck-line)!important;
+  background:linear-gradient(180deg,var(--card,var(--paper)),color-mix(in oklch,var(--card,var(--paper)) 85%,var(--paper-2)))!important;
+  box-shadow:0 1px 0 oklch(100% 0 0 / .8) inset,0 6px 0 -1px color-mix(in oklch,var(--text) 14%,var(--paper)),0 50px 90px -30px oklch(12% .03 158 / .6)!important;
+  color:var(--text)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+html[data-theme="dark"] body #cmdk .cmdk-box{background:linear-gradient(180deg,oklch(21% .02 160),oklch(17% .015 162))!important;border-color:oklch(100% 0 0 / .12)!important;box-shadow:0 1px 0 oklch(100% 0 0 / .06) inset,0 6px 0 -1px oklch(8% .01 160),0 50px 90px -30px oklch(0% 0 0 / .8)!important}
+html body #cmdk .scrim{background:oklch(12% .03 158 / .45)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
+
+/* the search row */
+html body #cmdk .cmdk-in{position:relative!important;display:flex!important;align-items:center!important;gap:12px!important;margin:14px!important;padding:0 8px 0 16px!important;height:58px!important;border-radius:16px!important;border:1.5px solid var(--ck-line)!important;background:var(--field,var(--paper))!important;box-shadow:0 3px 0 -1px color-mix(in oklch,var(--text) 12%,transparent)!important;outline:0!important;transition:border-color .2s,box-shadow .2s}
+html[data-theme="dark"] body #cmdk .cmdk-in{background:oklch(14% .012 160)!important;border-color:oklch(100% 0 0 / .14)!important}
+html body #cmdk .cmdk-in:focus-within{border-color:var(--royal)!important;box-shadow:0 0 0 4px color-mix(in oklch,var(--royal) 16%,transparent),0 3px 0 -1px color-mix(in oklch,var(--text) 12%,transparent)!important}
+html body #cmdk .cmdk-in>svg{width:20px!important;height:20px!important;flex:none!important;color:var(--royal)!important}
+html body #cmdk .cmdk-in input{flex:1!important;min-width:0!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--text)!important;font:500 1rem/1 var(--f-body)!important;letter-spacing:0!important;text-overflow:ellipsis}
+html body #cmdk .cmdk-in input:focus,html body #cmdk .cmdk-in input:focus-visible{outline:0!important;box-shadow:none!important}
+html body #cmdk .cmdk-in input::placeholder{color:var(--text-3)!important;opacity:1}
+html body #cmdk .cmdk-in kbd{flex:none!important;display:inline-grid!important;place-items:center!important;height:28px!important;padding:0 9px!important;border-radius:8px!important;border:1px solid var(--ck-line)!important;background:var(--paper-2)!important;color:var(--text-2)!important;font:700 .6rem/1 var(--f-display)!important;letter-spacing:.12em!important;text-transform:uppercase!important;box-shadow:0 2px 0 -1px color-mix(in oklch,var(--text) 18%,transparent)!important}
+html body #cmdk .cmdk-x{display:none;flex:none;width:42px;height:42px;place-items:center;border-radius:12px;border:1px solid var(--ck-line);background:var(--paper-2);color:var(--text);cursor:pointer}
+html body #cmdk .cmdk-x svg{width:16px;height:16px}
+
+/* the list */
+html body #cmdk .cmdk-list{flex:1!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;padding:0 10px 10px!important;scrollbar-width:thin;scrollbar-color:color-mix(in oklch,var(--royal) 40%,transparent) transparent}
+html body #cmdk .cmdk-list::-webkit-scrollbar{width:10px}
+html body #cmdk .cmdk-list::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:10px;background:color-mix(in oklch,var(--royal) 30%,transparent) padding-box}
+html body #cmdk .cmdk-grp{position:sticky!important;top:0!important;z-index:2!important;display:flex!important;align-items:center!important;gap:10px!important;margin:0!important;padding:14px 8px 8px!important;background:linear-gradient(180deg,var(--card,var(--paper)) 70%,transparent)!important;font:700 .58rem/1 var(--f-display)!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:var(--text-3)!important}
+html[data-theme="dark"] body #cmdk .cmdk-grp{background:linear-gradient(180deg,oklch(19.5% .018 161) 70%,transparent)!important}
+html body #cmdk .cmdk-grp::after{content:"";flex:1;height:1px;background:var(--ck-line)}
+html body #cmdk .cmdk-item{position:relative!important;display:grid!important;grid-template-columns:40px minmax(0,1fr) 16px!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:58px!important;margin:0 0 4px!important;padding:8px 12px 8px 8px!important;border:0!important;border-radius:14px!important;background:none!important;color:var(--text)!important;text-align:left!important;cursor:pointer!important;transition:background .15s}
+html body #cmdk .cmdk-item:hover{background:var(--paper-2)!important}
+html[data-theme="dark"] body #cmdk .cmdk-item:hover{background:oklch(100% 0 0 / .05)!important}
+html body #cmdk .ck-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--royal);background:var(--paper-2);border:1px solid var(--ck-line)}
+html[data-theme="dark"] body #cmdk .ck-ic{background:oklch(100% 0 0 / .06)}
+html body #cmdk .ck-ic svg{width:18px;height:18px}
+html body #cmdk .ck-code b{font:800 .58rem/1 var(--f-display);letter-spacing:.02em;color:var(--royal)}
+html body #cmdk .ck-tx{display:grid!important;gap:4px!important;min-width:0!important}
+html body #cmdk .ck-tx b{font:800 .8rem/1.3 var(--f-display);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+html body #cmdk .ck-tx small{font:400 .82rem/1.35 var(--f-body);color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #cmdk .ck-go{width:15px;height:15px;color:var(--text-3);opacity:0;transform:translate(-4px,4px);transition:opacity .2s,transform .3s}
+/* the selected row: solid green, cream icon, like the portal tabs */
+html body #cmdk .cmdk-item[aria-selected="true"]{background:var(--btn-ink,var(--royal))!important;color:var(--on-dark,#fff)!important;box-shadow:inset 3px 0 0 var(--saffron,#d9b45a),0 3px 0 oklch(22% .05 158)!important}
+html[data-theme="dark"] body #cmdk .cmdk-item[aria-selected="true"]{background:oklch(36% .075 158)!important}
+html body #cmdk .cmdk-item[aria-selected="true"] .ck-ic{background:var(--on-dark,#fff);border-color:transparent;color:oklch(36% .075 158)}
+html body #cmdk .cmdk-item[aria-selected="true"] .ck-code b{color:oklch(36% .075 158)}
+html body #cmdk .cmdk-item[aria-selected="true"] .ck-tx b{color:var(--on-dark,#fff)}
+html body #cmdk .cmdk-item[aria-selected="true"] .ck-tx small{color:oklch(100% 0 0 / .72)}
+html body #cmdk .cmdk-item[aria-selected="true"] .ck-go,html body #cmdk .cmdk-item:hover .ck-go{opacity:1;transform:none}
+html body #cmdk .cmdk-item[aria-selected="true"] .ck-go{color:var(--on-dark,#fff)}
+html body #cmdk .ck-empty{display:grid;gap:6px;margin:18px 8px;padding:22px;border-radius:16px;border:1.5px dashed var(--ck-line);text-align:center}
+html body #cmdk .ck-empty b{font:800 .8rem/1.3 var(--f-display);text-transform:uppercase}
+html body #cmdk .ck-empty span{font:400 .88rem/1.5 var(--f-body);color:var(--text-3)}
+
+/* footer */
+html body #cmdk .cmdk-foot{display:flex!important;align-items:center!important;gap:16px!important;margin:0!important;padding:12px 18px!important;border-top:1px solid var(--ck-line)!important;background:color-mix(in oklch,var(--paper-2) 60%,transparent)!important;font:700 .58rem/1 var(--f-display)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--text-3)!important}
+html[data-theme="dark"] body #cmdk .cmdk-foot{background:oklch(100% 0 0 / .03)!important}
+html body #cmdk .ck-cnt{margin-right:auto;color:var(--royal)}
+
+/* phones: full-width sheet from the top, close button instead of key hints */
+@media (max-width:700px),(hover:none){
+  html body #cmdk .cmdk-in kbd{display:none!important}
+  html body #cmdk .cmdk-x{display:grid}
+  html body #cmdk .cmdk-foot>span:not(.ck-cnt){display:none!important}
+}
+@media (max-width:700px){
+  html body #cmdk .cmdk-box{position:fixed!important;left:10px!important;right:10px!important;top:max(10px,env(safe-area-inset-top))!important;bottom:auto!important;width:auto!important;max-height:calc(100dvh - 20px)!important;transform:none!important;margin:0!important;border-radius:22px!important}
+  html body #cmdk .cmdk-in{margin:10px!important;height:54px!important;padding:0 6px 0 14px!important}
+  html body #cmdk .cmdk-in input{font-size:16px!important}
+  html body #cmdk .cmdk-list{padding:0 6px 8px!important}
+  html body #cmdk .cmdk-item{min-height:56px!important;grid-template-columns:38px minmax(0,1fr)!important;padding:8px 10px 8px 6px!important}
+  html body #cmdk .ck-ic{width:38px;height:38px}
+  html body #cmdk .ck-go{display:none}
+}
+
+/* rules the site's bridge layer would otherwise override (the ckfix layer is declared first) */
+@layer ckfix{
+  html body #cmdk .cmdk-in input{min-height:0!important;height:100%!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+  html body #cmdk .cmdk-list .cmdk-item[aria-selected="true"] .ck-ic,html body #cmdk .cmdk-list .cmdk-item[aria-selected="true"] .ck-ic *{color:oklch(36% .075 158)!important}
+  html body #cmdk .cmdk-list .cmdk-item[aria-selected="true"] .ck-tx small{color:oklch(100% 0 0 / .74)!important}
+  html body #cmdk .cmdk-list .cmdk-item[aria-selected="true"] .ck-tx b,html body #cmdk .cmdk-list .cmdk-item[aria-selected="true"] .ck-go{color:var(--on-dark,#fff)!important}
+}

@@ -597,33 +597,53 @@ const ICON = RA.ICON = {
 function cmdk() {
   const box = $('#cmdk'); if (!box) return;
   const inp = $('#cmdkIn'), list = $('#cmdkList');
-  const PAGES = [['Home', 'index.html', 'Start'], ['Courses', 'courses.html', '2058 · 0493 papers'], ['Syllabus tracker', 'syllabus.html', 'Every topic'], ['Past papers', 'past-papers.html', 'QP · MS · timer'],
-    ['Islamiyat Lab', 'lab.html', 'Five tools'], ['Notes store', 'notes.html', 'Order by message'], ['About Sir Fazil', 'about.html', 'Story'], ['Enrol & contact', 'contact.html', 'Book a seat'],
-    ['AI answer checker', 'ai-checker.html', 'Get an answer marked'], ['Student portal', 'portal.html', 'Notes · lectures · results · fees'], ['Parents', 'parent.html', 'Your child’s progress'], ['Crash course', 'crash-course.html', 'Before the exam'], ['Reviews', 'reviews.html', 'Students']];
-  const TOOLS = [['zakat', 'Zakat calculator'], ['timeline', 'Seerah and Caliphate timeline'], ['passages', 'The 15 Qur\'anic passages'], ['hadith', 'The 20 Hadiths: flashcards'], ['terms', 'Key-term flashcards and quiz']];
+  const U = f => f === 'index' ? '/' : '/' + f;
+  const PIC = { index: 'i-home', courses: 'i-book', syllabus: 'i-paper', 'past-papers': 'i-paper', lab: 'i-lab', notes: 'i-book', about: 'i-star', contact: 'i-phone', 'ai-checker': 'i-ai', portal: 'i-portal', parent: 'i-users', 'crash-course': 'i-cal', reviews: 'i-quote' };
+  const PNAME = { index: 'Home', courses: 'Courses', syllabus: 'Syllabus tracker', 'past-papers': 'Past papers', lab: 'Islamiyat Lab', notes: 'Notes & books', about: 'About Sir Fazil', contact: 'Enrol & contact', 'ai-checker': 'AI answer checker', portal: 'Student portal', parent: 'Parents', 'crash-course': 'Crash course', reviews: 'Reviews' };
+  const PAGES = [['index', 'The front page'], ['courses', 'O Level 2058 · IGCSE 0493'], ['syllabus', 'Every topic, ticked as you learn'], ['past-papers', 'Question papers, mark schemes, timer'], ['lab', 'Zakat, timeline, passages, Hadiths'], ['notes', 'His book, workbooks and booklets'], ['about', '15+ years, IBA gold medalist'], ['contact', 'WhatsApp, centres, batches'],
+    ['ai-checker', 'Get an answer marked'], ['portal', 'Notes, lectures, results, fees'], ['parent', 'Your child’s marks and attendance'], ['crash-course', 'The weeks before the exam'], ['reviews', 'In his students’ own words']];
+  const SECTIONS = [["index", "home", "Islamiyat, taught the way it is marked."], ["index", "about", "Fifteen years of turning the syllabus into answers."], ["index", "salah", "Five times a day, on time."], ["index", "folio", "From the Cave of Hira to the Farewell Sermon."], ["index", "courses", "Two papers. Equal weight. Every passage."], ["index", "pack", "The MFM study pack. Written for the mark scheme."], ["index", "lab", "Revise like a game. Answer like an examiner."], ["index", "checker", "Your answer, marked the way the examiner marks it."], ["index", "portal", "One login. The whole term on a page."], ["index", "where", "Mornings in schools. Evenings across Karachi."], ["index", "notes", "Past papers, notes and the syllabus, in one place."], ["index", "life", "Full halls, every session."], ["index", "faq", "Before you message."], ["index", "register", "Join the class."], ["courses", "ol", "O Level Islamiyat"], ["courses", "ig", "IGCSE Islamiyat"], ["courses", "rec", "The whole syllabus, recorded topic by topic."], ["courses", "how", "Six habits, every week."], ["past-papers", "practice", "MFM practice papers."], ["past-papers", "timer", "Set your own exam timer."], ["past-papers", "setup", "Sit it timed"], ["lab", "pane-zakat", "Work out zakat, then change one thing."], ["lab", "pane-timeline", "Put the Seerah and the Caliphate in order."], ["lab", "pane-passages", "The 15 passages, by theme."], ["lab", "pane-hadith", "Learn each Hadith and its lesson."], ["lab", "pane-terms", "Learn the key terms until they come out right."], ["notes", "shop", "Three steps, one message."], ["about", "profile", "The teacher’s file."], ["about", "moments", "A full hall, every seat taking notes."], ["about", "journey", "From one school in Gizri to seven thousand students."], ["about", "schools", "Mornings at schools, evenings across Karachi."], ["about", "approach", "What students get."], ["about", "where", "Where you’ll find Sir Fazil."], ["contact", "faq", "Before you message."], ["ai-checker", "how", "From your page to Sir Fazil’s red pen."], ["ai-checker", "sample", "A marked answer, start to finish."], ["ai-checker", "modes", "Practice or test, you always know which."], ["ai-checker", "reviews", "What students say about feedback."], ["ai-checker", "workspace", "The checker."], ["ai-checker", "mine", "Your recent checks."], ["crash-course", "next", "Next crash course."], ["crash-course", "covers", "What a crash course focuses on."], ["crash-course", "reviews", "What crash course students say."], ["crash-course", "where", "In Karachi and online."], ["crash-course", "faq", "Crash course questions."], ["crash-course", "save", "Save your seat in the crash course."], ["reviews", "write", "Studied with Sir Fazil? Write yours."]];
+  const PORTAL = [['home', 'Home', 'Your week at a glance', 'i-home'], ['checker', 'AI checker', 'Mark an answer inside the portal', 'i-ai'], ['notes', 'Notes', 'Every topic, protected', 'i-book'], ['lectures', 'Lectures', 'Rate how well you understood', 'i-cal'], ['papers', 'Past papers', 'Recent sessions and practice papers', 'i-paper'], ['results', 'Results', 'Marks chart and every test', 'i-star'], ['rank', 'Rank', 'Position, stage, leaderboard', 'i-star'], ['fees', 'Fees', 'Status, slip upload, receipts', 'i-paper'], ['profile', 'Profile', 'Details and parent code', 'i-users']];
+  const PARENT = [['home', 'Overview', 'This week at a glance'], ['results', 'Results', 'Marks, test by test'], ['attendance', 'Classes', 'Attendance record'], ['fees', 'Fees', 'This month’s status'], ['contact', 'Contact', 'WhatsApp Sir Fazil’s team']];
+  const TOOLS = [['zakat', 'Zakat calculator', 'Work out zakat, then change one thing'], ['timeline', 'Seerah and Caliphate timeline', 'Put events in order'], ['passages', 'The 15 Qur’anic passages', 'By theme'], ['hadith', 'The 20 Hadiths', 'Flashcards and lessons'], ['terms', 'Key terms', 'Flashcards and quiz']];
   const items = [];
-  PAGES.forEach(p => items.push({ g: 'Pages', i: '→', t: p[0], s: p[2], go: p[1] }));
-  TOOLS.forEach(t => items.push({ g: 'Lab tools', i: 'LAB', t: t[1], s: 'lab', go: 'lab.html#' + t[0] }));
+  PAGES.forEach(p => items.push({ g: 'Pages', ic: PIC[p[0]], t: PNAME[p[0]], s: p[1], go: U(p[0]) }));
+  PORTAL.forEach(p => items.push({ g: 'Student portal', ic: p[3], t: p[1], s: p[2], go: '/portal#' + p[0], k: 'portal student' }));
+  PARENT.forEach(p => items.push({ g: 'Parents', ic: 'i-users', t: p[1], s: p[2], go: '/parent#' + p[0], k: 'parent child' }));
+  SECTIONS.forEach(x => items.push({ g: 'On the site', ic: PIC[x[0]], t: x[2].replace(/\.$/, ''), s: PNAME[x[0]], go: U(x[0]) + '#' + x[1] }));
+  TOOLS.forEach(t => items.push({ g: 'Lab tools', ic: 'i-lab', t: t[1], s: t[2], go: '/lab#' + t[0] }));
   if (D) {
-    D.INDEX.forEach(t => items.push({ g: 'Syllabus topics', i: t.code, t: t.n + '  ' + t.t, s: t.unit, go: 'syllabus.html#' + t.k + '-' + t.n, k: t.pts.join(' ') }));
-    D.DEFS.forEach(d => items.push({ g: 'Key terms', i: 'DEF', t: d[0], s: 'topic ' + d[2], k: d[1], fn: () => { if (RA.bot) RA.bot.ask('define ' + d[0]); } }));
-    (D.DATES || []).forEach(d => items.push({ g: 'Key dates', i: d[0].replace('c. ', ''), t: d[2], s: d[0] + (d[1] ? ' CE · ' + d[1] : ''), go: 'syllabus.html#ol-' + d[3] }));
+    D.INDEX.forEach(t => items.push({ g: 'Syllabus topics', code: t.code, t: t.n + '  ' + t.t, s: t.unit, go: '/syllabus#' + t.k + '-' + t.n, k: t.pts.join(' ') }));
+    D.DEFS.forEach(d => items.push({ g: 'Key terms', code: 'DEF', t: d[0], s: 'Topic ' + d[2], k: d[1], fn: () => { if (RA.bot) RA.bot.ask('define ' + d[0]); } }));
+    (D.DATES || []).forEach(d => items.push({ g: 'Key dates', code: d[0].replace('c. ', ''), t: d[2], s: d[0] + (d[1] ? ' CE · ' + d[1] : ''), go: '/syllabus#ol-' + d[3] }));
   }
-  items.push({ g: 'Actions', i: '♪', t: 'Sound on / off', s: 'sound', fn: () => { const b = $('[data-sound-btn]'); b ? b.click() : Snd.set(!Snd.on); } });
-  items.push({ g: 'Actions', i: '⏱', t: 'Time a 2058 Paper 1 (1h 30m)', s: 'timer', go: 'past-papers.html#t-2058-1' });
-  items.push({ g: 'Actions', i: '⏱', t: 'Time a 2058 Paper 2 (1h 30m)', s: 'timer', go: 'past-papers.html#t-2058-2' });
-  items.push({ g: 'Actions', i: 'MSG', t: 'Message Sir Fazil', s: 'enrol', go: C.waUrl('Assalam o Alaikum Sir, I found your website and would like to book a seat.'), ext: 1 });
+  items.push({ g: 'Actions', ic: 'i-star', t: 'Switch paper / ink theme', s: 'Light or dark', k: 'theme dark light mode', fn: () => { const b = $('#themeBtn'); if (b) b.click(); } });
+  items.push({ g: 'Actions', ic: 'i-star', t: 'Sound on / off', s: 'Click sounds', k: 'sound mute', fn: () => { const b = $('.snd-btn') || $('[data-sound-btn]'); b ? b.click() : Snd.set(!Snd.on); } });
+  items.push({ g: 'Actions', ic: 'i-cal', t: 'Time a 2058 Paper 1', s: '1 hour 30 minutes', go: '/past-papers#t-2058-1' });
+  items.push({ g: 'Actions', ic: 'i-cal', t: 'Time a 2058 Paper 2', s: '1 hour 30 minutes', go: '/past-papers#t-2058-2' });
+  items.push({ g: 'Actions', ic: 'i-phone', t: 'Message Sir Fazil on WhatsApp', s: 'Book a seat', go: C.waUrl('Assalam o Alaikum Sir, I found your website and would like to book a seat.'), ext: 1 });
+  const ico = it => it.ic ? '<svg aria-hidden="true"><use href="#' + it.ic + '"/></svg>' : '<b>' + RA.esc(String(it.code || '').slice(0, 5)) + '</b>';
   let shown = [], sel = 0;
+  const cin = $('.cmdk-in', box); let cnt = $('.ck-cnt', box);
+  if (cin && !$('.cmdk-x', cin)) { const x = document.createElement('button'); x.type = 'button'; x.className = 'cmdk-x'; x.setAttribute('aria-label', 'Close search'); x.innerHTML = '<svg aria-hidden="true"><use href="#i-x"/></svg>'; cin.appendChild(x); x.addEventListener('click', () => close()); }
+  const foot = $('.cmdk-foot', box); if (foot && !cnt) { cnt = document.createElement('span'); cnt.className = 'ck-cnt'; foot.prepend(cnt); }
   function render() {
     const q = inp.value.trim().toLowerCase(), toks = q.split(/\s+/).filter(Boolean);
     shown = items.filter(it => { const h = (it.t + ' ' + it.s + ' ' + (it.k || '') + ' ' + it.g).toLowerCase(); return toks.every(t => h.includes(t)); });
-    if (!q) shown = shown.filter(it => !/Syllabus topics|Key terms|Key dates/.test(it.g)).concat(items.filter(it => it.g === 'Syllabus topics').slice(0, 6));
-    shown = shown.slice(0, 40); sel = 0;
+    if (!q) shown = items.filter(it => /^(Pages|Student portal|Parents|Lab tools|Actions)$/.test(it.g));
+    else {
+      const sc = it => { const t = it.t.toLowerCase(); return t === q ? 0 : t.startsWith(q) ? 1 : toks.every(k => t.includes(k)) ? 2 : 3; };
+      const best = {}; shown.forEach(it => { const v = sc(it); it._s = v; best[it.g] = Math.min(best[it.g] ?? 9, v); });
+      const order = [...new Set(shown.map(it => it.g))].sort((a, b) => best[a] - best[b]);
+      shown = order.flatMap(g => shown.filter(it => it.g === g).sort((a, b) => a._s - b._s));
+    }
+    shown = shown.slice(0, q ? 60 : 80); sel = 0;
     let g = '', html = '';
-    shown.forEach((it, i) => { if (it.g !== g) { g = it.g; html += '<div class="cmdk-grp">' + RA.esc(g) + '</div>'; } html += '<button type="button" class="cmdk-item" role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '"><i>' + RA.esc(it.i) + '</i><span>' + RA.esc(it.t) + '</span><small>' + RA.esc(it.s) + '</small></button>'; });
-    list.innerHTML = html || '<div class="empty" style="margin:8px">Nothing matches “' + RA.esc(q) + '”. Try a topic like “Badr”, “zakat” or “passage 5”.</div>';
+    shown.forEach((it, i) => { if (it.g !== g) { g = it.g; html += '<div class="cmdk-grp">' + RA.esc(g) + '</div>'; } html += '<button type="button" class="cmdk-item" role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '"><span class="ck-ic' + (it.ic ? '' : ' ck-code') + '">' + ico(it) + '</span><span class="ck-tx"><b>' + RA.esc(it.t) + '</b><small>' + RA.esc(it.s) + '</small></span><svg class="ck-go" aria-hidden="true"><use href="#i-arr"/></svg></button>'; });
+    list.innerHTML = html || '<div class="ck-empty"><b>Nothing matches “' + RA.esc(q) + '”</b><span>Try a topic like “Badr”, “zakat”, “passage 5” or a page like “fees”.</span></div>';
+    if (cnt) cnt.textContent = q ? shown.length + (shown.length === 60 ? '+' : '') + ' result' + (shown.length === 1 ? '' : 's') : items.length + ' things on the site';
   }
-  function pick(i) { const it = shown[i]; if (!it) return; close(); if (it.fn) return it.fn(); if (it.ext) return window.open(it.go, '_blank', 'noopener'); location.href = it.go; }
+  function pick(i) { const it = shown[i]; if (!it) return; close(); if (it.fn) return it.fn(); if (it.ext) return window.open(it.go, '_blank', 'noopener'); const u = new URL(it.go, location.href), here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/'; if (u.pathname === here && u.hash) { if (location.hash === u.hash) dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = u.hash; const t = u.hash.length > 1 && document.getElementById(u.hash.slice(1)); if (t && !t.closest('#dash')) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } location.href = it.go; }
   function move(d) { const b = $$('.cmdk-item', list); if (!b.length) return; sel = (sel + d + b.length) % b.length; b.forEach((x, i) => x.setAttribute('aria-selected', String(i === sel))); b[sel].scrollIntoView({ block: 'nearest' }); }
   function open() { box.classList.add('open'); box.setAttribute('aria-hidden', 'false'); inp.value = ''; render(); setTimeout(() => inp.focus(), 30); RA.lock(true); Snd.open(); }
   function close() { if (!box.classList.contains('open')) return; box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); RA.lock(false); }
