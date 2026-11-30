@@ -198,6 +198,38 @@
 <link rel="stylesheet" href="/assets/folio/bridge.css?v=94caccd1">
 
 <link rel="stylesheet" href="/assets/cmdk.css?v=2">
+<style>
+/* focus mode: whole screen, aligned dial, equal buttons */
+body.focus-on #top,body.focus-on #dock,body.focus-on .chat-fab,body.focus-on .tdock,body.focus-on .snd-btn{visibility:hidden!important}
+#focus.focus{z-index:6000!important;display:grid!important;grid-template-rows:auto 1fr;place-items:stretch!important;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))!important;
+  background:radial-gradient(60% 55% at 50% 42%,rgb(var(--acc-rgb) / .16),transparent 70%),radial-gradient(120% 90% at 50% 120%,oklch(0% 0 0 / .35),transparent 60%),var(--v-ink)!important}
+#focus .fo-top{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1100px;margin:0 auto}
+#focus .fo-chip{display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in oklch,var(--v-glow) 22%,transparent);font:700 .6rem/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--v-soft)}
+#focus .fo-chip i{width:7px;height:7px;border-radius:50%;background:var(--v-pur);box-shadow:0 0 0 4px color-mix(in oklch,var(--v-pur) 25%,transparent);animation:foPulse 2s ease-in-out infinite}
+@keyframes foPulse{50%{box-shadow:0 0 0 7px transparent}}
+#focus .fo-x{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid color-mix(in oklch,var(--v-glow) 22%,transparent);background:color-mix(in oklch,var(--v-glow) 6%,transparent);color:var(--v-glow);cursor:pointer;transition:background .2s}
+#focus .fo-x:hover{background:color-mix(in oklch,var(--v-glow) 14%,transparent)}
+#focus .fo-x svg{width:18px;height:18px}
+#focus .fo-in{align-self:center;justify-self:center;display:grid!important;justify-items:center;gap:clamp(18px,3.2vh,30px)!important;width:min(560px,100%);padding:0!important}
+#focus .fo-lbl{font:700 .68rem/1.3 var(--f-display)!important;letter-spacing:.2em!important;color:var(--v-soft)!important}
+#focus .fo-dial{position:relative;width:min(400px,56vh,80vw)!important;aspect-ratio:1;container-type:inline-size;margin:0}
+#focus .fo-ring{position:absolute;inset:0;width:100%;height:100%;display:block}
+#focus .fo-read{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center}
+#focus .fo-time{position:static!important;inset:auto!important;display:block!important;font:800 21cqw/1 var(--f-display)!important;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--v-glow)!important;white-space:nowrap}
+#focus .fo-time.long{font-size:15cqw!important}
+#focus .fo-sub{font:600 3.6cqw/1.2 var(--f-body);color:var(--v-mute);white-space:nowrap}
+#focus .fo-sub.paused{color:var(--v-gold,var(--v-pur-2))}
+#focus .fo-ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(480px,100%)}
+#focus .fo-b{height:52px;padding:0 12px;border-radius:12px;border:1.5px solid color-mix(in oklch,var(--v-glow) 26%,transparent);background:transparent;color:var(--v-glow);font:800 .66rem/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 0 color-mix(in oklch,var(--v-glow) 14%,transparent);transition:transform .15s,background .2s}
+#focus .fo-b:hover{background:color-mix(in oklch,var(--v-glow) 8%,transparent)}
+#focus .fo-b:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in oklch,var(--v-glow) 14%,transparent)}
+#focus .fo-b-pri{border-color:transparent;background:var(--v-glow);color:var(--v-ink);box-shadow:0 3px 0 color-mix(in oklch,var(--v-glow) 45%,black)}
+#focus .fo-b-pri:hover{background:var(--v-glow);filter:brightness(1.05)}
+#focus .fo-tip{max-width:44ch!important;margin:0!important;padding-top:16px;border-top:1px solid color-mix(in oklch,var(--v-glow) 14%,transparent);font:400 .92rem/1.6 var(--f-body)!important;color:var(--v-mute)!important;text-align:center}
+#focus .fo-b{white-space:nowrap}
+@media (max-width:560px){#focus .fo-b{height:48px;font-size:.58rem;letter-spacing:.06em;padding:0 6px}#focus .fo-tip{font-size:.86rem!important}}
+@media (max-height:620px){#focus .fo-tip{display:none}}
+</style>
 </head>
 <body data-page="past-papers" class="fp fp-past-papers">
 <a class="skip" href="#main">Skip to content</a>
@@ -335,11 +367,12 @@
 </div>
 
 <div class="focus" id="focus" aria-hidden="true" role="dialog" aria-label="Focus timer">
+  <div class="fo-top"><span class="fo-chip"><i aria-hidden="true"></i>Focus mode</span><button class="fo-x" type="button" data-tm="unfocus" aria-label="Exit focus mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div class="fo-in">
-    <span class="lbl" id="foLabel"></span>
-    <div class="dial fo-dial"><svg viewBox="0 0 320 320" class="fo-ring"><circle cx="160" cy="160" r="146" class="tr-bg"/><circle cx="160" cy="160" r="146" class="tr-fg" id="foRing"/></svg>
-    <b class="fo-time" id="foTime">0:00:00</b></div>
-    <div class="tm-ctrls"><button class="btn" type="button" data-tm="toggle" id="foToggle">Pause</button><button class="btn btn-ghost" type="button" data-tm="plus">+5 min</button><button class="btn btn-pri" type="button" data-tm="unfocus">Exit focus</button></div>
+    <span class="lbl fo-lbl" id="foLabel"></span>
+    <div class="dial fo-dial"><svg viewBox="0 0 320 320" class="fo-ring" aria-hidden="true"><circle cx="160" cy="160" r="146" class="tr-bg"/><circle cx="160" cy="160" r="146" class="tr-fg" id="foRing"/></svg>
+      <div class="fo-read"><b class="fo-time" id="foTime">0:00</b><span class="fo-sub" id="foSub"></span></div></div>
+    <div class="fo-ctrls"><button class="fo-b fo-b-pri" type="button" data-tm="toggle" id="foToggle" data-plain>Pause</button><button class="fo-b" type="button" data-tm="plus" data-plain>+5 min</button><button class="fo-b" type="button" data-tm="unfocus" data-plain>Exit focus</button></div>
     <p class="fo-tip">Phones away. Read the command word, plan the order, back it with evidence, and make part (b) about today.</p>
   </div>
 </div>
@@ -476,7 +509,7 @@ const Timer=(function(){
   function persist(){ store.set("ilm-timer",s); }
   function paint(){ const l=left(), f=s.total?l/s.total:0, warn=l<=300&&l>0;
     [["#bigRing",603.19],["#dockRing",125.66],["#foRing",917.35]].forEach(([id,C])=>{ const r=$(id); if(!r) return; r.style.strokeDasharray=C; r.style.strokeDashoffset=(C*(1-f)).toFixed(1); r.classList.toggle("warn",warn); });
-    const t=fmt(l); $("#bigTime").textContent=t; $("#foTime").textContent=t; $("#dockTime").textContent=l>=3600?t:t.slice(2);
+    const t=fmt(l); $("#bigTime").textContent=t; { const ft=$("#foTime"); ft.textContent=l>=3600?t:t.slice(2); ft.classList.toggle("long",l>=3600); const fs=$("#foSub"); if(fs){ const tm=Math.round(s.total/60), end=new Date(Date.now()+l*1000).toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",hour12:true}); fs.textContent=s.run?("of "+tm+" min · ends "+end):(l>0?"Paused · of "+tm+" min":"Time\u2019s up"); fs.classList.toggle("paused",!s.run); } } $("#dockTime").textContent=l>=3600?t:t.slice(2);
     $("#bigLabel").textContent=s.label; $("#dockLabel").textContent=s.label; $("#foLabel").textContent=s.label;
     const lbl=s.run?"Pause":(l<s.total&&l>0?"Resume":"Start"); $("#bigToggle").textContent=lbl; $("#foToggle").textContent=s.run?"Pause":"Resume";
     $("#dockToggle").innerHTML=s.run?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
@@ -492,8 +525,8 @@ const Timer=(function(){
   function done(){ Snd.alarm(); unfocus(); toast("Time's up. Pens down.");
     BIZ.modal('<span class="lbl">Time\'s up</span><h2 id="mTitle" style="font-size:clamp(26px,3.4vw,34px);margin:8px 48px 8px 0">'+esc(s.label)+'</h2><p class="lede" style="font-size:15px">Mark it against the mark scheme, then log your score to the tracker.</p><form class="stack score-modal" id="scoreForm" style="margin-top:18px"><div class="field"><label for="scIn">Your score out of '+s.max+'</label><input id="scIn" type="number" min="0" max="'+s.max+'" inputmode="numeric"></div><button class="btn btn-pri" type="submit">Save to tracker</button></form>');
     $("#scoreForm").addEventListener("submit",e=>{ e.preventDefault(); const v=parseInt($("#scIn").value,10); if(isNaN(v)){ $("#scIn").setAttribute("aria-invalid","true"); Snd.err(); return; } const id=s.id||("custom_"+Date.now()); if(s.id){ rec[id]={s:"marked",sc:Math.max(0,Math.min(s.max,v)),ts:Date.now()}; save(); render(); } BIZ.closeModal(); Snd.chime(); toast("Saved: "+v+"/"+s.max); }); }
-  function focus(){ $("#focus").classList.add("open"); $("#focus").setAttribute("aria-hidden","false"); BIZ.lock(true); Snd.whoosh(); try{ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} }
-  function unfocus(){ if(!$("#focus").classList.contains("open")) return; $("#focus").classList.remove("open"); $("#focus").setAttribute("aria-hidden","true"); BIZ.lock(false); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} }
+  function focus(){ document.body.classList.add("focus-on"); $("#focus").classList.add("open"); $("#focus").setAttribute("aria-hidden","false"); BIZ.lock(true); Snd.whoosh(); try{ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} }
+  function unfocus(){ if(!$("#focus").classList.contains("open")) return; $("#focus").classList.remove("open"); document.body.classList.remove("focus-on"); $("#focus").setAttribute("aria-hidden","true"); BIZ.lock(false); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} }
   document.addEventListener("click",e=>{ const b=e.target.closest("[data-tm]"); if(!b) return; const a=b.dataset.tm;
     if(a==="toggle") s.run?pause():start(); else if(a==="plus"){ if(s.run) s.end+=300000; else s.left+=300; s.total+=300; persist(); paint(); toast("+5 minutes"); }
     else if(a==="reset"){ set(s.total,s.label,s.id,s.max); } else if(a==="focus") focus(); else if(a==="unfocus") unfocus(); else if(a==="close"){ pause(); set(s.total,s.label,s.id,s.max); $("#tdock").hidden=true; } });
