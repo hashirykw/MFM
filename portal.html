@@ -326,7 +326,7 @@ table.cf.iv{min-width:520px}
 <link rel="stylesheet" href="/assets/folio/legacy-2.css?v=583bffda">
 <link rel="stylesheet" href="/assets/folio/base.css?v=0047f719">
 <link rel="stylesheet" href="/assets/folio/bridge.css?v=94caccd1">
-<link rel="stylesheet" href="/assets/portal-app.css?v=1">
+<link rel="stylesheet" href="/assets/portal-app.css?v=2">
 
 </head>
 <body data-page="portal" class="fp fp-portal">
@@ -484,7 +484,7 @@ table.cf.iv{min-width:520px}
 
   <div class="mp-main">
     <header class="mp-bar">
-      <button class="mp-ib mp-burger" type="button" id="spOpen" aria-label="Open the portal menu" aria-controls="spSide" aria-expanded="false"><svg><use href="#p-menu"/></svg></button>
+      <button class="mp-ib mp-burger" type="button" id="spOpen" aria-label="Open the portal menu" aria-controls="spSide" aria-expanded="false"><svg class="ic-m"><use href="#p-menu"/></svg><svg class="ic-x"><use href="#i-x"/></svg></button>
       <div class="mp-ttl"><b id="spTitle">Home</b><small id="spSub">Your week at a glance</small></div>
       <span class="mp-prev" title="Sample classes, marks and fees until the backend is connected"><i aria-hidden="true"></i>Preview data</span>
       <button class="mp-ib" type="button" data-cmdk aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
@@ -773,7 +773,7 @@ let me = null; const done = new Set();
 const R = { home: () => { home(); checks(); }, checker: checks, notes, lectures, papers, results, rank, fees, profile };
 const VIEWS = $$('#dash .view').map(v => v.dataset.view);
 function ensure(v) { if (!done.has(v)) { done.add(v); R[v](); } }
-function drawer(open) { dash.classList.toggle('mp-open', open); $('#spOpen').setAttribute('aria-expanded', String(open)); document.documentElement.style.overflow = open ? 'hidden' : ''; document.body.classList.toggle('mp-drawer', open); }
+function drawer(open, dock) { dash.classList.toggle('mp-open', open); dash.classList.toggle('mp-from-dock', !!(open && dock)); $('#spMore').setAttribute('aria-expanded', String(!!(open && dock))); $('#spOpen').setAttribute('aria-expanded', String(open)); document.body.classList.toggle('mp-drawer', open); }
 function go(v, quiet) {
   if (!VIEWS.includes(v)) v = 'home';
   $$('#dash .view').forEach(x => x.hidden = x.dataset.view !== v);
@@ -788,7 +788,7 @@ function go(v, quiet) {
 $$('#dash [data-v]').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
 dash.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); } });
 dash.addEventListener('keydown', e => { const g = e.target.closest('[data-go][role=button]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(g.dataset.go); } });
-$('#spOpen').addEventListener('click', () => drawer(true)); $('#spMore').addEventListener('click', () => drawer(true));
+$('#spOpen').addEventListener('click', () => drawer(!dash.classList.contains('mp-open'))); $('#spMore').addEventListener('click', () => drawer(!dash.classList.contains('mp-open'), true));
 $('#spClose').addEventListener('click', () => drawer(false)); $('#spScrim').addEventListener('click', () => drawer(false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && dash.classList.contains('mp-open')) drawer(false); });
 $('#spTheme').addEventListener('click', () => { const t = $('#themeBtn'); if (t) t.click(); });

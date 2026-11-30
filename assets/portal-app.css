@@ -823,3 +823,55 @@ html[data-theme="dark"] #dash .mp-kid[aria-current]{background:oklch(36% .075 15
 #dash .mp-feat .mp-delta.up{color:oklch(95% .1 150);background:oklch(100% 0 0 / .2)}
 #dash .mp-feat .mp-delta.dn{color:oklch(95% .06 30);background:oklch(60% .15 28 / .45)}
 body.mp-drawer #main ~ .chat-fab{opacity:0!important;pointer-events:none!important}
+
+/* =========================================================
+   Phones: the tab list is a compact dropdown card, like the
+   website's menu, not a full-height drawer.
+   ========================================================= */
+#dash .mp-burger .ic-x{display:none}
+@media (max-width:900px){
+  #dash .mp-side{position:fixed;top:72px;left:12px;right:12px;bottom:auto;width:auto;max-width:440px;height:auto;max-height:min(72vh,640px);
+    transform:translateY(-10px) scale(.97);transform-origin:top left;opacity:0;visibility:hidden;pointer-events:none;
+    transition:transform .35s var(--e-out),opacity .25s,visibility 0s .35s;
+    padding:14px;gap:10px;border:1.5px solid color-mix(in oklch,var(--text) 16%,transparent);border-radius:22px;
+    background:linear-gradient(180deg,var(--card),color-mix(in oklch,var(--card) 80%,var(--paper-2)));
+    box-shadow:0 1px 0 oklch(100% 0 0 / .8) inset,0 6px 0 -1px var(--mp-edge),0 40px 70px -24px oklch(15% .04 158 / .55);z-index:95}
+  html[data-theme="dark"] #dash .mp-side{background:linear-gradient(180deg,oklch(21% .02 160),oklch(17% .015 162));border-color:oklch(100% 0 0 / .12)}
+  #dash.mp-open .mp-side{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .4s var(--e-out),opacity .2s,visibility 0s}
+  #dash.mp-from-dock .mp-side{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 80px);transform-origin:bottom right;left:auto;right:12px;width:calc(100vw - 24px)}
+  #dash .mp-scrim{background:oklch(12% .02 158 / .18);-webkit-backdrop-filter:none;backdrop-filter:none}
+  #dash .mp-burger .ic-x{display:block}#dash .mp-burger .ic-m{display:none}
+  #dash:not(.mp-open) .mp-burger .ic-x{display:none}#dash:not(.mp-open) .mp-burger .ic-m{display:block}
+  #dash.mp-open .mp-burger{background:var(--text);color:var(--card);border-color:transparent}
+
+  /* head: just who's signed in, small */
+  #dash .mp-brand{display:none}
+  #dash .mp-me{grid-template-columns:36px minmax(0,1fr) auto;padding:8px 10px;border-radius:14px}
+  #dash .mp-me .avatar{width:36px;height:36px;font-size:.8rem!important}
+  #dash .mp-x{display:none}
+
+  /* the tabs: two columns of small icon tiles */
+  #dash .mp-nav{grid-template-columns:1fr 1fr;gap:8px}
+  #dash .mp-grp{display:none}
+  #dash .mp-tab{grid-template-columns:34px minmax(0,1fr);gap:0 10px;min-height:52px;padding:8px 10px 8px 8px;border-radius:12px}
+  #dash .mp-tab .mp-n,#dash .mp-tab .mp-ar,#dash .mp-tab .mp-t small{display:none!important}
+  #dash .mp-tab .mp-ic{width:34px;height:34px;font-size:16px}
+  #dash .mp-tab .mp-t b{font-size:.66rem;white-space:normal;line-height:1.15}
+  #dash .mp-tab .mp-bdg{position:absolute;top:5px;right:6px;min-width:20px;height:17px;padding:0 5px;font-size:.56rem;margin:0}
+  #dash .mp-tab[aria-current]{box-shadow:inset 4px 0 0 var(--mp-gold),0 3px 0 oklch(22% .05 158)}
+  #dash .mp-tab:hover{transform:none}
+
+  /* footer: two small buttons in a row */
+  #dash .mp-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px;padding-top:10px}
+  #dash .mp-fl{justify-content:center;height:42px;padding:0 10px;font-size:.6rem;border-radius:11px;box-shadow:inset 0 0 0 1.5px color-mix(in oklch,var(--text) 14%,transparent)}
+  #dash .mp-fl small{display:none}
+
+  /* parent: children as a compact row */
+  #dash .mp-kids{grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;padding-bottom:2px}
+  #dash .mp-kid{grid-template-columns:34px minmax(0,1fr);padding:7px 10px 7px 7px}
+  #dash .mp-kid .avatar{width:34px;height:34px}
+  #dash .mp-kid-add{height:40px;font-size:.6rem;justify-content:center}
+}
+@media (max-width:360px){#dash .mp-nav{grid-template-columns:1fr}}
+html[data-theme="dark"] #dash .mp-tab[aria-current] .mp-ic,html[data-theme="dark"] #dash .mp-tab:hover .mp-ic{background:var(--mp-gold);color:oklch(19% .03 158)}
+#dash .mp-dock #spMore[aria-expanded="true"]{color:var(--mp-gold);background:oklch(100% 0 0 / .08)}
