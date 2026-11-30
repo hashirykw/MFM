@@ -1,0 +1,15 @@
+/* Header + menu panel alignment. In the ckfix layer so it outranks the older
+   !important rules (declared first on pages that use layers). */
+@layer ckfix{
+  /* the header keeps its exact closed position when the menu opens: no drop, no jump */
+  body.menu-open #top{padding:12px 0!important;transform:none!important}
+  body.menu-open #top>.wrap{width:min(100% - 2*clamp(18px,4vw,40px),var(--wrap))!important;padding-inline:0!important;margin-inline:auto!important;box-sizing:border-box!important}
+  /* the panel hangs 8px under the bar, flush with the header's right edge */
+  #menu.menu{top:76px!important;left:auto!important;transform:none!important;
+    right:calc((100% - min(100% - 2*clamp(18px,4vw,40px),var(--wrap))) / 2)!important;
+    width:min(440px,100% - 2*clamp(18px,4vw,40px))!important}
+  #menu .menu-in{max-height:calc(100dvh - 92px)!important;overflow-y:auto!important}
+  /* a lighter backdrop: same dim, no full-page blur (faster to open) */
+  .menu-scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:oklch(20% .04 158 / .38)!important}
+  html[data-theme="dark"] .menu-scrim{background:oklch(8% .02 158 / .55)!important}
+}
