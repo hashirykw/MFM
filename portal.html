@@ -408,6 +408,7 @@ table.cf.iv{min-width:520px}
       <div class="field"><label for="lgPw">Password</label><input id="lgPw" type="password" autocomplete="current-password"></div>
       <p class="ferr" id="lgErr" role="alert"></p>
       <button class="btn btn-pri btn-block" type="submit">Sign in</button>
+      <button class="btn btn-ghost btn-block" type="button" id="lgDemo">Try the demo portal</button>
       <p class="small muted auth-foot">You stay signed in on this device until you sign out. No login yet? <a href="/#register">Register</a> &middot; <a href="#verify">Already at a centre?</a></p>
     </form>
   </div>
@@ -599,6 +600,7 @@ function show(v) {
 $('#loginForm').addEventListener('submit', e => { e.preventDefault(); const bad = RA.auth.check($('#lgId').value, $('#lgPw').value);
   if (bad) { $('#lgErr').textContent = bad; Snd.err(); return; } $('#lgErr').textContent = '';
   const v = { id: $('#lgId').value.trim().toUpperCase().replace(/^MFM-?/, 'MFM-'), name: 'Student', since: Date.now() }; RA.auth.set(v); Snd.chime(); show(v); });
+$('#lgDemo').addEventListener('click', () => { $('#lgId').value = 'MFM-1024'; $('#lgPw').value = 'demo1234'; $('#loginForm').requestSubmit(); RA.toast('Demo portal · sample student MFM-1024'); });
 $('#signOut').addEventListener('click', () => { RA.auth.out(); show(null); RA.toast('Signed out on this device'); });
 
 /* ---------- verify with a fee slip ---------- */

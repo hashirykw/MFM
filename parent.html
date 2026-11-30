@@ -428,6 +428,7 @@ table.cf.iv{min-width:520px}
       <div class="field"><label for="paPw">Password</label><input id="paPw" type="password" autocomplete="current-password"></div>
       <p class="ferr" id="paErr" role="alert"></p>
       <button class="btn btn-pri btn-block" type="submit">Sign in</button>
+      <button class="btn btn-ghost btn-block" type="button" id="paDemo">Try the demo parent view</button>
       <div class="pa-where"><b>Where’s my ID?</b><span>Sir Fazil’s team sends every parent their own ID and password when a child joins. Your child can also find your code under Profile in the student portal.</span></div>
     </form>
   </div>
@@ -510,6 +511,7 @@ $('#paForm').addEventListener('submit', e => {
   if (pw.length < 4) { $('#paErr').textContent = 'Enter your password.'; Snd.err(); return; }
   const p = { id: id.replace(/^P-?/, 'P-'), kids: ['MFM-' + id.replace(/\D/g, '').padStart(4, '0')], sel: 0 }; setP(p); Snd.chime(); show();
 });
+$('#paDemo').addEventListener('click', () => { $('#paId').value = 'P-1024'; $('#paPw').value = 'demo1234'; $('#paForm').requestSubmit(); RA.toast('Demo parent view · sample child MFM-1024'); });
 $('#paOut').addEventListener('click', () => { setP(null); show(); RA.toast('Signed out on this device'); });
 $('#paAdd').addEventListener('click', () => {
   RA.modal('<span class="lbl">Brother or sister</span><h2 id="mTitle" style="font-size:clamp(26px,3vw,32px);margin:8px 48px 10px 0">Add a child</h2><p class="small muted">Type your child’s student ID. It starts with MFM- and is in the login message Sir Fazil’s team sent your child.</p><form class="si-form" id="addF" novalidate style="margin-top:14px"><div class="field"><label for="kidId">Child’s student ID</label><input id="kidId" placeholder="MFM-1024" autocapitalize="characters" spellcheck="false"></div><p class="ferr" id="addErr"></p><button class="btn btn-pri btn-block" type="submit">Add child</button></form>');
