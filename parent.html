@@ -344,7 +344,7 @@ table.cf.iv{min-width:520px}
 <link rel="stylesheet" href="/assets/folio/legacy-2.css?v=583bffda">
 <link rel="stylesheet" href="/assets/folio/base.css?v=0047f719">
 <link rel="stylesheet" href="/assets/folio/bridge.css?v=94caccd1">
-<link rel="stylesheet" href="/assets/portal-app.css?v=2">
+<link rel="stylesheet" href="/assets/portal-app.css?v=3">
 
 </head>
 <body data-page="parent" class="fp fp-parent">
@@ -460,13 +460,14 @@ table.cf.iv{min-width:520px}
     <button class="mp-kid-add" type="button" id="paAdd"><svg><use href="#p-plus"/></svg>Add a brother or sister</button>
     <nav class="mp-nav" aria-label="Parent sections">
       <span class="mp-grp">This child</span>
-      <button class="mp-tab" type="button" data-v="home" aria-current="page"><span class="mp-n">01</span><span class="mp-ic"><svg><use href="#i-home"/></svg></span><span class="mp-t"><b>Overview</b><small>This week at a glance</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      <button class="mp-tab" type="button" data-v="results"><span class="mp-n">02</span><span class="mp-ic"><svg><use href="#p-chart"/></svg></span><span class="mp-t"><b>Results</b><small>Marks, test by test</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bRes"></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      <button class="mp-tab" type="button" data-v="attendance"><span class="mp-n">03</span><span class="mp-ic"><svg><use href="#p-att"/></svg></span><span class="mp-t"><b>Classes</b><small>Attendance record</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bAtt"></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      <button class="mp-tab" type="button" data-v="fees"><span class="mp-n">04</span><span class="mp-ic"><svg><use href="#p-wallet"/></svg></span><span class="mp-t"><b>Fees</b><small>This month</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bFee"></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      <button class="mp-tab" type="button" data-v="contact"><span class="mp-n">05</span><span class="mp-ic"><svg><use href="#i-wa"/></svg></span><span class="mp-t"><b>Contact</b><small>WhatsApp the team</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="home" aria-current="page"><span class="mp-n">01</span><span class="mp-ic"><svg><use href="#i-home"/></svg></span><span class="mp-t"><b>Overview</b><small>Week at a glance</small><small class="mp-you"><i></i>You’re here</small></span></button>
+      <button class="mp-tab" type="button" data-v="results"><span class="mp-n">02</span><span class="mp-ic"><svg><use href="#p-chart"/></svg></span><span class="mp-t"><b>Results</b><small>Test by test</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bRes"></span></button>
+      <button class="mp-tab" type="button" data-v="attendance"><span class="mp-n">03</span><span class="mp-ic"><svg><use href="#p-att"/></svg></span><span class="mp-t"><b>Classes</b><small>Attendance</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bAtt"></span></button>
+      <button class="mp-tab" type="button" data-v="fees"><span class="mp-n">04</span><span class="mp-ic"><svg><use href="#p-wallet"/></svg></span><span class="mp-t"><b>Fees</b><small>This month</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bFee"></span></button>
+      <button class="mp-tab" type="button" data-v="contact"><span class="mp-n">05</span><span class="mp-ic"><svg><use href="#i-wa"/></svg></span><span class="mp-t"><b>Contact</b><small>WhatsApp the team</small><small class="mp-you"><i></i>You’re here</small></span></button>
     </nav>
     <div class="mp-foot">
+      <div class="mp-theme" id="spThemeSlot"><span><b>Theme</b><small>Paper or ink</small></span></div>
       <a class="mp-fl" href="/" data-plain><svg><use href="#i-left"/></svg>Back to the website</a>
       <button class="mp-fl mp-fl-out" type="button" id="paOut"><svg><use href="#p-out"/></svg>Sign out<small>on this device</small></button>
     </div>
@@ -479,7 +480,6 @@ table.cf.iv{min-width:520px}
       <div class="mp-ttl"><b id="spTitle">Overview</b><small id="spSub">Read-only · marks, position, attendance and fees</small></div>
       <span class="mp-prev" title="Sample marks, attendance and fees until the backend is connected"><i aria-hidden="true"></i>Preview data</span>
       <button class="mp-ib" type="button" data-cmdk aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
-      <button class="mp-ib" type="button" id="spTheme" aria-label="Switch between paper and ink"><svg><use href="#p-theme"/></svg></button>
     </header>
 
     <div class="dash-main mp-body" id="paMain" aria-live="polite">
@@ -598,11 +598,12 @@ dash.addEventListener('keydown', e => { const g = e.target.closest('[data-go][ro
 $('#spOpen').addEventListener('click', () => drawer(!dash.classList.contains('mp-open'))); $('#spMore').addEventListener('click', () => drawer(!dash.classList.contains('mp-open'), true));
 $('#spClose').addEventListener('click', () => drawer(false)); $('#spScrim').addEventListener('click', () => drawer(false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && dash.classList.contains('mp-open')) drawer(false); });
-$('#spTheme').addEventListener('click', () => { const t = $('#themeBtn'); if (t) t.click(); });
+const TB = $('#themeBtn'), TBhome = TB && TB.parentNode, TBnext = TB && TB.nextSibling;
+function themeSlot(on) { if (!TB) return; if (on) $('#spThemeSlot').appendChild(TB); else if (TBhome) TBhome.insertBefore(TB, TBnext); }
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (dash.hidden || !K) return; const m = $('#dash .view:not([hidden]) .mp-ch'); if (m) chart(m, K.tests, m.classList.contains('mp-ch-mini')); }, 150); });
 
 function show() {
-  const p = getP(), on = !!p; $('#paAuth').hidden = on; dash.hidden = !on; document.body.classList.toggle('mp-on', on);
+  const p = getP(), on = !!p; $('#paAuth').hidden = on; dash.hidden = !on; document.body.classList.toggle('mp-on', on); themeSlot(on);
   if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 60);
   if (!on) { drawer(false); return; } scrollTo(0, 0);
   $('#paCount').textContent = '· ' + p.kids.length;
@@ -636,7 +637,7 @@ const R = {
       + '<article class="mp-card mp-mist-c mp-hit" data-go="attendance" role="button" tabindex="0"><div class="mp-ch-head"><span class="mp-k">Attendance · last ' + k.att.length + ' classes</span><span class="mp-more">Attendance ' + ico('i-arr') + '</span></div>' + attDots(k) + '<p class="mp-p">' + f.present + ' of ' + k.att.length + ' attended' + (f.streak >= 2 ? ' · <b style="color:var(--mp-bad)">missed the last ' + f.streak + ' in a row</b>' : '') + '</p></article>'
       + '<article class="mp-card mp-wait mp-hit" data-go="results" role="button" tabindex="0"><div class="mp-ch-head"><span class="mp-k">Class position</span><span class="mp-more">Results ' + ico('i-arr') + '</span></div><div class="mp-rk"><b class="mp-rk-n">#' + k.pos + '</b><div class="mp-rk-t"><b>of ' + k.of + ' in the class</b><span>' + k.avg + '% average · ' + f.st[0] + ' stage</span></div></div><div class="mp-prog"><div class="mp-prog-b"><i style="width:' + (f.nx ? Math.round((k.avg - f.st[1]) / (f.nx[1] - f.st[1]) * 100) : 100) + '%"></i></div><div class="mp-prog-t"><span>' + f.st[0] + '</span><span>' + (f.nx ? (f.nx[1] - k.avg) + '% to ' + f.nx[0] : 'Top stage') + '</span></div></div></article>'
       + '<article class="mp-card mp-wide"><div class="mp-ch-head"><span class="mp-k">Announcements</span></div><ul class="mp-list mp-ann"><li><span><b>Mock 2 for Paper 2 next week</b></span><time>' + day(-3) + '</time></li><li><span><b>New notes: the Rightly Guided Caliphs</b></span><time>' + day(-6) + '</time></li></ul></article>'
-      + '<article class="mp-card mp-feat mp-sand mp-rank-c"><span class="mp-k">Questions about ' + esc(k.id) + '?</span><p class="mp-p">Ask Sir Fazil’s team about marks, classes or fees.</p><div class="mp-acts"><button class="mp-btn mp-btn-gold" type="button" data-go="contact">Message the team ' + ico('i-arr') + '</button></div></article>'
+      + '<article class="mp-card mp-feat mp-ink mp-rank-c"><span class="mp-k">Questions about ' + esc(k.id) + '?</span><p class="mp-p">Ask Sir Fazil’s team about marks, classes or fees.</p><div class="mp-acts"><button class="mp-btn mp-btn-gold" type="button" data-go="contact">Message the team ' + ico('i-arr') + '</button></div></article>'
       + '</div>';
     chart($('#pMini'), f.T, true);
   },
@@ -655,15 +656,17 @@ const R = {
       + '<article class="mp-card"><div class="mp-ch-head"><span class="mp-k">The last ' + k.att.length + ' classes</span><span class="mp-legend"><i class="l1"></i>Present <i class="l3"></i>Absent</span></div>' + attDots(k, true) + '</article>';
   },
   fees() {
-    const k = K;
-    V('fees').innerHTML = '<div class="mp-two mp-two-a"><article class="mp-card mp-feat mp-sand mp-fee-now"><div class="mp-fee-top"><div style="display:grid;gap:10px"><span class="mp-k">This month · ' + mon(0) + '</span><b class="mp-fee-amt' + (/\d/.test(FEE) ? '' : ' txt') + '">' + (/\d/.test(FEE) ? esc(FEE) : 'Monthly fee · ' + esc(FEE.toLowerCase())) + '</b><p class="mp-p">' + (k.feeDue ? 'Not paid yet for ' + mon(0) + '.' : 'Paid for ' + mon(0) + '. Thank you.') + '</p></div><span class="mp-st ' + (k.feeDue ? 'bad' : 'ok') + '">' + (k.feeDue ? 'Due' : 'Paid') + '</span></div></article>'
-      + '<article class="mp-card"><span class="mp-k">How to pay</span><div class="mp-pay"><div class="mp-pay-s"><i>1</i><p>Pay at the centre’s front desk, or by bank transfer to the account Sir Fazil’s team shares with you.</p></div><div class="mp-pay-s"><i>2</i><p>Your child uploads a photo of the slip under Fees in their portal.</p></div><div class="mp-pay-s"><i>3</i><p>The team checks it and the month turns to Paid here.</p></div></div></article></div>'
-      + '<article class="mp-card mp-feat mp-ink mp-pp-feat"><div><span class="mp-k">A question about fees?</span><h3 class="mp-h2" style="margin-top:10px">Sir Fazil’s team is on WhatsApp</h3></div><div class="mp-acts"><a class="mp-btn mp-btn-gold" data-plain target="_blank" rel="noopener" href="' + esc(waUrl('Assalam o Alaikum, I am the parent of ' + k.id + '. I have a question about the fee for ' + mon(0) + '.')) + '">Ask about fees ' + ico('i-arr') + '</a></div></article>';
+    const k = K, num = /\d/.test(FEE);
+    V('fees').innerHTML = '<div class="mp-two mp-two-a"><article class="mp-card mp-feat mp-lapis mp-fee-now"><div class="mp-fh"><div class="mp-fh-l"><span class="mp-k">This month · ' + mon(0) + '</span><b class="mp-fee-amt' + (num ? '' : ' txt') + '">' + (num ? esc(FEE) : 'Monthly fee<br><span>' + esc(FEE.toLowerCase()) + '</span>') + '</b><p class="mp-p">' + (k.feeDue ? 'Not paid yet for ' + mon(0) + '.' : 'Paid for ' + mon(0) + '. Thank you.') + '</p><div class="mp-acts"><span class="mp-st ' + (k.feeDue ? 'bad' : 'ok') + '">' + (k.feeDue ? 'Due this month' : 'Paid') + '</span></div></div>'
+      + '<div class="mp-fee-badge ' + (k.feeDue ? 'due' : 'ok') + '"><i>' + (k.feeDue ? '!' : ico('i-check')) + '</i><b>' + (k.feeDue ? 'Due' : 'Paid') + '</b><small>' + now.toLocaleDateString('en-GB', { month: 'long' }) + '</small></div></div></article>'
+      + '<article class="mp-card"><div class="mp-ch-head"><span class="mp-k">How to pay</span></div><ol class="mp-steps"><li><b>Pay the fee</b><span>At the centre’s front desk, or by bank transfer to the account Sir Fazil’s team shares with you.</span></li><li><b>Your child uploads the slip</b><span>Under Fees in their student portal.</span></li><li><b>It turns to Paid</b><span>The team checks it and the month updates here.</span></li></ol></article></div>'
+      + '<article class="mp-card mp-help"><span class="mp-help-ic">' + ico('i-wa') + '</span><div><span class="mp-k">A question about fees?</span><b>Sir Fazil’s team answers on WhatsApp</b></div><a class="mp-btn" data-plain target="_blank" rel="noopener" href="' + esc(waUrl('Assalam o Alaikum, I am the parent of ' + k.id + '. I have a question about the fee for ' + mon(0) + '.')) + '">Ask about fees ' + ico('i-arr') + '</a></article>';
   },
   contact() {
-    const k = K, t = [['Marks', 'a question about ' + k.id + '’s marks'], ['Classes', 'a question about ' + k.id + '’s classes and timings'], ['Attendance', 'a question about ' + k.id + '’s attendance'], ['Fees', 'a question about the fee for ' + mon(0)]];
-    V('contact').innerHTML = '<article class="mp-card mp-feat mp-sand mp-contact"><span class="mp-k">Sir Fazil’s team</span><h3 class="mp-h2">Message the team on WhatsApp</h3><p class="mp-p">Pick a topic. WhatsApp opens with ' + esc(k.id) + ' already in the message.</p><div class="mp-acts"><a class="mp-btn mp-btn-gold" data-plain target="_blank" rel="noopener" href="' + esc(waUrl('Assalam o Alaikum, I am the parent of ' + k.id + '. I have a question.')) + '">' + ico('i-wa') + 'Open WhatsApp</a></div></article>'
-      + '<div class="mp-pp-list">' + t.map((x, i) => '<a class="mp-pp-row" data-plain target="_blank" rel="noopener" href="' + esc(waUrl('Assalam o Alaikum, I am the parent of ' + k.id + '. I have ' + x[1] + '.')) + '"><span class="mp-pp-yr"><b>0' + (i + 1) + '</b><small>Topic</small></span><div><b>' + x[0] + '</b><small>' + esc(x[1].charAt(0).toUpperCase() + x[1].slice(1)) + '</small></div><span class="mp-pp-go">' + ico('i-arr') + '</span></a>').join('') + '</div>';
+    const k = K, t = [['Marks and results', 'a question about ' + k.id + '’s marks', 'p-chart', 'Tests, comments, the AI checker'], ['Classes and timings', 'a question about ' + k.id + '’s classes and timings', 'i-cal', 'Batches, centres, make-up classes'], ['Attendance', 'a question about ' + k.id + '’s attendance', 'p-att', 'A missed class or a leave'], ['Fees', 'a question about the fee for ' + mon(0), 'p-wallet', 'Payment, slips, receipts']];
+    V('contact').innerHTML = '<article class="mp-card mp-feat mp-contact"><div><span class="mp-k">Sir Fazil’s team</span><h3 class="mp-h2" style="margin-top:10px">Message the team on WhatsApp</h3><p class="mp-p" style="margin-top:8px">Pick a topic below. WhatsApp opens with ' + esc(k.id) + ' already in the message, so the team knows who it’s about.</p></div><div class="mp-acts"><a class="mp-btn mp-btn-gold" data-plain target="_blank" rel="noopener" href="' + esc(waUrl('Assalam o Alaikum, I am the parent of ' + k.id + '. I have a question.')) + '">' + ico('i-wa') + 'Open WhatsApp</a></div></article>'
+      + '<div class="mp-sec-h"><span class="mp-k">Choose a topic</span><span class="mp-cnt">Each opens WhatsApp with a ready message</span></div>'
+      + '<div class="mp-cts">' + t.map(x => '<a class="mp-ct" data-plain target="_blank" rel="noopener" href="' + esc(waUrl('Assalam o Alaikum, I am the parent of ' + k.id + '. I have ' + x[1] + '.')) + '"><span class="mp-ct-ic">' + ico(x[2]) + '</span><span class="mp-ct-tx"><b>' + x[0] + '</b><small>' + x[3] + '</small></span><span class="mp-ct-go">' + ico('i-wa') + '<em>Message</em></span></a>').join('') + '</div>';
   }
 };
 

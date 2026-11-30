@@ -326,7 +326,7 @@ table.cf.iv{min-width:520px}
 <link rel="stylesheet" href="/assets/folio/legacy-2.css?v=583bffda">
 <link rel="stylesheet" href="/assets/folio/base.css?v=0047f719">
 <link rel="stylesheet" href="/assets/folio/bridge.css?v=94caccd1">
-<link rel="stylesheet" href="/assets/portal-app.css?v=2">
+<link rel="stylesheet" href="/assets/portal-app.css?v=3">
 
 </head>
 <body data-page="portal" class="fp fp-portal">
@@ -439,6 +439,7 @@ table.cf.iv{min-width:520px}
 
 <section class="s-paper mp-app" id="dash" hidden aria-label="Student portal">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="p-tri" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor"/></symbol>
     <symbol id="p-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.2 9.2v5.6l4.6-2.8z" fill="currentColor"/></symbol>
     <symbol id="p-chart" viewBox="0 0 24 24"><path d="M4 4v16h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m7.5 14.5 3.5-4 3 2.5 4.5-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="p-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.6 4.2M16 6h3.5a3 3 0 0 1-3.6 4.2M12 13v4M8.5 20h7M10 17h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -462,20 +463,21 @@ table.cf.iv{min-width:520px}
     <button class="mp-me" type="button" id="meBtn" data-go="profile"><span class="avatar" id="avatar">S</span><span class="mp-me-tx"><b id="meName">Student</b><small id="meMeta">MFM-0000</small></span><span class="mp-stage" id="meStage"></span></button>
     <nav class="mp-nav" aria-label="Portal sections">
       <span class="mp-grp">Today</span>
-      <button class="mp-tab" type="button" data-v="home" aria-current="page"><span class="mp-n">01</span><span class="mp-ic"><svg><use href="#i-home"/></svg></span><span class="mp-t"><b>Home</b><small>Your week at a glance</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="home" aria-current="page"><span class="mp-n">01</span><span class="mp-ic"><svg><use href="#i-home"/></svg></span><span class="mp-t"><b>Home</b><small>Week at a glance</small><small class="mp-you"><i></i>You’re here</small></span></button>
       <span class="mp-grp">Study</span>
-      <button class="mp-tab" type="button" data-v="checker"><span class="mp-n">02</span><span class="mp-ic"><svg><use href="#i-ai"/></svg></span><span class="mp-t"><b>AI checker</b><small>Mark an answer</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bChk" hidden></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      <button class="mp-tab" type="button" data-v="notes"><span class="mp-n">03</span><span class="mp-ic"><svg><use href="#i-book"/></svg></span><span class="mp-t"><b>Notes</b><small>Every topic, protected</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      <button class="mp-tab" type="button" data-v="lectures"><span class="mp-n">04</span><span class="mp-ic"><svg><use href="#p-play"/></svg></span><span class="mp-t"><b>Lectures</b><small>Recorded classes</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      <button class="mp-tab" type="button" data-v="papers"><span class="mp-n">05</span><span class="mp-ic"><svg><use href="#i-paper"/></svg></span><span class="mp-t"><b>Past papers</b><small>With mark schemes</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="checker"><span class="mp-n">02</span><span class="mp-ic"><svg><use href="#i-ai"/></svg></span><span class="mp-t"><b>AI checker</b><small>Mark an answer</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bChk" hidden></span></button>
+      <button class="mp-tab" type="button" data-v="notes"><span class="mp-n">03</span><span class="mp-ic"><svg><use href="#i-book"/></svg></span><span class="mp-t"><b>Notes</b><small>Every topic</small><small class="mp-you"><i></i>You’re here</small></span></button>
+      <button class="mp-tab" type="button" data-v="lectures"><span class="mp-n">04</span><span class="mp-ic"><svg><use href="#p-play"/></svg></span><span class="mp-t"><b>Lectures</b><small>Recorded classes</small><small class="mp-you"><i></i>You’re here</small></span></button>
+      <button class="mp-tab" type="button" data-v="papers"><span class="mp-n">05</span><span class="mp-ic"><svg><use href="#i-paper"/></svg></span><span class="mp-t"><b>Past papers</b><small>Mark schemes</small><small class="mp-you"><i></i>You’re here</small></span></button>
       <span class="mp-grp">Progress</span>
-      <button class="mp-tab" type="button" data-v="results"><span class="mp-n">06</span><span class="mp-ic"><svg><use href="#p-chart"/></svg></span><span class="mp-t"><b>Results</b><small>Test by test</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bRes"></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      <button class="mp-tab" type="button" data-v="rank"><span class="mp-n">07</span><span class="mp-ic"><svg><use href="#p-trophy"/></svg></span><span class="mp-t"><b>Rank</b><small>Position and stage</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bRank"></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="results"><span class="mp-n">06</span><span class="mp-ic"><svg><use href="#p-chart"/></svg></span><span class="mp-t"><b>Results</b><small>Test by test</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bRes"></span></button>
+      <button class="mp-tab" type="button" data-v="rank"><span class="mp-n">07</span><span class="mp-ic"><svg><use href="#p-trophy"/></svg></span><span class="mp-t"><b>Rank</b><small>Position, stage</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bRank"></span></button>
       <span class="mp-grp">Account</span>
-      <button class="mp-tab" type="button" data-v="fees"><span class="mp-n">08</span><span class="mp-ic"><svg><use href="#p-wallet"/></svg></span><span class="mp-t"><b>Fees</b><small>Slips and receipts</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bFee"></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      <button class="mp-tab" type="button" data-v="profile"><span class="mp-n">09</span><span class="mp-ic"><svg><use href="#p-user"/></svg></span><span class="mp-t"><b>Profile</b><small>Parent code</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="fees"><span class="mp-n">08</span><span class="mp-ic"><svg><use href="#p-wallet"/></svg></span><span class="mp-t"><b>Fees</b><small>Slips, receipts</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bFee"></span></button>
+      <button class="mp-tab" type="button" data-v="profile"><span class="mp-n">09</span><span class="mp-ic"><svg><use href="#p-user"/></svg></span><span class="mp-t"><b>Profile</b><small>Parent code</small><small class="mp-you"><i></i>You’re here</small></span></button>
     </nav>
     <div class="mp-foot">
+      <div class="mp-theme" id="spThemeSlot"><span><b>Theme</b><small>Paper or ink</small></span></div>
       <a class="mp-fl" href="/" data-plain><svg><use href="#i-left"/></svg>Back to the website</a>
       <button class="mp-fl mp-fl-out" type="button" id="signOut"><svg><use href="#p-out"/></svg>Sign out<small>on this device</small></button>
     </div>
@@ -488,7 +490,6 @@ table.cf.iv{min-width:520px}
       <div class="mp-ttl"><b id="spTitle">Home</b><small id="spSub">Your week at a glance</small></div>
       <span class="mp-prev" title="Sample classes, marks and fees until the backend is connected"><i aria-hidden="true"></i>Preview data</span>
       <button class="mp-ib" type="button" data-cmdk aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
-      <button class="mp-ib" type="button" id="spTheme" aria-label="Switch between paper and ink"><svg><use href="#p-theme"/></svg></button>
       <button class="mp-av" type="button" data-go="profile" aria-label="Your profile"><span class="avatar" id="avatarTop">S</span></button>
     </header>
 
@@ -573,9 +574,10 @@ table.cf.iv{min-width:520px}
             <div class="mp-ck-res" id="ckRes" hidden aria-live="polite"></div>
           </form>
           <aside class="mp-ck-side">
-            <article class="mp-card mp-feat mp-sand mp-how">
-              <span class="mp-k">How it’s marked</span>
-              <ol class="mp-howl"><li><b>Marked against the levels</b><span>Part (a) and part (b), the way the examiner reads them.</span></li><li><b>Practice comes back fast</b><span>Marks, comments and a model answer within 1–2 hours.</span></li><li><b>Tests go to Sir Fazil</b><span>He reviews the marks, and they come back with your class.</span></li></ol>
+            <article class="mp-card mp-how2">
+              <div class="mp-ch-head"><span class="mp-k">How it’s marked</span></div>
+              <ol class="mp-steps"><li><b>Marked against the levels</b><span>Part (a) and part (b), the way the examiner reads them.</span></li><li><b>Practice comes back fast</b><span>Marks, comments and a model answer.</span></li><li><b>Tests go to Sir Fazil</b><span>He reviews the marks before they come back.</span></li></ol>
+              <div class="mp-how-t"><div><small>Practice</small><b>1–2 hours</b></div><div><small>Tests</small><b>With your class</b></div></div>
             </article>
             <article class="mp-card">
               <div class="mp-ch-head"><span class="mp-k">Your checks</span><span class="mp-cnt" id="ckCount"></span></div>
@@ -630,10 +632,10 @@ table.cf.iv{min-width:520px}
       <!-- FEES -->
       <div class="view" data-view="fees" hidden>
         <div class="mp-two mp-two-a">
-          <article class="mp-card mp-feat mp-sand mp-fee-now" id="feeNow"></article>
-          <article class="mp-card"><span class="mp-k">How to pay</span><div class="mp-pay" id="payHow"></div></article>
+          <article class="mp-card mp-feat mp-lapis mp-fee-now" id="feeNow"></article>
+          <article class="mp-card"><div class="mp-ch-head"><span class="mp-k">How to pay</span></div><div id="payHow"></div></article>
         </div>
-        <article class="mp-card"><div class="mp-ch-head"><span class="mp-k">Upload a fee slip</span></div>
+        <article class="mp-card" id="fUp"><div class="mp-ch-head"><span class="mp-k">Upload a fee slip</span></div>
           <div class="mp-up">
             <label class="mp-f"><span>Month</span><select class="mp-in" id="fMonth"></select></label>
             <label class="mp-pick-b mp-pick-wide" for="fSlip"><input id="fSlip" type="file" accept="image/*,application/pdf"><svg><use href="#p-up"/></svg><b>Choose the slip</b><small id="fSlipName">Photo of the bank slip or fee card</small></label>
@@ -744,7 +746,7 @@ const stagePct = () => NX ? Math.max(0, Math.min(100, Math.round((avg - ST[1]) /
 /* ---------- sign in / out ---------- */
 const auth = $('#auth'), verify = $('#verify'), dash = $('#dash');
 function show(v) {
-  const on = !!v; auth.hidden = on; verify.hidden = on; dash.hidden = !on; document.body.classList.toggle('mp-on', on);
+  const on = !!v; auth.hidden = on; verify.hidden = on; dash.hidden = !on; document.body.classList.toggle('mp-on', on); themeSlot(on);
   if (on) { fill(v); go(location.hash.replace('#', '') || 'home', true); scrollTo(0, 0); } else drawer(false);
   if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 60);
 }
@@ -786,12 +788,13 @@ function go(v, quiet) {
   if (window.gsap && !RA.RM) gsap.from('#dash .view[data-view="' + v + '"] > *', { y: 14, opacity: 0, duration: .5, stagger: .05, ease: 'expo.out', clearProps: 'transform,opacity' });
 }
 $$('#dash [data-v]').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
-dash.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); } });
+dash.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); } const sc = e.target.closest('[data-scroll]'); if (sc) { const t = $(sc.dataset.scroll); if (t) t.scrollIntoView({ behavior: RA.RM ? 'auto' : 'smooth', block: 'center' }); } });
 dash.addEventListener('keydown', e => { const g = e.target.closest('[data-go][role=button]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(g.dataset.go); } });
 $('#spOpen').addEventListener('click', () => drawer(!dash.classList.contains('mp-open'))); $('#spMore').addEventListener('click', () => drawer(!dash.classList.contains('mp-open'), true));
 $('#spClose').addEventListener('click', () => drawer(false)); $('#spScrim').addEventListener('click', () => drawer(false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && dash.classList.contains('mp-open')) drawer(false); });
-$('#spTheme').addEventListener('click', () => { const t = $('#themeBtn'); if (t) t.click(); });
+const TB = $('#themeBtn'), TBhome = TB && TB.parentNode, TBnext = TB && TB.nextSibling;
+function themeSlot(on) { if (!TB) return; if (on) $('#spThemeSlot').appendChild(TB); else if (TBhome) TBhome.insertBefore(TB, TBnext); }
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (dash.hidden) return; if (done.has('home') && !$('#miniChart').closest('.view').hidden) chart($('#miniChart'), true); if (done.has('results') && !$('#chart').closest('.view').hidden) chart($('#chart'), false); }, 150); });
 
 /* ---------- dashboard ---------- */
@@ -928,10 +931,14 @@ function filters(host, list, cb, areaOf) { let f = 'all'; areaOf = areaOf || (t 
 const short = t => t.t.replace(/^Passage \d+: /, '').replace(/^Hadith \d+: /, '');
 const match = (t, q) => !q || (t.t + ' ' + t.n).toLowerCase().includes(q);
 function notes() {
-  const all = D.SYL.ol.topics; let cur = 'all';
+  const all = D.SYL.ol.topics, doneT = S.get('ilm-done', {}); let cur = 'all';
+  const card = t => { const a = D.deptOf('ol', t), dn = !!doneT['isl-' + t.n];
+    return '<button type="button" class="mp-nc g-' + a + (dn ? ' done' : '') + '" data-n="' + t.n + '"><span class="mp-nc-top"><b class="mp-nc-n">' + t.n + '</b><span class="mp-nc-ck" title="' + (dn ? 'Ticked in your syllabus tracker' : 'Not ticked in your tracker yet') + '">' + (dn ? ico('i-check') : '') + '</span></span><b class="mp-nc-t">' + esc(short(t)) + '</b><span class="mp-nc-f"><span>' + esc(D.DNAME[a]) + '</span><span class="mp-nc-open">Open</span></span></button>'; };
   const draw = () => { const q = $('#noteQ').value.trim().toLowerCase(), ts = all.filter(t => (cur === 'all' || D.deptOf('ol', t) === cur) && match(t, q));
-    $('#noteCount').textContent = ts.length + ' topic' + (ts.length === 1 ? '' : 's') + (q ? ' matching “' + $('#noteQ').value.trim() + '”' : '');
-    $('#noteGrid').innerHTML = ts.length ? ts.map(t => '<button type="button" class="mp-tp g-' + D.deptOf('ol', t) + '" data-n="' + t.n + '"><span class="mp-tp-top"><span class="mp-tp-n">' + t.n + '</span><span class="mp-tp-p">Paper ' + D.PAPER_OF(t.u) + '</span></span><b>' + esc(short(t)) + '</b><span class="mp-tp-f"><span>' + esc(D.DNAME[D.deptOf('ol', t)]) + '</span>' + ico('i-arr') + '</span></button>').join('') : '<p class="mp-empty">No topics match. Try another word.</p>'; };
+    $('#noteCount').textContent = ts.length + ' topic' + (ts.length === 1 ? '' : 's') + (q ? ' matching “' + $('#noteQ').value.trim() + '”' : '') + ' · ' + ts.filter(t => doneT['isl-' + t.n]).length + ' ticked in your tracker';
+    const units = [...new Set(ts.map(t => t.u))];
+    $('#noteGrid').innerHTML = ts.length ? units.map(u => { const us = ts.filter(t => t.u === u), dn = us.filter(t => doneT['isl-' + t.n]).length;
+      return '<section class="mp-unit"><header class="mp-unit-h"><span class="mp-unit-n">' + u + '</span><div><small>Paper ' + D.PAPER_OF(u) + '</small><h3>' + esc(D.SYL.ol.units[u]) + '</h3></div><span class="mp-unit-c"><b>' + dn + '</b> / ' + us.length + '</span></header><div class="mp-ncs">' + us.map(card).join('') + '</div></section>'; }).join('') : '<p class="mp-empty">No topics match. Try another word.</p>'; };
   filters($('#noteFilters'), all, f => { cur = f; draw(); });
   $('#noteQ').oninput = draw;
 }
@@ -952,30 +959,48 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) blank
 addEventListener('blur', blank);
 addEventListener('keydown', e => { if (e.key === 'PrintScreen' || e.key === 'Meta' || ((e.ctrlKey || e.metaKey) && /^[ps]$/i.test(e.key))) blank(); });
 
+const LK = 'mfm-lec', RL = ['', 'Lost', 'Shaky', 'Okay', 'Good', 'Clear'];
+let LECS = [];
+function lecRow(t) {
+  const st = S.get(LK, {})[t.n] || {}, w = st.w || 0, r = st.r || 0, a = t._s ? t._s.a : D.deptOf('ol', t);
+  return '<article class="mp-lr g-' + a + '" data-l="' + t.n + '"><span class="mp-lr-n">' + t.n + '</span>'
+    + '<div class="mp-lr-tx"><small>' + (t._s ? 'Lecture series' : 'Lecture ' + t.n) + ' · Paper ' + D.PAPER_OF(t.u) + ' · ' + esc(D.DNAME[a]) + '</small><b>' + esc(t.t) + '</b></div>'
+    + '<div class="mp-lr-w"><span><b>' + (w ? w + '%' : 'Not started') + '</b>' + (w ? ' watched' : '') + '</span><span class="mp-lr-bar"><i style="width:' + w + '%"></i></span></div>'
+    + '<div class="mp-lr-r"><span class="mp-lr-rl">' + (r ? 'You: <b>' + RL[r] + '</b>' : 'How well did you get it?') + '</span><span class="mp-lr-rs" role="group" aria-label="How well you understood ' + esc(t.t) + '">' + [1, 2, 3, 4, 5].map(n => '<button type="button" data-r="' + n + '" aria-pressed="' + (r >= n) + '" title="' + RL[n] + '" aria-label="' + RL[n] + '"></button>').join('') + '</span></div>'
+    + '<button class="mp-lr-play" type="button" data-play aria-label="Play ' + esc(t.t) + '">' + ico('p-tri') + '<span>Play</span></button></article>';
+}
 function lectures() {
   const base = D.SYL.ol.topics.filter(t => t.u !== 1 && t.u !== 5);
-  const series = [{ n: '1.x', u: 1, t: 'The 15 Qur’anic passages', sub: 'Lecture series · Paper 1 Question 1', a: 'hq' }, { n: '5.x', u: 5, t: 'The 20 Hadiths', sub: 'Lecture series · Paper 2 Question 1', a: 'ops' }];
-  const list = base.concat(series.map(s => ({ n: s.n, u: s.u, t: s.t, k: [], _s: s })));
+  const series = [{ n: '1.x', u: 1, t: 'The 15 Qur’anic passages', a: 'hq' }, { n: '5.x', u: 5, t: 'The 20 Hadiths', a: 'ops' }];
+  LECS = series.slice(0, 1).map(x => ({ n: x.n, u: x.u, t: x.t, _s: x })).concat(base.filter(t => t.u < 5), series.slice(1).map(x => ({ n: x.n, u: x.u, t: x.t, _s: x })), base.filter(t => t.u > 5));
   const area = t => t._s ? t._s.a : D.deptOf('ol', t);
   let cur = 'all';
-  const draw = () => { const q = $('#lecQ').value.trim().toLowerCase(), ts = list.filter(t => (cur === 'all' || area(t) === cur) && match(t, q));
-    $('#lecCount').textContent = ts.length + ' lecture' + (ts.length === 1 ? '' : 's');
-    $('#lecGrid').innerHTML = ts.length ? ts.map(t => '<button type="button" class="mp-tp mp-lec g-' + area(t) + '" data-l="' + t.n + '"><span class="mp-thumb"><span>' + ico('i-yt') + '</span><em>' + (t._s ? 'Series' : 'Lecture ' + t.n) + '</em></span><span class="mp-tp-top"><span class="mp-tp-n">' + t.n + '</span><span class="mp-tp-p">' + esc(D.DNAME[area(t)]) + '</span></span><b>' + esc(t.t) + '</b><span class="mp-tp-f"><span>' + (t._s ? esc(t._s.sub) : 'Paper ' + D.PAPER_OF(t.u)) + '</span>' + ico('i-arr') + '</span></button>').join('') : '<p class="mp-empty">No lectures match. Try another word.</p>'; };
-  filters($('#lecFilters'), list, f => { cur = f; draw(); }, area);
+  const draw = () => { const q = $('#lecQ').value.trim().toLowerCase(), ts = LECS.filter(t => (cur === 'all' || area(t) === cur) && match(t, q)), st = S.get(LK, {});
+    const rated = LECS.filter(t => st[t.n] && st[t.n].r), avgR = rated.length ? rated.reduce((a, t) => a + st[t.n].r, 0) / rated.length : 0, started = LECS.filter(t => st[t.n] && st[t.n].w).length;
+    $('#lecCount').innerHTML = '<span><b>' + ts.length + '</b> lecture' + (ts.length === 1 ? '' : 's') + '</span><span><b>' + rated.length + '</b> rated</span><span>Understanding <b>' + (rated.length ? avgR.toFixed(1) + '/5' : '—') + '</b></span><span><b>' + started + '</b> started</span>';
+    const units = [...new Set(ts.map(t => t.u))];
+    $('#lecGrid').innerHTML = ts.length ? units.map(u => { const us = ts.filter(t => t.u === u);
+      return '<section class="mp-unit"><header class="mp-unit-h"><span class="mp-unit-n">' + u + '</span><div><small>Paper ' + D.PAPER_OF(u) + '</small><h3>' + esc(D.SYL.ol.units[u]) + '</h3></div><span class="mp-unit-c"><b>' + us.length + '</b> lecture' + (us.length === 1 ? '' : 's') + '</span></header><div class="mp-lrs">' + us.map(lecRow).join('') + '</div></section>'; }).join('') : '<p class="mp-empty">No lectures match. Try another word.</p>'; };
+  lectures.draw = draw;
+  filters($('#lecFilters'), LECS, f => { cur = f; draw(); }, area);
   $('#lecQ').oninput = draw;
 }
-$('#lecGrid').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const ttl = $('b', b).textContent;
-  RA.modal('<div class="player"><span class="lbl">Lecture</span><h2 id="mTitle" style="font-size:clamp(22px,2.6vw,30px);margin:8px 48px 14px 0">' + esc(ttl) + '</h2><div class="screen"><span class="seal" aria-hidden="true"><b>MFM</b></span><p>Sir Fazil’s recorded lecture plays here, with your student ID drifting across the video.</p><small>Lectures appear when the portal backend is connected.</small><i class="drift">' + esc(me.id) + '</i></div>'
+$('#lecGrid').addEventListener('click', e => {
+  const row = e.target.closest('[data-l]'); if (!row) return; const n = row.dataset.l, t = LECS.find(x => x.n === n); if (!t) return;
+  const rb = e.target.closest('[data-r]');
+  if (rb) { const st = S.get(LK, {}), cur = (st[n] || {}).r || 0, v = +rb.dataset.r; st[n] = Object.assign({}, st[n], { r: cur === v ? 0 : v }); S.set(LK, st); Snd.click(); row.outerHTML = lecRow(t); if (lectures.draw) { const y = scrollY; lectures.draw(); scrollTo(0, y); } return; }
+  RA.modal('<div class="player"><span class="lbl">Lecture ' + esc(n) + '</span><h2 id="mTitle" style="font-size:clamp(22px,2.6vw,30px);margin:8px 48px 14px 0">' + esc(t.t) + '</h2><div class="screen"><span class="seal" aria-hidden="true"><b>MFM</b></span><p>Sir Fazil’s recorded lecture plays here, with your student ID drifting across the video.</p><small>Lectures appear when the portal backend is connected.</small><i class="drift">' + esc(me.id) + '</i></div>'
     + (C.youtube ? '<a class="btn btn-ghost btn-sm" href="' + esc(C.youtube) + '" target="_blank" rel="noopener">Free lessons on YouTube</a>' : '') + '</div>');
   $('#modal .modal-box').classList.add('wide'); });
 
+
 /* ---------- papers ---------- */
 function papers() {
-  const rows = [['2058', 2025, 'w', 'Oct/Nov'], ['2058', 2025, 's', 'May/June'], ['2058', 2024, 'w', 'Oct/Nov'], ['2058', 2024, 's', 'May/June']];
+  const rows = [['2058', 2025, 'w'], ['2058', 2025, 's'], ['2058', 2024, 'w'], ['2058', 2024, 's']];
   $('#paperList').innerHTML = '<article class="mp-card mp-feat mp-ink mp-pp-feat"><div><span class="mp-k">Practice papers by Sir Fazil</span><h3 class="mp-h2" style="margin-top:10px">Written to the Cambridge format</h3><p class="mp-p" style="margin-top:6px">Sit them timed, then send your answers to the checker.</p></div><div class="mp-acts"><a class="mp-btn mp-btn-gold" data-plain href="/past-papers#practice">Practice Paper 1 ' + ico('i-arr') + '</a><a class="mp-btn mp-btn-glass" data-plain href="/past-papers#practice">Practice Paper 2</a></div></article>'
-    + '<div class="mp-ch-head"><span class="mp-k">Cambridge 2058 · recent sessions</span><span class="mp-cnt">Paper 1 and Paper 2, with mark schemes</span></div>'
-    + '<div class="mp-pp-list">' + rows.map(r => '<a class="mp-pp-row" data-plain href="/past-papers#p-' + r[0] + '-' + r[1] + '"><span class="mp-pp-yr"><b>' + r[1] + '</b><small>' + (r[2] === 'w' ? 'Winter' : 'Summer') + '</small></span><div><b>' + r[0] + ' · ' + r[3] + ' ' + r[1] + '</b><small>Paper 1 and Paper 2 · question papers and mark schemes</small></div><span class="mp-pp-go">' + ico('i-arr') + '</span></a>').join('') + '</div>'
-    + '<a class="mp-btn mp-btn-line mp-pp-all" data-plain href="/past-papers">Browse every past paper ' + ico('i-arr') + '</a>';
+    + '<div class="mp-sec-h"><span class="mp-k">Cambridge O Level 2058 · recent sessions</span><span class="mp-cnt">Question papers and mark schemes</span></div>'
+    + '<div class="mp-pp-list">' + rows.map(r => { const w = r[2] === 'w'; return '<a class="mp-pr" data-plain href="/past-papers#p-' + r[0] + '-' + r[1] + '"><span class="mp-yr ' + (w ? 'win' : 'sum') + '"><small>' + (w ? 'Oct / Nov' : 'May / June') + '</small><b>' + r[1] + '</b><em>' + (w ? 'Winter' : 'Summer') + '</em></span><div class="mp-pr-tx"><small>Syllabus ' + r[0] + ' · ' + r[1] + '</small><b>' + (w ? 'Oct / Nov' : 'May / June') + ' series</b><span class="mp-tags"><i>Paper 1</i><i>Paper 2</i><i>Mark schemes</i></span></div><span class="mp-pp-go">' + ico('i-arr') + '</span></a>'; }).join('') + '</div>'
+    + '<div class="mp-pp-more"><a class="mp-btn mp-btn-line" data-plain href="/past-papers">Browse every past paper ' + ico('i-arr') + '</a></div>';
 }
 
 /* ---------- results ---------- */
@@ -1007,12 +1032,14 @@ function rank() {
 /* ---------- fees ---------- */
 function fees() {
   const F = PREVIEW.fees, paid = F.filter(f => f[1] === 'paid').length, pend = S.get('mfm-slips', {});
-  $('#feeNow').innerHTML = '<div class="mp-fee-top"><div style="display:grid;gap:10px"><span class="mp-k">This month · ' + mon(0) + '</span><b class="mp-fee-amt' + (/\d/.test(FEE) ? '' : ' txt') + '">' + (/\d/.test(FEE) ? esc(FEE) : 'Monthly fee · ' + esc(FEE.toLowerCase())) + '</b><p class="mp-p">' + paid + ' month' + (paid === 1 ? '' : 's') + ' paid this session' + (DUE && pend[mon(DUE[0])] ? ' · your slip is being checked' : '') + '</p></div><span class="mp-st ' + (DUE ? 'bad' : 'ok') + '">' + (DUE ? 'Due' : 'Paid') + '</span></div>'
-    + '<ol class="mp-months">' + F.map(f => '<li class="' + f[1] + '"><small>' + monS(f[0]) + '</small><b>' + (f[1] === 'paid' ? 'Paid · ' + day(f[2]) : pend[mon(f[0])] ? 'Checking' : 'Due') + '</b></li>').join('') + '</ol>';
+  const num = /\d/.test(FEE);
+  $('#feeNow').innerHTML = '<div class="mp-fh"><div class="mp-fh-l"><span class="mp-k">This month · ' + mon(0) + '</span><b class="mp-fee-amt' + (num ? '' : ' txt') + '">' + (num ? esc(FEE) : 'Monthly fee<br><span>' + esc(FEE.toLowerCase()) + '</span>') + '</b><p class="mp-p">' + paid + ' month' + (paid === 1 ? '' : 's') + ' paid this session' + (DUE && pend[mon(DUE[0])] ? ' · your slip is being checked' : '') + '</p>'
+    + '<div class="mp-acts"><span class="mp-st ' + (DUE ? 'bad' : 'ok') + '">' + (DUE ? 'Due this month' : 'Paid') + '</span>' + (DUE ? '<button class="mp-btn mp-btn-gold mp-btn-sm" type="button" data-scroll="#fUp">Upload the slip ' + ico('i-arr') + '</button>' : '') + '</div></div>'
+    + '<ol class="mp-rail">' + F.map(f => { const m = mon(f[0]), st = f[1] === 'paid' ? 'paid' : pend[m] ? 'wait' : 'due'; return '<li class="' + st + '"><i>' + (st === 'paid' ? ico('i-check') : st === 'wait' ? ico('p-clock') : '!') + '</i><b>' + monS(f[0]) + '</b><small>' + (st === 'paid' ? 'Paid ' + day(f[2]) : st === 'wait' ? 'Checking' : 'Due') + '</small></li>'; }).join('') + '</ol></div>';
   const fz = C.fees || {};
   $('#payHow').innerHTML = fz.bank && fz.account
     ? '<dl class="mp-dl"><div><dt>Bank</dt><dd>' + esc(fz.bank) + '</dd></div><div><dt>Account title</dt><dd>' + esc(fz.title || '') + '</dd></div><div><dt>Account</dt><dd>' + esc(fz.account) + '</dd></div></dl>'
-    : '<div class="mp-pay-s"><i>1</i><p>Pay at your centre’s front desk, or by bank transfer to the account Sir Fazil’s team shares with you.</p></div><div class="mp-pay-s"><i>2</i><p>Upload a photo of the slip below.</p></div><div class="mp-pay-s"><i>3</i><p>The team checks it and your month turns to Paid.</p></div>';
+    : '<ol class="mp-steps"><li><b>Pay the fee</b><span>At your centre’s front desk, or by bank transfer to the account Sir Fazil’s team shares with you.</span></li><li><b>Upload the slip</b><span>A clear photo of the bank slip or fee card, below.</span></li><li><b>It turns to Paid</b><span>The team checks it and your month updates here.</span></li></ol>';
   $('#fMonth').innerHTML = F.filter(f => f[1] !== 'paid').map(f => '<option>' + mon(f[0]) + '</option>').join('') + '<option>' + mon(1) + '</option>';
   $('#feeTable tbody').innerHTML = F.slice().reverse().map(f => { const m = mon(f[0]), p = pend[m]; const st = f[1] === 'paid' ? '<span class="mp-st ok">Paid</span>' : p ? '<span class="mp-st wait">Slip sent · checking</span>' : '<span class="mp-st bad">Due</span>';
     return '<tr><td>' + m + '</td><td>' + esc(FEE) + '</td><td>' + (f[2] != null ? day(f[2]) : '—') + '</td><td>' + st + '</td><td>' + (f[1] === 'paid' ? '<button class="mp-tlink" type="button" data-rc="' + esc(m) + '">Receipt</button>' : '') + '</td></tr>'; }).join('');
