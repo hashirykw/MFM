@@ -326,7 +326,7 @@ table.cf.iv{min-width:520px}
 <link rel="stylesheet" href="/assets/folio/legacy-2.css?v=583bffda">
 <link rel="stylesheet" href="/assets/folio/base.css?v=0047f719">
 <link rel="stylesheet" href="/assets/folio/bridge.css?v=94caccd1">
-<link rel="stylesheet" href="/assets/portal-app.css?v=3">
+<link rel="stylesheet" href="/assets/portal-app.css?v=4">
 
 </head>
 <body data-page="portal" class="fp fp-portal">
@@ -477,8 +477,8 @@ table.cf.iv{min-width:520px}
       <button class="mp-tab" type="button" data-v="profile"><span class="mp-n">09</span><span class="mp-ic"><svg><use href="#p-user"/></svg></span><span class="mp-t"><b>Profile</b><small>Parent code</small><small class="mp-you"><i></i>You’re here</small></span></button>
     </nav>
     <div class="mp-foot">
-      <div class="mp-theme" id="spThemeSlot"><span><b>Theme</b><small>Paper or ink</small></span></div>
-      <a class="mp-fl" href="/" data-plain><svg><use href="#i-left"/></svg>Back to the website</a>
+      <div class="mp-ctl" id="spThemeSlot"><span class="mp-ctl-t"><b>Settings</b><small>Sound · theme</small></span></div>
+      <a class="mp-fl" href="/" data-plain aria-label="Back to the website"><svg><use href="#i-left"/></svg>Website</a>
       <button class="mp-fl mp-fl-out" type="button" id="signOut"><svg><use href="#p-out"/></svg>Sign out<small>on this device</small></button>
     </div>
   </aside>
@@ -794,7 +794,11 @@ $('#spOpen').addEventListener('click', () => drawer(!dash.classList.contains('mp
 $('#spClose').addEventListener('click', () => drawer(false)); $('#spScrim').addEventListener('click', () => drawer(false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && dash.classList.contains('mp-open')) drawer(false); });
 const TB = $('#themeBtn'), TBhome = TB && TB.parentNode, TBnext = TB && TB.nextSibling;
-function themeSlot(on) { if (!TB) return; if (on) $('#spThemeSlot').appendChild(TB); else if (TBhome) TBhome.insertBefore(TB, TBnext); }
+function themeSlot(on) {
+  const slot = $('#spThemeSlot'), snd = document.querySelector('.snd-btn');
+  if (on) { if (snd) slot.appendChild(snd); if (TB) slot.appendChild(TB); if (!snd) setTimeout(() => { const s2 = document.querySelector('.top .snd-btn'); if (s2 && !dash.hidden) slot.insertBefore(s2, TB && TB.parentNode === slot ? TB : null); }, 700); }
+  else { if (TB && TBhome) TBhome.insertBefore(TB, TBnext); if (snd && TBhome) TBhome.insertBefore(snd, TB || TBnext); }
+}
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (dash.hidden) return; if (done.has('home') && !$('#miniChart').closest('.view').hidden) chart($('#miniChart'), true); if (done.has('results') && !$('#chart').closest('.view').hidden) chart($('#chart'), false); }, 150); });
 
 /* ---------- dashboard ---------- */

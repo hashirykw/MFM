@@ -1132,3 +1132,37 @@ html[data-theme="dark"] #dash .mp-theme{background:oklch(19% .016 158)}
 #dash .view>*,#dash .mp-tools>*,#dash .mp-unit>*{min-width:0}
 #dash .mp-chips{max-width:100%}
 #dash .mp-body{min-width:0;overflow-x:clip}
+
+/* =========================================================
+   Sound + theme pinned at the bottom of the sidebar
+   ========================================================= */
+#dash .mp-side{--mp-side-bg:var(--paper)}
+html[data-theme="dark"] #dash .mp-side{--mp-side-bg:oklch(18% .015 162)}
+#dash .mp-foot{position:sticky;bottom:-14px;z-index:3;margin:auto -14px -14px -16px;padding:18px 14px 14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--mp-line);background:linear-gradient(180deg,color-mix(in oklch,var(--mp-side-bg) 0%,transparent),var(--mp-side-bg) 16px);box-shadow:0 -18px 24px -18px oklch(20% .04 158 / .25)}
+html[data-theme="dark"] #dash .mp-foot{box-shadow:0 -18px 24px -16px oklch(0% 0 0 / .6)}
+#dash .mp-ctl{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px color-mix(in oklch,var(--text) 14%,transparent),0 3px 0 -.5px var(--mp-edge)}
+html[data-theme="dark"] #dash .mp-ctl{background:oklch(21% .018 158)}
+#dash .mp-ctl-t{display:grid;gap:4px;margin-right:auto;min-width:0}
+#dash .mp-ctl-t b{font:800 .66rem/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+#dash .mp-ctl-t small{font:500 .72rem/1 var(--f-body);color:var(--text-3);white-space:nowrap}
+#dash .mp-ctl .snd-btn{flex:none;width:44px;height:44px;margin:0;display:grid;place-items:center;border-radius:12px}
+#dash .mp-ctl .snd-btn svg{width:22px;height:22px}
+#dash .mp-ctl .tsw{flex:none;margin:0}
+#dash .mp-ctl .tsw-lbl b{letter-spacing:.14em}
+#dash .mp-foot .mp-fl{justify-content:center;height:42px;padding:0 10px;font-size:.6rem;letter-spacing:.08em;border-radius:11px;background:var(--card);box-shadow:inset 0 0 0 1.5px color-mix(in oklch,var(--text) 14%,transparent),0 3px 0 -.5px var(--mp-edge)}
+html[data-theme="dark"] #dash .mp-foot .mp-fl{background:oklch(21% .018 158)}
+#dash .mp-foot .mp-fl small{display:none}
+#dash .mp-foot .mp-fl:hover{background:var(--text);color:var(--card)}
+#dash .mp-foot .mp-fl-out:hover,#dash .mp-foot .mp-fl-out:hover svg{background:var(--mp-bad);color:#fff}
+#dash .mp-foot .mp-fl:hover svg{color:inherit}
+
+/* phones: the menu opens from the bottom bar, so sound + theme sit at the bottom */
+@media (max-width:900px){
+  #dash .mp-burger{display:none!important}
+  #dash .mp-side,#dash.mp-from-dock .mp-side{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 80px);left:12px;right:12px;width:auto;max-width:none;transform-origin:bottom center;max-height:calc(100dvh - 120px)}
+  #dash .mp-side{transform:translateY(12px) scale(.97)}
+  #dash .mp-foot{position:static;margin:2px 0 0;padding:10px 0 0;box-shadow:none;background:none}
+  #dash .mp-ctl{padding:6px 6px 6px 12px}
+  #dash .mp-bar{padding-left:18px}
+}
+html[data-theme="dark"] #dash{--mp-btn:oklch(74% .1 158);--mp-btn-ink:oklch(20% .04 158)}
