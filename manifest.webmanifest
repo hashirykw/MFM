@@ -1,25 +1,131 @@
 {
   "name": "Sir Fazil Maniya · Islamiyat",
-  "short_name": "MFM",
+  "short_name": "Sir Fazil",
   "description": "O Level 2058 and IGCSE 0493 Islamiyat with Sir Fazil Maniya: student portal, AI checker, past papers and notes.",
   "id": "/",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "any",
   "background_color": "#051F20",
   "theme_color": "#051F20",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ],
   "shortcuts": [
-    { "name": "Student portal", "url": "/portal", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "AI checker", "url": "/ai-checker", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Past papers", "url": "/past-papers", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Student portal",
+      "short_name": "Portal",
+      "description": "Notes, lectures, results and fees",
+      "url": "/portal?source=shortcut",
+      "icons": [
+        {
+          "src": "/icons/shortcut-portal-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "/icons/shortcut-portal-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "AI checker",
+      "short_name": "Checker",
+      "description": "Get an answer marked against the levels",
+      "url": "/portal?source=shortcut#checker",
+      "icons": [
+        {
+          "src": "/icons/shortcut-checker-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "/icons/shortcut-checker-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Past papers",
+      "short_name": "Papers",
+      "description": "Question papers, mark schemes and a timer",
+      "url": "/past-papers?source=shortcut",
+      "icons": [
+        {
+          "src": "/icons/shortcut-papers-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "/icons/shortcut-papers-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Parents",
+      "short_name": "Parents",
+      "description": "Your child’s marks, attendance and fees",
+      "url": "/parent?source=shortcut",
+      "icons": [
+        {
+          "src": "/icons/shortcut-parents-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "/icons/shortcut-parents-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
