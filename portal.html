@@ -326,6 +326,7 @@ table.cf.iv{min-width:520px}
 <link rel="stylesheet" href="/assets/folio/legacy-2.css?v=583bffda">
 <link rel="stylesheet" href="/assets/folio/base.css?v=0047f719">
 <link rel="stylesheet" href="/assets/folio/bridge.css?v=94caccd1">
+<link rel="stylesheet" href="/assets/portal-app.css?v=1">
 
 </head>
 <body data-page="portal" class="fp fp-portal">
@@ -436,98 +437,239 @@ table.cf.iv{min-width:520px}
   </div>
 </section>
 
-<section class="s-paper dash" id="dash" hidden aria-label="Student dashboard">
-  <div class="wrap dash-wrap">
-    <aside class="dash-side card">
-      <button class="me" type="button" id="meBtn" data-go="profile"><span class="avatar" id="avatar">S</span><span class="me-tx"><b id="meName">Student</b><small id="meMeta">MFM-0000</small></span></button>
-      <nav class="dash-nav" aria-label="Portal sections">
-        <button class="dn" type="button" data-v="home" aria-current="page"><i>⌂</i><span>Home</span></button>
-        <button class="dn" type="button" data-v="checker"><i>✓</i><span>Checker</span></button>
-        <button class="dn" type="button" data-v="notes"><i>✎</i><span>Notes</span></button>
-        <button class="dn" type="button" data-v="lectures"><i>▶</i><span>Lectures</span></button>
-        <button class="dn" type="button" data-v="papers"><i>▤</i><span>Papers</span></button>
-        <button class="dn" type="button" data-v="results"><i>↗</i><span>Results</span></button>
-        <button class="dn" type="button" data-v="rank"><i>★</i><span>Rank</span></button>
-        <button class="dn" type="button" data-v="fees"><i>₨</i><span>Fees</span></button>
-        <button class="dn" type="button" data-v="profile"><i>☺</i><span>Profile</span></button>
-      </nav>
-      <button class="signout" type="button" id="signOut"><b>Sign out</b><small>On this device</small></button>
-    </aside>
-    <div class="dash-main">
-      <div class="dash-top"><div><h2 class="dash-hello" id="hello">Assalam o Alaikum</h2><p class="muted" id="today"></p></div><span class="preview-note">Preview: sample classes, marks and fees until the backend is connected</span></div>
+<section class="s-paper mp-app" id="dash" hidden aria-label="Student portal">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="p-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.2 9.2v5.6l4.6-2.8z" fill="currentColor"/></symbol>
+    <symbol id="p-chart" viewBox="0 0 24 24"><path d="M4 4v16h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m7.5 14.5 3.5-4 3 2.5 4.5-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.6 4.2M16 6h3.5a3 3 0 0 1-3.6 4.2M12 13v4M8.5 20h7M10 17h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="16" cy="13.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="p-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 20c.9-3.7 3.7-5.6 7.5-5.6s6.6 1.9 7.5 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="p-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="p-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+    <symbol id="p-out" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p-up" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="p-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="p-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs></svg>
 
+  <aside class="mp-side" id="spSide" aria-label="Portal navigation">
+    <div class="mp-brand">
+      <a class="mp-logo" href="/" data-plain aria-label="Sir Fazil Maniya, back to the website"><img src="/mfm-logo.webp" alt="" width="36" height="36"><span><b>Sir Fazil Maniya</b><small>Student portal</small></span></a>
+      <button class="mp-x" type="button" id="spClose" aria-label="Close the portal menu"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <button class="mp-me" type="button" id="meBtn" data-go="profile"><span class="avatar" id="avatar">S</span><span class="mp-me-tx"><b id="meName">Student</b><small id="meMeta">MFM-0000</small></span><span class="mp-stage" id="meStage"></span></button>
+    <nav class="mp-nav" aria-label="Portal sections">
+      <span class="mp-grp">Today</span>
+      <button class="mp-tab" type="button" data-v="home" aria-current="page"><span class="mp-n">01</span><span class="mp-ic"><svg><use href="#i-home"/></svg></span><span class="mp-t"><b>Home</b><small>Your week at a glance</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <span class="mp-grp">Study</span>
+      <button class="mp-tab" type="button" data-v="checker"><span class="mp-n">02</span><span class="mp-ic"><svg><use href="#i-ai"/></svg></span><span class="mp-t"><b>AI checker</b><small>Mark an answer</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bChk" hidden></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="notes"><span class="mp-n">03</span><span class="mp-ic"><svg><use href="#i-book"/></svg></span><span class="mp-t"><b>Notes</b><small>Every topic, protected</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="lectures"><span class="mp-n">04</span><span class="mp-ic"><svg><use href="#p-play"/></svg></span><span class="mp-t"><b>Lectures</b><small>Recorded classes</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="papers"><span class="mp-n">05</span><span class="mp-ic"><svg><use href="#i-paper"/></svg></span><span class="mp-t"><b>Past papers</b><small>With mark schemes</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <span class="mp-grp">Progress</span>
+      <button class="mp-tab" type="button" data-v="results"><span class="mp-n">06</span><span class="mp-ic"><svg><use href="#p-chart"/></svg></span><span class="mp-t"><b>Results</b><small>Test by test</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bRes"></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="rank"><span class="mp-n">07</span><span class="mp-ic"><svg><use href="#p-trophy"/></svg></span><span class="mp-t"><b>Rank</b><small>Position and stage</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bRank"></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <span class="mp-grp">Account</span>
+      <button class="mp-tab" type="button" data-v="fees"><span class="mp-n">08</span><span class="mp-ic"><svg><use href="#p-wallet"/></svg></span><span class="mp-t"><b>Fees</b><small>Slips and receipts</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bFee"></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="mp-tab" type="button" data-v="profile"><span class="mp-n">09</span><span class="mp-ic"><svg><use href="#p-user"/></svg></span><span class="mp-t"><b>Profile</b><small>Parent code</small><small class="mp-you"><i></i>You’re here</small></span><svg class="mp-ar" aria-hidden="true"><use href="#i-arr"/></svg></button>
+    </nav>
+    <div class="mp-foot">
+      <a class="mp-fl" href="/" data-plain><svg><use href="#i-left"/></svg>Back to the website</a>
+      <button class="mp-fl mp-fl-out" type="button" id="signOut"><svg><use href="#p-out"/></svg>Sign out<small>on this device</small></button>
+    </div>
+  </aside>
+  <div class="mp-scrim" id="spScrim" aria-hidden="true"></div>
+
+  <div class="mp-main">
+    <header class="mp-bar">
+      <button class="mp-ib mp-burger" type="button" id="spOpen" aria-label="Open the portal menu" aria-controls="spSide" aria-expanded="false"><svg><use href="#p-menu"/></svg></button>
+      <div class="mp-ttl"><b id="spTitle">Home</b><small id="spSub">Your week at a glance</small></div>
+      <span class="mp-prev" title="Sample classes, marks and fees until the backend is connected"><i aria-hidden="true"></i>Preview data</span>
+      <button class="mp-ib" type="button" data-cmdk aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
+      <button class="mp-ib" type="button" id="spTheme" aria-label="Switch between paper and ink"><svg><use href="#p-theme"/></svg></button>
+      <button class="mp-av" type="button" data-go="profile" aria-label="Your profile"><span class="avatar" id="avatarTop">S</span></button>
+    </header>
+
+    <div class="dash-main mp-body">
+
+      <!-- HOME -->
       <div class="view" data-view="home">
-        <div class="home-grid">
-          <article class="card dc next"><span class="card-k">Next class</span><h3 class="h3" id="nextTitle"></h3><p id="nextMeta"></p><button class="btn btn-sm btn-pri" type="button" data-go="lectures">Watch the last class</button></article>
-          <article class="card dc feec" data-go="fees" role="button" tabindex="0"><span class="card-k">Fee this month</span><div id="feeMini"></div></article>
-          <article class="card dc wait"><span class="card-k">Waiting for Sir Fazil</span><ul class="mini" id="waitList"></ul><a class="link" href="/ai-checker#workspace">Check another answer</a></article>
-          <article class="card dc" data-go="results" role="button" tabindex="0"><span class="card-k">Your top 3 mistakes</span><ol class="mist" id="mist"></ol></article>
-          <article class="card dc" data-go="rank" role="button" tabindex="0"><span class="card-k">Your position</span><div class="rank-mini" id="rankMini"></div></article>
-          <article class="card dc skills"><span class="card-k">Your syllabus, area by area</span><div class="rings" id="rings"></div><a class="link" href="/syllabus">Open the tracker</a></article>
-          <article class="card dc news"><span class="card-k">Announcements</span><ul class="ann" id="annList"></ul></article>
-        </div>
-      </div>
-
-      <div class="view" data-view="checker" hidden>
-        <article class="card dc chk-card"><span class="card-k">The AI checker</span><h3 class="h3">Get an answer marked</h3><p>Part (a) and part (b), marked against the levels. Practice answers come back within 1–2 hours; tests come back with your class.</p><a class="btn btn-pri" href="/ai-checker#workspace">Open the checker</a></article>
-        <div class="mine" id="chkList"></div>
-      </div>
-
-      <div class="view" data-view="notes" hidden>
-        <div class="seg seg-sm filters" id="noteFilters"></div>
-        <div class="topics" id="noteGrid"></div>
-      </div>
-
-      <div class="view" data-view="lectures" hidden>
-        <div class="seg seg-sm filters" id="lecFilters"></div>
-        <div class="topics" id="lecGrid"></div>
-      </div>
-
-      <div class="view" data-view="papers" hidden>
-        <div class="paper-list" id="paperList"></div>
-        <a class="btn btn-ghost" href="/past-papers">Browse all past papers</a>
-      </div>
-
-      <div class="view" data-view="results" hidden>
-        <article class="card dc"><span class="card-k">Test marks, out of 50</span><div id="chart"></div></article>
-        <article class="card dc"><span class="card-k">Your top 3 mistakes</span><ol class="mist" id="mist2"></ol></article>
-        <div class="table-wrap"><table class="rtab" id="resTable"><thead><tr><th>Test</th><th>Date</th><th>Mark</th><th>Status</th></tr></thead><tbody></tbody></table></div>
-      </div>
-
-      <div class="view" data-view="rank" hidden>
-        <article class="card dc rank-hero" id="rankHero"></article>
-        <article class="card dc"><span class="card-k">Stages</span><div class="stages" id="stages"></div></article>
-        <div class="lb-head"><h3 class="h3">Leaderboard</h3><span class="muted small">Ranked on the average of approved tests. Other students show as first name and last initial.</span></div>
-        <ol class="lb" id="lbList"></ol>
-      </div>
-
-      <div class="view" data-view="fees" hidden>
-        <div class="fee-top">
-          <article class="card dc fee-now" id="feeNow"></article>
-          <article class="card dc fee-pay"><span class="card-k">How to pay</span><div id="payHow"></div></article>
-        </div>
-        <article class="card dc fee-up"><span class="card-k">Upload a fee slip</span>
-          <div class="fee-up-g">
-            <div class="field"><label for="fMonth">Month</label><select id="fMonth"></select></div>
-            <label class="slip" for="fSlip"><input id="fSlip" type="file" accept="image/*,application/pdf"><span class="slip-ic" aria-hidden="true">+</span><span><b>Choose the slip</b><small id="fSlipName">Photo of the bank slip or fee card</small></span></label>
-            <button class="btn btn-pri" type="button" id="fSend">Send for verification</button>
+        <section class="mp-hero">
+          <div class="mp-hero-tx">
+            <p class="mp-kick" id="today"></p>
+            <p class="mp-hello" id="hello" role="heading" aria-level="1">Assalam o Alaikum</p>
+            <p class="mp-lede">Your classes, marks and fees for this week, in one place.</p>
           </div>
-          <img class="slip-prev" id="slipPrev" alt="" hidden>
-        </article>
-        <div class="table-wrap"><table class="rtab" id="feeTable"><thead><tr><th>Month</th><th>Amount</th><th>Paid on</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+          <dl class="mp-stats" id="spStats"></dl>
+        </section>
+        <div class="mp-grid">
+          <article class="mp-card mp-feat mp-next">
+            <span class="mp-k">Next class</span>
+            <h3 class="mp-h2" id="nextTitle"></h3>
+            <ul class="mp-meta" id="nextMeta"></ul>
+            <div class="mp-acts"><button class="mp-btn mp-btn-gold" type="button" data-go="lectures">Watch the last class <svg><use href="#i-arr"/></svg></button><button class="mp-btn mp-btn-glass" type="button" data-go="notes">Revise the notes</button></div>
+          </article>
+          <article class="mp-card mp-trend mp-hit" data-go="results" role="button" tabindex="0">
+            <div class="mp-ch-head"><span class="mp-k">Your marks</span><span class="mp-more">Results <svg><use href="#i-arr"/></svg></span></div>
+            <div class="mp-trend-n" id="trendN"></div>
+            <div class="mp-ch mp-ch-mini" id="miniChart"></div>
+            <div class="mp-tfoot" id="trendFoot"></div>
+          </article>
+          <article class="mp-card mp-cream mp-fee mp-hit" data-go="fees" role="button" tabindex="0">
+            <div class="mp-ch-head"><span class="mp-k">Fee this month</span></div>
+            <div id="feeMini"></div>
+          </article>
+          <article class="mp-card mp-mist-c">
+            <div class="mp-ch-head"><span class="mp-k">Your top 3 mistakes</span><button class="mp-more" type="button" data-go="results">See results <svg><use href="#i-arr"/></svg></button></div>
+            <ol class="mp-mist" id="mist"></ol>
+          </article>
+          <article class="mp-card mp-wait">
+            <div class="mp-ch-head"><span class="mp-k">Waiting for Sir Fazil</span><button class="mp-more" type="button" data-go="checker">Checker <svg><use href="#i-arr"/></svg></button></div>
+            <ul class="mp-list" id="waitList"></ul>
+          </article>
+          <article class="mp-card mp-hit mp-rank-c" data-go="rank" role="button" tabindex="0">
+            <div class="mp-ch-head"><span class="mp-k">Your position</span><span class="mp-more">Rank <svg><use href="#i-arr"/></svg></span></div>
+            <div id="rankMini"></div>
+          </article>
+          <article class="mp-card mp-wide">
+            <div class="mp-ch-head"><span class="mp-k">Your syllabus, area by area</span><a class="mp-more" href="/syllabus" data-plain>Open the tracker <svg><use href="#i-arr"/></svg></a></div>
+            <div class="mp-rings" id="rings"></div>
+          </article>
+          <article class="mp-card mp-full">
+            <div class="mp-ch-head"><span class="mp-k">Announcements</span></div>
+            <ul class="mp-list mp-ann" id="annList"></ul>
+          </article>
+        </div>
       </div>
 
-      <div class="view" data-view="profile" hidden>
-        <article class="card dc prof-hero">
-          <label class="prof-photo" for="photoIn"><span class="avatar avatar-xl" id="profAvatar">S</span><span class="prof-cam" aria-hidden="true">+</span><input type="file" id="photoIn" accept="image/*" hidden></label>
-          <div><h3 class="h3" id="profName">Student</h3><p class="muted" id="profMeta"></p><span class="stage-pill" id="profStage"></span></div>
-        </article>
-        <article class="card dc"><span class="card-k">Your details</span><dl class="prof-dl" id="profDl"></dl></article>
-        <article class="card dc"><span class="card-k">Parent access</span><p>Give this code to your parent. They add it on the <a href="/parent">Parents page</a> to see your marks, position, attendance and fees, read-only.</p><div class="pcode"><b id="pCode">P-0000</b><button class="btn btn-sm btn-ghost" type="button" id="pCopy" data-plain>Copy</button></div></article>
-        <article class="card dc"><span class="card-k">Privacy</span><label class="switch"><input type="checkbox" id="lbShow" checked><span class="sw" aria-hidden="true"></span><span><b>Show me on the leaderboard</b><small>Turn off to hide your name from other students. You still see your own position.</small></span></label></article>
+      <!-- CHECKER -->
+      <div class="view" data-view="checker" hidden>
+        <div class="mp-ck">
+          <form class="mp-card mp-ck-form" id="ckForm" novalidate>
+            <div class="mp-step"><span class="mp-step-n">1</span><div><b>The question</b><span>Say what you’re answering, so it’s marked against the right levels and marks.</span></div></div>
+            <div class="mp-row3">
+              <label class="mp-f"><span>Task</span><select class="mp-in" id="ckTask">
+                <option value="">Choose the task</option>
+                <optgroup label="Paper 1"><option value="p1q1" data-max="8">Question 1 · Qur’anic passages (themes + importance)</option><option value="p1a" data-max="10">Questions 2–5 · part (a)</option><option value="p1b" data-max="4">Questions 2–5 · part (b)</option><option value="p1full" data-max="14">Questions 2–5 · whole question</option></optgroup>
+                <optgroup label="Paper 2"><option value="p2q1" data-max="8">Question 1 · Hadiths (teaching + action)</option><option value="p2a" data-max="10">Questions 2–5 · part (a)</option><option value="p2b" data-max="4">Questions 2–5 · part (b)</option><option value="p2full" data-max="14">Questions 2–5 · whole question</option></optgroup>
+                <option value="other" data-max="">Something else</option>
+              </select><em class="mp-err">Choose the task, so it’s marked against the right levels.</em></label>
+              <label class="mp-f"><span>Question number <small>optional</small></span><input class="mp-in" id="ckQno" maxlength="40" autocomplete="off" placeholder="e.g. Q3 (a), June 2024 P1"></label>
+              <label class="mp-f"><span>Marks it carries</span><input class="mp-in" id="ckMax" type="number" inputmode="numeric" min="1" max="50" placeholder="e.g. 14"><em class="mp-err">Enter the marks the question carries (1 to 50).</em></label>
+            </div>
+            <label class="mp-f"><span>The question</span><textarea class="mp-in" id="ckQ" rows="3" maxlength="3000" placeholder="Type or paste the question exactly as it is written"></textarea><em class="mp-err">Add the question, so it’s marked against what was asked.</em></label>
+            <div class="mp-step"><span class="mp-step-n">2</span><div><b>Your answer</b><span>Type it, or send photos or a PDF of your pages (up to 10).</span></div></div>
+            <div class="mp-row2">
+              <div class="mp-f"><span>Mode</span><div class="mp-seg" id="ckMode"><button type="button" aria-pressed="true" data-v="practice">Practice</button><button type="button" aria-pressed="false" data-v="test">Test</button></div></div>
+              <div class="mp-f"><span>Answer as</span><div class="mp-seg" id="ckVia"><button type="button" aria-pressed="true" data-v="type">Typed</button><button type="button" aria-pressed="false" data-v="photo">Photos or PDF</button></div></div>
+            </div>
+            <label class="mp-f" id="ckTypeBox"><span>Your answer <small id="ckWc">0 words</small></span><textarea class="mp-in" id="ckText" rows="10" maxlength="20000" placeholder="Paste or type your answer here"></textarea><em class="mp-err">Write your answer first.</em></label>
+            <div class="mp-f" id="ckPhotoBox" hidden><span>Your pages <small id="ckPageCount">Flat page, good light, one photo per page, in order.</small></span>
+              <div class="mp-pick"><label class="mp-pick-b" for="ckCam"><input id="ckCam" type="file" accept="image/*" capture="environment"><svg><use href="#i-cam"/></svg><b>Take a photo</b><small>One page at a time</small></label><label class="mp-pick-b" for="ckFiles"><input id="ckFiles" type="file" accept="image/*,application/pdf" multiple><svg><use href="#p-up"/></svg><b>Gallery or files</b><small>Several photos, or a PDF</small></label></div>
+              <ol class="mp-pages" id="ckPages"></ol><em class="mp-err">Add at least one page.</em></div>
+            <div class="mp-ck-foot"><button class="mp-btn" type="submit">Check my answer <svg><use href="#i-arr"/></svg></button><span class="mp-hint" id="ckHint">Practice answers come back within 1–2 hours.</span></div>
+            <div class="mp-ck-res" id="ckRes" hidden aria-live="polite"></div>
+          </form>
+          <aside class="mp-ck-side">
+            <article class="mp-card mp-feat mp-sand mp-how">
+              <span class="mp-k">How it’s marked</span>
+              <ol class="mp-howl"><li><b>Marked against the levels</b><span>Part (a) and part (b), the way the examiner reads them.</span></li><li><b>Practice comes back fast</b><span>Marks, comments and a model answer within 1–2 hours.</span></li><li><b>Tests go to Sir Fazil</b><span>He reviews the marks, and they come back with your class.</span></li></ol>
+            </article>
+            <article class="mp-card">
+              <div class="mp-ch-head"><span class="mp-k">Your checks</span><span class="mp-cnt" id="ckCount"></span></div>
+              <ul class="mp-list mp-cks" id="chkList"></ul>
+            </article>
+          </aside>
+        </div>
       </div>
+
+      <!-- NOTES -->
+      <div class="view" data-view="notes" hidden>
+        <div class="mp-tools"><div class="mp-chips" id="noteFilters"></div><label class="mp-search"><svg><use href="#i-search"/></svg><input type="search" id="noteQ" placeholder="Find a topic" aria-label="Find a topic"></label></div>
+        <p class="mp-count" id="noteCount"></p>
+        <div class="mp-topics" id="noteGrid"></div>
+      </div>
+
+      <!-- LECTURES -->
+      <div class="view" data-view="lectures" hidden>
+        <div class="mp-tools"><div class="mp-chips" id="lecFilters"></div><label class="mp-search"><svg><use href="#i-search"/></svg><input type="search" id="lecQ" placeholder="Find a lecture" aria-label="Find a lecture"></label></div>
+        <p class="mp-count" id="lecCount"></p>
+        <div class="mp-topics mp-lecs" id="lecGrid"></div>
+      </div>
+
+      <!-- PAPERS -->
+      <div class="view" data-view="papers" hidden>
+        <div class="mp-pp" id="paperList"></div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="view" data-view="results" hidden>
+        <dl class="mp-stats mp-stats-4" id="resStats"></dl>
+        <article class="mp-card">
+          <div class="mp-ch-head"><span class="mp-k">Test marks, out of 50</span><span class="mp-legend"><i class="l1"></i>Your mark <i class="l2"></i>Your average</span></div>
+          <div class="mp-ch" id="chart"></div>
+        </article>
+        <div class="mp-two">
+          <article class="mp-card"><div class="mp-ch-head"><span class="mp-k">Your top 3 mistakes</span></div><ol class="mp-mist" id="mist2"></ol></article>
+          <article class="mp-card mp-tbl-c"><div class="mp-ch-head"><span class="mp-k">Every test</span></div><div class="mp-tbl-w"><table class="mp-tbl" id="resTable"><thead><tr><th>Test</th><th>Date</th><th>Mark</th><th>Status</th></tr></thead><tbody></tbody></table></div></article>
+        </div>
+      </div>
+
+      <!-- RANK -->
+      <div class="view" data-view="rank" hidden>
+        <article class="mp-card mp-feat mp-ink mp-rank-hero" id="rankHero"></article>
+        <article class="mp-card"><div class="mp-ch-head"><span class="mp-k">Stages</span><span class="mp-cnt">Based on your average</span></div><ol class="mp-stages" id="stages"></ol></article>
+        <article class="mp-card">
+          <div class="mp-ch-head"><span class="mp-k">Leaderboard</span><span class="mp-cnt">Ranked on the average of approved tests. Other students show as first name and last initial.</span></div>
+          <ol class="mp-lb" id="lbList"></ol>
+        </article>
+      </div>
+
+      <!-- FEES -->
+      <div class="view" data-view="fees" hidden>
+        <div class="mp-two mp-two-a">
+          <article class="mp-card mp-feat mp-sand mp-fee-now" id="feeNow"></article>
+          <article class="mp-card"><span class="mp-k">How to pay</span><div class="mp-pay" id="payHow"></div></article>
+        </div>
+        <article class="mp-card"><div class="mp-ch-head"><span class="mp-k">Upload a fee slip</span></div>
+          <div class="mp-up">
+            <label class="mp-f"><span>Month</span><select class="mp-in" id="fMonth"></select></label>
+            <label class="mp-pick-b mp-pick-wide" for="fSlip"><input id="fSlip" type="file" accept="image/*,application/pdf"><svg><use href="#p-up"/></svg><b>Choose the slip</b><small id="fSlipName">Photo of the bank slip or fee card</small></label>
+            <button class="mp-btn" type="button" id="fSend">Send for verification</button>
+          </div>
+          <img class="mp-slip-prev" id="slipPrev" alt="" hidden>
+        </article>
+        <article class="mp-card mp-tbl-c"><div class="mp-ch-head"><span class="mp-k">Fee history</span></div><div class="mp-tbl-w"><table class="mp-tbl" id="feeTable"><thead><tr><th>Month</th><th>Amount</th><th>Paid on</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div></article>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="view" data-view="profile" hidden>
+        <article class="mp-card mp-feat mp-ink mp-prof">
+          <label class="mp-photo" for="photoIn"><span class="avatar avatar-xl" id="profAvatar">S</span><span class="mp-cam" aria-hidden="true"><svg><use href="#i-cam"/></svg></span><input type="file" id="photoIn" accept="image/*" hidden></label>
+          <div><h3 class="mp-h2" id="profName">Student</h3><p class="mp-muted" id="profMeta"></p><span class="mp-stage" id="profStage"></span></div>
+          <div class="mp-kv" id="profKv"></div>
+        </article>
+        <div class="mp-two">
+          <article class="mp-card"><span class="mp-k">Your details</span><dl class="mp-dl" id="profDl"></dl></article>
+          <div class="mp-stack">
+            <article class="mp-card"><span class="mp-k">Parent access</span><p class="mp-p">Give this code to your parent. They add it on the <a href="/parent" data-plain>Parents page</a> to see your marks, position, attendance and fees, read-only.</p><div class="mp-code"><b id="pCode">P-0000</b><button class="mp-btn mp-btn-line" type="button" id="pCopy"><svg><use href="#p-copy"/></svg>Copy</button></div></article>
+            <article class="mp-card"><span class="mp-k">Privacy</span><label class="mp-sw"><input type="checkbox" id="lbShow" checked><span class="mp-sw-t" aria-hidden="true"></span><span><b>Show me on the leaderboard</b><small>Turn off to hide your name from other students. You still see your own position.</small></span></label></article>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
+
+  <nav class="mp-dock" aria-label="Portal shortcuts">
+    <button type="button" data-v="home"><svg><use href="#i-home"/></svg>Home</button>
+    <button type="button" data-v="checker"><svg><use href="#i-ai"/></svg>Checker</button>
+    <button type="button" data-v="notes"><svg><use href="#i-book"/></svg>Notes</button>
+    <button type="button" data-v="results"><svg><use href="#p-chart"/></svg>Results</button>
+    <button type="button" id="spMore" aria-controls="spSide"><svg><use href="#p-menu"/></svg>More</button>
+  </nav>
 </section>
 </main>
 <footer class="foot s-ink tear-t">
@@ -567,7 +709,7 @@ table.cf.iv{min-width:520px}
 <script src="/assets/folio/mfm.js?v=193a869e"></script>
 <script src="/assets/folio/core.js?v=84abe877"></script>
 <script src="/assets/folio/shell.js?v=3d2dc008"></script>
-<script>/* student portal · front end with preview data. When the backend is connected,
+<script>/* student portal · full-screen front end with preview data. When the backend is connected,
    PREVIEW is replaced by the student's own record; the views stay the same. */
 RA.page(function () {
 const { $, $$, esc, Snd } = RA, D = RA.DATA, C = RA.C;
@@ -575,33 +717,42 @@ const S = RA.store;
 
 /* ---------- preview data (clearly labelled on screen) ---------- */
 const now = new Date(), mon = (o) => { const d = new Date(now.getFullYear(), now.getMonth() + o, 1); return d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); };
+const monS = (o) => { const d = new Date(now.getFullYear(), now.getMonth() + o, 1); return d.toLocaleDateString('en-GB', { month: 'short' }); };
 const FEE = C.fees && C.fees.monthly ? 'Rs ' + Number(String(C.fees.monthly).replace(/\D/g, '')).toLocaleString('en-PK') : 'Set by your centre';
 const PREVIEW = {
-  next: ['Seerah: the Battle of Uhud', 'Saturday, 4:00 pm · your centre'],
-  tests: [['Test 1 · Qur’anic passages', -70, 32], ['Test 2 · History of the Qur’an', -56, 35], ['Test 3 · Life of the Prophet', -42, 37], ['Mock 1 · Paper 1', -28, 38], ['Test 4 · The Hadiths', -14, 41]],
+  next: ['Seerah: the Battle of Uhud', 'Saturday, 4:00 pm', 'Your centre'],
+  tests: [['Test 1', 'Qur’anic passages', -70, 32], ['Test 2', 'History of the Qur’an', -56, 35], ['Test 3', 'Life of the Prophet', -42, 37], ['Mock 1', 'Paper 1', -28, 38], ['Test 4', 'The Hadiths', -14, 41]],
   mistakes: [['Part (b) repeats the history', 'Give the lesson for today, with an example.'], ['Missing names and dates', 'Name who, when and where in part (a).'], ['Passage themes copied, not explained', 'Put each theme in your own words.']],
   ann: [['New notes: the Rightly Guided Caliphs', 2], ['Mock 2 for Paper 2 next week', 5], ['Revise passages 11–15 before Saturday', 8]],
   fees: [[-3, 'paid', -92], [-2, 'paid', -63], [-1, 'paid', -31], [0, 'due', null]],
   board: [['Ayesha K.', 88], ['Hamza R.', 84], ['Zainab A.', 81], ['You', 0], ['Muhammad S.', 74], ['Fatima N.', 71], ['Ali H.', 68], ['Maryam T.', 63]]
 };
-const avg = Math.round(PREVIEW.tests.reduce((a, t) => a + t[2], 0) / PREVIEW.tests.length / 50 * 100);
+const T = PREVIEW.tests, marks = T.map(t => t[3]);
+const mean = marks.reduce((a, b) => a + b, 0) / marks.length, avg = Math.round(mean / 50 * 100);
 PREVIEW.board[3][1] = avg;
 const STAGES = [['Starter', 0], ['Bronze', 50], ['Silver', 60], ['Gold', 70], ['Platinum', 80], ['Diamond', 90]];
 const stageOf = p => STAGES.filter(s => p >= s[1]).pop();
+const ST = stageOf(avg), NX = STAGES[STAGES.indexOf(ST) + 1];
+const BOARD = PREVIEW.board.slice().sort((a, b) => b[1] - a[1]), POS = BOARD.findIndex(r => r[0] === 'You') + 1;
+const LAST = T[T.length - 1], PREV = T[T.length - 2], DELTA = LAST[3] - PREV[3];
+const DUE = PREVIEW.fees.find(f => f[1] === 'due');
 const day = o => { const d = new Date(now); d.setDate(d.getDate() + o); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+const ico = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
+const delta = (n, unit) => '<span class="mp-delta ' + (n > 0 ? 'up' : n < 0 ? 'dn' : 'eq') + '">' + (n > 0 ? '▲ +' : n < 0 ? '▼ ' : '') + n + (unit || '') + '</span>';
+const stagePct = () => NX ? Math.max(0, Math.min(100, Math.round((avg - ST[1]) / (NX[1] - ST[1]) * 100))) : 100;
 
 /* ---------- sign in / out ---------- */
 const auth = $('#auth'), verify = $('#verify'), dash = $('#dash');
 function show(v) {
-  const on = !!v; auth.hidden = on; verify.hidden = on; dash.hidden = !on;
-  if (on) { fill(v); go(location.hash.replace('#', '') || 'home', true); scrollTo(0, 0); }
+  const on = !!v; auth.hidden = on; verify.hidden = on; dash.hidden = !on; document.body.classList.toggle('mp-on', on);
+  if (on) { fill(v); go(location.hash.replace('#', '') || 'home', true); scrollTo(0, 0); } else drawer(false);
   if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 60);
 }
 $('#loginForm').addEventListener('submit', e => { e.preventDefault(); const bad = RA.auth.check($('#lgId').value, $('#lgPw').value);
   if (bad) { $('#lgErr').textContent = bad; Snd.err(); return; } $('#lgErr').textContent = '';
   const v = { id: $('#lgId').value.trim().toUpperCase().replace(/^MFM-?/, 'MFM-'), name: 'Student', since: Date.now() }; RA.auth.set(v); Snd.chime(); show(v); });
 $('#lgDemo').addEventListener('click', () => { $('#lgId').value = 'MFM-1024'; $('#lgPw').value = 'demo1234'; $('#loginForm').requestSubmit(); RA.toast('Demo portal · sample student MFM-1024'); });
-$('#signOut').addEventListener('click', () => { RA.auth.out(); show(null); RA.toast('Signed out on this device'); });
+$('#signOut').addEventListener('click', () => { RA.auth.out(); history.replaceState(null, '', location.pathname); show(null); RA.toast('Signed out on this device'); });
 
 /* ---------- verify with a fee slip ---------- */
 (function () { const sel = $('#vMonth'); sel.innerHTML = [0, -1, 1].map(o => '<option>' + mon(o) + '</option>').join('');
@@ -612,58 +763,178 @@ $('#signOut').addEventListener('click', () => { RA.auth.out(); show(null); RA.to
     RA.send('Assalam o Alaikum Sir Fazil, I am already studying at a centre and would like my portal login.\n\nStudent: ' + n + '\nWhatsApp: ' + $('#vPhone').value.trim() + '\nCentre: ' + ($('#vCentre').value.trim() || '-') + '\nFee month: ' + $('#vMonth').value + '\n\nI will send my fee slip in this chat.', 'details'); Snd.chime(); });
 })();
 
+/* ---------- shell: tabs, drawer, theme ---------- */
+const META = {
+  home: ['Home', 'Your week at a glance'], checker: ['AI checker', 'Get an answer marked against the levels'], notes: ['Notes', 'Every topic of Paper 1 and Paper 2'],
+  lectures: ['Lectures', 'Sir Fazil’s recorded classes'], papers: ['Past papers', 'Practise on the real thing'], results: ['Results', 'Every approved test, out of 50'],
+  rank: ['Rank', 'Your position and stage'], fees: ['Fees', 'This month, how to pay, and your history'], profile: ['Profile', 'Your details and parent access']
+};
+let me = null; const done = new Set();
+const R = { home: () => { home(); checks(); }, checker: checks, notes, lectures, papers, results, rank, fees, profile };
+const VIEWS = $$('#dash .view').map(v => v.dataset.view);
+function ensure(v) { if (!done.has(v)) { done.add(v); R[v](); } }
+function drawer(open) { dash.classList.toggle('mp-open', open); $('#spOpen').setAttribute('aria-expanded', String(open)); document.documentElement.style.overflow = open ? 'hidden' : ''; document.body.classList.toggle('mp-drawer', open); }
+function go(v, quiet) {
+  if (!VIEWS.includes(v)) v = 'home';
+  $$('#dash .view').forEach(x => x.hidden = x.dataset.view !== v);
+  ensure(v);
+  $$('#dash [data-v]').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v));
+  $('#spTitle').textContent = META[v][0]; $('#spSub').textContent = META[v][1];
+  document.title = META[v][0] + ' · Student portal — Sir Fazil Maniya';
+  drawer(false);
+  if (!quiet) { history.replaceState(null, '', '#' + v); Snd.soft(); scrollTo({ top: 0, behavior: RA.RM ? 'auto' : 'smooth' }); }
+  if (window.gsap && !RA.RM) gsap.from('#dash .view[data-view="' + v + '"] > *', { y: 14, opacity: 0, duration: .5, stagger: .05, ease: 'expo.out', clearProps: 'transform,opacity' });
+}
+$$('#dash [data-v]').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
+dash.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); } });
+dash.addEventListener('keydown', e => { const g = e.target.closest('[data-go][role=button]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(g.dataset.go); } });
+$('#spOpen').addEventListener('click', () => drawer(true)); $('#spMore').addEventListener('click', () => drawer(true));
+$('#spClose').addEventListener('click', () => drawer(false)); $('#spScrim').addEventListener('click', () => drawer(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && dash.classList.contains('mp-open')) drawer(false); });
+$('#spTheme').addEventListener('click', () => { const t = $('#themeBtn'); if (t) t.click(); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (dash.hidden) return; if (done.has('home') && !$('#miniChart').closest('.view').hidden) chart($('#miniChart'), true); if (done.has('results') && !$('#chart').closest('.view').hidden) chart($('#chart'), false); }, 150); });
+
 /* ---------- dashboard ---------- */
-let me = null;
 function fill(v) {
-  me = v; const prof = S.get('mfm-profile', {}), name = prof.name || v.name || 'Student';
-  $('#meName').textContent = name; $('#meMeta').textContent = v.id; $('#profName').textContent = name;
-  const h = now.getHours(); $('#hello').textContent = 'Assalam o Alaikum' + (name !== 'Student' ? ', ' + name.split(' ')[0] : '');
+  me = v; done.clear(); const prof = S.get('mfm-profile', {}), name = prof.name || v.name || 'Student';
+  $('#meName').textContent = name; $('#meMeta').textContent = v.id; $('#profName').textContent = name; $('#meStage').textContent = ST[0];
+  const h = now.getHours(), first = name !== 'Student' ? name.split(' ')[0] : '';
+  $('#hello').innerHTML = first ? 'Assalam o Alaikum, <em>' + esc(first) + '</em>' : 'Assalam o <em>Alaikum</em>';
   $('#today').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + (h < 12 ? ' · good morning' : h < 17 ? ' · good afternoon' : ' · good evening');
   avatar(prof.photo, name);
   $('#pCode').textContent = 'P-' + (v.id.replace(/\D/g, '').slice(-4).padStart(4, '0'));
-  home(); notes(); lectures(); papers(); results(); rank(); fees(); profile(); checks();
+  badges();
 }
-function avatar(src, name) { ['#avatar', '#profAvatar'].forEach(s => { const a = $(s); a.innerHTML = src ? '<img src="' + src + '" alt="">' : esc((name || 'S').charAt(0).toUpperCase()); }); }
-
-const VIEWS = $$('.view').map(v => v.dataset.view);
-function go(v, quiet) {
-  if (!VIEWS.includes(v)) v = 'home';
-  $$('.view').forEach(x => x.hidden = x.dataset.view !== v);
-  $$('.dn').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v));
-  if (!quiet) { history.replaceState(null, '', '#' + v); Snd.soft(); $('.dash-main').scrollIntoView({ behavior: RA.RM ? 'auto' : 'smooth', block: 'start' }); }
-  if (window.gsap && !RA.RM) gsap.from('.view[data-view="' + v + '"] > *', { y: 16, opacity: 0, duration: .5, stagger: .05, ease: 'expo.out', clearProps: 'transform,opacity' });
+function avatar(src, name) { ['#avatar', '#avatarTop', '#profAvatar'].forEach(s => { const a = $(s); if (a) a.innerHTML = src ? '<img src="' + src + '" alt="">' : esc((name || 'S').charAt(0).toUpperCase()); }); }
+function badges() {
+  const waiting = S.get('mfm-checks', []).length, b = $('#bChk');
+  b.hidden = !waiting; b.textContent = waiting || ''; b.className = 'mp-bdg hot';
+  $('#bRes').textContent = LAST[3]; $('#bRank').textContent = '#' + POS;
+  const f = $('#bFee'); f.textContent = DUE ? 'Due' : 'Paid'; f.className = 'mp-bdg ' + (DUE ? 'due' : 'ok');
 }
-$$('.dn').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
-dash.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g && !e.target.closest('.dash-nav')) { e.preventDefault(); go(g.dataset.go); } });
-dash.addEventListener('keydown', e => { const g = e.target.closest('[data-go][role=button]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(g.dataset.go); } });
 
 function home() {
-  $('#nextTitle').textContent = PREVIEW.next[0]; $('#nextMeta').textContent = PREVIEW.next[1];
+  $('#spStats').innerHTML =
+      '<div><dt>' + ico('p-chart') + 'Average</dt><dd><b>' + avg + '<small>%</small></b><span>across ' + T.length + ' approved tests</span></dd></div>'
+    + '<div><dt>' + ico('p-trophy') + 'Position</dt><dd><b>#' + POS + '</b><span>of ' + BOARD.length + ' · ' + ST[0] + ' stage</span></dd></div>'
+    + '<div><dt>' + ico('i-check') + 'Latest test</dt><dd><b>' + LAST[3] + '<small>/50</small></b>' + delta(DELTA) + '</dd></div>'
+    + '<div><dt>' + ico('p-wallet') + 'This month</dt><dd><b>' + (DUE ? 'Due' : 'Paid') + '</b><span>' + monS(0) + ' fee</span></dd></div>';
+  $('#nextTitle').textContent = PREVIEW.next[0];
+  $('#nextMeta').innerHTML = '<li>' + ico('i-cal') + esc(PREVIEW.next[1]) + '</li><li>' + ico('i-pin') + esc(PREVIEW.next[2]) + '</li>';
+  $('#trendN').innerHTML = '<b>' + LAST[3] + '<small>/50</small></b>' + delta(DELTA) + '<span>' + esc(LAST[0] + ' · ' + LAST[1]) + '</span>';
+  chart($('#miniChart'), true);
+  $('#trendFoot').innerHTML = '<div><small>Average</small><b>' + mean.toFixed(1) + '</b></div><div><small>Best</small><b>' + Math.max(...marks) + '</b></div><div><small>Tests</small><b>' + T.length + '</b></div>';
+  $('#feeMini').innerHTML = '<div class="mp-feem"><span class="mp-st ' + (DUE ? 'bad' : 'ok') + '">' + (DUE ? 'Due' : 'Paid') + '</span><b class="m">' + mon(0) + '</b><span>' + esc(FEE) + (DUE ? ' · pay at your centre or upload the slip' : '') + '</span>' + (DUE ? '<button class="mp-btn mp-btn-line mp-btn-sm" type="button" data-go="fees">Upload the slip</button>' : '') + '</div>';
   $('#mist').innerHTML = $('#mist2').innerHTML = PREVIEW.mistakes.map(m => '<li><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></li>').join('');
-  $('#annList').innerHTML = PREVIEW.ann.map(a => '<li><b>' + esc(a[0]) + '</b><small>' + day(-a[1]) + '</small></li>').join('');
-  const pos = PREVIEW.board.slice().sort((a, b) => b[1] - a[1]).findIndex(r => r[0] === 'You') + 1;
-  $('#rankMini').innerHTML = '<b class="rk">#' + pos + '</b><span>of ' + PREVIEW.board.length + ' · ' + stageOf(avg)[0] + ' stage · ' + avg + '% average</span>';
+  $('#annList').innerHTML = PREVIEW.ann.map(a => '<li><span><b>' + esc(a[0]) + '</b></span><time>' + day(-a[1]) + '</time></li>').join('');
+  $('#rankMini').innerHTML = '<div class="mp-rk"><b class="mp-rk-n">#' + POS + '</b><div class="mp-rk-t"><b>of ' + BOARD.length + ' in the class</b><span>' + avg + '% average · ' + ST[0] + ' stage</span></div></div>'
+    + '<div class="mp-prog"><div class="mp-prog-b"><i style="width:' + stagePct() + '%"></i></div><div class="mp-prog-t"><span>' + ST[0] + '</span><span>' + (NX ? (NX[1] - avg) + '% to ' + NX[0] : 'Top stage') + '</span></div></div>';
   /* real data: the syllabus tracker on this device */
-  const done = S.get('ilm-done', {}), areas = ['hq', 'people', 'mkt', 'ops', 'fin', 'ext'];
-  $('#rings').innerHTML = areas.map(a => { const ts = D.SYL.ol.topics.filter(t => D.deptOf('ol', t) === a), n = ts.filter(t => done['isl-' + t.n]).length, p = Math.round(n / ts.length * 100);
-    return '<div class="ring g-' + a + '" style="--p:' + p + '"><span>' + p + '%</span><small>' + esc(D.DNAME[a]) + '</small></div>'; }).join('');
-  const due = PREVIEW.fees.find(f => f[1] === 'due');
-  $('#feeMini').innerHTML = due ? '<b class="fee-st due">Due</b><span>' + mon(due[0]) + ' · ' + esc(FEE) + '</span><span class="link">Pay or upload a slip</span>' : '<b class="fee-st paid">Paid</b>';
-}
-function checks() {
-  const c = S.get('mfm-checks', []);
-  $('#waitList').innerHTML = c.length ? c.slice(0, 3).map(x => '<li><b>' + esc(x.task) + '</b><small>' + (x.mode === 'test' ? 'With Sir Fazil' : 'Being checked') + '</small></li>').join('') : '<li class="none">Nothing waiting. Check an answer to see it here.</li>';
-  $('#chkList').innerHTML = c.map(x => '<article class="mine-row card"><div><b>' + esc(x.task) + '</b><small>' + esc(x.qno || 'No question number') + ' · ' + new Date(x.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</small></div><span class="status-pill wait">' + (x.mode === 'test' ? 'With Sir Fazil' : 'Being checked') + '</span><span class="mine-mark">–/' + x.max + '</span></article>').join('');
+  const doneT = S.get('ilm-done', {}), areas = ['hq', 'people', 'mkt', 'ops', 'fin', 'ext'];
+  $('#rings').innerHTML = areas.map(a => { const ts = D.SYL.ol.topics.filter(t => D.deptOf('ol', t) === a), n = ts.filter(t => doneT['isl-' + t.n]).length, p = ts.length ? Math.round(n / ts.length * 100) : 0;
+    return '<div class="mp-ring" style="--p:' + p + '"><span>' + p + '%</span><small>' + esc(D.DNAME[a]) + '</small></div>'; }).join('');
 }
 
-/* notes: the real syllabus content, opened in a protected reader */
-function filters(host, cb) { const areas = ['all', 'hq', 'people', 'mkt', 'ops', 'fin', 'ext']; let f = 'all';
-  host.innerHTML = areas.map(a => '<button type="button" aria-pressed="' + (a === 'all') + '" data-f="' + a + '">' + (a === 'all' ? 'All' : esc(D.DNAME[a])) + '</button>').join('');
-  host.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; f = b.dataset.f; $$('button', host).forEach(x => x.setAttribute('aria-pressed', String(x === b))); cb(f); Snd.click(); }); cb(f); }
+/* ---------- chart: drawn at the box's real width, so text never scales up ---------- */
+let gid = 0;
+function chart(host, mini) {
+  if (!host) return; const w = Math.max(240, Math.round(host.clientWidth || 600)), h = mini ? 110 : Math.max(260, Math.min(340, Math.round(w * .34)));
+  const pl = mini ? 4 : 44, pr = mini ? 22 : 28, pt = mini ? 14 : 40, pb = mini ? 6 : 58, iw = w - pl - pr, ih = h - pt - pb;
+  const lo = mini ? Math.max(0, Math.min(...marks) - 6) : Math.max(0, Math.floor((Math.min(...marks) - 6) / 10) * 10), hi = 50;
+  const X = i => pl + (T.length === 1 ? iw / 2 : i * iw / (T.length - 1)), Y = v => pt + ih - (v - lo) / (hi - lo) * ih, id = 'spg' + (++gid);
+  const pts = T.map((t, i) => [X(i), Y(t[3])]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  let s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="Test marks out of 50: ' + T.map(t => t[0] + ' ' + t[3]).join(', ') + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ar-a"/><stop offset="1" class="ar-b"/></linearGradient></defs>';
+  if (!mini) {
+    for (let v = lo; v <= hi; v += 10) s += '<line class="g' + (v === lo ? ' g0' : '') + '" x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (pl - 12) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    const ay = Y(mean); s += '<line class="avg" x1="' + pl + '" x2="' + (w - pr) + '" y1="' + ay + '" y2="' + ay + '"/><text class="avgt" x="' + (pl + 8) + '" y="' + (ay - 8) + '">Average ' + mean.toFixed(1) + '</text>';
+  }
+  s += '<path d="' + line + ' L' + X(T.length - 1) + ' ' + (pt + ih) + ' L' + X(0) + ' ' + (pt + ih) + 'Z" fill="url(#' + id + ')"/><path class="ln" d="' + line + '"/>';
+  if (!mini) s += '<line class="guide" x1="0" x2="0" y1="' + pt + '" y2="' + (pt + ih) + '"/>';
+  pts.forEach((p, i) => { const last = i === pts.length - 1;
+    if (last) s += '<circle class="halo" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 9 : 13) + '"/>';
+    if (!mini || last) s += '<circle class="pt' + (last ? ' last' : '') + '" data-i="' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 4.5 : last ? 6.5 : 5) + '"/>';
+    if (!mini) {
+      if (last) s += '<g class="tag"><rect x="' + (p[0] - 22) + '" y="' + (p[1] - 36) + '" width="44" height="24" rx="7"/><text x="' + p[0] + '" y="' + (p[1] - 19.5) + '" text-anchor="middle">' + T[i][3] + '</text></g>';
+      else s += '<text class="v" x="' + p[0] + '" y="' + (p[1] - 14) + '" text-anchor="middle">' + T[i][3] + '</text>';
+      const wide = iw / Math.max(1, T.length - 1) > 120;
+      s += '<text class="xl" x="' + p[0] + '" y="' + (h - pb + 26) + '" text-anchor="middle">' + esc(T[i][0]) + '</text><text x="' + p[0] + '" y="' + (h - pb + 44) + '" text-anchor="middle">' + esc(wide ? T[i][1] : day(T[i][2])) + '</text>';
+    }
+  });
+  if (!mini) s += '<rect class="hit" x="' + pl + '" y="' + pt + '" width="' + iw + '" height="' + ih + '"/>';
+  host.innerHTML = s + '</svg>' + (mini ? '' : '<div class="mp-tip" role="status"></div>');
+  if (mini) return;
+  const svg = $('svg', host), tip = $('.mp-tip', host), guide = $('.guide', host);
+  const at = ev => { const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) * w / r.width; let k = 0, d = 1e9; pts.forEach((p, i) => { const dd = Math.abs(p[0] - x); if (dd < d) { d = dd; k = i; } }); return k; };
+  const showTip = k => { const p = pts[k], t = T[k], ch = k ? t[3] - T[k - 1][3] : 0;
+    host.classList.add('on'); guide.setAttribute('x1', p[0]); guide.setAttribute('x2', p[0]);
+    $$('.pt', host).forEach(c => c.classList.toggle('hov', +c.dataset.i === k));
+    tip.innerHTML = '<small>' + esc(t[0]) + ' · ' + day(t[2]) + '</small><b>' + esc(t[1]) + '</b><em>' + t[3] + '<span>/50 · ' + Math.round(t[3] / 50 * 100) + '%</span></em>' + (k ? '<span>' + (ch >= 0 ? '+' : '') + ch + ' on ' + esc(T[k - 1][0]) + '</span>' : '<span>First approved test</span>');
+    const r = svg.getBoundingClientRect(), sx = r.width / w; tip.style.left = Math.min(Math.max(p[0] * sx, 90), r.width - 90) + 'px'; tip.style.top = (p[1] * sx) + 'px'; };
+  svg.addEventListener('pointermove', e => showTip(at(e)));
+  svg.addEventListener('pointerleave', () => { host.classList.remove('on'); $$('.pt', host).forEach(c => c.classList.remove('hov')); });
+}
+
+/* ---------- AI checker, inside the portal ---------- */
+const CK = 'mfm-checks';
+function checks() {
+  const c = S.get(CK, []);
+  const row = x => '<li><span><b>' + esc(x.task) + '</b><small>' + esc(x.qno || 'No question number') + ' · ' + new Date(x.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' · ' + (x.mode === 'test' ? 'Test' : 'Practice') + '</small></span><span class="mp-st wait">' + (x.mode === 'test' ? 'With Sir Fazil' : 'Being checked') + '</span></li>';
+  const empty = '<li class="none">Nothing waiting yet. Check an answer and it shows here.</li>';
+  $('#waitList').innerHTML = c.length ? c.slice(0, 3).map(row).join('') : empty.replace('</li>', '<br><button class="mp-btn mp-btn-sm" type="button" data-go="checker">Check an answer</button></li>');
+  $('#chkList').innerHTML = c.length ? c.slice(0, 8).map(x => '<li><span><b>' + esc(x.task) + '</b><small>' + esc(x.qno || 'No question number') + ' · ' + new Date(x.ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · ' + (x.pages ? x.pages + ' page' + (x.pages === 1 ? '' : 's') : x.words + ' words') + '</small></span><span class="mk">–/' + x.max + '</span></li>').join('') : empty;
+  $('#ckCount').textContent = c.length ? c.length + ' sent' : '';
+}
+const segVal = id => { const b = $('#' + id + ' button[aria-pressed=true]'); return b ? b.dataset.v : ''; };
+$$('#ckForm .mp-seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', s).forEach(x => x.setAttribute('aria-pressed', String(x === b))); Snd.click(); ckVia(); }));
+function ckVia() { const p = segVal('ckVia') === 'photo'; $('#ckTypeBox').hidden = p; $('#ckPhotoBox').hidden = !p;
+  $('#ckHint').innerHTML = ico('p-clock') + (segVal('ckMode') === 'test' ? 'Test answers come back with your class, after Sir Fazil reviews them.' : 'Practice answers come back within 1–2 hours.'); }
+$('#ckTask').addEventListener('change', e => { const m = e.target.selectedOptions[0].dataset.max; if (m) $('#ckMax').value = m; });
+const ckWc = () => { const n = ($('#ckText').value.trim().match(/\S+/g) || []).length; $('#ckWc').textContent = n + ' word' + (n === 1 ? '' : 's'); };
+$('#ckText').addEventListener('input', ckWc);
+let pages = [];
+function drawPages() {
+  $('#ckPages').innerHTML = pages.map((p, i) => '<li><span class="n">' + (i + 1) + '</span>' + (p.url ? '<img src="' + p.url + '" alt="">' : '<span class="pdf">PDF</span>') + '<small>' + esc(p.name) + '</small><button type="button" data-rm="' + i + '" aria-label="Remove page ' + (i + 1) + '">×</button></li>').join('');
+  $('#ckPageCount').textContent = pages.length ? pages.length + ' page' + (pages.length === 1 ? '' : 's') + ' added' : 'Flat page, good light, one photo per page, in order.';
+}
+function addFiles(fs) { [...fs].forEach(f => { if (pages.length >= 10) return; pages.push({ name: f.name, url: /^image\//.test(f.type) ? URL.createObjectURL(f) : null }); }); drawPages(); Snd.soft(); $('#ckPhotoBox').classList.remove('bad'); }
+$('#ckCam').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('#ckFiles').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('#ckPages').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; pages.splice(+b.dataset.rm, 1); drawPages(); });
+const bad = (el, on) => { el.closest('.mp-f').classList.toggle('bad', on); if (el.setAttribute) el.setAttribute('aria-invalid', String(on)); return on; };
+$$('#ckForm .mp-in').forEach(i => i.addEventListener('input', () => i.closest('.mp-f').classList.remove('bad')));
+$('#ckForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('#ckTask'), m = $('#ckMax'), q = $('#ckQ'), x = $('#ckText'), photo = segVal('ckVia') === 'photo';
+  const e1 = bad(t, !t.value), e2 = bad(m, !(+m.value >= 1 && +m.value <= 50)), e3 = bad(q, q.value.trim().length < 8), e4 = photo ? bad($('#ckFiles'), !pages.length) : bad(x, x.value.trim().length < 20);
+  if (e1 || e2 || e3 || e4) { Snd.err(); const f = $('#ckForm .mp-f.bad'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const mode = segVal('ckMode'), item = { id: 'C' + Date.now().toString(36).toUpperCase(), task: t.selectedOptions[0].textContent, qno: $('#ckQno').value.trim(), max: +m.value, mode, words: photo ? 0 : (x.value.trim().match(/\S+/g) || []).length, pages: photo ? pages.length : 0, ts: Date.now(), status: 'waiting' };
+  const all = S.get(CK, []); all.unshift(item); S.set(CK, all.slice(0, 30));
+  const r = $('#ckRes'); r.hidden = false;
+  r.innerHTML = ico('i-check') + '<b>Received · ' + esc(item.id) + '</b><p>' + esc(item.task) + (item.qno ? ' · ' + esc(item.qno) : '') + ' · out of ' + item.max + '. ' + (mode === 'test' ? 'It is checked, then Sir Fazil reviews the marks, and the result comes back with your class.' : 'Marks, comments and a model answer come back within 1–2 hours, and show under Your checks.') + '</p>';
+  Snd.chime(); RA.toast('Answer received'); x.value = ''; ckWc(); pages = []; drawPages(); checks(); badges(); done.delete('home');
+  r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+ckVia();
+(function () { const h = S.get('ilm-exam-handoff', ''); if (h) { $('#ckText').value = h; ckWc(); S.del('ilm-exam-handoff'); } })();
+
+/* ---------- notes + lectures ---------- */
+const AREAS = ['all', 'hq', 'people', 'mkt', 'ops', 'fin', 'ext'];
+function filters(host, list, cb, areaOf) { let f = 'all'; areaOf = areaOf || (t => D.deptOf('ol', t));
+  const n = a => list.filter(t => a === 'all' || areaOf(t) === a).length;
+  host.innerHTML = AREAS.map(a => '<button type="button" aria-pressed="' + (a === 'all') + '" data-f="' + a + '">' + (a === 'all' ? 'All' : esc(D.DNAME[a])) + '<i>' + n(a) + '</i></button>').join('');
+  host.onclick = e => { const b = e.target.closest('button'); if (!b) return; f = b.dataset.f; $$('button', host).forEach(x => x.setAttribute('aria-pressed', String(x === b))); cb(f); Snd.click(); }; cb(f);
+  return () => f; }
 const short = t => t.t.replace(/^Passage \d+: /, '').replace(/^Hadith \d+: /, '');
-function notes() { filters($('#noteFilters'), f => {
-  const ts = D.SYL.ol.topics.filter(t => f === 'all' || D.deptOf('ol', t) === f);
-  $('#noteGrid').innerHTML = ts.map(t => '<button type="button" class="tp card g-' + D.deptOf('ol', t) + '" data-n="' + t.n + '"><span class="tp-n">' + t.n + '</span><b>' + esc(short(t)) + '</b><small>' + esc(D.DNAME[D.deptOf('ol', t)]) + ' · Paper ' + D.PAPER_OF(t.u) + '</small></button>').join(''); }); }
+const match = (t, q) => !q || (t.t + ' ' + t.n).toLowerCase().includes(q);
+function notes() {
+  const all = D.SYL.ol.topics; let cur = 'all';
+  const draw = () => { const q = $('#noteQ').value.trim().toLowerCase(), ts = all.filter(t => (cur === 'all' || D.deptOf('ol', t) === cur) && match(t, q));
+    $('#noteCount').textContent = ts.length + ' topic' + (ts.length === 1 ? '' : 's') + (q ? ' matching “' + $('#noteQ').value.trim() + '”' : '');
+    $('#noteGrid').innerHTML = ts.length ? ts.map(t => '<button type="button" class="mp-tp g-' + D.deptOf('ol', t) + '" data-n="' + t.n + '"><span class="mp-tp-top"><span class="mp-tp-n">' + t.n + '</span><span class="mp-tp-p">Paper ' + D.PAPER_OF(t.u) + '</span></span><b>' + esc(short(t)) + '</b><span class="mp-tp-f"><span>' + esc(D.DNAME[D.deptOf('ol', t)]) + '</span>' + ico('i-arr') + '</span></button>').join('') : '<p class="mp-empty">No topics match. Try another word.</p>'; };
+  filters($('#noteFilters'), all, f => { cur = f; draw(); });
+  $('#noteQ').oninput = draw;
+}
 $('#noteGrid').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) reader(b.dataset.n); });
 function reader(n) {
   const t = D.SYL.ol.topics.find(x => x.n === n); if (!t) return;
@@ -681,61 +952,88 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) blank
 addEventListener('blur', blank);
 addEventListener('keydown', e => { if (e.key === 'PrintScreen' || e.key === 'Meta' || ((e.ctrlKey || e.metaKey) && /^[ps]$/i.test(e.key))) blank(); });
 
-function lectures() { filters($('#lecFilters'), f => {
-  const ts = D.SYL.ol.topics.filter(t => t.u !== 1 && t.u !== 5 && (f === 'all' || D.deptOf('ol', t) === f));
-  $('#lecGrid').innerHTML = ts.map((t, i) => '<button type="button" class="tp card lec g-' + D.deptOf('ol', t) + '" data-l="' + t.n + '"><span class="play" aria-hidden="true"></span><b>' + esc(t.t) + '</b><small>Lecture ' + t.n + ' · ' + esc(D.DNAME[D.deptOf('ol', t)]) + '</small></button>').join('')
-    + (f === 'all' || f === 'hq' ? '<button type="button" class="tp card lec g-hq" data-l="1.x"><span class="play" aria-hidden="true"></span><b>The 15 Qur’anic passages</b><small>Lecture series · Paper 1 Question 1</small></button>' : '')
-    + (f === 'all' || f === 'ops' ? '<button type="button" class="tp card lec g-ops" data-l="5.x"><span class="play" aria-hidden="true"></span><b>The 20 Hadiths</b><small>Lecture series · Paper 2 Question 1</small></button>' : ''); }); }
+function lectures() {
+  const base = D.SYL.ol.topics.filter(t => t.u !== 1 && t.u !== 5);
+  const series = [{ n: '1.x', u: 1, t: 'The 15 Qur’anic passages', sub: 'Lecture series · Paper 1 Question 1', a: 'hq' }, { n: '5.x', u: 5, t: 'The 20 Hadiths', sub: 'Lecture series · Paper 2 Question 1', a: 'ops' }];
+  const list = base.concat(series.map(s => ({ n: s.n, u: s.u, t: s.t, k: [], _s: s })));
+  const area = t => t._s ? t._s.a : D.deptOf('ol', t);
+  let cur = 'all';
+  const draw = () => { const q = $('#lecQ').value.trim().toLowerCase(), ts = list.filter(t => (cur === 'all' || area(t) === cur) && match(t, q));
+    $('#lecCount').textContent = ts.length + ' lecture' + (ts.length === 1 ? '' : 's');
+    $('#lecGrid').innerHTML = ts.length ? ts.map(t => '<button type="button" class="mp-tp mp-lec g-' + area(t) + '" data-l="' + t.n + '"><span class="mp-thumb"><span>' + ico('i-yt') + '</span><em>' + (t._s ? 'Series' : 'Lecture ' + t.n) + '</em></span><span class="mp-tp-top"><span class="mp-tp-n">' + t.n + '</span><span class="mp-tp-p">' + esc(D.DNAME[area(t)]) + '</span></span><b>' + esc(t.t) + '</b><span class="mp-tp-f"><span>' + (t._s ? esc(t._s.sub) : 'Paper ' + D.PAPER_OF(t.u)) + '</span>' + ico('i-arr') + '</span></button>').join('') : '<p class="mp-empty">No lectures match. Try another word.</p>'; };
+  filters($('#lecFilters'), list, f => { cur = f; draw(); }, area);
+  $('#lecQ').oninput = draw;
+}
 $('#lecGrid').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const ttl = $('b', b).textContent;
   RA.modal('<div class="player"><span class="lbl">Lecture</span><h2 id="mTitle" style="font-size:clamp(22px,2.6vw,30px);margin:8px 48px 14px 0">' + esc(ttl) + '</h2><div class="screen"><span class="seal" aria-hidden="true"><b>MFM</b></span><p>Sir Fazil’s recorded lecture plays here, with your student ID drifting across the video.</p><small>Lectures appear when the portal backend is connected.</small><i class="drift">' + esc(me.id) + '</i></div>'
     + (C.youtube ? '<a class="btn btn-ghost btn-sm" href="' + esc(C.youtube) + '" target="_blank" rel="noopener">Free lessons on YouTube</a>' : '') + '</div>');
   $('#modal .modal-box').classList.add('wide'); });
 
+/* ---------- papers ---------- */
 function papers() {
-  const rows = [['2058', 2025, 'w', 'Oct/Nov 2025'], ['2058', 2025, 's', 'May/June 2025'], ['2058', 2024, 'w', 'Oct/Nov 2024'], ['2058', 2024, 's', 'May/June 2024']];
-  $('#paperList').innerHTML = '<article class="card dc pr-card"><span class="card-k">Practice papers by Sir Fazil</span><div class="pr-row"><a class="btn btn-sm btn-pri" href="past-papers.html#practice">MFM Practice Paper 1</a><a class="btn btn-sm btn-ghost" href="past-papers.html#practice">MFM Practice Paper 2</a></div></article>'
-    + rows.map(r => '<a class="card pl-row" href="past-papers.html#p-' + r[0] + '-' + r[1] + '"><b>' + r[0] + ' · ' + r[3] + '</b><small>Paper 1 and Paper 2, with mark schemes</small><span class="link">Open</span></a>').join('');
+  const rows = [['2058', 2025, 'w', 'Oct/Nov'], ['2058', 2025, 's', 'May/June'], ['2058', 2024, 'w', 'Oct/Nov'], ['2058', 2024, 's', 'May/June']];
+  $('#paperList').innerHTML = '<article class="mp-card mp-feat mp-ink mp-pp-feat"><div><span class="mp-k">Practice papers by Sir Fazil</span><h3 class="mp-h2" style="margin-top:10px">Written to the Cambridge format</h3><p class="mp-p" style="margin-top:6px">Sit them timed, then send your answers to the checker.</p></div><div class="mp-acts"><a class="mp-btn mp-btn-gold" data-plain href="/past-papers#practice">Practice Paper 1 ' + ico('i-arr') + '</a><a class="mp-btn mp-btn-glass" data-plain href="/past-papers#practice">Practice Paper 2</a></div></article>'
+    + '<div class="mp-ch-head"><span class="mp-k">Cambridge 2058 · recent sessions</span><span class="mp-cnt">Paper 1 and Paper 2, with mark schemes</span></div>'
+    + '<div class="mp-pp-list">' + rows.map(r => '<a class="mp-pp-row" data-plain href="/past-papers#p-' + r[0] + '-' + r[1] + '"><span class="mp-pp-yr"><b>' + r[1] + '</b><small>' + (r[2] === 'w' ? 'Winter' : 'Summer') + '</small></span><div><b>' + r[0] + ' · ' + r[3] + ' ' + r[1] + '</b><small>Paper 1 and Paper 2 · question papers and mark schemes</small></div><span class="mp-pp-go">' + ico('i-arr') + '</span></a>').join('') + '</div>'
+    + '<a class="mp-btn mp-btn-line mp-pp-all" data-plain href="/past-papers">Browse every past paper ' + ico('i-arr') + '</a>';
 }
+
+/* ---------- results ---------- */
 function results() {
-  const T = PREVIEW.tests, W = 560, H = 220, l = 34, r = 16, t = 16, b = 34, iw = W - l - r, ih = H - t - b, X = i => l + i * iw / (T.length - 1), Y = v => t + ih - v / 50 * ih;
-  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="pchart" role="img" aria-label="Test marks out of 50">';
-  [0, 10, 20, 30, 40, 50].forEach(v => s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>');
-  s += '<path class="area" d="M' + X(0) + ' ' + Y(0) + T.map((x, i) => ' L' + X(i) + ' ' + Y(x[2])).join('') + ' L' + X(T.length - 1) + ' ' + Y(0) + 'Z"/><path class="ln" d="' + T.map((x, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(x[2])).join(' ') + '"/>';
-  T.forEach((x, i) => s += '<circle cx="' + X(i) + '" cy="' + Y(x[2]) + '" r="5"/><text class="v" x="' + X(i) + '" y="' + (Y(x[2]) - 12) + '" text-anchor="middle">' + x[2] + '</text><text x="' + X(i) + '" y="' + (H - 10) + '" text-anchor="middle">' + (x[0].startsWith('Mock') ? 'M1' : 'T' + x[0].match(/\d/)[0]) + '</text>');
-  $('#chart').innerHTML = s + '</svg>';
-  $('#resTable tbody').innerHTML = T.slice().reverse().map(x => '<tr><td>' + esc(x[0]) + '</td><td>' + day(x[1]) + '</td><td class="mono">' + x[2] + '/50</td><td><span class="status-pill ok">Approved</span></td></tr>').join('');
+  const best = T.reduce((a, t) => t[3] > a[3] ? t : a, T[0]), growth = LAST[3] - T[0][3];
+  $('#resStats').innerHTML =
+      '<div><dt>' + ico('i-check') + 'Latest</dt><dd><b>' + LAST[3] + '<small>/50</small></b>' + delta(DELTA) + '</dd></div>'
+    + '<div><dt>' + ico('p-chart') + 'Average</dt><dd><b>' + mean.toFixed(1) + '<small>/50</small></b><span>' + avg + '% · ' + ST[0] + ' stage</span></dd></div>'
+    + '<div><dt>' + ico('i-star') + 'Best</dt><dd><b>' + best[3] + '<small>/50</small></b><span>' + esc(best[0] + ' · ' + best[1]) + '</span></dd></div>'
+    + '<div><dt>' + ico('p-flag') + 'Since ' + esc(T[0][0]) + '</dt><dd><b>' + (growth >= 0 ? '+' : '') + growth + '</b><span>marks over ' + T.length + ' tests</span></dd></div>';
+  chart($('#chart'), false);
+  $('#mist2').innerHTML = PREVIEW.mistakes.map(m => '<li><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></li>').join('');
+  $('#resTable tbody').innerHTML = T.slice().reverse().map(x => '<tr><td>' + esc(x[0]) + '<br><small style="color:var(--text-3);font-weight:500">' + esc(x[1]) + '</small></td><td>' + day(x[2]) + '</td><td><span class="num">' + x[3] + '<small>/50</small></span><span class="bar"><i style="width:' + (x[3] * 2) + '%"></i></span></td><td><span class="mp-st ok">Approved</span></td></tr>').join('');
 }
+
+/* ---------- rank ---------- */
 function rank() {
-  const st = stageOf(avg), nx = STAGES[STAGES.indexOf(st) + 1], board = PREVIEW.board.slice().sort((a, b) => b[1] - a[1]), pos = board.findIndex(r => r[0] === 'You') + 1;
-  $('#rankHero').innerHTML = '<span class="card-k">Your position</span><div class="rh"><b class="rk">#' + pos + '</b><div><h3 class="h3">' + st[0] + ' stage</h3><p class="muted">' + avg + '% average across ' + PREVIEW.tests.length + ' approved tests' + (nx ? ' · ' + (nx[1] - avg) + '% more for ' + nx[0] : '') + '</p></div></div>';
-  $('#stages').innerHTML = STAGES.map(s => '<span class="stg' + (s === st ? ' on' : avg >= s[1] ? ' done' : '') + '"><b>' + s[0] + '</b><small>' + (s[1] ? s[1] + '%+' : 'start') + '</small></span>').join('');
+  const above = BOARD[POS - 2];
+  $('#rankHero').innerHTML = '<div class="mp-big"><b>#' + POS + '</b><span>of ' + BOARD.length + ' in the class</span></div>'
+    + '<div style="display:grid;gap:14px"><span class="mp-k">Your stage</span><h3 class="mp-h2">' + ST[0] + ' stage</h3><p class="mp-p">' + avg + '% average across ' + T.length + ' approved tests.' + (NX ? ' ' + (NX[1] - avg) + '% more for ' + NX[0] + '.' : ' You’re at the top stage.') + '</p>'
+    + '<div class="mp-prog"><div class="mp-prog-b"><i style="width:' + stagePct() + '%"></i></div><div class="mp-prog-t"><span>' + ST[0] + ' · ' + ST[1] + '%</span><span>' + (NX ? NX[0] + ' · ' + NX[1] + '%' : '') + '</span></div></div></div>'
+    + '<div class="mp-kv"><div><small>Average</small><b>' + avg + '%</b></div><div><small>Latest</small><b>' + LAST[3] + '/50</b></div><div><small>Next place</small><b>' + (above ? '+' + (above[1] - avg) + '%' : 'Top') + '</b></div><div><small>Tests</small><b>' + T.length + '</b></div></div>';
+  $('#stages').innerHTML = STAGES.map((s, i) => '<li class="' + (s === ST ? 'on' : avg >= s[1] ? 'done' : '') + '"><i>' + (avg >= s[1] && s !== ST ? '✓' : i + 1) + '</i><b>' + s[0] + '</b><small>' + (s[1] ? s[1] + '%+' : 'Start') + '</small></li>').join('');
   const showMe = S.get('mfm-lb-show', true);
-  $('#lbList').innerHTML = board.map((r, i) => '<li class="' + (r[0] === 'You' ? 'me' : '') + '"><span class="lb-n">' + (i + 1) + '</span><b>' + (r[0] === 'You' ? (showMe ? 'You' : 'You (hidden from others)') : esc(r[0])) + '</b><span class="lb-p">' + r[1] + '%</span><i style="--w:' + r[1] + '%"></i></li>').join('');
+  $('#lbList').innerHTML = BOARD.map((r, i) => { const you = r[0] === 'You', ini = you ? 'You'.charAt(0) : r[0].split(' ').map(x => x.charAt(0)).join('');
+    return '<li class="' + (you ? 'me' : '') + '"><span class="n">' + (i + 1) + '</span><span class="ini">' + esc(ini) + '</span><b>' + (you ? (showMe ? 'You' : 'You · hidden from others') : esc(r[0])) + '</b><span class="tr"><i style="--w:' + r[1] + '%"></i></span><span class="p">' + r[1] + '%</span></li>'; }).join('');
 }
+
+/* ---------- fees ---------- */
 function fees() {
-  const F = PREVIEW.fees, due = F.find(f => f[1] === 'due'), paid = F.filter(f => f[1] === 'paid').length;
-  $('#feeNow').innerHTML = '<span class="card-k">This month</span><div class="fn"><b class="fee-st ' + (due ? 'due' : 'paid') + '">' + (due ? 'Due' : 'Paid') + '</b><div><h3 class="h3">' + mon(0) + '</h3><p class="muted">Monthly fee: ' + esc(FEE) + ' · ' + paid + ' month' + (paid === 1 ? '' : 's') + ' paid this session</p></div></div>';
+  const F = PREVIEW.fees, paid = F.filter(f => f[1] === 'paid').length, pend = S.get('mfm-slips', {});
+  $('#feeNow').innerHTML = '<div class="mp-fee-top"><div style="display:grid;gap:10px"><span class="mp-k">This month · ' + mon(0) + '</span><b class="mp-fee-amt' + (/\d/.test(FEE) ? '' : ' txt') + '">' + (/\d/.test(FEE) ? esc(FEE) : 'Monthly fee · ' + esc(FEE.toLowerCase())) + '</b><p class="mp-p">' + paid + ' month' + (paid === 1 ? '' : 's') + ' paid this session' + (DUE && pend[mon(DUE[0])] ? ' · your slip is being checked' : '') + '</p></div><span class="mp-st ' + (DUE ? 'bad' : 'ok') + '">' + (DUE ? 'Due' : 'Paid') + '</span></div>'
+    + '<ol class="mp-months">' + F.map(f => '<li class="' + f[1] + '"><small>' + monS(f[0]) + '</small><b>' + (f[1] === 'paid' ? 'Paid · ' + day(f[2]) : pend[mon(f[0])] ? 'Checking' : 'Due') + '</b></li>').join('') + '</ol>';
   const fz = C.fees || {};
-  $('#payHow').innerHTML = (fz.bank && fz.account ? '<dl class="prof-dl"><div><dt>Bank</dt><dd>' + esc(fz.bank) + '</dd></div><div><dt>Account title</dt><dd>' + esc(fz.title || '') + '</dd></div><div><dt>Account</dt><dd class="mono">' + esc(fz.account) + '</dd></div></dl>' : '<p>Pay at your centre’s front desk, or by bank transfer to the account Sir Fazil’s team shares with you. Then upload the slip below.</p>');
+  $('#payHow').innerHTML = fz.bank && fz.account
+    ? '<dl class="mp-dl"><div><dt>Bank</dt><dd>' + esc(fz.bank) + '</dd></div><div><dt>Account title</dt><dd>' + esc(fz.title || '') + '</dd></div><div><dt>Account</dt><dd>' + esc(fz.account) + '</dd></div></dl>'
+    : '<div class="mp-pay-s"><i>1</i><p>Pay at your centre’s front desk, or by bank transfer to the account Sir Fazil’s team shares with you.</p></div><div class="mp-pay-s"><i>2</i><p>Upload a photo of the slip below.</p></div><div class="mp-pay-s"><i>3</i><p>The team checks it and your month turns to Paid.</p></div>';
   $('#fMonth').innerHTML = F.filter(f => f[1] !== 'paid').map(f => '<option>' + mon(f[0]) + '</option>').join('') + '<option>' + mon(1) + '</option>';
-  const pend = S.get('mfm-slips', {});
-  $('#feeTable tbody').innerHTML = F.slice().reverse().map(f => { const m = mon(f[0]), p = pend[m]; const st = f[1] === 'paid' ? '<span class="status-pill ok">Paid</span>' : p ? '<span class="status-pill wait">Slip sent · checking</span>' : '<span class="status-pill bad">Due</span>';
-    return '<tr><td>' + m + '</td><td>' + esc(FEE) + '</td><td>' + (f[2] != null ? day(f[2]) : '—') + '</td><td>' + st + '</td><td>' + (f[1] === 'paid' ? '<button class="btn-link" type="button" data-rc="' + esc(m) + '">Receipt</button>' : '') + '</td></tr>'; }).join('');
+  $('#feeTable tbody').innerHTML = F.slice().reverse().map(f => { const m = mon(f[0]), p = pend[m]; const st = f[1] === 'paid' ? '<span class="mp-st ok">Paid</span>' : p ? '<span class="mp-st wait">Slip sent · checking</span>' : '<span class="mp-st bad">Due</span>';
+    return '<tr><td>' + m + '</td><td>' + esc(FEE) + '</td><td>' + (f[2] != null ? day(f[2]) : '—') + '</td><td>' + st + '</td><td>' + (f[1] === 'paid' ? '<button class="mp-tlink" type="button" data-rc="' + esc(m) + '">Receipt</button>' : '') + '</td></tr>'; }).join('');
 }
 $('#fSlip').addEventListener('change', e => { const f = e.target.files[0]; $('#fSlipName').textContent = f ? f.name : 'Photo of the bank slip or fee card'; const im = $('#slipPrev'); if (f && /^image\//.test(f.type)) { im.src = URL.createObjectURL(f); im.hidden = false; } else im.hidden = true; });
 $('#fSend').addEventListener('click', () => { const f = $('#fSlip').files[0]; if (!f) { RA.toast('Choose the slip first'); Snd.err(); return; } const m = $('#fMonth').value, p = S.get('mfm-slips', {}); p[m] = Date.now(); S.set('mfm-slips', p);
-  RA.send('Assalam o Alaikum Sir Fazil, I have paid the fee for ' + m + '.\nStudent ID: ' + me.id + '\n\nI will send the slip in this chat.', 'message'); fees(); home(); Snd.chime(); });
+  RA.send('Assalam o Alaikum Sir Fazil, I have paid the fee for ' + m + '.\nStudent ID: ' + me.id + '\n\nI will send the slip in this chat.', 'message'); fees(); done.delete('home'); Snd.chime(); });
 $('#feeTable').addEventListener('click', e => { const b = e.target.closest('[data-rc]'); if (!b) return;
   RA.modal('<div class="receipt" id="rcpt"><div class="rc-h"><span class="seal" aria-hidden="true"><b>MFM</b></span><div><b>Sir Fazil Maniya · Islamiyat</b><small>Fee receipt</small></div></div><dl class="prof-dl"><div><dt>Student ID</dt><dd>' + esc(me.id) + '</dd></div><div><dt>Month</dt><dd>' + esc(b.dataset.rc) + '</dd></div><div><dt>Amount</dt><dd>' + esc(FEE) + '</dd></div><div><dt>Status</dt><dd>Paid</dd></div></dl><p class="small muted">Preview receipt. Issued receipts come from the backend.</p><button class="btn btn-pri btn-sm" type="button" onclick="window.print()">Print</button></div>'); });
 
+/* ---------- profile ---------- */
 function profile() {
   const prof = S.get('mfm-profile', {});
-  $('#profMeta').textContent = me.id + ' · O Level Islamiyat 2058'; $('#profStage').textContent = stageOf(avg)[0] + ' stage';
-  $('#profDl').innerHTML = [['Student ID', me.id], ['Name', prof.name || 'Added by Sir Fazil’s team'], ['Syllabus', 'O Level Islamiyat 2058'], ['Centre', 'Added by Sir Fazil’s team'], ['Signed in', new Date(me.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })]].map(r => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('');
+  $('#profMeta').textContent = me.id + ' · O Level Islamiyat 2058'; $('#profStage').textContent = ST[0] + ' stage';
+  $('#profDl').innerHTML = [['Student ID', me.id], ['Name', prof.name, 'Added by Sir Fazil’s team'], ['Syllabus', 'O Level Islamiyat 2058'], ['Centre', '', 'Added by Sir Fazil’s team'], ['Signed in', new Date(me.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })]]
+    .map(r => '<div><dt>' + r[0] + '</dt><dd' + (r[1] ? '' : ' class="soft"') + '>' + esc(r[1] || r[2]) + '</dd></div>').join('');
   $('#lbShow').checked = S.get('mfm-lb-show', true);
+  $('#profKv').innerHTML = '<div><small>Average</small><b>' + avg + '%</b></div><div><small>Position</small><b>#' + POS + '</b></div><div><small>Latest</small><b>' + LAST[3] + '/50</b></div><div><small>Checks sent</small><b>' + S.get(CK, []).length + '</b></div>';
 }
 $('#photoIn').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const img = new Image(); img.onload = () => { const c = document.createElement('canvas'), s = 320, m = Math.min(img.width, img.height); c.width = c.height = s; c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s); const d = c.toDataURL('image/jpeg', .85); const p = S.get('mfm-profile', {}); p.photo = d; S.set('mfm-profile', p); avatar(d, $('#meName').textContent); RA.toast('Photo updated'); }; img.src = URL.createObjectURL(f); });
-$('#lbShow').addEventListener('change', e => { S.set('mfm-lb-show', e.target.checked); rank(); });
+$('#lbShow').addEventListener('change', e => { S.set('mfm-lb-show', e.target.checked); done.delete('rank'); });
 $('#pCopy').addEventListener('click', () => { const v = $('#pCode').textContent; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => RA.toast(v + ' copied')).catch(() => RA.toast(v)); });
 
 show(RA.auth.get());
