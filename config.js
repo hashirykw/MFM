@@ -70,7 +70,7 @@ window.RA_CONFIG = {
      Past dates drop off on their own. Empty = "dates announced soon". */
   /* Sir Fazil's logo: put the file in the site folder and write its name here, e.g. '/mfm-logo.png'.
      It replaces the MF monogram in the nav, footer, loader and bot. */
-  logo: '/mfm-logo.webp',
+  logo: '/mfm-logo.webp?v=3',
 
   CRASH: [],
 

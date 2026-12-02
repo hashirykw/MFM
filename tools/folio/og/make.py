@@ -37,7 +37,7 @@ p{margin:26px 0 0;font:700 15px/1.4 var(--f-display);letter-spacing:.12em;text-t
 .r .t{position:absolute;left:0;right:0;bottom:46px;text-align:center;font:900 15px/1 var(--f-display);color:#f3ecdc;text-transform:uppercase}
 .r .t span{display:block;margin-top:12px;font:400 26px/1 var(--f-hand);text-transform:none;color:oklch(80% .145 80)}
 .tear{position:absolute;left:0;right:0;bottom:0;height:16px;background:oklch(25.6% .045 173)}
-</style></head><body><div class="g"></div><div class="l"><div class="b"><img src="/mfm-logo.webp"><span>Sir Fazil Maniya<small>Islamiyat · 2058 · 0493</small></span></div>
+</style></head><body><div class="g"></div><div class="l"><div class="b"><img src="/mfm-logo.webp?v=3"><span>Sir Fazil Maniya<small>Islamiyat · 2058 · 0493</small></span></div>
 <h1>{a} <em>{b}</em></h1><p>{c}</p></div><div class="r"><div class="pl"><img src="/assets/folio/img/folio/{img}.webp"></div><div class="t">mohammadfazilmaniya.com<span>When you learn, teach.</span></div></div><div class="tear"></div></body></html>'''
 async def main():
     async with async_playwright() as pw:

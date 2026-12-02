@@ -140,7 +140,7 @@ def header(slug, legacy):
     return f'''<header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Sir Fazil Maniya, home">
-      <img class="vmark" src="/mfm-logo.webp" alt="" width="38" height="38">
+      <img class="vmark" src="/mfm-logo.webp?v=3" alt="" width="38" height="38">
       <span><b>Sir Fazil Maniya</b><small>Islamiyat · 2058 · 0493</small></span>
     </a>
     <div class="top-r">
@@ -205,7 +205,7 @@ def footer(torn):
   <div class="wrap">
     <p class="foot-big">When you learn, teach. When you get, <span>give.</span></p>
     <div class="foot-row">
-      <a class="brand" href="/"><img class="vmark" src="/mfm-logo.webp" alt="" width="38" height="38" loading="lazy"><span><b>Sir Fazil Maniya</b><small>Islamiyat · Karachi &amp; online · #IslamiyatWithMFM</small></span></a>
+      <a class="brand" href="/"><img class="vmark" src="/mfm-logo.webp?v=3" alt="" width="38" height="38" loading="lazy"><span><b>Sir Fazil Maniya</b><small>Islamiyat · Karachi &amp; online · #IslamiyatWithMFM</small></span></a>
       <div class="foot-soc">
         <a href="https://www.instagram.com/mohammadfazilmaniya" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
         <a href="https://www.youtube.com/@mohammadfazilmaniya" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-ytb"/></svg></a>
@@ -521,7 +521,7 @@ ABOUT_FACTS = [('Teaching since', '2012', '15+ years in the classroom'), ('Stude
 
 def panel(cap, head, facts):
     rows = ''.join(f'<div><dt>{a}</dt><dd>{b}<small>{c}</small></dd></div>' for a, b, c in facts)
-    return (f'<aside class="fp-panel s-ink" aria-label="At a glance"><div class="fpp-head"><span class="fpp-orb"><img src="/mfm-logo.webp" alt="" width="72" height="72"></span>'
+    return (f'<aside class="fp-panel s-ink" aria-label="At a glance"><div class="fpp-head"><span class="fpp-orb"><img src="/mfm-logo.webp?v=3" alt="" width="72" height="72"></span>'
             f'<span class="lbl">{cap}</span><b>{head}</b></div><dl class="fpp-facts">{rows}</dl>'
             f'<p class="fpp-foot"><span>MFM</span>Islamiyat · 2058 · 0493</p></aside>')
 
