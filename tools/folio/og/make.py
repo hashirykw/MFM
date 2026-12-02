@@ -17,7 +17,7 @@ PAGES = {
  'crash-course': ('Islamiyat', 'crash course.', 'The weeks before the exam · Karachi & online', 'badr'),
  'reviews': ('In his students’', 'own words.', '7,000+ students since 2012', 'mihrab'),
  'about': ('Sir Fazil', 'Maniya.', 'IBA gold medalist · 15+ years · Cambridge-trained', 'hira'),
- 'contact': ('Seats go fast.', 'One message gets you one.', 'WhatsApp 0333 2488819 · @mohammadfazilmaniya', 'nabawi'),
+ 'contact': ('Seats go fast.', 'One message gets you one.', 'WhatsApp 0333 2488819 · @islamiyatwithmfm', 'nabawi'),
 }
 TPL = '''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/folio/base.css"><style>
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}

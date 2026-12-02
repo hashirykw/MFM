@@ -53,7 +53,7 @@ TAPE = {
     'crash-course': ['15 passages', '20 Hadiths', 'The Seerah in order', 'Timed mocks', 'Karachi & online'],
     'reviews': ['When you learn, teach', 'When you get, give', '#IslamiyatWithMFM'],
     'about': ['Since 2012', '7,000+ students', 'IBA gold medalist', 'Cambridge-trained', 'National Tenpin Bowling Champion'],
-    'contact': ['0333 2488819', '@mohammadfazilmaniya', 'Jauhar · Gulshan', 'North Nazimabad', 'Defence', 'Bahadurabad', 'Online'],
+    'contact': ['0333 2488819', '@islamiyatwithmfm', 'Jauhar · Gulshan', 'North Nazimabad', 'Defence', 'Bahadurabad', 'Online'],
 }
 TURN = {'quran': -1.0, 'nabawi': -.08, 'kaaba': .1}   # the angle each live model opens at
 PLATES = {  # heroes without a picture get one of the folio's 3D plates
@@ -176,7 +176,7 @@ def menu(slug):
         <b class="mf-h">Register once. Get your login on WhatsApp.</b>
         <p>Evening classes across Karachi, live online, or the recorded course.</p>
         <div class="mf-act"><a class="btn btn--gold btn--sm" data-plain href="{join}">Join the class <svg class="arr"><use href="#i-arr"/></svg></a><a class="btn btn--line btn--sm" data-plain href="https://wa.me/923332488819" target="_blank" rel="noopener">WhatsApp</a></div>
-        <p class="mf-tel">0333 2488819 · @mohammadfazilmaniya</p>
+        <p class="mf-tel">0333 2488819 · @islamiyatwithmfm</p>
       </div>
     </aside>
   </div>
@@ -207,7 +207,7 @@ def footer(torn):
     <div class="foot-row">
       <a class="brand" href="/"><img class="vmark" src="/mfm-logo.webp?v=3" alt="" width="38" height="38" loading="lazy"><span><b>Sir Fazil Maniya</b><small>Islamiyat · Karachi &amp; online · #IslamiyatWithMFM</small></span></a>
       <div class="foot-soc">
-        <a href="https://www.instagram.com/mohammadfazilmaniya" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://www.instagram.com/islamiyatwithmfm" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
         <a href="https://www.youtube.com/@mohammadfazilmaniya" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-ytb"/></svg></a>
         <a href="https://wa.me/923332488819" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       </div>

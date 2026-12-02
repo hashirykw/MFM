@@ -26,7 +26,7 @@ window.RA_CONFIG = {
   phone2:       '',                // optional second number; blank = hidden
   email:        '',                // blank = hidden
 
-  instagram: 'https://www.instagram.com/mohammadfazilmaniya',
+  instagram: 'https://www.instagram.com/islamiyatwithmfm',
   facebook:  '',                   // blank = hidden
   youtube:   'https://www.youtube.com/@mohammadfazilmaniya',
   whatsappChannel: 'https://whatsapp.com/channel/0029VbC5v7R5EjxrJij3JH2V',
