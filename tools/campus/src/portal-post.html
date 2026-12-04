@@ -1,0 +1,44 @@
+<div class="modal promo bp" id="branchPick" role="dialog" aria-modal="true" aria-labelledby="bpTitle">
+  <div class="modal-box promo-box bp-box" tabindex="-1" data-autofocus>
+    <span class="xcoin promo-mascot" aria-hidden="true"></span>
+    <span class="promo-tag"><span class="dot"></span>One quick step · about a minute</span>
+    <h3 id="bpTitle">Pick your branch</h3>
+    <p id="bpLede">Your academy now has a separate class for each branch. Pick yours and add a photo of your fee card or transfer slip, so your branch's team can confirm it.</p>
+    <form class="bp-form" id="bpForm" novalidate>
+      <div class="field full"><span class="label" id="bpBrLb">Your branch</span>
+        <div class="bp-branches" id="bpBranches" role="radiogroup" aria-labelledby="bpBrLb"></div>
+        <span class="err">Pick the branch where you take Sir Fazil's class.</span></div>
+      <div class="field full"><span class="label">What are you uploading?</span>
+        <div class="seg seg-2" id="bpType"><label><input type="radio" name="bpType" value="Fee card" checked><span>Fee card</span></label><label><input type="radio" name="bpType" value="Online transfer slip"><span>Transfer slip</span></label></div></div>
+      <div class="field full">
+        <span class="label" id="bp-drop-lb">Photo or screenshot</span>
+        <label class="drop" for="bp-file" aria-describedby="bp-drop-lb">
+          <input id="bp-file" name="proof" type="file" accept="image/*,application/pdf" required>
+          <span class="drop-empty">
+            <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+            <b>Tap to upload or take a photo</b>
+            <small>Photo, screenshot or PDF</small>
+          </span>
+          <span class="drop-file" hidden>
+            <span class="drop-thumb"></span>
+            <span class="drop-meta"><b></b><small></small></span>
+            <span class="drop-x" aria-hidden="true">Change</span>
+          </span>
+        </label>
+        <span class="err">Add a photo of your fee card or transfer slip.</span>
+      </div>
+      <div class="field full"><label for="bp-ref">Transaction ID or roll number <small>(optional)</small></label><input id="bp-ref" maxlength="80" placeholder="Helps your branch find your payment faster"></div>
+      <p class="bp-msg" id="bpMsg" role="alert" hidden></p>
+      <button class="btn btn-ember bp-go" type="submit" id="bpGo">Save my branch</button>
+      <div class="v-progress bp-prog" aria-hidden="true"><i></i></div>
+    </form>
+    <div class="bp-done" id="bpDone" role="status" hidden>
+      <span class="bp-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+      <h3>You're at <span id="bpDoneName"></span></h3>
+      <p>Your marks, papers and login stay the same. Your branch's team will check your slip and message you on WhatsApp if anything's missing.</p>
+      <button class="btn btn-ember" type="button" id="bpClose">Back to my portal</button>
+    </div>
+    <button class="link-btn promo-later" type="button" id="bpLater">Remind me later</button>
+  </div>
+</div>
+<di

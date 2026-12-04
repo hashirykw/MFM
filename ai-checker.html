@@ -283,6 +283,7 @@ table.cf.iv{min-width:520px}
 
 <link rel="stylesheet" href="/assets/cmdk.css?v=2">
 <link rel="stylesheet" href="/assets/top.css?v=1">
+<!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/ai.css?v=a08dc7aa"><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=03eaa89d"><!-- campus:head:end -->
 </head>
 <body data-page="ai-checker" class="fp fp-ai-checker">
 <a class="skip" href="#main">Skip to content</a>
@@ -350,7 +351,7 @@ table.cf.iv{min-width:520px}
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i></i><span>AI Checker</span></nav>
       <h1 class="display" data-split>Marked <em>within hours.</em></h1>
       <p class="lede" data-rv>Type or snap your answer. Get Cambridge levels, line-by-line comments and a model answer.</p>
-      <div class="hero-cta" data-rv style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px"><a class="btn btn-pri btn-lg" href="#workspace">Open the checker</a><a class="btn btn-ghost btn-lg" href="#sample">See a marked answer</a></div>
+      <div class="hero-cta" data-rv style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px"><a class="btn btn-pri btn-lg" href="#workspace" id="heroOpen">Open the checker</a><a class="btn btn-ghost btn-lg" href="#sample">See a marked answer</a></div>
     </div>
     <aside class="fp-panel s-ink" aria-label="At a glance"><div class="fpp-head"><span class="fpp-orb"><img src="/mfm-logo.webp?v=3" alt="" width="72" height="72"></span><span class="lbl">Sir Fazil’s red pen</span><b>Approved by Sir Fazil.</b></div><dl class="fpp-facts"><div><dt>Part (a) &middot; knowledge</dt><dd><b>7 / 10</b><small>Level 3 of 4</small></dd></div><div><dt>Part (b) &middot; understanding</dt><dd><b>2 / 4</b><small>Develop the example</small></dd></div><div><dt>Sir Fazil</dt><dd><b>Approved</b><small>Test · returned with the class</small></dd></div></dl><p class="fpp-foot"><span>MFM</span>Islamiyat · 2058 · 0493</p></aside>
   </div>
@@ -447,57 +448,109 @@ table.cf.iv{min-width:520px}
   </div>
 </section>
 
-<section class="s-lapis tear-t sec ws-sec" id="workspace">
+<!-- campus:main:start --><section class="section workspace-sec" id="workspace" aria-labelledby="ws-title">
+<div class="wrap"><div class="paused" id="paused" role="status" hidden>
+      <span class="paused__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>
+      <span class="paused__t"><b>The AI checker is paused for an upgrade</b><span>Sir Fazil's team is improving it. It'll be back soon, and your past checks are safe.</span></span>
+    </div>
+   </div>
   <div class="wrap">
-    <div class="sec-head">
-      <div class="meta"><span class="folio">f. 05 &mdash; The checker</span><span class="hair"></span></div>
-      <h2 class="title" data-split>The <em>checker.</em></h2>
-      <p class="lede" id="wsLede" data-rv>Sign in with the student ID Sir Fazil’s team sent you to start checking.</p>
+    <div class="section-head">
+      <h2 id="ws-title">The checker</h2>
+      <p class="lede" id="wsLede">Sign in with the student ID Sir Fazil's team sent you to start checking.</p>
     </div>
     <div class="ws-shell" id="wsShell">
-      <div class="ws card" id="ws" aria-hidden="true">
-        <div class="ws-who"><span class="seal" aria-hidden="true"><b>MFM</b></span><div><b id="wsName">Student</b><small id="wsId">MFM-0000</small></div><button class="btn btn-ghost btn-sm" type="button" id="wsOut" data-plain>Sign out</button></div>
-        <div class="ws-step"><span class="ws-n" aria-hidden="true">1</span><div><b>The question</b><span>Say what you’re answering, so it’s marked against the right levels and marks.</span></div></div>
+      <div class="ws glass glass-paper" id="ws" aria-hidden="true">
+        <div class="ws-paused" id="wsPaused" hidden><b>Paused for an upgrade</b><span>New answers can't be sent while the checker is being upgraded. Check back soon, or send your answer to Sir Fazil in class.</span></div>
+        <div class="mocks" id="wMocks" hidden></div>
+        <div class="ws-step"><span class="ws-n" aria-hidden="true">1</span><div><b>The question</b><span>Say what you're answering, so it's marked against the right task and marks.</span></div></div>
         <div class="ws-bar">
-          <div class="field"><label for="wTask">Task</label><select id="wTask">
-            <option value="">Choose the task</option>
-            <optgroup label="Paper 1"><option value="p1q1" data-max="8">Question 1 · Qur’anic passages (themes + importance)</option><option value="p1a" data-max="10">Questions 2–5 · part (a)</option><option value="p1b" data-max="4">Questions 2–5 · part (b)</option><option value="p1full" data-max="14">Questions 2–5 · whole question</option></optgroup>
-            <optgroup label="Paper 2"><option value="p2q1" data-max="8">Question 1 · Hadiths (teaching + action)</option><option value="p2a" data-max="10">Questions 2–5 · part (a)</option><option value="p2b" data-max="4">Questions 2–5 · part (b)</option><option value="p2full" data-max="14">Questions 2–5 · whole question</option></optgroup>
-            <option value="other" data-max="">Something else</option>
-          </select><span class="err">Choose the task, so it’s marked against the right levels.</span></div>
-          <div class="field"><label for="wQno">Question number <small>(optional)</small></label><input id="wQno" maxlength="40" autocomplete="off" placeholder="e.g. Q3 (a), June 2024 P1"></div>
-          <div class="field"><label for="wMax">Marks it carries</label><input id="wMax" type="number" inputmode="numeric" min="1" max="50" placeholder="e.g. 14"><span class="err">Enter the marks the question carries (1 to 50).</span></div>
+          <div class="field" id="taskBox"><label for="w-task">Task</label>
+            <select id="w-task">
+              <option value="">Choose the task</option>
+              <optgroup label="Paper 1 · the Qur'an, the Prophet, the first community">
+                <option value="p1q1" data-max="8">Question 1 · Qur'anic passages (themes + importance)</option>
+                <option value="p1a" data-max="10">Questions 2–5 · part (a)</option>
+                <option value="p1b" data-max="4">Questions 2–5 · part (b)</option>
+                <option value="p1full" data-max="14">Questions 2–5 · whole question</option>
+              </optgroup>
+              <optgroup label="Paper 2 · Hadiths, Caliphs, faith and pillars">
+                <option value="p2q1" data-max="8">Question 1 · Hadiths (teaching + action)</option>
+                <option value="p2a" data-max="10">Questions 2–5 · part (a)</option>
+                <option value="p2b" data-max="4">Questions 2–5 · part (b)</option>
+                <option value="p2full" data-max="14">Questions 2–5 · whole question</option>
+              </optgroup>
+              <option value="other" data-max="">Something else</option>
+            </select><span class="err">Choose the task, so it's marked against the right mark scheme.</span></div>
+          <div class="field"><label for="w-qno">Question number <small>(optional)</small></label><input id="w-qno" maxlength="40" autocomplete="off" placeholder="e.g. Q2(b) or Section B, Q5"></div>
+          <div class="field" id="maxBox"><label for="w-max">Marks it carries</label><input id="w-max" type="number" inputmode="decimal" min="1" max="100" step="0.5" placeholder="e.g. 25"><span class="err">Enter how many marks the question carries (1 to 100).</span></div>
         </div>
-        <div class="field"><label for="wQ">The question</label><textarea id="wQ" rows="3" maxlength="3000" placeholder="Type or paste the question exactly as it is written"></textarea><span class="err">Add the question, so it’s marked against what was asked.</span></div>
-        <div class="ws-step"><span class="ws-n" aria-hidden="true">2</span><div><b>Your answer</b><span>Type it, or send photos or a PDF of your pages (up to 10).</span></div></div>
-        <div class="ws-bar ws-bar-2">
-          <div class="field"><span class="lbl">Mode</span><div class="seg" id="wMode"><button type="button" aria-pressed="true" data-v="practice">Practice</button><button type="button" aria-pressed="false" data-v="test">Test</button></div></div>
-          <div class="field"><span class="lbl">Answer as</span><div class="seg" id="wVia"><button type="button" aria-pressed="true" data-v="type">Typed</button><button type="button" aria-pressed="false" data-v="photo">Photos or PDF</button></div></div>
+        <div class="field" id="qBox"><label for="w-q">The question or essay title</label>
+          <textarea id="w-q" rows="4" maxlength="6000" placeholder="Type or paste the question exactly as it's written. For a summary or comprehension, include the instructions."></textarea>
+          <label class="tick"><input type="checkbox" id="w-qpages"><span>The question is in my photos or PDF instead <small>(put it as the first page)</small></span></label>
+          <span class="err" id="qErr">Add the question, or tick the box and include it as the first page.</span>
         </div>
-        <div class="field" id="typeBox"><label for="wText">Your answer</label><textarea id="wText" rows="10" maxlength="20000" placeholder="Paste or type your answer here"></textarea><span class="wc" id="wc">0 words</span><span class="err">Write your answer first.</span></div>
-        <div class="field" id="photoBox" hidden><span class="lbl">Your pages</span>
-          <div class="pick"><label class="pick-btn" for="wCam"><input id="wCam" type="file" accept="image/*" capture="environment"><b>Take a photo</b><span>One page at a time</span></label><label class="pick-btn" for="wFiles"><input id="wFiles" type="file" accept="image/*,application/pdf" multiple><b>Gallery or files</b><span>Several photos, or a PDF</span></label></div>
-          <ol class="pages" id="pages"></ol><span class="wc" id="pageCount">Flat page, good light, one photo per page, in order.</span><span class="err">Add at least one page.</span></div>
-        <div class="ws-foot"><button class="btn btn-pri" id="wSubmit" type="button">Check my answer</button><span class="muted" id="wHint">Practice answers come back within 1–2 hours.</span></div>
-        <div class="result card" id="result" hidden aria-live="polite"></div>
+        <div class="ws-step"><span class="ws-n" aria-hidden="true">2</span><div><b>Your answer</b><span>Type it, or send photos or a PDF of your pages (up to 20).</span></div></div>
+        <div class="ws-bar ws-bar--2">
+          <div class="field"><span class="label">Mode</span>
+            <div class="seg"><label><input type="radio" name="mode" value="practice" checked><span>Practice</span></label><label><input type="radio" name="mode" value="test"><span>Test</span></label></div></div>
+          <div class="field"><span class="label">Answer as</span>
+            <div class="seg"><label><input type="radio" name="via" value="type" checked><span>Typed</span></label><label><input type="radio" name="via" value="photo"><span>Photos or PDF</span></label></div></div>
+        </div>
+        <div class="field" id="typeBox"><label for="w-text">Your answer</label><textarea id="w-text" rows="10" maxlength="20000" placeholder="Paste or type your answer here"></textarea><span class="wc" id="wc">0 words</span></div>
+        <div class="field" id="photoBox" hidden>
+          <span class="label" id="pagesLbl">Your pages</span>
+          <div class="pick">
+            <label class="pick-btn" for="w-cam"><input id="w-cam" type="file" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Take a photo</b><span>One page at a time</span></label>
+            <label class="pick-btn" for="w-files"><input id="w-files" type="file" accept="image/*,application/pdf,.pdf" multiple><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><b>Gallery or files</b><span>Several photos, or a PDF</span></label>
+          </div>
+          <ol class="pages" id="pages" aria-labelledby="pagesLbl"></ol>
+          <span class="wc" id="pageCount">Flat page, good light, one photo per page, in order.</span>
+        </div>
+        <p class="quota" id="wQuota" hidden></p>
+        <div class="ask" id="wAsk" hidden></div>
+        <div class="ws-foot"><button class="btn btn-ember" id="wSubmit" type="button">Check my answer</button><span class="muted" id="wHint">Practice answers come back within 1–2 hours.</span></div>
+        <div class="result" id="result" hidden aria-live="polite"></div>
       </div>
-      <div class="gate card" id="gate">
-        <span class="seal gate-seal" aria-hidden="true"><b>MFM</b></span>
-        <h3 class="h3">Sign in to use the checker</h3>
-        <p>The checker is part of the student portal. Registered students sign in with the student ID and password Sir Fazil’s team sent them.</p>
-        <div class="hero-cta" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button class="btn btn-pri" type="button" id="gateIn">Student sign in</button><a class="btn btn-ghost" href="/#register">Get a login</a></div>
+      <div class="gate glass glass-paper" id="gate">
+        <i class="mascot" aria-hidden="true"></i>
+        <h3>Sign in to use the checker</h3>
+        <p>The checker is part of the student portal. Registered students sign in with their student ID.</p>
+        <div class="gate-btns">
+          <button class="btn btn-ember" type="button" data-modal="signin">Sign in</button>
+          <a class="btn btn-line" href="/#register">Register</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="s-paper sec" id="mine" hidden>
+<secti
+<section class="section mine-sec" id="mine" aria-labelledby="mine-title" hidden>
   <div class="wrap">
-    <div class="sec-head"><div class="meta"><span class="folio">Your checks</span><span class="hair"></span></div><h2 class="title" data-split>Your recent <em>checks.</em></h2></div>
-    <div class="mine" id="mineList"></div>
+    <div class="section-head">
+      <h2 id="mine-title">Your recent checks</h2>
+      <p class="lede">Practice answers show here once they're checked. Test marks show once Sir Fazil approves them.</p>
+    </div>
+    <div class="mine-list" id="mineList"></div>
   </div>
 </section>
-</main>
+
+<div c
+<div class="modal" id="signin" role="dialog" aria-modal="true" aria-labelledby="si-title">
+  <form class="modal-box glass glass-form on-ember" id="siForm" novalidate style="position:relative">
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <h3 id="si-title" style="margin-bottom:6px">Student sign in</h3>
+    <p class="muted" style="margin-bottom:18px">Use the ID and password Sir Fazil's team sent you on WhatsApp.</p>
+    <div class="form-grid">
+      <div class="field"><label for="si-id">Student ID</label><input id="si-id" name="id" placeholder="MFM-12" autocomplete="username" required><span class="err">Enter your student ID, it starts with MFM.</span></div>
+      <div class="field"><label for="si-pw">Password</label><input id="si-pw" name="pw" type="password" autocomplete="current-password" required><span class="err">Enter your password.</span></div>
+      <button class="btn" type="submit">Sign in</button>
+      <a class="link-btn" href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%2C%20I%20need%20my%20portal%20login." target="_blank" rel="noopener">Lost your login? Ask on WhatsApp</a>
+    </div>
+  </form>
+</div>
+<!-- campus:main:end -->
 <footer class="foot s-ink">
   <div class="wrap">
     <p class="foot-big">When you learn, teach. When you get, <span>give.</span></p>
@@ -535,80 +588,8 @@ table.cf.iv{min-width:520px}
 <script src="/assets/folio/mfm.js?v=193a869e"></script>
 <script src="/assets/folio/core.js?v=1b28a026"></script>
 <script src="/assets/folio/shell.js?v=3d2dc008"></script>
-<script>/* AI checker · front end. Answers are kept on this device until the backend
-   (Supabase + a marking function) is connected; then submit() posts instead. */
-RA.page(function () {
-const { $, $$, esc, Snd } = RA;
 
-/* ---------- the sample: tap a highlight, switch tabs */
-const COM = [
-  ['Good start', 'Dates the event and gives the reason for the compilation. This is the detail that lifts part (a).'],
-  ['Be specific', 'Vague. Name the materials: parchment, bones, palm stalks and what the Companions had memorised, with every verse checked by two witnesses.'],
-  ['Accurate', 'The chain of keeping is correct and in order. Examiners reward this sequence.'],
-  ['Who and where?', 'Name Hudhayfa ibn al-Yaman, who reported the differences after campaigns in Armenia and Azerbaijan.'],
-  ['Strong detail', 'Hafsa’s copy, the Quraysh dialect, copies to the provinces, the rest burned: four creditable points in one sentence.'],
-  ['Develop it', 'A reason without development stays in the lower level. Explain why one text matters and give an example from Muslim life today.']
-];
-const cm = $('#comment');
-$$('#script .hl').forEach(h => { const go = () => { $$('#script .hl').forEach(x => x.classList.toggle('on', x === h)); const c = COM[+h.dataset.c]; cm.className = 'comment ' + (h.classList.contains('good') ? 'good' : 'fix'); cm.innerHTML = '<b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span>'; Snd.soft(); };
-  h.addEventListener('click', go); h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
-$$('.ai-tabs button').forEach(b => b.addEventListener('click', () => { $$('.ai-tabs button').forEach(x => { const on = x === b; x.setAttribute('aria-selected', String(on)); x.setAttribute('aria-pressed', String(on)); }); $$('.score-card .tab-panel').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); Snd.click(); }));
 
-/* ---------- the workspace */
-const ws = $('#ws'), gate = $('#gate'), KEY = 'mfm-checks';
-const mine = () => RA.store.get(KEY, []);
-function session(v) {
-  const on = !!v; ws.setAttribute('aria-hidden', String(!on)); ws.classList.toggle('on', on); gate.hidden = on;
-  $('#wsLede').textContent = on ? 'Choose the task, add the question, then your answer.' : 'Sign in with the student ID Sir Fazil’s team sent you to start checking.';
-  if (on) { $('#wsName').textContent = v.name || 'Student'; $('#wsId').textContent = v.id; }
-  list();
-}
-$('#gateIn').addEventListener('click', () => RA.signIn(session));
-$('#wsOut').addEventListener('click', () => { RA.auth.out(); session(null); RA.toast('Signed out on this device'); });
-
-const segVal = id => { const b = $('#' + id + ' button[aria-pressed=true]'); return b ? b.dataset.v : ''; };
-$$('#ws .seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', s).forEach(x => x.setAttribute('aria-pressed', String(x === b))); Snd.click(); via(); hint(); }));
-function via() { const p = segVal('wVia') === 'photo'; $('#typeBox').hidden = p; $('#photoBox').hidden = !p; }
-function hint() { $('#wHint').textContent = segVal('wMode') === 'test' ? 'Test answers come back with your class, after Sir Fazil reviews them.' : 'Practice answers come back within 1–2 hours.'; }
-$('#wTask').addEventListener('change', e => { const m = e.target.selectedOptions[0].dataset.max; if (m) $('#wMax').value = m; });
-const wc = () => { const n = ($('#wText').value.trim().match(/\S+/g) || []).length; $('#wc').textContent = n + ' word' + (n === 1 ? '' : 's'); };
-$('#wText').addEventListener('input', wc);
-
-/* pages: photos or a PDF, in order, removable */
-let pages = [];
-function drawPages() {
-  $('#pages').innerHTML = pages.map((p, i) => '<li><span class="pg-n">' + (i + 1) + '</span>' + (p.url ? '<img src="' + p.url + '" alt="">' : '<span class="pg-pdf">PDF</span>') + '<small>' + esc(p.name) + '</small><button type="button" data-rm="' + i + '" aria-label="Remove page ' + (i + 1) + '">×</button></li>').join('');
-  $('#pageCount').textContent = pages.length ? pages.length + ' page' + (pages.length === 1 ? '' : 's') + ' added' : 'Flat page, good light, one photo per page, in order.';
-}
-function addFiles(fs) { [...fs].forEach(f => { if (pages.length >= 10) return; pages.push({ name: f.name, url: /^image\//.test(f.type) ? URL.createObjectURL(f) : null }); }); drawPages(); Snd.soft(); }
-$('#wCam').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
-$('#wFiles').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
-$('#pages').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; pages.splice(+b.dataset.rm, 1); drawPages(); });
-
-function bad(el, on) { const f = el.closest('.field'); f.classList.toggle('invalid', on); el.setAttribute('aria-invalid', String(on)); return on; }
-$('#wSubmit').addEventListener('click', () => {
-  const t = $('#wTask'), m = $('#wMax'), q = $('#wQ'), x = $('#wText'), photo = segVal('wVia') === 'photo';
-  const e1 = bad(t, !t.value), e2 = bad(m, !(+m.value >= 1 && +m.value <= 50)), e3 = bad(q, q.value.trim().length < 8), e4 = photo ? bad($('#wFiles'), !pages.length) : bad(x, x.value.trim().length < 20);
-  if (e1 || e2 || e3 || e4) { Snd.err(); const f = $('#ws .field.invalid'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-  const mode = segVal('wMode'), item = { id: 'C' + Date.now().toString(36).toUpperCase(), task: t.selectedOptions[0].textContent, qno: $('#wQno').value.trim(), max: +m.value, mode, words: photo ? 0 : (x.value.trim().match(/\S+/g) || []).length, pages: photo ? pages.length : 0, ts: Date.now(), status: 'waiting' };
-  const all = mine(); all.unshift(item); RA.store.set(KEY, all.slice(0, 30));
-  const r = $('#result'); r.hidden = false;
-  r.innerHTML = '<div class="res-top"><span class="tick" aria-hidden="true"></span><div><b>Received · ' + esc(item.id) + '</b><span>' + esc(item.task) + (item.qno ? ' · ' + esc(item.qno) : '') + ' · out of ' + item.max + '</span></div></div><p>' + (mode === 'test' ? 'Your test answer is in. It is checked, then Sir Fazil reviews the marks, and the result comes back with your class.' : 'Your practice answer is in the queue. Marks, comments and a model answer come back within 1–2 hours, and appear under “Your recent checks” and in your portal.') + '</p>';
-  Snd.chime(); RA.toast('Answer received'); x.value = ''; wc(); pages = []; drawPages(); list();
-  r.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
-
-function list() {
-  const s = RA.auth.get(), all = mine(), sec = $('#mine');
-  sec.hidden = !s || !all.length; if (sec.hidden) return;
-  $('#mineList').innerHTML = all.map(c => '<article class="mine-row card"><div><b>' + esc(c.task) + '</b><small>' + esc(c.qno || 'No question number') + ' · ' + new Date(c.ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · ' + (c.pages ? c.pages + ' page' + (c.pages === 1 ? '' : 's') : c.words + ' words') + '</small></div><span class="tag ' + (c.mode === 'test' ? 'violet' : 'brass') + '">' + (c.mode === 'test' ? 'Test' : 'Practice') + '</span><span class="status-pill wait">' + (c.mode === 'test' ? 'With Sir Fazil' : 'Being checked') + '</span><span class="mine-mark">–/' + c.max + '</span></article>').join('');
-}
-via(); hint(); session(RA.auth.get());
-/* an answer handed over from a timed past paper */
-(function () { const h = RA.store.get('ilm-exam-handoff', ''); if (h) { $('#wText').value = h; wc(); RA.store.del('ilm-exam-handoff'); } })();
-if (location.hash === '#workspace' && !RA.auth.get()) setTimeout(() => RA.signIn(session), 900);
-});
-</script>
-
+<!-- campus:tail:start --><script src="/assets/campus/supabase.js?v=bcb55476"></script><script src="/assets/campus/xa.js?v=391959a3"></script><script src="/assets/campus/notify.js?v=c7797d55"></script><script src="/assets/campus/ai.js?v=6a9f78dd"></script><script src="/assets/campus/join.js?v=229b86de"></script><!-- campus:tail:end -->
 </body>
 </html>

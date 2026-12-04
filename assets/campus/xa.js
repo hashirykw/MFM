@@ -1,0 +1,200 @@
+/* =====================================================================================
+   Sir Fazil Maniya · the student campus (portal, parent access, AI checker, sign-up, fee slips).
+   The campus scripts in this folder are the same ones that run Sir Xahid Anwer's Digital Campus;
+   they talk to a small helper called XA. This file is that helper, built on Sir Fazil's own site:
+   his classical sounds (RA.Snd), his toasts (RA.toast), his campuses and his WhatsApp line.
+   Also opens the database connection (only the PUBLIC key is here; every row is guarded in the database).
+   ===================================================================================== */
+(function () {
+  /* ---------------- the database ---------------- */
+  var URL = "https://xgrqzlfmnkdosbaahkvn.supabase.co";
+  var KEY = "sb_publishable_X8jX1yaiIyIcHNMoHUcZCg_FjWYwZCX";
+  window.XA_LOGIN_DOMAIN = "login.mohammadfazilmaniya.com";   /* IDs sign in as <id>@this, never shown */
+  try {
+    window.XA_DB = window.supabase ? window.supabase.createClient(URL, KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: window.XA_DB_KEY || "mfm-auth" }
+    }) : null;
+  } catch (e) { window.XA_DB = null; }
+
+  var C = window.RA_CONFIG || {};
+  var WA = C.whatsapp || "923332488819";
+  var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  /* ---------------- this year's campuses (the same list and order as the database's sign-up list) -------- */
+  var FORM_GROUPS = [
+    ["School", ["Head Start School System", "Froebel's Education Centre", "Credo School", "The Academy"]],
+    ["Evening classes", ["TP Core (Jauhar)", "TP Core (Gulshan)", "TP Core × TCR (North Nazimabad)", "TP Core × Burraq (Defence)", "Maniya's (Bahadurabad)"]],
+    ["Online", ["Forte Institute", "Gives", "Max Academy", "Online, directly with Sir Fazil"]]
+  ];
+  var FORM_CAMPUSES = FORM_GROUPS.reduce(function (a, g) { return a.concat(g[1]); }, []);
+  var AFFILS = FORM_GROUPS.map(function (g, i) { return { id: ["schools", "evening", "online"][i], title: g[0], list: g[1].map(function (n) { return [n, ""]; }) }; });
+
+  /* ---------------- remembered preferences ---------------- */
+  var pref = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ---------------- sound: Sir Fazil's classical set (harp, bells, page turn), with his off switch -------- */
+  var S = function () { return window.RA && RA.Snd; };
+  var call = function (n) { return function () { var s = S(); if (s && s[n]) try { s[n](); } catch (e) {} }; };
+  var sfx = {
+    tap: call("click"), hover: function () {}, open: call("open"), close: call("close"), pop: call("soft"), send: call("soft"),
+    success: call("chime"), error: call("err"), bell: call("chime"), tick: call("tick"), swap: function () { call("soft")(); }, ping: call("soft"),
+    get on() { var s = S(); return s ? s.on : false; },
+    set: function (v) { var s = S(); if (s) s.set(v); }
+  };
+
+  /* ---------------- phone back button closes the layer on top ---------------- */
+  var back = (function () {
+    var stack = [], skip = 0, after = [];
+    var flush = function () { var f = after; after = []; f.forEach(function (fn) { try { fn(); } catch (x) {} }); };
+    addEventListener("popstate", function (e) {
+      if (skip) { skip--; e.stopImmediatePropagation(); if (!skip) setTimeout(flush, 0); return; }
+      if (stack.length) { var it = stack.pop(); e.stopImmediatePropagation(); it.close(true); }
+    });
+    return {
+      push: function (key, close) { if (stack.some(function (x) { return x.key === key; })) return; stack.push({ key: key, close: close }); try { history.pushState({ xaLayer: key }, ""); } catch (e) {} },
+      pop: function (key) {
+        var i = stack.findIndex(function (x) { return x.key === key; }); if (i < 0) return;
+        var top = i === stack.length - 1; stack.splice(i, 1);
+        if (top && history.state && history.state.xaLayer === key) { skip++; history.back(); }
+      },
+      after: function (fn) { if (!skip) return void setTimeout(fn, 0); after.push(fn); setTimeout(function () { if (after.length) { skip = 0; flush(); } }, 700); }
+    };
+  })();
+
+  /* ---------------- pop-ups (.modal elements in the page) ---------------- */
+  function openModal(id) {
+    var m = document.getElementById(id); if (!m || m.classList.contains("open")) return;
+    sfx.open(); m.classList.add("open"); document.documentElement.classList.add("xa-modal-on");
+    back.push("modal:" + id, function () { closeModal(m, true); });
+    var f = m.querySelector("input,select,textarea,button:not(.modal-close)"); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  function closeModal(m, fromBack) {
+    if (m && m.classList.contains("open")) {
+      m.classList.remove("open"); sfx.close(); if (!fromBack) back.pop("modal:" + m.id);
+      if (!document.querySelector(".modal.open")) document.documentElement.classList.remove("xa-modal-on");
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var opener = e.target.closest && e.target.closest("[data-modal]");
+    if (opener) { e.preventDefault(); openModal(opener.dataset.modal); }
+    if (e.target.matches && (e.target.matches(".modal") || e.target.closest(".modal-close"))) closeModal(e.target.closest(".modal"));
+  });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(function (m) { closeModal(m); }); });
+
+  /* ---------------- WhatsApp + forms ---------------- */
+  function wa(msg) { window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener"); }
+  function query(p) {
+    try {
+      return fetch(URL + "/rest/v1/rpc/submit_query", { method: "POST", keepalive: true, headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p: p }) })
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function grCheck(campus, gr) {
+    return fetch(URL + "/rest/v1/rpc/gr_check", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_campus: campus, p_gr: gr }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function form(el, rules, onValid) {
+    function check(f) {
+      var ok = rules[f.name] ? rules[f.name](f.value, f) : true;
+      var box = f.closest(".field"); if (box) box.classList.toggle("invalid", !ok);
+      f.setAttribute("aria-invalid", !ok); return ok;
+    }
+    el._rules = rules; el._check = check;
+    el.querySelectorAll("input,select,textarea").forEach(function (f) {
+      f.addEventListener("blur", function () { if (f.value) check(f); });
+      var live = function () { var box = f.closest(".field"); if (box && box.classList.contains("invalid")) check(f); };
+      f.addEventListener("input", live); f.addEventListener("change", live);
+    });
+    el.addEventListener("submit", function (e) {
+      e.preventDefault(); var first = null;
+      el.querySelectorAll("input,select,textarea").forEach(function (f) { if (f.type === "radio") return; if (!check(f) && !first) first = f; });
+      if (first) { sfx.error(); el.dispatchEvent(new CustomEvent("xa:invalid", { detail: first })); (first._xbtn || first).focus({ preventScroll: el.hasAttribute("data-steps") }); return; }
+      sfx.success(); onValid(Object.fromEntries(new FormData(el)));
+    });
+  }
+  var isPhone = function (v) { return String(v || "").replace(/\D/g, "").length >= 10; };
+
+  /* ---------------- themed dropdowns: the native select stays in the form, a styled list sits on top ------ */
+  var CHEV = '<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l5 5 5-5"/></svg>';
+  function enhanceSelect(sel) {
+    if (sel._x) return sel._x.sync();
+    if (sel.closest(".fp-keep-native")) return;
+    var wrap = document.createElement("div"); wrap.className = "xsel";
+    sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "xsel-btn"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+    if (sel.id) { var lb = document.querySelector('label[for="' + sel.id + '"]'); if (lb) { lb.id = lb.id || sel.id + "-lb"; btn.setAttribute("aria-labelledby", lb.id + " " + sel.id + "-v"); lb.addEventListener("click", function (e) { e.preventDefault(); btn.focus(); }); } }
+    var list = document.createElement("ul"); list.className = "xsel-list"; list.setAttribute("role", "listbox"); list.tabIndex = -1;
+    wrap.append(btn, list); sel._xbtn = btn;
+    var act = -1, shade = null;
+    var escT = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+    function build() {
+      list.innerHTML = [].map.call(sel.options, function (o, i) {
+        return '<li role="option" data-i="' + i + '" aria-selected="' + (o.selected && o.value !== "" ? "true" : "false") + '"' + (o.value === "" ? " data-empty" : "") + '><span>' + escT(o.textContent) + "</span></li>";
+      }).join("");
+      sync();
+    }
+    function sync() {
+      var o = sel.options[sel.selectedIndex];
+      btn.innerHTML = '<span id="' + (sel.id ? sel.id + "-v" : "") + '" class="' + (!o || o.value === "" ? "ph" : "") + '">' + (o ? escT(o.textContent) : "") + "</span>" + CHEV;
+      [].forEach.call(list.querySelectorAll("li"), function (li, i) { li.setAttribute("aria-selected", i === sel.selectedIndex && sel.value !== "" ? "true" : "false"); });
+    }
+    var sheetMode = function () { return matchMedia("(max-width:640px)").matches; };
+    function open() {
+      document.querySelectorAll(".xsel.open").forEach(function (x) { if (x !== wrap) x._close(); });
+      var r = btn.getBoundingClientRect(); wrap.classList.toggle("up", innerHeight - r.bottom < 260 && r.top > 300);
+      var sh = sheetMode(); wrap.classList.toggle("is-sheet", sh);
+      if (sh) {
+        var l2 = sel.id && document.querySelector('label[for="' + sel.id + '"]');
+        list.dataset.title = l2 ? l2.textContent.trim() : "Choose one";
+        shade = document.createElement("div"); shade.className = "xsel-shade"; document.body.appendChild(shade);
+        shade.addEventListener("click", function (e) { e.stopPropagation(); close(); });
+        requestAnimationFrame(function () { if (shade) shade.classList.add("on"); });
+        document.documentElement.classList.add("xsel-lock"); list.classList.add("is-sheet"); document.body.appendChild(list);
+      }
+      requestAnimationFrame(function () { list.classList.add("show"); });
+      wrap.classList.add("open"); btn.setAttribute("aria-expanded", "true"); act = Math.max(0, sel.selectedIndex); mark(); sfx.open();
+      back.push("xsel", function () { close(false, true); });
+    }
+    function close(focus, fromBack) {
+      if (!wrap.classList.contains("open")) return; wrap.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); list.classList.remove("show");
+      if (list.classList.contains("is-sheet")) setTimeout(function () { if (!wrap.classList.contains("open")) { list.classList.remove("is-sheet"); wrap.appendChild(list); } }, 320);
+      if (shade) { var s = shade; shade = null; s.classList.remove("on"); setTimeout(function () { s.remove(); }, 300); document.documentElement.classList.remove("xsel-lock"); }
+      if (!fromBack) back.pop("xsel");
+      if (focus) btn.focus({ preventScroll: true });
+    }
+    wrap._close = close;
+    function mark() { [].forEach.call(list.querySelectorAll("li"), function (li, i) { li.classList.toggle("act", i === act); }); var c = list.children[act]; if (c) c.scrollIntoView({ block: "nearest" }); }
+    function pick(i) { if (i < 0 || i >= sel.options.length) return; sel.selectedIndex = i; sync(); sel.dispatchEvent(new Event("change", { bubbles: true })); var f = sel.closest(".field"); if (f && sel.value) f.classList.remove("invalid"); close(true); sfx.tap(); }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); wrap.classList.contains("open") ? close() : open(); });
+    list.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li) { e.stopPropagation(); pick(+li.dataset.i); } });
+    btn.addEventListener("keydown", function (e) {
+      var isOpen = wrap.classList.contains("open");
+      if (["ArrowDown", "ArrowUp", "Enter", " "].indexOf(e.key) > -1 && !isOpen) { e.preventDefault(); open(); return; }
+      if (!isOpen) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); act = Math.min(act + 1, sel.options.length - 1); mark(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); act = Math.max(act - 1, 0); mark(); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(act); }
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === "Tab") close();
+    });
+    new MutationObserver(build).observe(sel, { childList: true, subtree: true });
+    sel.addEventListener("change", sync);
+    if (sel.form) sel.form.addEventListener("reset", function () { setTimeout(sync, 0); });
+    sel._x = { sync: sync, build: build }; build();
+  }
+  var refreshSelects = function () { document.querySelectorAll(".campus .field select, .xa-panel .field select, .modal .field select").forEach(enhanceSelect); };
+  document.addEventListener("click", function () { document.querySelectorAll(".xsel.open").forEach(function (x) { x._close(); }); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refreshSelects); else refreshSelects();
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.querySelectorAll && n.closest && (n.closest(".campus,.xa-panel,.modal") || n.matches(".xa-panel,.modal"))) n.querySelectorAll(".field select").forEach(enhanceSelect); }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+
+  var toast = function (msg) { if (window.RA && RA.toast) RA.toast(msg); };
+
+  window.XA = { WA: WA, AFFILS: AFFILS, AFFIL_NAMES: FORM_CAMPUSES, FORM_CAMPUSES: FORM_CAMPUSES, FORM_GROUPS: FORM_GROUPS, BRANCHES: {},
+    wa: wa, query: query, grCheck: grCheck, form: form, isPhone: isPhone, reduce: reduce, openModal: openModal, closeModal: closeModal,
+    sfx: sfx, refreshSelects: refreshSelects, back: back, pref: pref, toast: toast,
+    nudge: { used: true, wait: function () {} }, consent: { prefsOK: function () { return true; } } };
+})();

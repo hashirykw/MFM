@@ -1,0 +1,102 @@
+<section class="section workspace-sec" id="workspace" aria-labelledby="ws-title">
+<div class="wrap"><div class="paused" id="paused" role="status" hidden>
+      <span class="paused__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>
+      <span class="paused__t"><b>The AI checker is paused for an upgrade</b><span>Sir Fazil's team is improving it. It'll be back soon, and your past checks are safe.</span></span>
+    </div>
+   </div>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="ws-title">The checker</h2>
+      <p class="lede" id="wsLede">Sign in with the student ID Sir Fazil's team sent you to start checking.</p>
+    </div>
+    <div class="ws-shell" id="wsShell">
+      <div class="ws glass glass-paper" id="ws" aria-hidden="true">
+        <div class="ws-paused" id="wsPaused" hidden><b>Paused for an upgrade</b><span>New answers can't be sent while the checker is being upgraded. Check back soon, or send your answer to Sir Fazil in class.</span></div>
+        <div class="mocks" id="wMocks" hidden></div>
+        <div class="ws-step"><span class="ws-n" aria-hidden="true">1</span><div><b>The question</b><span>Say what you're answering, so it's marked against the right task and marks.</span></div></div>
+        <div class="ws-bar">
+          <div class="field" id="taskBox"><label for="w-task">Task</label>
+            <select id="w-task">
+              <option value="">Choose the task</option>
+              <optgroup label="Paper 1 · the Qur'an, the Prophet, the first community">
+                <option value="p1q1" data-max="8">Question 1 · Qur'anic passages (themes + importance)</option>
+                <option value="p1a" data-max="10">Questions 2–5 · part (a)</option>
+                <option value="p1b" data-max="4">Questions 2–5 · part (b)</option>
+                <option value="p1full" data-max="14">Questions 2–5 · whole question</option>
+              </optgroup>
+              <optgroup label="Paper 2 · Hadiths, Caliphs, faith and pillars">
+                <option value="p2q1" data-max="8">Question 1 · Hadiths (teaching + action)</option>
+                <option value="p2a" data-max="10">Questions 2–5 · part (a)</option>
+                <option value="p2b" data-max="4">Questions 2–5 · part (b)</option>
+                <option value="p2full" data-max="14">Questions 2–5 · whole question</option>
+              </optgroup>
+              <option value="other" data-max="">Something else</option>
+            </select><span class="err">Choose the task, so it's marked against the right mark scheme.</span></div>
+          <div class="field"><label for="w-qno">Question number <small>(optional)</small></label><input id="w-qno" maxlength="40" autocomplete="off" placeholder="e.g. Q2(b) or Section B, Q5"></div>
+          <div class="field" id="maxBox"><label for="w-max">Marks it carries</label><input id="w-max" type="number" inputmode="decimal" min="1" max="100" step="0.5" placeholder="e.g. 25"><span class="err">Enter how many marks the question carries (1 to 100).</span></div>
+        </div>
+        <div class="field" id="qBox"><label for="w-q">The question or essay title</label>
+          <textarea id="w-q" rows="4" maxlength="6000" placeholder="Type or paste the question exactly as it's written. For a summary or comprehension, include the instructions."></textarea>
+          <label class="tick"><input type="checkbox" id="w-qpages"><span>The question is in my photos or PDF instead <small>(put it as the first page)</small></span></label>
+          <span class="err" id="qErr">Add the question, or tick the box and include it as the first page.</span>
+        </div>
+        <div class="ws-step"><span class="ws-n" aria-hidden="true">2</span><div><b>Your answer</b><span>Type it, or send photos or a PDF of your pages (up to 20).</span></div></div>
+        <div class="ws-bar ws-bar--2">
+          <div class="field"><span class="label">Mode</span>
+            <div class="seg"><label><input type="radio" name="mode" value="practice" checked><span>Practice</span></label><label><input type="radio" name="mode" value="test"><span>Test</span></label></div></div>
+          <div class="field"><span class="label">Answer as</span>
+            <div class="seg"><label><input type="radio" name="via" value="type" checked><span>Typed</span></label><label><input type="radio" name="via" value="photo"><span>Photos or PDF</span></label></div></div>
+        </div>
+        <div class="field" id="typeBox"><label for="w-text">Your answer</label><textarea id="w-text" rows="10" maxlength="20000" placeholder="Paste or type your answer here"></textarea><span class="wc" id="wc">0 words</span></div>
+        <div class="field" id="photoBox" hidden>
+          <span class="label" id="pagesLbl">Your pages</span>
+          <div class="pick">
+            <label class="pick-btn" for="w-cam"><input id="w-cam" type="file" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Take a photo</b><span>One page at a time</span></label>
+            <label class="pick-btn" for="w-files"><input id="w-files" type="file" accept="image/*,application/pdf,.pdf" multiple><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><b>Gallery or files</b><span>Several photos, or a PDF</span></label>
+          </div>
+          <ol class="pages" id="pages" aria-labelledby="pagesLbl"></ol>
+          <span class="wc" id="pageCount">Flat page, good light, one photo per page, in order.</span>
+        </div>
+        <p class="quota" id="wQuota" hidden></p>
+        <div class="ask" id="wAsk" hidden></div>
+        <div class="ws-foot"><button class="btn btn-ember" id="wSubmit" type="button">Check my answer</button><span class="muted" id="wHint">Practice answers come back within 1–2 hours.</span></div>
+        <div class="result" id="result" hidden aria-live="polite"></div>
+      </div>
+      <div class="gate glass glass-paper" id="gate">
+        <i class="mascot" aria-hidden="true"></i>
+        <h3>Sign in to use the checker</h3>
+        <p>The checker is part of the student portal. Registered students sign in with their student ID.</p>
+        <div class="gate-btns">
+          <button class="btn btn-ember" type="button" data-modal="signin">Sign in</button>
+          <a class="btn btn-line" href="/#register">Register</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<secti
+<section class="section mine-sec" id="mine" aria-labelledby="mine-title" hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="mine-title">Your recent checks</h2>
+      <p class="lede">Practice answers show here once they're checked. Test marks show once Sir Fazil approves them.</p>
+    </div>
+    <div class="mine-list" id="mineList"></div>
+  </div>
+</section>
+
+<div c
+<div class="modal" id="signin" role="dialog" aria-modal="true" aria-labelledby="si-title">
+  <form class="modal-box glass glass-form on-ember" id="siForm" novalidate style="position:relative">
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <h3 id="si-title" style="margin-bottom:6px">Student sign in</h3>
+    <p class="muted" style="margin-bottom:18px">Use the ID and password Sir Fazil's team sent you on WhatsApp.</p>
+    <div class="form-grid">
+      <div class="field"><label for="si-id">Student ID</label><input id="si-id" name="id" placeholder="MFM-12" autocomplete="username" required><span class="err">Enter your student ID, it starts with MFM.</span></div>
+      <div class="field"><label for="si-pw">Password</label><input id="si-pw" name="pw" type="password" autocomplete="current-password" required><span class="err">Enter your password.</span></div>
+      <button class="btn" type="submit">Sign in</button>
+      <a class="link-btn" href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%2C%20I%20need%20my%20portal%20login." target="_blank" rel="noopener">Lost your login? Ask on WhatsApp</a>
+    </div>
+  </form>
+</div>

@@ -1,5 +1,24 @@
 # Sir Fazil Maniya · Islamiyat website
 
+## Dec 2026: the student campus is live (portal, parents, AI checker, sign-up)
+
+The portal, the parent page, the AI checker workspace and the Sign in / Register panel now run on a real
+backend: the Supabase project **MFM** (`xgrqzlfmnkdosbaahkvn`), managed from the admin panel in the
+**ADMIN-MFM** repo. They are Sir Xahid Anwer's Digital Campus, feature for feature, in Sir Fazil's folio design.
+
+- `assets/campus/`: the campus scripts and styles (`portal.js`, `parent.js`, `ai.js`, `join.js`, `fee.js`,
+  `slip.js`, `notify.js`, `reader.js`, `steps.js`, `supabase.js`), `xa.js` (the small helper they use, built on
+  Sir Fazil's sounds, toasts, campuses and WhatsApp line, plus the database connection with the public key only)
+  and `campus-folio.css` (puts everything in Sir Fazil's palette: paper and ink, book green, matte gold).
+- `tools/campus/src/`: the campus markup for the portal, the parent page and the checker workspace.
+- `tools/campus/apply.py`: puts the campus into the live pages and adds Sign in / Register to every page.
+  Run `python3 tools/campus/apply.py` after changing anything in `tools/campus/src` or `assets/campus`.
+  It only touches the parts it marks (`campus:…:start/end`), so it is safe to run again.
+- Do **not** run `tools/folio/build.py` without checking first: the shared files (core.js, base.css,
+  bridge.css, the legacy CSS) and the pages have been tuned directly since the last build, and a full
+  build would put the older versions back.
+- Student IDs are `MFM-1`, `MFM-2`…, parents `P-1`…; passwords look like `MFM-2058-K7M4-Q9P2`.
+
 A multi-page site for Sir Mohammad Fazil Maniya (MFM): Cambridge O Level Islamiyat 2058 and IGCSE Islamiyat 0493, Karachi and online. Settings live in `config.js`.
 
 ## Nov 2026 finish: palette, sound, 3D

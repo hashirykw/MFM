@@ -1,0 +1,260 @@
+<section class="auth on-ember" id="auth" aria-labelledby="auth-title">
+  <div class="wrap auth-grid">
+    <div class="auth-copy">
+      <h1 id="auth-title">Your course, in one place.</h1>
+      <p class="lede">Registered students sign in with the ID and password emailed to them (or sent by Sir Fazil's team on WhatsApp). Everything for your syllabus is inside.</p>
+      <ul class="perks">
+        <li><b>Notes</b><span>Every topic, written by Sir Fazil, readable on any phone.</span></li>
+        <li><b>Recorded lectures</b><span>Missed a class? Watch it again, as often as you need.</span></li>
+        <li><b>Timed papers and AI checking</b><span>Sit papers on the clock, get them marked the same evening.</span></li>
+        <li><b>Your results</b><span>Every test and mock, charted so you can see the climb.</span></li>
+      </ul>
+    </div>
+    <div class="auth-shell">
+      <span class="xcoin auth-mascot" aria-hidden="true"></span>
+      <form class="auth-card glass" id="loginForm" novalidate>
+        <h2>Sign in</h2>
+        <p class="auth-note" id="authNote" role="status" hidden></p>
+        <div class="form-grid">
+          <div class="field"><label for="l-id">Student ID</label><input id="l-id" name="id" placeholder="MFM-12" autocomplete="username" required><span class="err">Enter your student ID, it starts with MFM.</span></div>
+          <div class="field"><label for="l-pw">Password</label><div class="pw-wrap"><input id="l-pw" name="pw" type="password" autocomplete="current-password" required><button class="pw-eye" type="button" id="pwEye" data-plain aria-label="Show password" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><span class="err">Enter your password.</span></div>
+          <button class="btn" type="submit">Sign in</button>
+        </div>
+        <p class="auth-foot">One ID works on up to 2 devices. <a href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%2C%20I%20need%20my%20portal%20login." target="_blank" rel="noopener">Lost your login?</a> · <a href="/#register">Not registered yet?</a> · <a href="/parent">Parent access</a></p>
+        <a class="auth-slip" href="#verify"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M9 12h7M9 16h5"/></svg></span><span><b>Already at a campus?</b> Get your login with your fee slip</span><svg class="as-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section verify" id="verify" aria-labelledby="verify-title">
+  <div class="wrap verify-grid">
+    <div class="verify-copy">
+      <span class="verify-tag">For students already at a campus</span>
+      <h2 id="verify-title">Already at a campus? Get your login with your fee slip</h2>
+      <p class="lede">If you already attend one of Sir Fazil's campuses or online batches, you don't need to register again. Send a photo of your fee card or your online transfer slip and Sir Fazil's team will set up your portal.</p>
+      <ol class="v-steps">
+        <li><b>Upload your proof</b><span>A clear photo of your fee card, or a screenshot of the bank or wallet transfer.</span></li>
+        <li><b>Sir Fazil's team checks it</b><span>They match it with your campus and batch.</span></li>
+        <li><b>Your login arrives on WhatsApp</b><span>Student ID, password and the portal link, sent to the number you give.</span></li>
+      </ol>
+    </div>
+    <form class="verify-form glass glass-form on-ember" id="verifyForm" novalidate data-steps>
+      <div class="fs-steps">
+        <div class="fstep form-grid" data-title="You">
+          <div class="field"><label for="v-name">Student name</label><input id="v-name" name="name" autocomplete="name" required><span class="err">Enter the student's name.</span></div>
+          <div class="field"><label for="v-phone">WhatsApp number</label><input id="v-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" required><span class="err">Enter the number the login should go to.</span></div>
+        </div>
+        <div class="fstep form-grid" data-title="Campus">
+          <div class="field"><label for="v-campus">Campus</label><select id="v-campus" name="campus" required><option value="">Choose your campus</option></select><span class="err">Choose your campus, or "Online".</span></div>
+          <div class="field"><label for="v-syl">Syllabus</label><select id="v-syl" name="syllabus" required><option value="">Choose a syllabus</option><option>O Level 2058</option><option>IGCSE 0493</option></select><span class="err">Choose a syllabus.</span></div>
+        </div>
+        <div class="fstep form-grid" data-title="Slip">
+          <div class="field full"><span class="label">What are you uploading?</span>
+          <div class="seg" id="vType"><label><input type="radio" name="type" value="Fee card" checked><span>Fee card</span></label><label><input type="radio" name="type" value="Online transfer slip"><span>Online transfer slip</span></label></div></div>
+          <div class="field full" id="dropBox">
+          <span class="label" id="drop-lb">Photo or screenshot</span>
+          <label class="drop" for="v-file" id="drop" aria-describedby="drop-lb">
+            <input id="v-file" name="proof" type="file" accept="image/*,application/pdf" required>
+            <span class="drop-empty">
+              <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+              <b>Tap to upload or take a photo</b>
+              <small>Photo, screenshot or PDF</small>
+            </span>
+            <span class="drop-file" hidden>
+              <span class="drop-thumb" id="dropThumb"></span>
+              <span class="drop-meta"><b id="dropName"></b><small id="dropSize"></small></span>
+              <span class="drop-x" aria-hidden="true">Change</span>
+            </span>
+          </label>
+          <span class="err" id="dropErr">Add a photo of your fee card or transfer slip.</span>
+        </div>
+          <div class="field full"><label for="v-ref">Transaction ID or roll number <small>(optional)</small></label><input id="v-ref" name="ref" placeholder="Helps Sir Fazil's team find your payment faster"></div>
+          <div class="field full"><button class="btn btn-ember" type="submit">Send for verification</button></div>
+        </div>
+      </div>
+      <p class="v-note">Your slip is only used to confirm your fee. You can cover card or account numbers before you upload.</p>
+      <div class="v-progress" aria-hidden="true"><i></i></div>
+      <div class="v-done" role="status">
+        <i class="mascot" aria-hidden="true"></i>
+        <h3>Got it, thank you</h3>
+        <p>Sir Fazil's team will check your slip and send your student ID and password on WhatsApp to <b id="vDoneNum"></b>.</p>
+        <button class="link-btn" type="button" id="verifyAgain">Send for another student</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="dash" id="dash" hidden aria-label="Student dashboard">
+  <div class="dash-wrap">
+    <aside class="dash-side">
+      <button class="me" type="button" id="meBtn" data-plain aria-label="Open your profile"><span class="avatar" id="avatar">A</span><span class="me-tx"><b id="meName">Student</b><small id="meMeta">MFM-0001</small><em class="me-go">View profile</em></span></button>
+      <nav class="dash-nav" aria-label="Portal sections">
+        <button class="dn" data-v="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+        <button class="dn" data-v="checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/><path d="m14 6 3 3"/></svg><span>Checker</span></button>
+        <button class="dn" data-v="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Notes</span></button>
+        <button class="dn" data-v="lectures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Lectures</span></button>
+        <button class="dn" data-v="assignments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 13 2 2 4-4"/></svg><span class="dn-l">Assignments</span><span class="dn-s">Tasks</span><b class="dn-n" id="asgN" hidden></b></button>
+        <button class="dn" data-v="books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7"/></svg><span>Books</span></button>
+        <button class="dn" data-v="papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg><span>Papers</span></button>
+        <button class="dn" data-v="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Results</span></button>
+        <button class="dn" data-v="rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Rank</span></button>
+      </nav>
+      <button class="signout" type="button" id="signOut" data-plain aria-label="Sign out of the portal">
+        <span class="so-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg></span>
+        <span class="so-tx"><b>Sign out</b><small>On this device</small></span>
+      </button>
+    </aside>
+
+    <div class="dash-main">
+      <div class="dash-top">
+        <div><h2 id="hello" class="dash-hello">Assalam o Alaikum</h2><p class="muted" id="today"></p></div>
+      </div>
+
+      <div class="view" data-view="home">
+        <div class="home-grid">
+          <article class="card next glass glass-ink"><span class="card-k">Your lectures</span><h3 id="nextTitle">Missed a class? Watch it again.</h3><p id="nextMeta">Every lecture Sir Fazil uploads for your course, with your place saved.</p><a class="btn btn-bone btn-sm" href="#" data-go="lectures">Open lectures</a></article>
+          <article class="card wait"><span class="card-k">Waiting for Sir Fazil</span><ul class="mini" id="waitList"></ul><a class="link-btn" href="#" data-go="checker">Check another answer</a></article>
+          <a class="card mist-card" href="#" data-go="results"><span class="card-k">Your top 3 mistakes</span><div class="mist" data-mist></div></a>
+          <a class="card rankc" href="#" data-go="rank"><span class="card-k">Your position</span><div class="rank-mini" id="rankMini"></div></a>
+          <article class="card skills"><span class="card-k">Your skills</span><div class="rings" id="rings"></div></article>
+          <article class="card cont"><span class="card-k">Continue watching</span><div id="contBox"></div></article>
+          <article class="card news"><span class="card-k">Announcements</span><ul class="ann" id="annList"></ul></article>
+        </div>
+      </div>
+
+      <div class="view" data-view="checker" hidden>
+        <div class="chk-wrap" id="chkWrap"><p class="muted chk-load" id="chkLoad">Opening the checker…</p></div>
+        <p class="muted chk-pub">The checker also has its own page: <a href="/ai-checker" target="_blank" rel="noopener">mohammadfazilmaniya.com/ai-checker</a></p>
+      </div>
+      <div class="view" data-view="notes" hidden>
+        <div class="filters" id="noteFilters"><button class="pill on" data-f="all">All</button><button class="pill" data-f="Reading">Reading</button><button class="pill" data-f="Writing">Writing</button></div>
+        <div class="topics" id="noteGrid"></div>
+      </div>
+
+      <div class="view" data-view="books" hidden>
+        <p class="muted bk-lede">Sir Fazil's handbooks, page for page. They open here only: no downloads, and the pages blur if a screenshot is taken.</p>
+        <div class="shelf" id="shelf"></div>
+      </div>
+
+      <div class="view" data-view="lectures" hidden>
+        <div class="card lec-hero" id="lecHero" hidden></div>
+        <div class="lec-tools">
+          <label class="lec-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="lecQ" type="search" placeholder="Search lectures, e.g. letter, speech, summary" autocomplete="off" aria-label="Search lectures"></label>
+          <div class="filters lec-chips-bar" id="lecFilters" role="group" aria-label="Filter lectures by topic"><button class="pill on" data-f="all">All</button></div>
+        </div>
+        <p class="lec-count" id="lecCount" aria-live="polite"></p>
+        <div class="lec-list" id="lecGrid"></div>
+      </div>
+
+      <div class="view" data-view="assignments" hidden>
+        <div class="card lec-hero asg-hero" id="asgHero" hidden></div>
+        <div class="lec-list asg-list" id="asgList"></div>
+      </div>
+
+      <div class="view" data-view="papers" hidden>
+        <div class="paper-list" id="paperList"></div>
+        <a class="btn btn-line" href="/past-papers">Browse all past papers</a>
+      </div>
+
+      <div class="view" data-view="rank" hidden>
+        <article class="card rank-hero" id="rankHero"></article>
+        <article class="card stage-card" id="stageCard"></article>
+        <article class="card"><span class="card-k">Your position after each test</span><div id="posChart"></div></article>
+        <div class="lb-head"><h2>Leaderboard</h2><div class="filters" id="lbFilters"><button class="pill on" data-f="all">All of Sir Fazil's students</button><button class="pill" data-f="campus">My campus</button></div></div>
+        <ol class="lb" id="lbList"></ol>
+        <p class="muted lb-note">Ranked on the average of your approved tests. Other students show as first name and last initial only.</p>
+      </div>
+
+      <div class="view" data-view="profile" hidden>
+        <article class="card prof-hero">
+          <div class="prof-photo">
+            <span class="avatar avatar-xl" id="profAvatar">A</span>
+            <label class="prof-cam" for="photoIn" aria-label="Change profile photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label>
+            <input type="file" id="photoIn" accept="image/*" hidden>
+          </div>
+          <div class="prof-id"><h2 id="profName">Student</h2><p id="profMeta" class="muted"></p><span class="stage-pill" id="profStage"></span></div>
+          <div class="prof-actions"><label class="btn btn-sm" for="photoIn">Change photo</label><button class="btn btn-line btn-sm" type="button" id="photoDel" data-plain hidden>Remove photo</button></div>
+          <p class="prof-msg" id="photoMsg" role="status"></p>
+        </article>
+        <div class="prof-stats" id="profStats"></div>
+        <article class="card"><span class="card-k">Your details</span><dl class="prof-dl" id="profDl"></dl><p class="muted prof-fix">Something wrong? <a href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%2C%20please%20update%20my%20portal%20details." target="_blank" rel="noopener">Ask Sir Fazil's team on WhatsApp</a></p></article>
+        <article class="card my-login" id="myLogin" hidden><span class="card-k">My login</span>
+          <div class="ml-rows">
+            <div class="ml-row"><span>Student ID</span><b class="mono" id="mlId">—</b><button class="btn btn-line btn-sm" type="button" data-copy="mlId" data-plain>Copy</button></div>
+            <div class="ml-row"><span>Password</span><b class="mono" id="mlPw" data-hidden="1">••••••••••••</b><span class="ml-pw-a"><button class="btn btn-line btn-sm" type="button" id="mlShow" data-plain>Show</button><button class="btn btn-line btn-sm" type="button" data-copy="mlPw" data-plain>Copy</button></span></div>
+          </div>
+          <p class="muted ml-until" id="mlUntil" hidden></p>
+          <div class="ml-retake" id="mlRetake" hidden><p><b>Please take a clearer selfie.</b> The photo you sent with your registration wasn't clear.</p><div id="mlSelf"></div><button class="btn btn-sm" type="button" id="mlSend" data-plain>Send new selfie</button></div>
+        </article>
+        <article class="card pa-code-card" id="paCard"><span class="card-k">Parent access</span>
+          <div id="paCardBody"></div>
+        </article>
+        <article class="card"><span class="card-k">Privacy</span>
+          <label class="switch"><input type="checkbox" id="lbShow" checked><span class="sw" aria-hidden="true"></span><span><b>Show me on the leaderboard</b><small>Turn off to hide your name from other students. You still see your own position.</small></span></label>
+        </article>
+      </div>
+
+      <div class="view" data-view="results" hidden>
+        <article class="card prog-card"><div class="prog-h"><span class="card-k">Your progress · every marked answer</span><div class="filters" id="progFilters"></div></div>
+          <div class="prog-figs" id="progFigs"></div><div id="progChart"></div></article>
+        <article class="card mist-card"><span class="card-k">Your top 3 mistakes</span><div class="mist" data-mist></div></article>
+        <article class="card chart-card"><span class="card-k">Test marks, out of 50</span><div id="chart"></div></article>
+        <div class="table-wrap scroll-x"><table class="results" id="resTable"><thead><tr><th>Test</th><th>Date</th><th>Mark</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title">
+  <div class="modal-box reader-box" style="position:relative">
+    <button class="modal-close rd-close" type="button" aria-label="Close the notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="reader" id="readerBody"></div>
+    <div class="shield" role="button" tabindex="-1"><b>Protected notes</b><span>Screenshots are not allowed on Sir Fazil's notes. Tap to keep reading.</span></div>
+  </div>
+</div>
+<div class="modal" id="bookReader" role="dialog" aria-modal="true" aria-labelledby="br-title">
+  <div class="modal-box br-box">
+    <div class="br-bar">
+      <div class="br-id"><b id="br-title">Book</b><small id="brWhere">Page 1</small></div>
+      <div class="br-ch field"><label for="brChapter" class="sr-only">Jump to a chapter</label><select id="brChapter"></select></div>
+      <div class="br-zoom" role="group" aria-label="Zoom"><button type="button" id="brOut" aria-label="Zoom out" data-plain>−</button><button type="button" id="brIn" aria-label="Zoom in" data-plain>+</button></div>
+      <button class="modal-close br-close" type="button" aria-label="Close the book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="br-scroll" id="brScroll"><div class="br-pages" id="brPages"></div></div>
+    <span class="br-trace" id="brTrace" aria-hidden="true"></span>
+    <div class="br-prog" aria-hidden="true"><i id="brBar"></i></div>
+    <div class="shield br-shield" role="button" tabindex="-1"><b>Protected book</b><span>Screenshots aren't allowed on Sir Fazil's books. Every page carries your student ID. Tap to keep reading.</span></div>
+  </div>
+</div>
+<div class="modal" id="lesson" role="dialog" aria-modal="true" aria-labelledby="ls-title">
+  <div class="modal-box lesson-box">
+    <button class="modal-close" type="button" aria-label="Close the class notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lesson" id="lessonBody"></div>
+    <div class="shield" role="button" tabindex="-1"><b>Protected notes</b><span>Screenshots are not allowed on Sir Fazil's notes. Tap to keep reading.</span></div>
+  </div>
+</div>
+<div class="modal" id="player" role="dialog" aria-modal="true" aria-labelledby="pl-title">
+  <div class="modal-box player-box" id="playerBox">
+    <button class="modal-close pl-close" type="button" aria-label="Close the lecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="screen" id="screen"><i class="mascot"></i><span>Lecture video</span>
+      <div class="vp" id="vp" aria-label="Lecture controls">
+        <i class="vp-block top" aria-hidden="true"></i><i class="vp-block bot" aria-hidden="true"></i>
+        <div class="vp-cover" id="vpCover"></div>
+        <button class="vp-big" type="button" id="vpBig" data-plain aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <p class="vp-hint" id="vpHint">Tap the video to start</p>
+        <div class="vp-end" id="vpEnd"><b>Lecture finished</b><button class="btn btn-sm" type="button" id="vpReplay" data-plain>Watch again</button></div>
+        <div class="vp-bar">
+          <button class="vp-btn" type="button" id="vpPlay" data-plain aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <button class="vp-btn" type="button" id="vpBack" data-plain aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/><text x="12" y="15.5" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button>
+          <span class="vp-t" id="vpCur">0:00</span>
+          <input class="vp-seek" id="vpSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+          <span class="vp-t" id="vpDur">0:00</span>
+          <button class="vp-btn vp-speed" type="button" id="vpSpeed" data-plain aria-label="Playback speed">1x</button>
+          <button class="vp-btn" type="button" id="vpMute" data-plain aria-label="Mute"><svg class="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+          <button class="vp-btn" type="button" id="vpFs" data-plain aria-label="Full screen"><svg class="i-fs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="i-fsx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+        </div>
+      </div><span class="vwm" id="vwm" aria-hidden="true"></span><div class="shield" role="button" tabindex="-1"><b>Protected lecture</b><span>Screenshots and screen recording are not allowed. Tap to keep watching.</span></div></div>
+    <div class="pl-info"><h3 id="pl-title">Lecture</h3><p id="plMeta"></p><div class="pl-extra" id="plExtra" hidden></div><div class="rate rate--dark" id="plRate" hidden></div></div>
+  </div>
+</div>

@@ -1,0 +1,232 @@
+/* Portal book reader: Sir Fazil's handbooks page by page, for registered students.
+   - Pages are images drawn as backgrounds (no "save image", no drag, no right click), loaded only as they scroll into view
+   - The student's ID is watermarked across every page, and the reader blurs on screenshot keys, app switching and printing (portal.js)
+   - Remembers the last page per book on this device
+   Book data: assets/js/books-data.js. Once Supabase storage is connected, point SRC at signed URLs instead of /assets/books */
+(function () {
+  const BOOKS = (window.XA_BOOKS || []).filter(b => b.dir), shelf = document.getElementById("shelf");
+  if (!document.getElementById("bookReader")) return;
+  const SRC = (b, n) => `/assets/books/${b.dir}/${String(n).padStart(3, "0")}.webp`;
+  const RATIO = 1414 / 1000; /* A4 */
+  const me = () => { try { return JSON.parse(localStorage.getItem("xa-student")) || {}; } catch (e) { return {}; } };
+  const saved = id => +(XA.pref.get("xa-bk-" + id) || 0);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---------- shelf ---------- */
+  function renderShelf() {
+    if (!shelf || !BOOKS.length) return;
+    shelf.innerHTML = BOOKS.map(b => {
+      const at = saved(b.id), pct = at ? Math.round(at / b.pages * 100) : 0;
+      return `<article class="card bk-card v-${b.theme}">
+        <button class="bk-cover" type="button" data-open="${b.id}" aria-label="Open the ${esc(b.title)}"><img src="/assets/img/books/covers/${b.id}-front.webp" alt="" width="840" height="1189" loading="lazy"></button>
+        <div class="bk-info">
+          <span class="card-k">Book ${b.no} · ${esc(b.tag)}</span>
+          <h3>${esc(b.title)}</h3>
+          <p class="muted">${b.pages} pages · ${b.chapters.filter(c => /^\d|Unit/.test(c[0])).length || b.chapters.length} chapters</p>
+          <div class="bk-prog" aria-label="${pct}% read"><i style="width:${pct}%"></i></div>
+          <div class="bk-acts"><button class="btn btn-sm" type="button" data-open="${b.id}">${at > 1 ? `Continue from page ${at}` : "Start reading"}</button></div>
+          <details class="bk-ch"><summary>Chapters</summary><ol>${b.chapters.map(c => `<li><button type="button" data-open="${b.id}" data-page="${c[1]}">${esc(c[0])}<span>p. ${c[1]}</span></button></li>`).join("")}</ol></details>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  renderShelf();
+  if (shelf) shelf.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) open(t.dataset.open, +t.dataset.page || 0); });
+
+  /* ---------- reader ---------- */
+  const modal = document.getElementById("bookReader"), scroller = document.getElementById("brScroll"), pages = document.getElementById("brPages");
+  const sel = document.getElementById("brChapter"), where = document.getElementById("brWhere"), bar = document.getElementById("brBar");
+  let book = null, io = null, cur = 1, zoom = 1;
+  XA.refreshSelects(); /* the chapter list uses the site's own themed dropdown (bottom sheet on phones) */
+
+  /* ID watermark, tiled diagonally across every page so a photo or screenshot always says whose copy it was */
+  function mark() {
+    const s = me(), id = esc(`${s.id || "MFM"}${s.name && s.name !== "Student" ? " · " + s.name : ""}`);
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='360' height='240'><text x='20' y='140' transform='rotate(-28 180 120)' font-family='Onest,Arial,sans-serif' font-size='17' font-weight='700' fill='rgba(20,26,22,0.075)'>${id}</text></svg>`;
+    modal.style.setProperty("--wm", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  }
+
+  function open(id, page) {
+    book = BOOKS.find(b => b.id === id); if (!book) return;
+    sel.closest(".br-ch").hidden = false;
+    mark();
+    document.getElementById("br-title").textContent = book.title;
+    modal.className = modal.className.replace(/\bv-\w+/g, "").trim() + " v-" + book.theme;
+    sel.innerHTML = `<option value="">Chapters</option>` + book.chapters.map(c => `<option value="${c[1]}">${esc(c[0])}</option>`).join("");
+    let html = "";
+    for (let n = 1; n <= book.pages; n++) html += `<div class="br-page" data-n="${n}" style="aspect-ratio:1000/1414"><span class="br-num">${n}</span></div>`;
+    pages.innerHTML = html;
+    if (io) io.disconnect();
+    io = new IntersectionObserver(seen, { root: scroller, rootMargin: "120% 0px" });
+    pages.querySelectorAll(".br-page").forEach(p => io.observe(p));
+    XA.openModal("bookReader");
+    const start = page || saved(id) || 1;
+    requestAnimationFrame(() => jump(start, false));
+  }
+  /* load pages near the screen, drop far-away ones so long books stay light on phones */
+  function seen(entries) {
+    if (book && book.pdf) return seenPdf(entries);
+    entries.forEach(en => {
+      const p = en.target;
+      if (en.isIntersecting && !p.dataset.on) {
+        p.dataset.on = 1; const url = SRC(book, +p.dataset.n), im = new Image();
+        im.onload = () => { if (p.dataset.on) { p.style.backgroundImage = `url("${url}")`; p.classList.add("in"); } };
+        im.src = url;
+      } else if (!en.isIntersecting && p.dataset.on) {
+        delete p.dataset.on; p.style.backgroundImage = ""; p.classList.remove("in");
+      }
+    });
+  }
+  function jump(n, smooth) {
+    const p = pages.querySelector(`[data-n="${Math.max(1, Math.min(book.pages, n))}"]`);
+    if (p) scroller.scrollTo({ top: p.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 8, behavior: smooth && !XA.reduce ? "smooth" : "auto" });
+  }
+  let rt = 0;
+  scroller.addEventListener("scroll", () => {
+    if (!book) return;
+    const h = pages.firstElementChild ? pages.firstElementChild.offsetHeight + 12 : 1;
+    cur = Math.max(1, Math.min(book.pages, Math.floor((scroller.scrollTop + scroller.clientHeight * .35) / h) + 1));
+    where.textContent = `Page ${cur} of ${book.pages}`;
+    bar.style.transform = `scaleX(${cur / book.pages})`;
+    const ch = [...book.chapters].reverse().find(c => c[1] <= cur), v = ch ? String(ch[1]) : ""; if (sel.value !== v) { sel.value = v; if (sel._x) sel._x.sync(); }
+    clearTimeout(rt); rt = setTimeout(() => { if (book) XA.pref.set((book.pdf ? "xa-nt-" : "xa-bk-") + book.id, cur); }, 400);
+  }, { passive: true });
+  sel.addEventListener("change", () => { if (sel.value) jump(+sel.value, true); });
+
+  /* zoom: the page column widens; pinch-zoom still works on phones */
+  function setZoom(z) {
+    const keep = cur; zoom = Math.max(.7, Math.min(2.2, z)); pages.style.setProperty("--z", zoom);
+    requestAnimationFrame(() => { jump(keep, false); if (book && book.pdf) redrawPdf(); });
+  }
+  document.getElementById("brIn").addEventListener("click", () => setZoom(zoom + .2));
+  document.getElementById("brOut").addEventListener("click", () => setZoom(zoom - .2));
+  modal.addEventListener("keydown", e => {
+    if (e.target === sel) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); jump(cur + 1, true); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); jump(cur - 1, true); }
+  });
+  modal.addEventListener("contextmenu", e => e.preventDefault());
+
+  /* when the reader closes, free the pages and refresh "continue from" on the shelf */
+  new MutationObserver(() => {
+    if (!modal.classList.contains("open") && book) {
+      if (io) io.disconnect(); pages.innerHTML = ""; XA.pref.set((book.pdf ? "xa-nt-" : "xa-bk-") + book.id, cur);
+      if (book.doc) { try { book.doc.destroy(); } catch (e) {} }
+      const wasPdf = book.pdf; book = null; if (!wasPdf) renderShelf();
+    }
+  }).observe(modal, { attributes: true, attributeFilter: ["class"] });
+
+  /* ---------- class notes (PDF) in the same protected reader ----------
+     The file is fetched with the student's own session (never a link), read by pdf.js in memory, and each page is
+     drawn onto a canvas with the student's ID painted into the pixels. Nothing to save, print, drag or open in a tab. */
+  let pdfLib = null;
+  const getPdf = () => pdfLib || (pdfLib = import("/assets/vendor/pdfjs/pdf.min.mjs").then(m => { m.GlobalWorkerOptions.workerSrc = "/assets/vendor/pdfjs/pdf.worker.min.mjs"; return m; }));
+  const markText = () => { const s = me(); return `${s.id || "MFM"}${s.name && s.name !== "Student" ? " · " + s.name : ""} · ${new Date().toLocaleDateString("en-GB")}`; };
+  /* the ID tiled diagonally into the page itself, so even a photo of the screen says whose copy it was */
+  function stamp(ctx, w, h) {
+    const t = markText(), fs = Math.max(13, Math.round(w / 30)), gapX = fs * 4, gapY = fs * 6;
+    ctx.save(); ctx.font = `700 ${fs}px Onest, Arial, sans-serif`; ctx.fillStyle = "rgba(20,26,22,.09)"; ctx.textBaseline = "middle";
+    const tw = ctx.measureText(t).width + gapX, R = Math.hypot(w, h);
+    ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 7);
+    let row = 0;
+    for (let y = -R; y < R; y += gapY, row++) for (let x = -R + (row % 2 ? tw / 2 : 0); x < R; x += tw) ctx.fillText(t, x, y);
+    ctx.restore();
+  }
+  async function openPdf(o) {
+    book = { id: o.id, title: o.title, pages: 1, chapters: [], pdf: true, doc: null };
+    mark();
+    document.getElementById("br-title").textContent = o.title;
+    sel.closest(".br-ch").hidden = true;
+    where.textContent = "Opening…"; bar.style.transform = "scaleX(0)";
+    pages.innerHTML = `<div class="br-page" style="aspect-ratio:1000/1414"><span class="br-num">1</span></div>`;
+    if (io) io.disconnect();
+    XA.openModal("bookReader");
+    const me0 = book;
+    try {
+      const [lib, bytes] = await Promise.all([getPdf(), o.load()]);
+      if (book !== me0) return;
+      const doc = await lib.getDocument({ data: bytes, isEvalSupported: false, disableAutoFetch: true }).promise;
+      if (book !== me0) { doc.destroy(); return; }
+      book.doc = doc; book.pages = doc.numPages;
+      const first = (await doc.getPage(1)).getViewport({ scale: 1 }), ratio = `${Math.round(first.width)}/${Math.round(first.height)}`;
+      let html = "";
+      for (let n = 1; n <= doc.numPages; n++) html += `<div class="br-page br-page--pdf" data-n="${n}" style="aspect-ratio:${ratio}"><span class="br-num">${n}</span></div>`;
+      pages.innerHTML = html;
+      where.textContent = `Page 1 of ${doc.numPages}`;
+      io = new IntersectionObserver(seen, { root: scroller, rootMargin: "150% 0px" });
+      pages.querySelectorAll(".br-page").forEach(p => io.observe(p));
+      const start = +(XA.pref.get("xa-nt-" + o.id) || 0);
+      if (start > 1) requestAnimationFrame(() => jump(start, false));
+    } catch (e) {
+      console.error(e);
+      if (book === me0) { where.textContent = ""; pages.innerHTML = `<p class="br-fail">These notes couldn't open. Check your internet and try again.</p>`; }
+    }
+  }
+  async function drawPage(p) {
+    const b = book, n = +p.dataset.n; if (!b || !b.doc) return;
+    p.dataset.on = 1;
+    const page = await b.doc.getPage(n); if (book !== b || !p.dataset.on) return;
+    const vp1 = page.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const vp = page.getViewport({ scale: (p.clientWidth * dpr) / vp1.width });
+    const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const ctx = c.getContext("2d", { alpha: false });
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    if (book !== b || !p.dataset.on) return;
+    stamp(ctx, c.width, c.height);
+    p.style.aspectRatio = `${Math.round(vp1.width)}/${Math.round(vp1.height)}`;
+    const old = p.querySelector("canvas"); if (old) old.remove();
+    p.appendChild(c); p.classList.add("in");
+  }
+  function seenPdf(entries) {
+    entries.forEach(en => {
+      const p = en.target;
+      if (en.isIntersecting && !p.dataset.on) drawPage(p).catch(() => { delete p.dataset.on; });
+      else if (!en.isIntersecting && p.dataset.on) { delete p.dataset.on; const c = p.querySelector("canvas"); if (c) { c.width = c.height = 0; c.remove(); } p.classList.remove("in"); }
+    });
+  }
+  /* after a zoom, the pages on screen are drawn again at the new size so the text stays sharp */
+  let zt = 0;
+  function redrawPdf() { clearTimeout(zt); zt = setTimeout(() => pages.querySelectorAll(".br-page[data-on]").forEach(p => drawPage(p).catch(() => {})), 250); }
+  window.XA_READER = { openPdf };
+
+  /* ---------- extra protection while a book is open ----------
+     Laptops: the page goes black the moment a screenshot key combination starts (Windows key, Cmd, PrintScreen,
+     Ctrl+Shift), when the mouse leaves the window (towards a screenshot tool), when the window loses focus,
+     when developer tools open, and on print/save shortcuts. Phones can't be blocked by any website,
+     so there the student's ID moves across the page the whole time (like the lecture player) and is tiled on every page. */
+  const isOpen = () => modal.classList.contains("open");
+  let offT = 0;
+  const black = (ms) => { if (!isOpen()) return; clearTimeout(offT); modal.classList.add("shielded"); if (ms) offT = setTimeout(() => { if (document.hasFocus() && !document.hidden && !held) modal.classList.remove("shielded"); }, ms); };
+  let held = false;
+  addEventListener("keydown", e => {
+    if (!isOpen()) return;
+    const k = (e.key || "").toLowerCase();
+    if (k === "meta" || k === "os" || k === "printscreen" || (e.shiftKey && (e.ctrlKey || e.metaKey)) || (e.altKey && k === "printscreen")) { held = true; black(); }
+    if ((e.ctrlKey || e.metaKey) && ["s", "p", "u", "c", "a"].includes(k)) { e.preventDefault(); black(1500); }
+    if (k === "f12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c", "s"].includes(k))) { e.preventDefault(); black(2500); }
+  }, true);
+  addEventListener("keyup", e => {
+    const k = (e.key || "").toLowerCase();
+    if (k === "meta" || k === "os" || k === "printscreen" || k === "shift" || k === "control") { held = false; black(1800); }
+  }, true);
+  document.documentElement.addEventListener("mouseleave", () => { if (matchMedia("(pointer:fine)").matches) black(); });
+  document.documentElement.addEventListener("mouseenter", () => { if (document.hasFocus() && !held) black(300); });
+  /* developer tools docked open make the window's inner size much smaller than the outer size */
+  setInterval(() => { if (isOpen() && matchMedia("(pointer:fine)").matches && (outerWidth - innerWidth > 180 || outerHeight - innerHeight > 220)) black(2000); }, 900);
+
+  const trace = document.getElementById("brTrace");
+  let tRaf = 0, tx = 40, ty = 120, tdx = .6, tdy = .45;
+  function tStep() {
+    const W = scroller.clientWidth - trace.offsetWidth - 8, H = modal.clientHeight - trace.offsetHeight - 8;
+    tx += tdx; ty += tdy;
+    if (tx <= 8 || tx >= W) { tdx = -tdx; tx = Math.max(8, Math.min(W, tx)); }
+    if (ty <= 70 || ty >= H) { tdy = -tdy; ty = Math.max(70, Math.min(H, ty)); }
+    trace.style.transform = `translate(${tx}px,${ty}px) rotate(-12deg)`;
+    tRaf = requestAnimationFrame(tStep);
+  }
+  new MutationObserver(() => {
+    if (isOpen()) { const s = me(); trace.textContent = `${s.id || "MFM"}${s.name && s.name !== "Student" ? " · " + s.name : ""}${s.phone ? " · " + s.phone : ""}`; cancelAnimationFrame(tRaf); tRaf = requestAnimationFrame(tStep); }
+    else cancelAnimationFrame(tRaf);
+  }).observe(modal, { attributes: true, attributeFilter: ["class"] });
+})();

@@ -344,10 +344,11 @@ table.cf.iv{min-width:520px}
 <link rel="stylesheet" href="/assets/folio/legacy-2.css?v=583bffda">
 <link rel="stylesheet" href="/assets/folio/base.css?v=1545fa88">
 <link rel="stylesheet" href="/assets/folio/bridge.css?v=6bf727b9">
-<link rel="stylesheet" href="/assets/portal-app.css?v=5">
+
 
 <link rel="stylesheet" href="/assets/cmdk.css?v=2">
 <link rel="stylesheet" href="/assets/top.css?v=1">
+<!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/portal.css?v=485be352"><link rel="stylesheet" href="/assets/campus/parent.css?v=235821b4"><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=03eaa89d"><!-- campus:head:end -->
 </head>
 <body data-page="parent" class="fp fp-parent">
 <a class="skip" href="#main">Skip to content</a>
@@ -409,98 +410,73 @@ table.cf.iv{min-width:520px}
   </div>
 </div>
 <main id="main">
-<section class="s-paper fp-hero phero pa-auth" id="paAuth">
-  <div class="wrap auth-g">
-    <div>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i></i><span>Parents</span></nav>
-      <h1 class="display" data-split>Your child’s <em>progress.</em></h1>
-      <p class="lede" data-rv>Marks, class position, attendance and fees in one read-only view.</p>
-      <ul class="perks" data-rv>
-        <li><i class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Marks and feedback</b><span>Every test and mock once Sir Fazil approves it.</span></li>
-        <li><i class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8.5 20h7M16 6h3v1.5a3 3 0 0 1-3 3M8 6H5v1.5a3 3 0 0 0 3 3"/></svg></i><b>Class position</b><span>Where your child stands, test by test.</span></li>
-        <li><i class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg></i><b>Attendance</b><span>Every class, and an alert after three missed in a row.</span></li>
-        <li><i class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15.5 14.5h2"/></svg></i><b>Fees</b><span>What is paid, what is due, and slips being checked.</span></li>
-        <li><i class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg></i><b>Every child in one place</b><span>Brothers and sisters side by side.</span></li>
-        <li><i class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></i><b>Read-only</b><span>Parent access can’t change anything in the portal.</span></li>
+<!-- campus:main:start -->
+<div class="campus campus-parent">
+<section class="auth on-ember pa-auth" id="paAuth" aria-labelledby="pa-title">
+  <div class="wrap auth-grid">
+    <div class="auth-copy">
+      <span class="pa-tag"><span class="dot"></span>For parents</span>
+      <h1 id="pa-title">Your child's progress, without asking twice.</h1>
+      <p class="lede">See every approved test mark, your child's class position and Sir Fazil's feedback. More than one child with Sir Fazil? Add each of them and switch with one tap.</p>
+      <ul class="perks">
+        <li><b>Marks and feedback</b><span>Every test and mock once Sir Fazil approves it, with his comment.</span></li>
+        <li><b>Class position</b><span>Where your child stands, and how that has moved test by test.</span></li>
+        <li><b>Every child in one place</b><span>Brothers and sisters taught by Sir Fazil sit side by side.</span></li>
+        <li><b>Attendance and alerts</b><span>Every marked class, and a notification if your child misses 3 in a row.</span></li>
+        <li><b>Read-only</b><span>Parent access can't change anything in your child's portal.</span></li>
       </ul>
     </div>
-    <form class="auth-card card" id="paForm" novalidate data-rv="scale">
-      <span class="seal auth-seal" aria-hidden="true"><b>MFM</b></span>
-      <h2 class="h3">Parent access</h2>
-      <div class="field"><label for="paId">Parent ID</label><input id="paId" placeholder="P-1024" autocomplete="username" autocapitalize="characters" spellcheck="false"></div>
-      <div class="field"><label for="paPw">Password</label><input id="paPw" type="password" autocomplete="current-password"></div>
-      <p class="ferr" id="paErr" role="alert"></p>
-      <button class="btn btn-pri btn-block" type="submit">Sign in</button>
-      <button class="btn btn-ghost btn-block" type="button" id="paDemo">Try the demo parent view</button>
-      <div class="pa-where"><b>Where’s my ID?</b><span>Sir Fazil’s team sends every parent their own ID and password when a child joins. Your child can also find your code under Profile in the student portal.</span></div>
+    <div class="auth-shell">
+      <span class="xcoin auth-mascot" aria-hidden="true"></span>
+      <form class="auth-card glass" id="paForm" novalidate>
+        <h2>Parent access</h2>
+        <div class="form-grid">
+          <div class="field"><label for="pa-id">Parent ID</label><input id="pa-id" name="id" placeholder="P-12" autocomplete="username" autocapitalize="characters" spellcheck="false" required><span class="err">Enter your parent ID, it starts with P.</span></div>
+          <div class="field"><label for="pa-pw">Password</label><input id="pa-pw" name="pw" type="password" autocomplete="current-password" required><span class="err" id="paErr">Enter your password.</span></div>
+          <button class="btn" type="submit">Sign in</button>
+        </div>
+        <div class="pa-where">
+          <b>Where's my ID?</b>
+          <span>Sir Fazil's team sends every parent their own ID and password on WhatsApp when your child joins. One login shows all your children with Sir Fazil.</span>
+        </div>
+        <p class="auth-foot">You stay signed in on this phone until you sign out. <a href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%2C%20I%20need%20my%20parent%20login." target="_blank" rel="noopener">Lost your login?</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="dash pa-dash" id="paDash" hidden aria-label="Parent dashboard">
+  <div class="dash-wrap">
+    <aside class="dash-side pa-side">
+      <div class="pa-me"><span class="avatar pa-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="me-tx"><b>Parent access</b><small id="paCount">1 child</small></span></div>
+      <div class="pa-kids-h" id="paKidsH">Your children</div>
+      <div class="pa-kids" id="paKids" role="tablist" aria-label="Choose a child"></div>
+      <button class="pa-add" type="button" id="paAdd" data-plain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a child</span></button>
+      <button class="signout" type="button" id="paOut" data-plain aria-label="Sign out of parent access">
+        <span class="so-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg></span>
+        <span class="so-tx"><b>Sign out</b><small>On this phone</small></span>
+      </button>
+    </aside>
+    <div class="dash-main pa-main" id="paMain" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="modal" id="paAddModal" role="dialog" aria-modal="true" aria-labelledby="paAddT">
+  <div class="modal-box pa-box">
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <span class="tt-kicker"><span class="dot"></span>Brother or sister</span>
+    <h3 id="paAddT">Add a child</h3>
+    <p class="muted" id="paAddLead">Type your child's student ID. It starts with MFM- and is in the login message Sir Fazil's team sent your child.</p>
+    <form class="form-grid" id="paAddForm" novalidate>
+      <div class="field"><label for="pa-kid">Child's student ID</label><input id="pa-kid" name="kid" placeholder="MFM-12" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required data-autofocus><span class="err" id="paErr2">Enter the ID, like MFM-1234.</span></div>
+      <p class="muted pa-add-note">Your child must be registered with this same parent number. If they aren't, Sir Fazil's team can add them for you.</p>
+      <button class="btn" type="submit">Add child</button>
+      <a class="btn btn-line" id="paAddWa" href="#" target="_blank" rel="noopener" hidden>Ask Sir Fazil's team on WhatsApp</a>
     </form>
   </div>
-</section>
-<div class="fp-tape s-ink tear-t" aria-hidden="true"><div class="fp-tape-in"><span>Marks<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Class position<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Attendance<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Fees<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Every child<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Read-only<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Marks<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Class position<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Attendance<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Fees<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Every child<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Read-only<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Marks<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Class position<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Attendance<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Fees<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Every child<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Read-only<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Marks<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Class position<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Attendance<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Fees<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Every child<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Read-only<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div></div>
-
-<section class="s-paper mp-app" id="dash" hidden aria-label="Parent access">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <symbol id="p-chart" viewBox="0 0 24 24"><path d="M4 4v16h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m7.5 14.5 3.5-4 3 2.5 4.5-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="p-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.6 4.2M16 6h3.5a3 3 0 0 1-3.6 4.2M12 13v4M8.5 20h7M10 17h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="p-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="16" cy="13.5" r="1.3" fill="currentColor"/></symbol>
-    <symbol id="p-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="p-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
-    <symbol id="p-out" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="p-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="p-att" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m9 15 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="p-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
-    <symbol id="p-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
-  </defs></svg>
-
-  <aside class="mp-side" id="spSide" aria-label="Parent navigation">
-    <div class="mp-brand">
-      <a class="mp-logo" href="/" data-plain aria-label="Sir Fazil Maniya, back to the website"><img src="/mfm-logo.webp?v=3" alt="" width="36" height="36"><span><b>Sir Fazil Maniya</b><small>Parent access</small></span></a>
-      <button class="mp-x" type="button" id="spClose" aria-label="Close the menu"><svg><use href="#i-x"/></svg></button>
-    </div>
-    <span class="mp-grp">Your children <i id="paCount" style="font-style:normal;color:var(--text-3)"></i></span>
-    <div class="mp-kids" id="paKids" aria-label="Choose a child"></div>
-    <button class="mp-kid-add" type="button" id="paAdd"><svg><use href="#p-plus"/></svg>Add a brother or sister</button>
-    <nav class="mp-nav" aria-label="Parent sections">
-      <span class="mp-grp">This child</span>
-      <button class="mp-tab" type="button" data-v="home" aria-current="page"><span class="mp-n">01</span><span class="mp-ic"><svg><use href="#i-home"/></svg></span><span class="mp-t"><b>Overview</b><small>Week at a glance</small><small class="mp-you"><i></i>You’re here</small></span></button>
-      <button class="mp-tab" type="button" data-v="results"><span class="mp-n">02</span><span class="mp-ic"><svg><use href="#p-chart"/></svg></span><span class="mp-t"><b>Results</b><small>Test by test</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bRes"></span></button>
-      <button class="mp-tab" type="button" data-v="attendance"><span class="mp-n">03</span><span class="mp-ic"><svg><use href="#p-att"/></svg></span><span class="mp-t"><b>Classes</b><small>Attendance</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bAtt"></span></button>
-      <button class="mp-tab" type="button" data-v="fees"><span class="mp-n">04</span><span class="mp-ic"><svg><use href="#p-wallet"/></svg></span><span class="mp-t"><b>Fees</b><small>This month</small><small class="mp-you"><i></i>You’re here</small></span><span class="mp-bdg" id="bFee"></span></button>
-      <button class="mp-tab" type="button" data-v="contact"><span class="mp-n">05</span><span class="mp-ic"><svg><use href="#i-wa"/></svg></span><span class="mp-t"><b>Contact</b><small>WhatsApp the team</small><small class="mp-you"><i></i>You’re here</small></span></button>
-    </nav>
-    <div class="mp-foot">
-      <div class="mp-ctl" id="spThemeSlot"><span class="mp-ctl-t"><b>Settings</b><small>Sound · theme</small></span></div>
-      <a class="mp-fl" href="/" data-plain aria-label="Back to the website"><svg><use href="#i-left"/></svg>Website</a>
-      <button class="mp-fl mp-fl-out" type="button" id="paOut"><svg><use href="#p-out"/></svg>Sign out<small>on this device</small></button>
-    </div>
-  </aside>
-  <div class="mp-scrim" id="spScrim" aria-hidden="true"></div>
-
-  <div class="mp-main">
-    <header class="mp-bar">
-      <button class="mp-ib mp-burger" type="button" id="spOpen" aria-label="Open the menu" aria-controls="spSide" aria-expanded="false"><svg class="ic-m"><use href="#p-menu"/></svg><svg class="ic-x"><use href="#i-x"/></svg></button>
-      <div class="mp-ttl"><b id="spTitle">Overview</b><small id="spSub">Read-only · marks, position, attendance and fees</small></div>
-      <span class="mp-prev" title="Sample marks, attendance and fees until the backend is connected"><i aria-hidden="true"></i>Preview data</span>
-      <button class="mp-ib" type="button" data-cmdk aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
-    </header>
-
-    <div class="dash-main mp-body" id="paMain" aria-live="polite">
-      <div class="view" data-view="home"></div>
-      <div class="view" data-view="results" hidden></div>
-      <div class="view" data-view="attendance" hidden></div>
-      <div class="view" data-view="fees" hidden></div>
-      <div class="view" data-view="contact" hidden></div>
-    </div>
-  </div>
-
-  <nav class="mp-dock" aria-label="Parent shortcuts">
-    <button type="button" data-v="home"><svg><use href="#i-home"/></svg>Overview</button>
-    <button type="button" data-v="results"><svg><use href="#p-chart"/></svg>Results</button>
-    <button type="button" data-v="attendance"><svg><use href="#p-att"/></svg>Classes</button>
-    <button type="button" data-v="fees"><svg><use href="#p-wallet"/></svg>Fees</button>
-    <button type="button" id="spMore" aria-controls="spSide"><svg><use href="#p-menu"/></svg>More</button>
-  </nav>
-</section>
+</div>
+</div>
+<!-- campus:main:end -->
 </main>
 <footer class="foot s-ink">
   <div class="wrap">
@@ -539,179 +515,8 @@ table.cf.iv{min-width:520px}
 <script src="/assets/folio/mfm.js?v=193a869e"></script>
 <script src="/assets/folio/core.js?v=1b28a026"></script>
 <script src="/assets/folio/shell.js?v=3d2dc008"></script>
-<script>/* parent access · full-screen, read-only, preview data per child */
-RA.page(function () {
-const { $, $$, esc, Snd } = RA, C = RA.C, S = RA.store;
-const KEY = 'mfm-parent';
-const now = new Date(), mon = o => { const d = new Date(now.getFullYear(), now.getMonth() + o, 1); return d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); };
-const day = o => { const d = new Date(now); d.setDate(d.getDate() + o); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
-const wday = o => { const d = new Date(now); d.setDate(d.getDate() + o); return d.toLocaleDateString('en-GB', { weekday: 'short' }); };
-const FEE = C.fees && C.fees.monthly ? 'Rs ' + Number(String(C.fees.monthly).replace(/\D/g, '')).toLocaleString('en-PK') : 'Set by the centre';
-const STAGES = [['Starter', 0], ['Bronze', 50], ['Silver', 60], ['Gold', 70], ['Platinum', 80], ['Diamond', 90]];
-const stageOf = p => STAGES.filter(s => p >= s[1]).pop();
-const ico = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
-const delta = n => '<span class="mp-delta ' + (n > 0 ? 'up' : n < 0 ? 'dn' : 'eq') + '">' + (n > 0 ? '▲ +' : n < 0 ? '▼ ' : '') + n + '</span>';
-const LABELS = ['Test 1', 'Test 2', 'Test 3', 'Mock 1', 'Test 4'];
 
-/* deterministic preview record for a child, so the same ID always shows the same numbers */
-function kid(id) {
-  let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; const r = () => { h = (h * 1103515245 + 12345) >>> 0; return h / 4294967296; };
-  const base = 28 + Math.round(r() * 10), tests = ['Qur’anic passages', 'History of the Qur’an', 'Life of the Prophet', 'Mock 1 · Paper 1', 'The Hadiths'].map((t, i) => [LABELS[i], t.replace('Mock 1 · ', ''), -70 + i * 14, Math.min(48, base + i * 2 + Math.round(r() * 3))]);
-  const avg = Math.round(tests.reduce((a, t) => a + t[3], 0) / tests.length / 50 * 100);
-  const att = Array.from({ length: 16 }, () => r() > .12 ? 1 : 0);
-  return { id, name: 'Student ' + id.replace(/\D/g, '').slice(-4), tests, avg, pos: 2 + Math.floor(r() * 9), of: 24, att, feeDue: r() > .45, comment: 'Clear, well-ordered answers. Add one example from today in every part (b).' };
-}
-const getP = () => S.get(KEY, null), setP = v => v ? S.set(KEY, v) : S.del(KEY);
-const dash = $('#dash');
 
-$('#paForm').addEventListener('submit', e => {
-  e.preventDefault(); const id = $('#paId').value.trim().toUpperCase(), pw = $('#paPw').value;
-  if (!/^P-?\d{3,6}$/.test(id)) { $('#paErr').textContent = 'Enter your parent ID, it starts with P.'; Snd.err(); return; }
-  if (pw.length < 4) { $('#paErr').textContent = 'Enter your password.'; Snd.err(); return; }
-  const p = { id: id.replace(/^P-?/, 'P-'), kids: ['MFM-' + id.replace(/\D/g, '').padStart(4, '0')], sel: 0 }; setP(p); Snd.chime(); show();
-});
-$('#paDemo').addEventListener('click', () => { $('#paId').value = 'P-1024'; $('#paPw').value = 'demo1234'; $('#paForm').requestSubmit(); RA.toast('Demo parent view · sample child MFM-1024'); });
-$('#paOut').addEventListener('click', () => { setP(null); history.replaceState(null, '', location.pathname); show(); RA.toast('Signed out on this device'); });
-function addKid() {
-  RA.modal('<span class="lbl">Brother or sister</span><h2 id="mTitle" style="font-size:clamp(26px,3vw,32px);margin:8px 48px 10px 0">Add a child</h2><p class="small muted">Type your child’s student ID. It starts with MFM- and is in the login message Sir Fazil’s team sent your child.</p><form class="si-form" id="addF" novalidate style="margin-top:14px"><div class="field"><label for="kidId">Child’s student ID</label><input id="kidId" placeholder="MFM-1024" autocapitalize="characters" spellcheck="false"></div><p class="ferr" id="addErr"></p><button class="btn btn-pri btn-block" type="submit">Add child</button></form>');
-  setTimeout(() => $('#kidId') && $('#kidId').focus(), 60);
-  $('#addF').addEventListener('submit', e => { e.preventDefault(); const v = $('#kidId').value.trim().toUpperCase(); if (!/^MFM-?\d{3,6}$/.test(v)) { $('#addErr').textContent = 'Enter the ID, like MFM-1024.'; Snd.err(); return; }
-    const p = getP(), id = v.replace(/^MFM-?/, 'MFM-'); if (!p.kids.includes(id)) p.kids.push(id); p.sel = p.kids.indexOf(id); setP(p); RA.closeModal(); Snd.chime(); show(); });
-}
-$('#paAdd').addEventListener('click', addKid);
-
-/* ---------- shell ---------- */
-const META = { home: ['Overview', 'Read-only · marks, position, attendance and fees'], results: ['Results', 'Every approved test, out of 50'], attendance: ['Attendance', 'The last 16 classes'], fees: ['Fees', 'This month’s status'], contact: ['Contact', 'Sir Fazil’s team on WhatsApp'] };
-const VIEWS = Object.keys(META); let K = null, cur = 'home', done = new Set();
-function drawer(open, dock) { dash.classList.toggle('mp-open', open); dash.classList.toggle('mp-from-dock', !!(open && dock)); $('#spMore').setAttribute('aria-expanded', String(!!(open && dock))); $('#spOpen').setAttribute('aria-expanded', String(open)); document.body.classList.toggle('mp-drawer', open); }
-function go(v, quiet) {
-  if (!VIEWS.includes(v)) v = 'home'; cur = v;
-  $$('#dash .view').forEach(x => x.hidden = x.dataset.view !== v);
-  if (!done.has(v)) { done.add(v); R[v](); }
-  $$('#dash [data-v]').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v));
-  $('#spTitle').textContent = META[v][0]; $('#spSub').textContent = META[v][1]; drawer(false);
-  document.title = META[v][0] + ' · Parent access — Sir Fazil Maniya';
-  if (!quiet) { history.replaceState(null, '', '#' + v); Snd.soft(); scrollTo({ top: 0, behavior: RA.RM ? 'auto' : 'smooth' }); }
-  if (window.gsap && !RA.RM) gsap.from('#dash .view[data-view="' + v + '"] > *', { y: 14, opacity: 0, duration: .5, stagger: .05, ease: 'expo.out', clearProps: 'transform,opacity' });
-}
-$$('#dash [data-v]').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
-dash.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); } const a = e.target.closest('[data-add]'); if (a) addKid(); });
-dash.addEventListener('keydown', e => { const g = e.target.closest('[data-go][role=button]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(g.dataset.go); } });
-$('#spOpen').addEventListener('click', () => drawer(!dash.classList.contains('mp-open'))); $('#spMore').addEventListener('click', () => drawer(!dash.classList.contains('mp-open'), true));
-$('#spClose').addEventListener('click', () => drawer(false)); $('#spScrim').addEventListener('click', () => drawer(false));
-addEventListener('keydown', e => { if (e.key === 'Escape' && dash.classList.contains('mp-open')) drawer(false); });
-addEventListener('hashchange', () => { if (!dash.hidden) { const v = location.hash.replace('#', ''); if (v) go(v, true); } });
-const TB = $('#themeBtn'), TBhome = TB && TB.parentNode, TBnext = TB && TB.nextSibling;
-function themeSlot(on) {
-  const slot = $('#spThemeSlot'), snd = document.querySelector('.snd-btn');
-  if (on) { if (snd) slot.appendChild(snd); if (TB) slot.appendChild(TB); if (!snd) setTimeout(() => { const s2 = document.querySelector('.top .snd-btn'); if (s2 && !dash.hidden) slot.insertBefore(s2, TB && TB.parentNode === slot ? TB : null); }, 700); }
-  else { if (TB && TBhome) TBhome.insertBefore(TB, TBnext); if (snd && TBhome) TBhome.insertBefore(snd, TB || TBnext); }
-}
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (dash.hidden || !K) return; const m = $('#dash .view:not([hidden]) .mp-ch'); if (m) chart(m, K.tests, m.classList.contains('mp-ch-mini')); }, 150); });
-
-function show() {
-  const p = getP(), on = !!p; $('#paAuth').hidden = on; dash.hidden = !on; document.body.classList.toggle('mp-on', on); themeSlot(on);
-  if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 60);
-  if (!on) { drawer(false); return; } scrollTo(0, 0);
-  $('#paCount').textContent = '· ' + p.kids.length;
-  $('#paKids').innerHTML = p.kids.map((k, i) => { const d = kid(k); return '<button class="mp-kid" type="button" data-i="' + i + '"' + (i === p.sel ? ' aria-current="true"' : '') + '><span class="avatar">' + esc(k.replace(/\D/g, '').slice(-2)) + '</span><span><b>' + esc(k) + '</b><small>' + stageOf(d.avg)[0] + ' · ' + d.avg + '% average</small></span></button>'; }).join('');
-  if (!p.kids.length) { K = null; $$('#dash .view').forEach(x => { x.hidden = x.dataset.view !== 'home'; }); $('#dash .view[data-view="home"]').innerHTML = '<article class="mp-card mp-feat mp-emptyc"><span class="mp-k">No children yet</span><h3 class="mp-h2">Add your child with their student ID</h3><p class="mp-p">The ID is on the portal login Sir Fazil’s team sent, and looks like MFM-1024.</p><div class="mp-acts"><button class="mp-btn mp-btn-gold" type="button" data-add>Add a child ' + ico('i-arr') + '</button></div></article>'; return; }
-  K = kid(p.kids[p.sel] || p.kids[0]); done = new Set(); badges(); go(location.hash.replace('#', '') || cur, true);
-}
-$('#paKids').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const p = getP(); p.sel = +b.dataset.i; setP(p); Snd.soft(); show(); });
-
-function badges() {
-  const present = K.att.filter(Boolean).length, last = K.tests[K.tests.length - 1];
-  $('#bRes').textContent = last[3]; $('#bAtt').textContent = Math.round(present / K.att.length * 100) + '%';
-  const f = $('#bFee'); f.textContent = K.feeDue ? 'Due' : 'Paid'; f.className = 'mp-bdg ' + (K.feeDue ? 'due' : 'ok');
-}
-const V = v => $('#dash .view[data-view="' + v + '"]');
-const facts = k => { const T = k.tests, marks = T.map(t => t[3]), mean = marks.reduce((a, b) => a + b, 0) / marks.length, last = T[T.length - 1], prev = T[T.length - 2], present = k.att.filter(Boolean).length, st = stageOf(k.avg), nx = STAGES[STAGES.indexOf(st) + 1];
-  let streak = 0; for (let i = k.att.length - 1; i >= 0 && !k.att[i]; i--) streak++;
-  return { T, marks, mean, last, prev, present, st, nx, streak, pct: Math.round(present / k.att.length * 100), best: T.reduce((a, t) => t[3] > a[3] ? t : a, T[0]) }; };
-const waUrl = msg => (C.waUrl ? C.waUrl(msg) : 'https://wa.me/923332488819?text=' + encodeURIComponent(msg));
-const attDots = (k, big) => '<div class="mp-att' + (big ? ' mp-att-big' : '') + '">' + k.att.map((a, i) => { const o = -(k.att.length - i) * 3; return '<i class="' + (a ? 'y' : 'n') + '" title="' + wday(o) + ' ' + day(o) + (a ? ' · present' : ' · absent') + '">' + (big ? '<b>' + day(o) + '</b><small>' + (a ? 'Present' : 'Absent') + '</small>' : '') + '</i>'; }).join('') + '</div>';
-
-const R = {
-  home() {
-    const k = K, f = facts(k);
-    V('home').innerHTML = '<section class="mp-hero"><div class="mp-hero-tx"><p class="mp-kick">' + esc(k.id) + ' · O Level Islamiyat 2058</p><p class="mp-hello" role="heading" aria-level="1">Assalam o <em>Alaikum</em></p><p class="mp-lede">How ' + esc(k.id) + ' is doing with Sir Fazil this term. Read-only, nothing here can be changed.</p></div>'
-      + '<dl class="mp-stats"><div><dt>' + ico('p-chart') + 'Average</dt><dd><b>' + k.avg + '<small>%</small></b><span>' + f.st[0] + ' stage</span></dd></div><div><dt>' + ico('p-trophy') + 'Class position</dt><dd><b>#' + k.pos + '</b><span>of ' + k.of + ' students</span></dd></div><div><dt>' + ico('p-att') + 'Attendance</dt><dd><b>' + f.present + '<small>/' + k.att.length + '</small></b><span>' + f.pct + '% of classes</span></dd></div><div><dt>' + ico('p-wallet') + 'This month</dt><dd><b>' + (k.feeDue ? 'Due' : 'Paid') + '</b><span>' + now.toLocaleDateString('en-GB', { month: 'short' }) + ' fee</span></dd></div></dl></section>'
-      + '<div class="mp-grid">'
-      + '<article class="mp-card mp-feat mp-next"><span class="mp-k">Latest approved result</span><h3 class="mp-h2">' + esc(f.last[1]) + '</h3><div class="mp-trend-n" style="color:var(--on-dark)"><b>' + f.last[3] + '<small style="color:var(--mp-on-3)">/50</small></b>' + delta(f.last[3] - f.prev[3]) + '<span style="color:var(--mp-on-2)">' + esc(f.last[0]) + ' · ' + day(f.last[2]) + '</span></div><blockquote class="mp-quote">“' + esc(k.comment) + '”<small>Sir Fazil</small></blockquote><div class="mp-acts"><button class="mp-btn mp-btn-gold" type="button" data-go="results">All results ' + ico('i-arr') + '</button></div></article>'
-      + '<article class="mp-card mp-trend mp-hit" data-go="results" role="button" tabindex="0"><div class="mp-ch-head"><span class="mp-k">Test marks</span><span class="mp-more">Results ' + ico('i-arr') + '</span></div><div class="mp-trend-n"><b>' + f.mean.toFixed(1) + '<small>/50</small></b><span>average across ' + f.T.length + ' tests</span></div><div class="mp-ch mp-ch-mini" id="pMini"></div><div class="mp-tfoot"><div><small>Latest</small><b>' + f.last[3] + '</b></div><div><small>Best</small><b>' + f.best[3] + '</b></div><div><small>First</small><b>' + f.T[0][3] + '</b></div></div></article>'
-      + '<article class="mp-card mp-cream mp-fee mp-hit" data-go="fees" role="button" tabindex="0"><div class="mp-ch-head"><span class="mp-k">Fee this month</span></div><div class="mp-feem"><span class="mp-st ' + (k.feeDue ? 'bad' : 'ok') + '">' + (k.feeDue ? 'Due' : 'Paid') + '</span><b class="m">' + mon(0) + '</b><span>' + esc(FEE) + (k.feeDue ? ' · pay at the centre, or your child uploads the slip in their portal' : ' · thank you') + '</span></div></article>'
-      + '<article class="mp-card mp-mist-c mp-hit" data-go="attendance" role="button" tabindex="0"><div class="mp-ch-head"><span class="mp-k">Attendance · last ' + k.att.length + ' classes</span><span class="mp-more">Attendance ' + ico('i-arr') + '</span></div>' + attDots(k) + '<p class="mp-p">' + f.present + ' of ' + k.att.length + ' attended' + (f.streak >= 2 ? ' · <b style="color:var(--mp-bad)">missed the last ' + f.streak + ' in a row</b>' : '') + '</p></article>'
-      + '<article class="mp-card mp-wait mp-hit" data-go="results" role="button" tabindex="0"><div class="mp-ch-head"><span class="mp-k">Class position</span><span class="mp-more">Results ' + ico('i-arr') + '</span></div><div class="mp-rk"><b class="mp-rk-n">#' + k.pos + '</b><div class="mp-rk-t"><b>of ' + k.of + ' in the class</b><span>' + k.avg + '% average · ' + f.st[0] + ' stage</span></div></div><div class="mp-prog"><div class="mp-prog-b"><i style="width:' + (f.nx ? Math.round((k.avg - f.st[1]) / (f.nx[1] - f.st[1]) * 100) : 100) + '%"></i></div><div class="mp-prog-t"><span>' + f.st[0] + '</span><span>' + (f.nx ? (f.nx[1] - k.avg) + '% to ' + f.nx[0] : 'Top stage') + '</span></div></div></article>'
-      + '<article class="mp-card mp-wide"><div class="mp-ch-head"><span class="mp-k">Announcements</span></div><ul class="mp-list mp-ann"><li><span><b>Mock 2 for Paper 2 next week</b></span><time>' + day(-3) + '</time></li><li><span><b>New notes: the Rightly Guided Caliphs</b></span><time>' + day(-6) + '</time></li></ul></article>'
-      + '<article class="mp-card mp-feat mp-ink mp-rank-c"><span class="mp-k">Questions about ' + esc(k.id) + '?</span><p class="mp-p">Ask Sir Fazil’s team about marks, classes or fees.</p><div class="mp-acts"><button class="mp-btn mp-btn-gold" type="button" data-go="contact">Message the team ' + ico('i-arr') + '</button></div></article>'
-      + '</div>';
-    chart($('#pMini'), f.T, true);
-  },
-  results() {
-    const k = K, f = facts(k);
-    V('results').innerHTML = '<dl class="mp-stats mp-stats-4"><div><dt>' + ico('i-check') + 'Latest</dt><dd><b>' + f.last[3] + '<small>/50</small></b>' + delta(f.last[3] - f.prev[3]) + '</dd></div><div><dt>' + ico('p-chart') + 'Average</dt><dd><b>' + f.mean.toFixed(1) + '<small>/50</small></b><span>' + k.avg + '% · ' + f.st[0] + ' stage</span></dd></div><div><dt>' + ico('i-star') + 'Best</dt><dd><b>' + f.best[3] + '<small>/50</small></b><span>' + esc(f.best[0] + ' · ' + f.best[1]) + '</span></dd></div><div><dt>' + ico('p-trophy') + 'Position</dt><dd><b>#' + k.pos + '</b><span>of ' + k.of + ' in the class</span></dd></div></dl>'
-      + '<article class="mp-card"><div class="mp-ch-head"><span class="mp-k">Test marks, out of 50</span><span class="mp-legend"><i class="l1"></i>Mark <i class="l2"></i>Average</span></div><div class="mp-ch" id="pChart"></div></article>'
-      + '<div class="mp-two"><article class="mp-card mp-feat mp-ink"><span class="mp-k">Sir Fazil’s comment on the latest test</span><blockquote class="mp-quote">“' + esc(k.comment) + '”<small>' + esc(f.last[0] + ' · ' + f.last[1]) + '</small></blockquote><p class="mp-p">Every result here has been reviewed and approved by Sir Fazil before you see it.</p></article>'
-      + '<article class="mp-card mp-tbl-c"><div class="mp-ch-head"><span class="mp-k">Every test</span></div><div class="mp-tbl-w"><table class="mp-tbl"><thead><tr><th>Test</th><th>Date</th><th>Mark</th><th>Status</th></tr></thead><tbody>' + f.T.slice().reverse().map(x => '<tr><td>' + esc(x[0]) + '<br><small style="color:var(--text-3);font-weight:500">' + esc(x[1]) + '</small></td><td>' + day(x[2]) + '</td><td><span class="num">' + x[3] + '<small>/50</small></span><span class="bar"><i style="width:' + (x[3] * 2) + '%"></i></span></td><td><span class="mp-st ok">Approved</span></td></tr>').join('') + '</tbody></table></div></article></div>';
-    chart($('#pChart'), f.T, false);
-  },
-  attendance() {
-    const k = K, f = facts(k);
-    V('attendance').innerHTML = '<div class="mp-two mp-two-a"><article class="mp-card mp-feat mp-ink mp-att-hero"><span class="mp-k">Classes attended</span><div class="mp-big"><b>' + f.pct + '%</b><span>' + f.present + ' of ' + k.att.length + ' classes</span></div>' + (f.streak >= 2 ? '<p class="mp-quote" style="border-left-color:oklch(75% .14 30)">' + esc(k.id) + ' has missed the last ' + f.streak + ' classes in a row.<small>Worth a word with the team</small></p>' : '<p class="mp-p">' + (k.att.length - f.present) + ' class' + (k.att.length - f.present === 1 ? '' : 'es') + ' missed in this stretch.</p>') + '</article>'
-      + '<article class="mp-card"><span class="mp-k">Why it matters</span><div class="mp-pay"><div class="mp-pay-s"><i>1</i><p>Each class covers a set of topics that the next test is built on.</p></div><div class="mp-pay-s"><i>2</i><p>A missed class means the notes and the recorded lecture in your child’s portal.</p></div><div class="mp-pay-s"><i>3</i><p>Questions about a missed class go to Sir Fazil’s team.</p></div></div></article></div>'
-      + '<article class="mp-card"><div class="mp-ch-head"><span class="mp-k">The last ' + k.att.length + ' classes</span><span class="mp-legend"><i class="l1"></i>Present <i class="l3"></i>Absent</span></div>' + attDots(k, true) + '</article>';
-  },
-  fees() {
-    const k = K, num = /\d/.test(FEE);
-    V('fees').innerHTML = '<div class="mp-two mp-two-a"><article class="mp-card mp-feat mp-lapis mp-fee-now"><div class="mp-fh"><div class="mp-fh-l"><span class="mp-k">This month · ' + mon(0) + '</span><b class="mp-fee-amt' + (num ? '' : ' txt') + '">' + (num ? esc(FEE) : 'Monthly fee<br><span>' + esc(FEE.toLowerCase()) + '</span>') + '</b><p class="mp-p">' + (k.feeDue ? 'Not paid yet for ' + mon(0) + '.' : 'Paid for ' + mon(0) + '. Thank you.') + '</p><div class="mp-acts"><span class="mp-st ' + (k.feeDue ? 'bad' : 'ok') + '">' + (k.feeDue ? 'Due this month' : 'Paid') + '</span></div></div>'
-      + '<div class="mp-fee-badge ' + (k.feeDue ? 'due' : 'ok') + '"><i>' + (k.feeDue ? '!' : ico('i-check')) + '</i><b>' + (k.feeDue ? 'Due' : 'Paid') + '</b><small>' + now.toLocaleDateString('en-GB', { month: 'long' }) + '</small></div></div></article>'
-      + '<article class="mp-card"><div class="mp-ch-head"><span class="mp-k">How to pay</span></div><ol class="mp-steps"><li><b>Pay the fee</b><span>At the centre’s front desk, or by bank transfer to the account Sir Fazil’s team shares with you.</span></li><li><b>Your child uploads the slip</b><span>Under Fees in their student portal.</span></li><li><b>It turns to Paid</b><span>The team checks it and the month updates here.</span></li></ol></article></div>'
-      + '<article class="mp-card mp-help"><span class="mp-help-ic">' + ico('i-wa') + '</span><div><span class="mp-k">A question about fees?</span><b>Sir Fazil’s team answers on WhatsApp</b></div><a class="mp-btn" data-plain target="_blank" rel="noopener" href="' + esc(waUrl('Assalam o Alaikum, I am the parent of ' + k.id + '. I have a question about the fee for ' + mon(0) + '.')) + '">Ask about fees ' + ico('i-arr') + '</a></article>';
-  },
-  contact() {
-    const k = K, t = [['Marks and results', 'a question about ' + k.id + '’s marks', 'p-chart', 'Tests, comments, the AI checker'], ['Classes and timings', 'a question about ' + k.id + '’s classes and timings', 'i-cal', 'Batches, centres, make-up classes'], ['Attendance', 'a question about ' + k.id + '’s attendance', 'p-att', 'A missed class or a leave'], ['Fees', 'a question about the fee for ' + mon(0), 'p-wallet', 'Payment, slips, receipts']];
-    V('contact').innerHTML = '<article class="mp-card mp-feat mp-contact"><div><span class="mp-k">Sir Fazil’s team</span><h3 class="mp-h2" style="margin-top:10px">Message the team on WhatsApp</h3><p class="mp-p" style="margin-top:8px">Pick a topic below. WhatsApp opens with ' + esc(k.id) + ' already in the message, so the team knows who it’s about.</p></div><div class="mp-acts"><a class="mp-btn mp-btn-gold" data-plain target="_blank" rel="noopener" href="' + esc(waUrl('Assalam o Alaikum, I am the parent of ' + k.id + '. I have a question.')) + '">' + ico('i-wa') + 'Open WhatsApp</a></div></article>'
-      + '<div class="mp-sec-h"><span class="mp-k">Choose a topic</span><span class="mp-cnt">Each opens WhatsApp with a ready message</span></div>'
-      + '<div class="mp-cts">' + t.map(x => '<a class="mp-ct" data-plain target="_blank" rel="noopener" href="' + esc(waUrl('Assalam o Alaikum, I am the parent of ' + k.id + '. I have ' + x[1] + '.')) + '"><span class="mp-ct-ic">' + ico(x[2]) + '</span><span class="mp-ct-tx"><b>' + x[0] + '</b><small>' + x[3] + '</small></span><span class="mp-ct-go">' + ico('i-wa') + '<em>Message</em></span></a>').join('') + '</div>';
-  }
-};
-
-/* ---------- chart: drawn at the real width, so text never scales up ---------- */
-let gid = 0;
-function chart(host, T, mini) {
-  if (!host) return; const marks = T.map(t => t[3]), mean = marks.reduce((a, b) => a + b, 0) / marks.length;
-  const w = Math.max(240, Math.round(host.clientWidth || 600)), h = mini ? 110 : Math.max(260, Math.min(340, Math.round(w * .34)));
-  const pl = mini ? 4 : 44, pr = mini ? 22 : 28, pt = mini ? 14 : 40, pb = mini ? 6 : 58, iw = w - pl - pr, ih = h - pt - pb;
-  const lo = mini ? Math.max(0, Math.min(...marks) - 6) : Math.max(0, Math.floor((Math.min(...marks) - 6) / 10) * 10), hi = 50;
-  const X = i => pl + i * iw / (T.length - 1), Y = v => pt + ih - (v - lo) / (hi - lo) * ih, id = 'ppg' + (++gid), pts = T.map((t, i) => [X(i), Y(t[3])]);
-  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-  let s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="Test marks out of 50: ' + T.map(t => t[0] + ' ' + t[3]).join(', ') + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ar-a"/><stop offset="1" class="ar-b"/></linearGradient></defs>';
-  if (!mini) { for (let v = lo; v <= hi; v += 10) s += '<line class="g' + (v === lo ? ' g0' : '') + '" x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (pl - 12) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>';
-    const ay = Y(mean); s += '<line class="avg" x1="' + pl + '" x2="' + (w - pr) + '" y1="' + ay + '" y2="' + ay + '"/><text class="avgt" x="' + (pl + 8) + '" y="' + (ay - 8) + '">Average ' + mean.toFixed(1) + '</text>'; }
-  s += '<path d="' + line + ' L' + X(T.length - 1) + ' ' + (pt + ih) + ' L' + X(0) + ' ' + (pt + ih) + 'Z" fill="url(#' + id + ')"/><path class="ln" d="' + line + '"/>';
-  if (!mini) s += '<line class="guide" x1="0" x2="0" y1="' + pt + '" y2="' + (pt + ih) + '"/>';
-  pts.forEach((p, i) => { const last = i === pts.length - 1;
-    if (last) s += '<circle class="halo" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 9 : 13) + '"/>';
-    if (!mini || last) s += '<circle class="pt' + (last ? ' last' : '') + '" data-i="' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 4.5 : last ? 6.5 : 5) + '"/>';
-    if (!mini) { if (last) s += '<g class="tag"><rect x="' + (p[0] - 22) + '" y="' + (p[1] - 36) + '" width="44" height="24" rx="7"/><text x="' + p[0] + '" y="' + (p[1] - 19.5) + '" text-anchor="middle">' + T[i][3] + '</text></g>';
-      else s += '<text class="v" x="' + p[0] + '" y="' + (p[1] - 14) + '" text-anchor="middle">' + T[i][3] + '</text>';
-      const wide = iw / Math.max(1, T.length - 1) > 120;
-      s += '<text class="xl" x="' + p[0] + '" y="' + (h - pb + 26) + '" text-anchor="middle">' + esc(T[i][0]) + '</text><text x="' + p[0] + '" y="' + (h - pb + 44) + '" text-anchor="middle">' + esc(wide ? T[i][1] : day(T[i][2])) + '</text>'; } });
-  if (!mini) s += '<rect class="hit" x="' + pl + '" y="' + pt + '" width="' + iw + '" height="' + ih + '"/>';
-  host.innerHTML = s + '</svg>' + (mini ? '' : '<div class="mp-tip" role="status"></div>');
-  if (mini) return;
-  const svg = $('svg', host), tip = $('.mp-tip', host), guide = $('.guide', host);
-  const at = ev => { const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) * w / r.width; let k = 0, d = 1e9; pts.forEach((p, i) => { const dd = Math.abs(p[0] - x); if (dd < d) { d = dd; k = i; } }); return k; };
-  svg.addEventListener('pointermove', e => { const k = at(e), p = pts[k], t = T[k], ch = k ? t[3] - T[k - 1][3] : 0;
-    host.classList.add('on'); guide.setAttribute('x1', p[0]); guide.setAttribute('x2', p[0]); $$('.pt', host).forEach(c => c.classList.toggle('hov', +c.dataset.i === k));
-    tip.innerHTML = '<small>' + esc(t[0]) + ' · ' + day(t[2]) + '</small><b>' + esc(t[1]) + '</b><em>' + t[3] + '<span>/50 · ' + Math.round(t[3] / 50 * 100) + '%</span></em>' + (k ? '<span>' + (ch >= 0 ? '+' : '') + ch + ' on ' + esc(T[k - 1][0]) + '</span>' : '<span>First approved test</span>');
-    const r = svg.getBoundingClientRect(), sx = r.width / w; tip.style.left = Math.min(Math.max(p[0] * sx, 90), r.width - 90) + 'px'; tip.style.top = (p[1] * sx) + 'px'; });
-  svg.addEventListener('pointerleave', () => { host.classList.remove('on'); $$('.pt', host).forEach(c => c.classList.remove('hov')); });
-}
-show();
-});
-</script>
-
+<!-- campus:tail:start --><script>window.XA_DB_KEY = "mfm-auth-parent";</script><script src="/assets/campus/supabase.js?v=bcb55476"></script><script src="/assets/campus/xa.js?v=391959a3"></script><script src="/assets/campus/notify.js?v=c7797d55"></script><script src="/assets/campus/slip.js?v=7c6b6008"></script><script src="/assets/campus/fee.js?v=67e996b2"></script><script src="/assets/campus/parent.js?v=eb596963"></script><script src="/assets/campus/join.js?v=229b86de"></script><!-- campus:tail:end -->
 </body>
 </html>

@@ -1,0 +1,63 @@
+<section class="auth on-ember pa-auth" id="paAuth" aria-labelledby="pa-title">
+  <div class="wrap auth-grid">
+    <div class="auth-copy">
+      <span class="pa-tag"><span class="dot"></span>For parents</span>
+      <h1 id="pa-title">Your child's progress, without asking twice.</h1>
+      <p class="lede">See every approved test mark, your child's class position and Sir Fazil's feedback. More than one child with Sir Fazil? Add each of them and switch with one tap.</p>
+      <ul class="perks">
+        <li><b>Marks and feedback</b><span>Every test and mock once Sir Fazil approves it, with his comment.</span></li>
+        <li><b>Class position</b><span>Where your child stands, and how that has moved test by test.</span></li>
+        <li><b>Every child in one place</b><span>Brothers and sisters taught by Sir Fazil sit side by side.</span></li>
+        <li><b>Attendance and alerts</b><span>Every marked class, and a notification if your child misses 3 in a row.</span></li>
+        <li><b>Read-only</b><span>Parent access can't change anything in your child's portal.</span></li>
+      </ul>
+    </div>
+    <div class="auth-shell">
+      <span class="xcoin auth-mascot" aria-hidden="true"></span>
+      <form class="auth-card glass" id="paForm" novalidate>
+        <h2>Parent access</h2>
+        <div class="form-grid">
+          <div class="field"><label for="pa-id">Parent ID</label><input id="pa-id" name="id" placeholder="P-12" autocomplete="username" autocapitalize="characters" spellcheck="false" required><span class="err">Enter your parent ID, it starts with P.</span></div>
+          <div class="field"><label for="pa-pw">Password</label><input id="pa-pw" name="pw" type="password" autocomplete="current-password" required><span class="err" id="paErr">Enter your password.</span></div>
+          <button class="btn" type="submit">Sign in</button>
+        </div>
+        <div class="pa-where">
+          <b>Where's my ID?</b>
+          <span>Sir Fazil's team sends every parent their own ID and password on WhatsApp when your child joins. One login shows all your children with Sir Fazil.</span>
+        </div>
+        <p class="auth-foot">You stay signed in on this phone until you sign out. <a href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%2C%20I%20need%20my%20parent%20login." target="_blank" rel="noopener">Lost your login?</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="dash pa-dash" id="paDash" hidden aria-label="Parent dashboard">
+  <div class="dash-wrap">
+    <aside class="dash-side pa-side">
+      <div class="pa-me"><span class="avatar pa-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="me-tx"><b>Parent access</b><small id="paCount">1 child</small></span></div>
+      <div class="pa-kids-h" id="paKidsH">Your children</div>
+      <div class="pa-kids" id="paKids" role="tablist" aria-label="Choose a child"></div>
+      <button class="pa-add" type="button" id="paAdd" data-plain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a child</span></button>
+      <button class="signout" type="button" id="paOut" data-plain aria-label="Sign out of parent access">
+        <span class="so-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg></span>
+        <span class="so-tx"><b>Sign out</b><small>On this phone</small></span>
+      </button>
+    </aside>
+    <div class="dash-main pa-main" id="paMain" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="modal" id="paAddModal" role="dialog" aria-modal="true" aria-labelledby="paAddT">
+  <div class="modal-box pa-box">
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <span class="tt-kicker"><span class="dot"></span>Brother or sister</span>
+    <h3 id="paAddT">Add a child</h3>
+    <p class="muted" id="paAddLead">Type your child's student ID. It starts with MFM- and is in the login message Sir Fazil's team sent your child.</p>
+    <form class="form-grid" id="paAddForm" novalidate>
+      <div class="field"><label for="pa-kid">Child's student ID</label><input id="pa-kid" name="kid" placeholder="MFM-12" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required data-autofocus><span class="err" id="paErr2">Enter the ID, like MFM-1234.</span></div>
+      <p class="muted pa-add-note">Your child must be registered with this same parent number. If they aren't, Sir Fazil's team can add them for you.</p>
+      <button class="btn" type="submit">Add child</button>
+      <a class="btn btn-line" id="paAddWa" href="#" target="_blank" rel="noopener" hidden>Ask Sir Fazil's team on WhatsApp</a>
+    </form>
+  </div>
+</div>

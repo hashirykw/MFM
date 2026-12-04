@@ -1,0 +1,380 @@
+/* Join · sign in / sign up (assets/js/join.js). Uses the site tokens from base.css. */
+
+/* ---------- top bar: Sign in (plain) · Register (orange) · or the student's ID · Sign out ---------- */
+.jn-bar{display:inline-flex;align-items:center;gap:.35rem}
+.jn-me{display:inline-flex;align-items:center;gap:.45rem;font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em}
+
+/* ---------- the panel (a sheet on phones, a centred card on laptops) ---------- */
+html.jn-lock{overflow:hidden}
+.jn-overlay{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:1rem;background:rgba(20,26,22,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .28s var(--ease)}
+.jn-overlay.on{opacity:1;pointer-events:auto}
+.jn-sheet{position:relative;width:min(100%,30rem);max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:var(--r-xl);box-shadow:0 30px 80px -20px rgba(20,26,22,.45);padding:1.6rem 1.4rem 1.4rem;transform:translateY(24px) scale(.97);transition:transform .38s cubic-bezier(.2,1.1,.3,1)}
+.jn-overlay.on .jn-sheet{transform:none}
+@media (max-width:560px){.jn-overlay{place-items:end stretch;padding:0}.jn-sheet{width:100%;border-radius:var(--r-xl) var(--r-xl) 0 0;max-height:94dvh;padding-bottom:calc(1.2rem + env(safe-area-inset-bottom))}}
+.jn-x{position:absolute;top:.8rem;right:.8rem;width:2.3rem;height:2.3rem;border-radius:50%;border:0;background:rgba(20,26,22,.06);font-size:1.4rem;line-height:1;cursor:pointer;color:var(--text);transition:transform .25s var(--ease),background .2s}
+.jn-x:hover{transform:rotate(90deg);background:rgba(20,26,22,.1)}
+.jn-host{position:relative}
+#joinInline{position:relative;background:var(--paper);border-radius:var(--r-xl);padding:1.6rem 1.4rem 1.4rem;box-shadow:0 30px 70px -30px rgba(20,26,22,.5);color:var(--text);text-align:left}
+
+/* every screen slides in; going back slides the other way */
+.jn-anim-fwd{animation:jnIn .42s var(--ease) both}
+.jn-anim-back{animation:jnBack .42s var(--ease) both}
+.jn-anim-fade{animation:jnFade .4s var(--ease) both}
+.jn-pane>*{animation:jnRise .5s var(--ease) both}
+.jn-pane>*:nth-child(2){animation-delay:.04s}.jn-pane>*:nth-child(3){animation-delay:.08s}.jn-pane>*:nth-child(4){animation-delay:.12s}.jn-pane>*:nth-child(5){animation-delay:.16s}
+.jn-form>*{animation:jnRise .45s var(--ease) both}
+.jn-form>*:nth-child(2){animation-delay:.05s}.jn-form>*:nth-child(3){animation-delay:.1s}.jn-form>*:nth-child(4){animation-delay:.15s}.jn-form>*:nth-child(5){animation-delay:.2s}.jn-form>*:nth-child(6){animation-delay:.25s}.jn-form>*:nth-child(7){animation-delay:.3s}
+
+.jn-k{display:block;font:700 .7rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ember);margin:0 0 .5rem}
+.jn-t{font:700 1.45rem/1.15 var(--display);letter-spacing:-.01em;margin:0 0 .35rem}
+.jn-sub{color:var(--muted);margin:0 0 1.1rem;font-size:.95rem}
+.jn-back{border:0;background:none;color:var(--muted);font:600 .85rem var(--body);padding:.2rem 0;margin:0 0 .8rem;cursor:pointer;transition:color .2s,transform .2s}
+.jn-back:hover{color:var(--ember);transform:translateX(-3px)}
+
+/* the two doors: the new-student one is the big highlighted one */
+.jn-door{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;width:100%;text-align:left;border:1.5px solid rgba(20,26,22,.16);background:#fff;border-radius:var(--r-lg);padding:1rem 1.1rem;margin:0 0 .7rem;cursor:pointer;color:var(--text);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.jn-door b{display:block;font:700 1rem/1.25 var(--body)}
+.jn-door small{display:block;color:var(--muted);font-size:.82rem;margin-top:.15rem}
+.jn-door__ic{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.9rem;background:var(--bone);font-size:1.2rem}
+.jn-door__go{font-size:1.2rem;color:var(--muted);transition:transform .25s var(--ease),color .25s}
+.jn-door:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(20,26,22,.5);border-color:rgba(25,87,57,.5)}
+.jn-door:hover .jn-door__go{transform:translateX(4px);color:var(--ember)}
+.jn-door--main{border:2px solid var(--ember);background:linear-gradient(180deg,#F4F6F2,#FFEFE4);padding:1.25rem 1.1rem}
+.jn-door--main b{font-size:1.1rem}
+.jn-door--main .jn-door__ic{background:var(--ember);color:#fff;animation:jnSpark 3s ease-in-out infinite}
+.jn-door--main .jn-door__go{color:var(--ember)}
+.jn-links{display:flex;justify-content:space-between;gap:1rem;margin-top:.6rem}
+.jn-link{border:0;background:none;padding:.3rem 0;color:var(--ember-deep);font:600 .88rem var(--body);text-decoration:underline;text-decoration-color:rgba(15,74,47,.35);text-underline-offset:3px;cursor:pointer}
+.jn-small{font-size:.82rem;color:var(--muted);margin:.3rem 0}
+
+/* progress: 3 bars, the current one fills in */
+.jn-prog{display:flex;gap:.35rem;margin:0 0 1rem}
+.jn-prog i{flex:1;height:5px;border-radius:5px;background:rgba(20,26,22,.12);overflow:hidden;position:relative}
+.jn-prog i.on::after{content:"";position:absolute;inset:0;background:var(--ember);border-radius:inherit;transform-origin:left;animation:jnFill .6s var(--ease) both}
+.jn-prog i.on:not(.now)::after{animation:none}
+
+/* fields: required ones big and outlined, optional ones a small dashed line */
+.jn-form{display:block}
+.jn-f{display:block;position:relative;margin:0 0 .75rem}
+.jn-l{display:block;font:600 .78rem var(--body);color:var(--muted);margin:0 0 .3rem;letter-spacing:.01em}
+.jn-f input{width:100%;box-sizing:border-box;font:500 1rem var(--body);color:var(--text);background:#fff;border:1.5px solid rgba(20,26,22,.14);box-shadow:0 1px 2px rgba(20,26,22,.04);border-radius:var(--r-ctl);padding:.85rem .95rem;min-height:3.1rem;outline:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.jn-f input:focus{border-color:var(--ember);box-shadow:0 0 0 4px rgba(168,132,58,.22)}
+.jn-f--opt input{border:0;border-bottom:1.5px dashed rgba(20,26,22,.28);border-radius:0;background:transparent;min-height:2.3rem;padding:.4rem .1rem;font-size:.92rem}
+.jn-f--opt input:focus{box-shadow:none;border-bottom-color:var(--ember)}
+.jn-f--opt .jn-l{font-weight:500}
+.jn-ok{position:absolute;right:.8rem;top:2.25rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--mint);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.jn-ok::after{content:"";position:absolute;left:.36rem;top:.22rem;width:.28rem;height:.52rem;border:solid #141A16;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.jn-f.good .jn-ok{transform:scale(1)}
+.jn-f--opt .jn-ok{top:1.7rem}
+.jn-err{display:block;color:#B3261E;font-size:.8rem;min-height:0;margin-top:.25rem}
+.jn-err:empty{display:none}
+.jn-f.bad input{border-color:#B3261E;animation:jnShake .4s}
+.jn-hint{border:0;background:#EEF3EF;color:var(--ember-deep);font:600 .8rem var(--body);padding:.35rem .6rem;border-radius:.6rem;margin-top:.35rem;cursor:pointer;animation:jnRise .3s var(--ease)}
+.jn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.jn-row .jn-f input{min-height:2.75rem;padding:.6rem .8rem;font-size:.95rem}
+.jn-row .jn-ok{top:2rem}
+@media (max-width:380px){.jn-row{grid-template-columns:1fr}}
+
+/* campus search */
+.jn-pick{position:absolute;left:0;right:0;top:calc(100% - .3rem);z-index:5;background:#fff;border:1px solid rgba(20,26,22,.14);border-radius:var(--r-md);box-shadow:0 20px 40px -20px rgba(20,26,22,.5);max-height:15rem;overflow:auto;padding:.3rem;animation:jnDrop .22s var(--ease)}
+.jn-opt{display:block;width:100%;text-align:left;border:0;background:none;padding:.6rem .7rem;border-radius:.7rem;cursor:pointer;color:var(--text)}
+.jn-opt b{display:block;font:600 .92rem var(--body)}
+.jn-opt small{color:var(--muted);font-size:.78rem}
+.jn-opt:hover,.jn-opt.on{background:#EEF3EF}
+.jn-grwarn{background:#FBE7E5;color:#7d1a14;border-radius:var(--r-md);padding:.65rem .8rem;margin:0 0 .75rem;font-size:.85rem}
+.jn-grwarn p{margin:0 0 .3rem;font-weight:600}
+.jn-grwarn.shake{animation:jnShake .4s}
+
+/* chips (syllabus, session): one tap */
+.jn-chips{margin:0 0 .8rem}
+.jn-chip{border:1.5px solid rgba(20,26,22,.18);background:#fff;color:var(--text);border-radius:999px;padding:.48rem .8rem;margin:0 .35rem .4rem 0;font:600 .84rem var(--body);cursor:pointer;transition:all .22s var(--ease)}
+.jn-chip:hover{border-color:var(--ember)}
+.jn-chip.on{background:var(--ember);border-color:var(--ember);color:#fff;transform:scale(1.04);box-shadow:0 8px 18px -10px rgba(25,87,57,.8)}
+
+/* fee slip upload, with the quick AI look underneath */
+.jn-up{margin:0 0 .9rem}
+.jn-guide{background:#F4F6F2;border:1px dashed rgba(25,87,57,.45);border-radius:var(--r-md);padding:.65rem .8rem;font-size:.84rem;margin:0 0 .55rem;color:#4A2A1A}
+.jn-guide u{text-decoration-color:var(--ember)}
+.jn-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:6.2rem;border:2px dashed rgba(25,87,57,.55);border-radius:var(--r-lg);background:#FFFBF7;cursor:pointer;transition:all .25s var(--ease)}
+.jn-drop:hover{background:#EEF3EF;transform:translateY(-1px)}
+.jn-drop__ic{font-size:1.5rem;color:var(--ember);animation:jnBob 2.2s ease-in-out infinite}
+.jn-drop__t{font:700 .98rem var(--body)}
+.jn-drop small{color:var(--muted);font-size:.78rem}
+.jn-prev{display:grid;grid-template-columns:4.5rem 1fr;grid-template-rows:auto auto;gap:.2rem .8rem;align-items:center;background:#fff;border:1px solid rgba(20,26,22,.12);border-radius:var(--r-lg);padding:.6rem;animation:jnPop .35s cubic-bezier(.3,1.4,.5,1)}
+.jn-prev img,.jn-prev__pdf{grid-row:1/3;width:4.5rem;height:4.5rem;object-fit:cover;border-radius:.8rem;background:var(--bone)}
+.jn-prev__pdf{display:grid;place-items:center;font:700 .8rem var(--display);color:var(--ember)}
+.jn-gate{font:600 .86rem var(--body)}
+.jn-gate.wait{color:var(--muted)}
+.jn-gate.wait::before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem;vertical-align:-.1rem;border-radius:50%;border:2px solid rgba(25,87,57,.25);border-top-color:var(--ember);animation:jnSpin .7s linear infinite}
+.jn-gate.ok{color:#1E7A45;animation:jnPop .35s}
+.jn-gate.bad{color:#B3261E;animation:jnShake .4s}
+.jn-up.has .jn-err{margin-top:.35rem}
+
+/* the live selfie */
+.jn-self .jn-cam{position:relative;width:9.5rem;height:9.5rem;margin:.2rem auto .55rem;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#EEF3EF,#F1E5D6);border:3px dashed rgba(25,87,57,.55);transition:border-color .3s}
+.jn-self.live .jn-cam{border-style:solid;border-color:var(--ember);animation:jnRing 1.8s ease-in-out infinite}
+.jn-self.has .jn-cam{border-style:solid;border-color:#1E7A45}
+.jn-cam video,.jn-cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jn-cam video{transform:scaleX(-1)}
+.jn-cam__face{position:absolute;inset:22%;border-radius:50%;border:2px solid rgba(25,87,57,.35)}
+.jn-self.has .jn-cam__face,.jn-self.live .jn-cam__face{display:none}
+.jn-self.flash .jn-cam::after{content:"";position:absolute;inset:0;background:#fff;animation:jnFlash .45s ease-out forwards}
+.jn-cam__a{display:flex;justify-content:center;gap:.6rem;align-items:center}
+.jn-cbtn{border:1.5px solid var(--ember);background:#fff;color:var(--ember-deep);border-radius:999px;padding:.55rem 1.1rem;font:700 .88rem var(--body);cursor:pointer;text-decoration:none;transition:all .2s}
+.jn-cbtn.on,.jn-cbtn:hover{background:var(--ember);color:#fff}
+.jn-camhelp{text-align:center;font-size:.85rem;background:#F4F6F2;border-radius:var(--r-md);padding:.7rem;margin-top:.5rem;animation:jnRise .3s var(--ease)}
+.jn-camhelp p{margin:0 0 .5rem}
+.jn-camhelp .jn-link{display:block;margin-top:.5rem}
+
+/* the one action on each screen */
+.jn-go{position:relative;display:block;width:100%;min-height:3.25rem;border:0;border-radius:var(--r-btn);background:var(--ember);color:#fff;font:700 1rem var(--body);cursor:pointer;margin-top:.6rem;overflow:hidden;box-shadow:0 14px 30px -14px rgba(25,87,57,.9);transition:transform .2s var(--ease),background .2s}
+.jn-go:hover{background:var(--ember-deep);transform:translateY(-1px)}
+.jn-go:active{transform:scale(.98)}
+.jn-go span{position:relative;z-index:1}
+.jn-go::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:rgba(255,255,255,.22);transition:width .25s}
+.jn-go.busy{pointer-events:none}
+.jn-go.busy span::after{content:"";display:inline-block;width:.9rem;height:.9rem;margin-left:.55rem;vertical-align:-.12rem;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:jnSpin .7s linear infinite}
+.jn-go--line{background:transparent;color:var(--ember-deep);border:1.5px solid var(--ember);box-shadow:none}
+.jn-go--line:hover{background:#EEF3EF;color:var(--ember-deep)}
+.jn-fail{background:#FBE7E5;color:#7d1a14;border-radius:var(--r-md);padding:.6rem .8rem;font-size:.86rem;margin:.6rem 0 0;animation:jnShake .4s}
+.jn-form.shake{animation:jnShake .4s}
+
+/* done: a drawn tick */
+.jn-done{text-align:center;padding:.6rem 0 .2rem}
+.jn-tick{width:4.6rem;height:4.6rem;margin:0 auto .9rem;display:block}
+.jn-tick circle{fill:none;stroke:#1E7A45;stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:jnDraw .6s var(--ease) forwards}
+.jn-tick path{fill:none;stroke:#1E7A45;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:36;stroke-dashoffset:36;animation:jnDraw .35s .5s var(--ease) forwards}
+.jn-done .jn-t{animation:jnPop .4s .6s both}
+.jn-note{font-size:.86rem;color:var(--muted);background:var(--bone-2);border-radius:var(--r-md);padding:.7rem .85rem;margin:0 0 .4rem}
+
+.jn-toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom));z-index:95;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:.8rem 1.1rem;border-radius:1rem;font:600 .9rem var(--body);max-width:min(92vw,28rem);box-shadow:0 20px 40px -16px rgba(0,0,0,.5);transition:all .35s var(--ease)}
+.jn-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* the home page section that holds the panel */
+.join-sec .reg-grid{align-items:center}
+.join-points{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.6rem}
+.join-points li{display:flex;gap:.7rem;align-items:flex-start}
+.join-points b{display:grid;place-items:center;min-width:1.8rem;height:1.8rem;border-radius:50%;background:rgba(255,255,255,.16);font:700 .8rem var(--display)}
+
+@keyframes jnIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes jnBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes jnFade{from{opacity:0}to{opacity:1}}
+@keyframes jnRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes jnFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes jnShake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes jnPop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes jnSpin{to{transform:rotate(360deg)}}
+@keyframes jnBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes jnSpark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-8deg) scale(1.07)}}
+@keyframes jnRing{0%,100%{box-shadow:0 0 0 0 rgba(25,87,57,.35)}50%{box-shadow:0 0 0 8px rgba(25,87,57,0)}}
+@keyframes jnFlash{from{opacity:.95}to{opacity:0}}
+@keyframes jnDraw{to{stroke-dashoffset:0}}
+@keyframes jnDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jn-pane *,.jn-pane,.jn-door,.jn-go,.jn-sheet{animation:none!important;transition:none!important}}
+/* ---------- top bar buttons: Sign in (cream) · Register (orange) · ID chip · Sign out ---------- */
+.jn-in,.jn-reg,.jn-me,.jn-out{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:13px;
+  font:600 .9rem/1 var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid transparent;
+  transition:transform .25s var(--ease-o,ease),box-shadow .25s,background .2s,color .2s}
+.jn-in svg,.jn-reg svg,.jn-out svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.jn-in{background:var(--bone-2,#F4F3EE);color:var(--ink,#141A16);box-shadow:0 6px 16px -10px rgba(0,0,0,.45)}
+.jn-in:hover{transform:translateY(-1px);box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.jn-reg{background:var(--ember);color:#fff;border-color:rgba(255,255,255,.55);box-shadow:0 8px 22px -10px rgba(25,87,57,.8)}
+.jn-reg:hover{background:var(--ember-deep,#B8370B);transform:translateY(-1px)}
+.jn-in:active,.jn-reg:active,.jn-out:active{transform:scale(.96)}
+.jn-me{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:inherit;font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em;padding:0 14px}
+.jn-out{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:inherit;padding:0 14px}
+.jn-out.sure{background:var(--ember);border-color:var(--ember);color:#fff}
+.jn-in:focus-visible,.jn-reg:focus-visible,.jn-out:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Sign in is a cream icon button (the menu links need the room); Register is the orange one with words */
+.jn-in,.jn-bar .jn-out{width:44px;padding:0}.jn-in span,.jn-bar .jn-out span{display:none}
+.jn-bar .jn-out.sure{width:auto;padding:0 12px}.jn-bar .jn-out.sure span{display:inline}
+@media (max-width:1240px){.jn-reg{padding:0 13px}.jn-reg svg{display:none}.jn-bar{gap:5px}}
+/* phones: Sign in and Sign out shrink to icon buttons beside the orange Register */
+@media (max-width:520px){
+  .jn-in,.jn-out{width:44px;padding:0}.jn-in span,.jn-out span{display:none}
+  .jn-out.sure{width:auto;padding:0 12px}.jn-out.sure span{display:inline}
+}
+@media (max-width:420px){
+  .nav-cta.jn-reg{display:inline-flex;height:44px;padding:0 14px;font-size:.86rem}
+  .brand{min-width:0}.brand-text{min-width:0}.brand-text b{overflow:hidden;text-overflow:ellipsis}
+  .jn-me{font-size:.8rem;padding:0 10px}
+}
+@media (max-width:360px){.brand-text{display:none}.jn-reg svg{display:none}}
+/* phone menu footer: Sign in · Register side by side, Search under them.
+   The menu is already frosted glass, and a frosted button inside it shows the page through unblurred,
+   so the footer buttons are solid. */
+.sheet .sheet-foot.jn-foot .btn-glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:#3A2C23;border-color:rgba(255,255,255,.16);box-shadow:none}
+.sheet .sheet-foot.jn-foot .jn-fsearch{grid-column:1/-1}
+.sheet .sheet-foot.jn-foot .jn-fme{--bg:var(--bone-2);--fg:var(--ink);gap:9px;font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.02em}
+.sheet .sheet-foot.jn-foot .jn-fout{width:auto;height:auto;min-height:44px;padding:0 12px;border-radius:var(--r-btn);gap:8px;color:var(--bone-2)}
+.sheet .sheet-foot.jn-foot .jn-fout span{display:inline}
+.sheet .sheet-foot.jn-foot .jn-fout.sure{background:var(--ember);border-color:var(--ember);color:#fff}
+/* signed-in badge: initials in an ember circle with a small mint tick */
+.jn-av{position:relative;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none;
+  background:linear-gradient(145deg,#F26A2E,var(--ember));color:#fff;font:700 .7rem/1 var(--body);letter-spacing:.02em;
+  box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 10px -4px rgba(25,87,57,.8)}
+.jn-av i{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;background:#2FB26B;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bone-2,#F4F3EE)}
+.jn-av svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jn-me{gap:9px;padding:0 13px 0 8px}
+.sheet .sheet-foot.jn-foot .jn-fme{justify-content:flex-start;padding-left:10px}
+/* laptops between 1000 and 1200px: the menu links need the room, so the logo stands alone */
+@media (min-width:1000px) and (max-width:1200px){.brand-text{display:none}}
+
+/* ================= premium pass (Dec 2026): tiles, a solid campus list, rows that stack on phones ================= */
+#joinInline,.jn-f,.jn-chips{scroll-margin-top:104px}
+.jn-f input:hover{border-color:rgba(20,26,22,.26)}
+.jn-f.good input{border-color:rgba(47,178,107,.55)}
+.jn-l{font-size:.8rem;color:#5C655F;margin-bottom:.4rem}
+.jn-err{font-weight:500;line-height:1.35}
+
+/* the campus field with its list open sits above everything under it */
+.jn-f.open{z-index:40}
+.jn-pick{top:calc(100% + .35rem);z-index:41;border-radius:16px;border:1px solid rgba(20,26,22,.1);
+  box-shadow:0 24px 48px -18px rgba(20,26,22,.45),0 2px 6px rgba(20,26,22,.06);padding:.35rem;max-height:17rem;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.jn-f.open .jn-err{display:none}
+.jn-opt{display:flex;flex-direction:column;gap:.1rem;padding:.7rem .8rem;border-radius:11px;transition:background .15s}
+.jn-opt+.jn-opt{margin-top:2px}
+.jn-opt b{font-size:.95rem;line-height:1.3}
+.jn-pick .jn-small{padding:.7rem .8rem;margin:0;color:var(--muted);font-size:.86rem}
+
+/* choice tiles (syllabus, exam session): an even grid, a small label over a big value, a tick when picked */
+.jn-chips{margin:0 0 1rem}
+.jn-tiles{display:grid;gap:.5rem}
+.jn-tiles--4{grid-template-columns:repeat(4,1fr)}
+.jn-tiles--3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.jn-tiles--4{grid-template-columns:repeat(2,1fr)}}
+.jn-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.15rem;margin:0;
+  min-height:3.6rem;padding:.6rem .75rem;border-radius:14px;border:1.5px solid rgba(20,26,22,.12);background:#fff;text-align:left;
+  box-shadow:0 1px 2px rgba(20,26,22,.04);transition:border-color .2s,background .2s,box-shadow .25s,transform .2s var(--ease)}
+.jn-tile small{font:600 .7rem/1 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.jn-tile b{font:700 1.02rem/1.1 var(--display);color:var(--text);letter-spacing:-.01em}
+.jn-tile:hover{border-color:rgba(25,87,57,.45);transform:translateY(-1px)}
+.jn-tile:active{transform:scale(.97)}
+.jn-tile.on{background:linear-gradient(160deg,#F2F5F0,#E3ECE5);border-color:var(--ember);color:var(--text);transform:none;
+  box-shadow:0 0 0 3px rgba(168,132,58,.18),0 10px 22px -14px rgba(25,87,57,.7)}
+.jn-tile.on small{color:var(--ember)}
+.jn-tile__ok{position:absolute;top:.45rem;right:.45rem;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--ember);display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.jn-tile__ok svg{width:.7rem;height:.7rem;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.jn-tile.on .jn-tile__ok{transform:scale(1)}
+.jn-tile:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+@media (max-width:380px){.jn-tiles--3 .jn-tile{padding:.55rem .55rem}.jn-tiles--3 .jn-tile b{font-size:.95rem}}
+
+/* two fields side by side only where they fit; on phones each gets the full width (and its own message) */
+@media (max-width:520px){.jn-row{grid-template-columns:1fr;gap:0}.jn-row .jn-f input{min-height:3.1rem;padding:.85rem .95rem;font-size:1rem}.jn-row .jn-ok{top:2.25rem}}
+
+/* ================= the home page panel: frosted glass on the orange section, as the old form was ================= */
+#joinInline{isolation:isolate;color:#F6F7F3;
+  background:linear-gradient(150deg,rgba(250,250,246,.26) 0%,rgba(250,250,246,.11) 45%,rgba(250,250,246,.06) 100%);
+  backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(20,26,22,.12),0 2px 4px rgba(20,26,22,.1),0 34px 70px -34px rgba(20,26,22,.7)}
+#joinInline::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:-1;
+  background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.16) 34%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#joinInline::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(110% 60% at 0% 0%,rgba(255,255,255,.22),transparent 55%),radial-gradient(80% 50% at 100% 100%,rgba(255,190,140,.14),transparent 60%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#joinInline{background:rgba(15,74,47,.94)}}
+
+/* headings and small text read light on the glass */
+#joinInline .jn-k{color:#FFE0C7}
+#joinInline .jn-t{color:#fff}
+#joinInline .jn-sub,#joinInline .jn-small{color:rgba(246,247,243,.82)}
+#joinInline .jn-l{color:rgba(246,247,243,.9)}
+#joinInline .jn-back{color:rgba(246,247,243,.85)}
+#joinInline .jn-back:hover{color:#fff}
+#joinInline .jn-link{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
+#joinInline .jn-err{color:#DCE8E0;font-weight:600}
+#joinInline .jn-err::before{content:"! ";font-weight:800}
+
+/* progress bar: a white fill on a frosted track */
+#joinInline .jn-prog i{background:rgba(255,255,255,.22)}
+#joinInline .jn-prog i.on::after{background:#fff;box-shadow:0 0 10px rgba(255,255,255,.55)}
+
+/* fields: warm paper inside the glass, dark text */
+#joinInline .jn-f input{background:#FDFDFA;border-color:rgba(255,255,255,.55);color:#141A16;box-shadow:0 6px 16px -12px rgba(20,26,22,.5)}
+#joinInline .jn-f input::placeholder{color:#9C8E82}
+#joinInline .jn-f input:hover{border-color:#fff}
+#joinInline .jn-f input:focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.32),0 8px 20px -12px rgba(20,26,22,.55)}
+#joinInline .jn-f.good input{border-color:rgba(124,242,154,.9)}
+#joinInline .jn-f.bad input{border-color:#DCE8E0;box-shadow:0 0 0 3px rgba(255,225,209,.4)}
+#joinInline .jn-f--opt input{background:rgba(253,253,250,.16);color:#fff;border:1.5px dashed rgba(255,255,255,.55);border-radius:var(--r-ctl);min-height:2.9rem;padding:.7rem .95rem;font-size:.95rem;box-shadow:none}
+#joinInline .jn-f--opt input:focus{background:#FDFDFA;color:#141A16;border-style:solid;border-color:#fff}
+#joinInline .jn-f--opt .jn-ok{top:2.15rem}
+
+/* the two doors */
+#joinInline .jn-door{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#joinInline .jn-door small{color:rgba(246,247,243,.8)}
+#joinInline .jn-door__ic{background:rgba(255,255,255,.9)}
+#joinInline .jn-door__go{color:rgba(255,255,255,.85)}
+#joinInline .jn-door:hover{border-color:#fff;background:rgba(255,255,255,.16)}
+#joinInline .jn-door:hover .jn-door__go{color:#fff}
+#joinInline .jn-door--main{background:#FDFDFA;border:2px solid #fff;color:#141A16;box-shadow:0 16px 34px -18px rgba(20,26,22,.6)}
+#joinInline .jn-door--main small{color:#5C655F}
+#joinInline .jn-door--main .jn-door__ic{background:var(--ember)}
+#joinInline .jn-door--main .jn-door__go{color:var(--ember)}
+
+/* choice tiles: frosted, the picked one turns to paper with an ember tick */
+#joinInline .jn-tile{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+#joinInline .jn-tile small{color:rgba(246,247,243,.78)}
+#joinInline .jn-tile b{color:#fff}
+#joinInline .jn-tile:hover{border-color:#fff;background:rgba(255,255,255,.18)}
+#joinInline .jn-tile.on{background:#FDFDFA;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 12px 26px -14px rgba(20,26,22,.6)}
+#joinInline .jn-tile.on small{color:var(--ember)}
+#joinInline .jn-tile.on b{color:#141A16}
+
+/* the slip drop box and the selfie */
+#joinInline .jn-drop{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6);color:#fff}
+#joinInline .jn-drop:hover{background:rgba(255,255,255,.18)}
+#joinInline .jn-drop__ic{color:#fff}
+#joinInline .jn-drop small{color:rgba(246,247,243,.8)}
+#joinInline .jn-prev{background:#FDFDFA;color:#141A16;border-color:#fff}
+#joinInline .jn-gate.ok{color:#1E7A45}
+#joinInline .jn-self .jn-cam{border-color:rgba(255,255,255,.7);background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.35),rgba(255,255,255,.08))}
+#joinInline .jn-cam__face{border-color:rgba(255,255,255,.6)}
+#joinInline .jn-self.live .jn-cam{border-color:#fff}
+#joinInline .jn-self.has .jn-cam{border-color:#8FD3A8}
+#joinInline .jn-cbtn{background:#FDFDFA;border-color:#fff;color:var(--ember-deep)}
+#joinInline .jn-cbtn.on,#joinInline .jn-cbtn:hover{background:#141A16;border-color:#141A16;color:#fff}
+
+/* the one action: deep ink on the orange glass */
+#joinInline .jn-go{background:#141A16;color:#F6F7F3;box-shadow:0 16px 32px -16px rgba(20,26,22,.85),inset 0 1px 0 rgba(255,255,255,.12)}
+#joinInline .jn-go:hover{background:#2A201A}
+#joinInline .jn-tick circle,#joinInline .jn-tick path{stroke:#fff}
+
+/* step 2: one bar cut in three (school · coaching · online). A piece opens the campus list of that kind */
+.jn-segw{margin:0 0 .85rem}
+.jn-seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;gap:4px;border-radius:18px;background:#fff;border:1.5px solid rgba(20,26,22,.12);box-shadow:0 1px 2px rgba(20,26,22,.04)}
+.jn-seg__b{position:relative;display:flex;align-items:center;gap:.55rem;min-height:3.5rem;margin:0;padding:.5rem .7rem;border:0;border-radius:14px;background:transparent;color:var(--text);text-align:left;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .2s var(--ease)}
+.jn-seg__b + .jn-seg__b::before{content:"";position:absolute;left:-3px;top:22%;bottom:22%;width:1px;background:rgba(20,26,22,.12);transition:opacity .2s}
+.jn-seg__b.on::before,.jn-seg__b.on + .jn-seg__b::before{opacity:0}
+.jn-seg__ic{flex:none;width:2rem;height:2rem;border-radius:10px;display:grid;place-items:center;background:#EEF3EF;color:var(--ember);transition:background .25s,color .25s}
+.jn-seg__ic svg{width:1.1rem;height:1.1rem}
+.jn-seg__t{display:grid;gap:.1rem;min-width:0}
+.jn-seg__t b{font:700 .95rem/1.1 var(--display);letter-spacing:-.01em}
+.jn-seg__t small{font:600 .68rem/1.1 var(--body);color:var(--muted);letter-spacing:.02em;min-height:.75rem}
+.jn-seg__b:hover{background:#F6F7F3}
+.jn-seg__b:active{transform:scale(.97)}
+.jn-seg__b.on{background:linear-gradient(160deg,#F2F5F0,#E3ECE5);box-shadow:inset 0 0 0 1.5px var(--ember)}
+.jn-seg__b.on .jn-seg__ic{background:var(--ember);color:#fff}
+.jn-seg__b:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.jn-f--camp{animation:jnDrop .25s var(--ease)}
+.jn-f--camp .jn-pick{max-height:18rem}
+@media (max-width:460px){.jn-seg__b{flex-direction:column;align-items:center;text-align:center;gap:.3rem;padding:.55rem .3rem}.jn-seg__t{justify-items:center}}
+
+/* on the orange panel: frosted bar, the picked piece turns to paper */
+#joinInline .jn-seg{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+#joinInline .jn-seg__b{color:#fff}
+#joinInline .jn-seg__b + .jn-seg__b::before{background:rgba(255,255,255,.3)}
+#joinInline .jn-seg__ic{background:rgba(255,255,255,.9);color:var(--ember)}
+#joinInline .jn-seg__t small{color:rgba(246,247,243,.78)}
+#joinInline .jn-seg__b:hover{background:rgba(255,255,255,.14)}
+#joinInline .jn-seg__b.on{background:#FDFDFA;color:#141A16;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 12px 26px -14px rgba(20,26,22,.6)}
+#joinInline .jn-seg__b.on .jn-seg__ic{background:var(--ember);color:#fff}
+#joinInline .jn-seg__b.on .jn-seg__t small{color:var(--ember)}
+
+/* the campus list is always a white sheet, so its words stay dark in dark mode too */
+.jn-pick{background:#fff;color:#141A16}
+.jn-pick .jn-opt{color:#141A16}
+.jn-pick .jn-opt b{color:#141A16}
+.jn-pick .jn-opt small,.jn-pick .jn-small{color:#5C655F}
+.jn-pick .jn-opt:hover,.jn-pick .jn-opt.on{background:#EEF3EF}
