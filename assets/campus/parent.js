@@ -63,7 +63,7 @@
       tile(d.best != null ? Math.round(d.best) + "%" : "–", "best mark"),
       tile(d.position ? posTxt(d.position) : "–", `class position${d.of ? ` of ${d.of}` : ""}${pm ? `<br><small class="${pm > 0 ? "up" : "down"}">${pm > 0 ? "▲ up " + pm : "▼ down " + -pm} from ${posTxt(d.position_before)}</small>` : ""}`),
       tile(attPct != null ? attPct + "%" : "–", att ? `attendance<br><small>${d.att_present || 0} present · ${d.att_late || 0} late · ${d.att_absent || 0} absent</small>` : "attendance<br><small>not marked</small>", attPct != null && attPct < 75 ? " bad" : ""),
-      tile(d.checks_used || 0, "AI checks used"),
+      tile(d.checks_used || 0, "Paper checks used"),
       ...(d.assignments && d.assignments.set ? [tile(`${d.assignments.sent}/${d.assignments.set}`, `assignments sent<br><small>${d.assignments.missed ? `<b class="down">${d.assignments.missed} missed</b>` : "none missed"}${d.assignments.late ? ` · ${d.assignments.late} late` : ""}${d.assignments.avg != null ? ` · average ${d.assignments.avg}%` : ""}</small>`, d.assignments.missed ? " rp-t--bad" : "")] : []),
       ...(d.activity ? [tile(mins(d.activity.minutes), `on the website<br><small>${d.activity.days || 0} days active${d.activity_prev_min ? ` · ${mins(d.activity_prev_min)} the period before` : ""}</small>`)] : [])].join("");
     const ar = d.activity && d.activity.areas || [], amax = Math.max(1, ...ar.map(a => +a.minutes));
@@ -93,8 +93,8 @@
   }
   /* what the child gets in their student portal (shown at the foot of each child's page) */
   function portalGives(fn) {
-    const items = [["AI checker", "Typed or photographed answers marked against the Cambridge criteria, with comments and a model answer"],
-      ["Tests checked before Sir", "Every test is checked by the AI, then Sir Fazil approves the marks"], ["Recorded lectures", "Each class, to watch again"],
+    const items = [["paper checking", "Typed or photographed answers marked against the Cambridge criteria, with comments and a model answer"],
+      ["Tests checked before Sir", "Every test is checked by the MFM team, then Sir Fazil approves the marks"], ["Recorded lectures", "Each class, to watch again"],
       ["Notes and handbooks", "Sir Fazil's notes by topic and his books, page for page"], ["Past papers", "With mark schemes and examiner reports"],
       ["Progress line", "Every marked answer, with the change since the start"], ["Top 3 mistakes", "Counted from their own answers, with how to fix each"],
       ["Class position and stages", "From Starter to Diamond, on the average of approved tests"]];
@@ -226,7 +226,7 @@
   /* attendance: only the classes the campus marked; a red note if the 3-in-a-row alert went out */
   /* time on the website: the last 7 days, live */
   const AREA = { lectures: "Watching lectures", books: "Reading notes and books", papers: "Past papers", practice: "Timed practice",
-    ai_checker: "AI checker", portal: "Portal", website: "Sir Fazil's website" };
+    ai_checker: "paper checking", portal: "Portal", website: "Sir Fazil's website" };
   const mins = m => { m = Math.round(+m || 0); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`; };
   /* Sir Fazil's assignments: sent or not, marks, and the class average beside each */
   function asgCard(k) {
@@ -247,7 +247,7 @@
     if (!k.real) return "";
     const A = k.activity, w = A && A.week ? A.week : null, fn = esc(first(k));
     if (!w || !(+w.minutes > 0)) return `<article class="card pa-wide pa-act" id="activity" style="scroll-margin-top:96px"><span class="card-k">Time on the website · last 7 days</span>
-      <p class="muted">${fn} hasn't used the portal in the last 7 days. Time spent watching lectures, reading notes and books, doing past papers and using the AI checker shows here.</p></article>`;
+      <p class="muted">${fn} hasn't used the portal in the last 7 days. Time spent watching lectures, reading notes and books, doing past papers and using the paper checking shows here.</p></article>`;
     const days = {}; (A.by_day || []).forEach(d => { days[d.day] = +d.minutes; });
     const today = new Date(Date.now() + 5 * 3600e3), cols = [];
     for (let i = 6; i >= 0; i--) { const d = new Date(today - i * 864e5), key = d.toISOString().slice(0, 10); cols.push([d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }), days[key] || 0]); }

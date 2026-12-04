@@ -1,4 +1,4 @@
-/* AI Checker page */
+/* Paper Checking page */
 (function () {
   /* sample script comments */
   const comments = [
@@ -43,7 +43,7 @@
   /* sign in: the same student account as the portal (signing in on one page signs in on both,
      and it stays signed in until Sign out). */
   const DB = window.XA_DB;
-  let AIQ = null, pollT = 0; // this month's AI checks for the signed-in student
+  let AIQ = null, pollT = 0; // this month's Paper checks for the signed-in student
   const shell = document.getElementById("wsShell"), ws = document.getElementById("ws"), lede = document.getElementById("wsLede");
   /* inside the portal's frame: links that leave the checker open in the whole window, not the frame */
   if (document.documentElement.classList.contains("embed")) document.addEventListener("click", e => {
@@ -92,7 +92,7 @@
     let b = document.getElementById("feeLock");
     document.body.classList.toggle("fee-due", !!on); ws0.toggleAttribute("inert", !!on);
     if (on && !b) {
-      ws0.insertAdjacentHTML("beforebegin", `<div class="fee-lockbox fee-lockbox--ai" id="feeLock"><span class="fee-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><h3>The AI checker is locked</h3><p>Your fee for this month is pending. Upload your fee slip in the portal; it opens as soon as Sir Fazil's team approves it.</p><a class="btn btn-ember" href="/portal#fee" target="_top">Upload fee slip</a></div>`);
+      ws0.insertAdjacentHTML("beforebegin", `<div class="fee-lockbox fee-lockbox--ai" id="feeLock"><span class="fee-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><h3>Paper checking is locked</h3><p>Your fee for this month is pending. Upload your fee slip in the portal; it opens as soon as Sir Fazil's team approves it.</p><a class="btn btn-ember" href="/portal#fee" target="_top">Upload fee slip</a></div>`);
     } else if (!on && b) b.remove();
   }
   function signIn(s) { try { localStorage.setItem("xa-student", JSON.stringify(s)); } catch (e) {} XA.closeModal(document.getElementById("signin")); setSignedIn(s); document.getElementById("workspace").scrollIntoView({ behavior: XA.reduce ? "auto" : "smooth" }); }
@@ -253,7 +253,7 @@
     if (!task.value) { $("taskBox").classList.add("invalid"); bad = task._xbtn || task; }
     if (!(max >= 1 && max <= 100)) { $("maxBox").classList.add("invalid"); bad = bad || maxIn; }
     if (!q && !(photo && qPages.checked)) {
-      $("qErr").textContent = photo ? "Add the question, or tick the box and include it as the first page." : "Add the question so the checker knows what you were asked.";
+      $("qErr").textContent = photo ? "Add the question, or tick the box and include it as the first page." : "Add the question so the MFM team knows what you were asked.";
       $("qBox").classList.add("invalid"); bad = bad || qText;
     }
     if (!photo && count() < 20) { wc.textContent = "Write at least a paragraph before checking."; bad = bad || text; }
@@ -271,7 +271,7 @@
   async function sendReal(photo, test) {
     const btn = $("wSubmit"); btn.disabled = true;
     const label = taskLabel(), n = PAGES.length;
-    result.hidden = false; result.innerHTML = `<h3>Sending your ${esc(label.toLowerCase())}</h3><ol class="steps-run"><li class="now">${photo ? `Uploading your pages (<span id="upN">0</span> of ${n})` : "Saving your answer"}</li><li>Sending it to the checker</li></ol>`;
+    result.hidden = false; result.innerHTML = `<h3>Sending your ${esc(label.toLowerCase())}</h3><ol class="steps-run"><li class="now">${photo ? `Uploading your pages (<span id="upN">0</span> of ${n})` : "Saving your answer"}</li><li>Sending it to the MFM team</li></ol>`;
     const paths = [];
     try {
       const { data: u } = await DB.auth.getUser(); if (!u || !u.user) throw new Error("signed out");
@@ -297,15 +297,15 @@
       if (error) throw error;
       lis[1].className = "done";
       const ai = AIQ && AIQ.on, wasMock = MOCK, wasSir = TO_SIR, wasAs = AS; TO_SIR = false;
-      if (wasAs) { asClear(true); result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Assignment sent</span></p><p>Your <b>${h(wasAs.title)}</b> is checked in the next batch, within about 2 hours${wasAs.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You'll get a notification when your marks are in, and they show on the Assignments page of your portal.</p><p><a class="btn btn-sm" href="#mine">See my checks</a> <a class="btn btn-sm btn-line" href="/portal#assignments">My assignments</a></p>`);
+      if (wasAs) { asClear(true); result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Assignment sent</span></p><p>Your <b>${h(wasAs.title)}</b> is checked in the next batch, within 24–48 hours${wasAs.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You'll get a notification when your marks are in, and they show on the Assignments page of your portal.</p><p><a class="btn btn-sm" href="#mine">See my checks</a> <a class="btn btn-sm btn-line" href="/portal#assignments">My assignments</a></p>`);
         aiRefresh(student(), true); text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = false; maxTouched = false; taskChanged(); clearPages();
         try { localStorage.removeItem("xa-draft2"); } catch (e) {} XA.sfx.success && XA.sfx.success(); btn.disabled = false; return; }
-      if (wasSir) { result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Sent to Sir Fazil</span></p><p>Your test went to Sir Fazil without an AI check. He checks it himself, and you'll get a notification when your marks are in.</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`);
+      if (wasSir) { result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Sent to Sir Fazil</span></p><p>Your test went straight to Sir Fazil. He checks it himself, and you'll get a notification when your marks are in.</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`);
         aiRefresh(student(), true); text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = false; maxTouched = false; taskChanged(); clearPages();
         try { localStorage.removeItem("xa-draft2"); } catch (e) {} XA.sfx.success && XA.sfx.success(); btn.disabled = false; return; }
       if (wasMock) { useMock(null); loadMocks(); }
-      result.insertAdjacentHTML("beforeend", wasMock ? `<p><span class="status wait">Mock sent</span></p><p>Your ${h(wasMock.title)} answer is checked by the AI, then Sir Fazil approves your marks. You'll get a notification.</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>` : ai
-        ? `<p><span class="status ${test || AIQ.practice_batch ? "wait" : "ok"}">${test ? "Sent to your teacher" : AIQ.practice_batch ? "Back within 1–2 hours" : "Checking now"}</span></p><p>${test ? "Your campus teacher approves it, then it's checked with your class in the next batch. Your teacher reviews the marks and releases them to everyone together, and you'll get a notification." : (AIQ.practice_batch ? "It comes back to you within 1–2 hours. Your result shows under Your recent checks, with a notification." : "Your result shows under Your recent checks in a minute or two, with a notification when it's ready.")}</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`
+      result.insertAdjacentHTML("beforeend", wasMock ? `<p><span class="status wait">Mock sent</span></p><p>Your ${h(wasMock.title)} answer is checked by the MFM team, then Sir Fazil approves your marks. You'll get a notification.</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>` : ai
+        ? `<p><span class="status ${test || AIQ.practice_batch ? "wait" : "ok"}">${test ? "Sent to your teacher" : AIQ.practice_batch ? "Back within 24–48 hours" : "Checking now"}</span></p><p>${test ? "Your campus teacher approves it, then it's checked by the MFM team with your class. Your teacher reviews the marks and releases them to everyone together, and you'll get a notification." : (AIQ.practice_batch ? "It comes back to you within 24–48 hours. Your result shows under Your recent checks, with a notification." : "Your result shows under Your recent checks in a minute or two, with a notification when it's ready.")}</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`
         : `<p><span class="status ${test ? "wait" : "ok"}">With Sir Fazil for marking</span></p><p>${test ? "Your test answer is with Sir Fazil. Your marks appear once he approves them, and you'll get a notification." : "Your answer is with Sir Fazil's team. Marks and comments appear under Your recent checks, with a notification when they're ready."}</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`);
       aiRefresh(student(), true);
       text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = false; maxTouched = false; taskChanged(); clearPages();
@@ -315,7 +315,7 @@
       if (paths.length) { try { await DB.storage.from("papers").remove(paths); } catch (x) {} }
       const m = String((e && (e.message || e.hint)) || "");
       result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Not sent</span></p><p>${
-        /ai_limit/.test(m) ? `You've used your ${AIQ ? AIQ.limit : 10} AI checks this month. Ask Sir Fazil if you need more.`
+        /ai_limit/.test(m) ? `You've used your ${AIQ ? AIQ.limit : 10} paper checks this month. Ask Sir Fazil if you need more.`
         : /test_limit/.test(m) ? `You've sent your ${AIQ && AIQ.test_limit > 1 ? AIQ.test_limit + " tests" : "test"} for this month. The next one opens on the 1st, or ask Sir Fazil.`
         : /ai_full/.test(m) ? "The checker is full for this month. Send it as practice, or ask Sir Fazil; it opens again on the 1st."
         : /mock_closed/.test(m) ? "This mock is closed now. Ask Sir Fazil if you still need to send it."
@@ -325,7 +325,7 @@
         : /assignment_gone/.test(m) ? "This assignment isn't open for you any more."
         : /ai_off/.test(m) ? "The checker is paused for an upgrade, so tests can't be sent right now. Try again a little later."
         : /question_missing/.test(m) ? "Add the question first, then send it again."
-        : /photo_format/.test(m) ? "One of your photos is in a format the checker can't read. Take it again with the camera button, or send a screenshot of it."
+        : /photo_format/.test(m) ? "One of your photos is in a format the team can't read. Take it again with the camera button, or send a screenshot of it."
         : /too_many_pages/.test(m) ? `One answer can have up to ${MAX_PAGES} pages.`
         : /signed out/.test(m) ? "You're signed out. Sign in again and send it."
         : /exceeded|too large|payload/i.test(m) ? "One of the files is too big. Send photos instead, or a smaller PDF."
@@ -345,7 +345,7 @@
     XA.openModal && XA.openModal("signin");
   });
 
-  /* ---- paused: when Sir switches the AI checker off, the page says so (everyone sees it) ---- */
+  /* ---- paused: when Sir switches the paper checking off, the page says so (everyone sees it) ---- */
   let PAUSED = false;
   function setPaused(p) {
     PAUSED = p;
@@ -360,7 +360,7 @@
     if (!DB) return;
     try { const { data } = await DB.rpc("ai_status"); if (data && typeof data.on === "boolean") setPaused(!data.on); } catch (e) {}
   })();
-  /* ---- AI checks: this month's allowance and the student's recent results ---- */
+  /* ---- Paper checks: this month's allowance and the student's recent results ---- */
   const h = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   async function aiQuota() {
     try { const { data } = await DB.rpc("my_ai_quota"); AIQ = data && data.ok ? data : null; } catch (e) { AIQ = null; }
@@ -429,7 +429,7 @@
     setTimeout(() => $("w-q").scrollIntoView({ block: "center", behavior: XA.reduce ? "auto" : "smooth" }), 350);
   }
 
-  /* ---- Sir Fazil's mocks for this student's campus: upload the answer once; it goes to Sir after the AI checks it ---- */
+  /* ---- Sir Fazil's mocks for this student's campus: upload the answer once; it goes to Sir after the Paper checks it ---- */
   let MOCKS = [], MOCK = null;
   const MOCK_ST = { received: "Received · Sir Fazil checks them together", queued: "Being checked, back with your class", marking: "Being checked", ai_done: "With Sir Fazil", pending_review: "With Sir Fazil", approved: "Marked", returned: "Returned with comments", incomplete: "Needs one more thing" };
   async function loadMocks() {
@@ -445,7 +445,7 @@
       <div class="mock${MOCK && MOCK.id === m.id ? " on" : ""}"><div><b>${h(m.title)}</b><span>${h(tname(m.task))} · ${h(m.max)} marks${m.closes ? ` · upload by ${h(dShort(new Date(new Date(m.closes) - 1)))}` : ""}</span></div>
         ${m.done ? `<span class="status ${m.status === "approved" ? "ok" : "wait"}">${h(MOCK_ST[m.status] || "Sent")}</span>`
           : MOCK && MOCK.id === m.id ? `<button class="link-btn" type="button" data-mock-off>Cancel</button>` : `<button class="btn btn-sm" type="button" data-mock="${h(m.id)}">Upload my mock</button>`}</div>`).join("")}
-      ${MOCK ? `<p class="mocks-note">The question and marks are filled in for you. Add your answer below and send it: the AI checks it, then Sir Fazil approves your marks.</p>` : ""}`;
+      ${MOCK ? `<p class="mocks-note">The question and marks are filled in for you. Add your answer below and send it: the MFM team checks it and Sir Fazil approves your marks.</p>` : ""}`;
     box.hidden = false;
   }
   function useMock(m) {
@@ -549,9 +549,9 @@
   }, true);
   function hint() {
     const test = document.querySelector("input[name=mode]:checked").value === "test", ai = !AIQ || AIQ.on;
-    $("wHint").textContent = PAUSED ? "The checker is paused for an upgrade." : MOCK ? "Your mock is checked by the AI, then Sir Fazil approves the marks before you see them."
-      : test ? "Tests are checked by the AI first, then Sir Fazil approves the marks before you see them."
-      : ai && AIQ && AIQ.practice_batch ? "Practice answers come back within 1–2 hours, with a notification." : ai ? "Practice answers come back in a minute or two." : "Practice answers come back once Sir Fazil's team marks them.";
+    $("wHint").textContent = PAUSED ? "The checker is paused for an upgrade." : MOCK ? "Your mock is checked by the MFM team, then Sir Fazil approves the marks before you see them."
+      : test ? "Tests are checked by the MFM team, then Sir Fazil approves the marks before you see them."
+      : ai && AIQ && AIQ.practice_batch ? "Practice answers come back within 24–48 hours, with a notification." : ai ? "Practice answers come back in a minute or two." : "Practice answers come back once Sir Fazil's team marks them.";
     if (MOCK && AIQ && AIQ.on && !PAUSED) { $("wSubmit").disabled = false; return; }
     if (AIQ && AIQ.on && !PAUSED) $("wSubmit").disabled = test ? (AIQ.test_limit != null && (AIQ.tests_used ?? 0) >= AIQ.test_limit) : AIQ.used >= AIQ.limit;
     const over = test && !MOCK && AIQ && AIQ.on && !PAUSED && AIQ.test_limit != null && (AIQ.tests_used ?? 0) >= AIQ.test_limit;
@@ -562,10 +562,10 @@
   document.querySelectorAll("input[name=mode]").forEach(r => r.addEventListener("change", hint));
   const STATE = { awaiting_ta: ["Pending", "wait"], queued: ["Being checked", "wait"], marking: ["Being checked", "wait"], pending_review: ["With Sir Fazil", "wait"], ai_done: ["Waiting for Sir Fazil", "wait"],
     approved: ["Checked", "ok"], returned: ["Returned with comments", "ok"], incomplete: ["Needs one more thing", "wait"] };
-  /* a test goes through the campus teacher: Pending → Approved → AI Checked → Released */
-  const STAGES = [["pending", "Pending"], ["approved", "Approved"], ["checked", "AI Checked"], ["released", "Released"]];
+  /* a test goes through the campus teacher: Pending → Approved → Checked → Released */
+  const STAGES = [["pending", "Pending"], ["approved", "Approved"], ["checked", "Checked"], ["released", "Released"]];
   const STAGE_NOTE = { pending: "Waiting for your campus teacher to approve it for checking.",
-    approved: "Approved. It's checked with your class in the next batch (every 2 hours: 2 pm, 4 pm, 6 pm and so on).",
+    approved: "Approved. It's checked by the MFM team with your class, within 24–48 hours.",
     checked: "Checked. Your teacher is reviewing the marks and releases them with your class." };
   function track(stage) {
     const at = STAGES.findIndex(x => x[0] === stage);
@@ -576,7 +576,7 @@
     const st = c.stage && STAGES.some(x => x[0] === c.stage) ? [STAGES.find(x => x[0] === c.stage)[1], c.stage === "released" ? "ok" : "wait"] : STATE[c.status] || ["With Sir Fazil", "wait"], f = c.feedback || {}, done = c.marks != null;
     const when = new Date(c.at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
     const pts = (f.points || []).map(p => `<li class="pt ${p.kind === "good" ? "good" : "fix"}"><b>${h(p.title)}</b>${p.quote ? `<q>${h(p.quote)}</q>` : ""}<span>${h(p.comment)}</span></li>`).join("");
-    const wait = c.stage && STAGE_NOTE[c.stage] ? STAGE_NOTE[c.stage] : c.status === "queued" ? (c.mode === "test" ? "Being checked. It comes back to you with everyone in your class." : "Back to you within 1–2 hours. You'll get a notification.")
+    const wait = c.stage && STAGE_NOTE[c.stage] ? STAGE_NOTE[c.stage] : c.status === "queued" ? (c.mode === "test" ? "Being checked. It comes back to you with everyone in your class." : "Back to you within 24–48 hours. You'll get a notification.")
       : c.status === "marking" ? "This usually takes a minute or two."
       : c.status === "ai_done" ? "Checked. Sir Fazil approves test marks before you see them."
       : c.mode === "test" ? "Your marks show here once Sir Fazil approves them." : "Sir Fazil's team will mark this and you'll get a notification.";
@@ -589,9 +589,9 @@
       ${pts ? `<ul class="chk-pts">${pts}</ul>` : ""}
       ${(f.next_steps || []).length ? `<div class="chk-next"><b>Next time</b><ol>${f.next_steps.map(x => `<li>${h(x)}</li>`).join("")}</ol></div>` : ""}
       ${c.model_answer ? `<details><summary>Model answer</summary><div class="chk-model">${h(c.model_answer)}</div></details>` : ""}
-      ${f.transcript ? `<details><summary>Parts the checker couldn't read</summary><div class="chk-model">${h(f.transcript)}</div></details>` : ""}
+      ${f.transcript ? `<details><summary>Parts the team couldn't read</summary><div class="chk-model">${h(f.transcript)}</div></details>` : ""}
       ${c.lite ? `<p class="chk-lite">Checked with the quick checker this time, to keep this month's checking within budget. <button type="button" class="chk-lite-a" data-askmore>Ask Sir Fazil for more</button></p>` : ""}
-      ${c.by_ai && c.mode === "test" ? `<p class="chk-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Marked with AI to Sir Fazil's standard</p>` : ""}`
+      ${c.by_ai && c.mode === "test" ? `<p class="chk-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Checked by the MFM team for Sir Fazil's standard</p>` : ""}`
       : `<p class="muted">${wait}</p>${c.comment ? `<p class="chk-sir"><b>Sir Fazil:</b> ${h(c.comment)}</p>` : ""}`}
       ${c.stage && c.stage !== "sent_back" ? track(c.stage) : ""}
       ${c.stage === "sent_back" ? `<p class="chk-fix">${h(c.reason || "Your teacher sent this back.")}</p><p class="muted">This didn't use your test for the month. Send it again when it's ready.</p>` : ""}

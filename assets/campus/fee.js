@@ -27,12 +27,12 @@
       <span class="fee-ic">${CLOCK}</span>
       <div class="fee-tx"><span class="fee-k">Slip sent · waiting for approval</span>
         <h3>${kid ? kid + "'s" : "Your"} slip for ${esc(st.sent.month || st.month)} is with Sir Fazil's team.</h3>
-        <p>Sent ${esc(when(st.sent.at))}. ${o.who === "parent" ? "Their portal" : "Your lectures and AI checker"} unlock${o.who === "parent" ? "s" : ""} the moment it's approved. You'll get a notification.</p></div>
+        <p>Sent ${esc(when(st.sent.at))}. ${o.who === "parent" ? "Their portal" : "Your lectures and paper checking"} unlock${o.who === "parent" ? "s" : ""} the moment it's approved. You'll get a notification.</p></div>
       <button class="btn btn-line fee-go" type="button" data-fee-open>Send a different slip</button></article>`;
     return `<article class="fee-card" id="feeCard" data-fee-student="${esc(o.student || "")}">
       <span class="fee-ic">${LOCK}</span>
       <div class="fee-tx"><span class="fee-k">Fee pending · ${esc(st.month)}</span>
-        <h3>${kid ? kid + "'s lectures and AI checker are locked." : "Your lectures and AI checker are locked."}</h3>
+        <h3>${kid ? kid + "'s lectures and paper checking are locked." : "Your lectures and paper checking are locked."}</h3>
         <p>Upload a photo or PDF of the fee card or transfer slip. Once Sir Fazil's team approves it, ${kid ? kid + "'s" : "your"} portal unlocks straight away. ${o.who === "parent" ? "" : "You stay signed in."}</p></div>
       <button class="btn btn-ember fee-go" type="button" data-fee-open>Upload fee slip</button></article>`;
   }

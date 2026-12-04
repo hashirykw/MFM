@@ -161,7 +161,7 @@
   const bar = (n, of) => `<div class="jn-prog" aria-label="Step ${n} of ${of}">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? "on" : ""}${i === n - 1 ? " now" : ""}"></i>`).join("")}</div>`;
 
   function chooser() {
-    return `${head("Sir Fazil Maniya", "Join the portal", "Notes, recorded lectures, timed papers and AI checking.")}
+    return `${head("Sir Fazil Maniya", "Join the portal", "Notes, recorded lectures, timed papers and paper checking by the MFM team.")}
       <button class="jn-door jn-door--main" type="button" data-door="new"><span class="jn-door__ic">✦</span><span><b>I'm a new student</b><small>Takes 30 seconds · we'll call you</small></span><span class="jn-door__go">→</span></button>
       <button class="jn-door" type="button" data-door="existing"><span class="jn-door__ic">🎓</span><span><b>I'm already a student of Sir Fazil</b><small>Get your portal login · 3 quick steps</small></span><span class="jn-door__go">→</span></button>
       <div class="jn-links"><button class="jn-link" type="button" data-door="renew">Renew a month</button><a class="jn-link" href="/portal">Have a login? Sign in</a></div>`;

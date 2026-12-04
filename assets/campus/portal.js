@@ -172,7 +172,7 @@
     document.getElementById("contBox").innerHTML = c ? `<div class="cont-row"><span class="thumb"><span class="play"></span></span><div style="display:grid;gap:6px;flex:1"><b>${esc(c[1])}</b><small class="muted">${esc(topicName(c[0]))}${c[2] ? " · " + esc(c[2]) : ""}</small><div class="prog"><i style="--w:${c[3]}%"></i></div></div></div>` : `<p class="muted">Sir Fazil's recorded lectures appear here as soon as he adds them.</p>`;
     document.getElementById("annList").innerHTML = D.ann.length ? D.ann.map(a => `<li><b>${esc(a[0])}</b><small>${esc(a[1] || "")}</small></li>`).join("") : `<li><small>No announcements yet.</small></li>`;
     renderNotes("all"); lecChips(); renderLectures("all");
-    document.getElementById("paperList").innerHTML = REAL ? (D.papers.length ? D.papers.map(p => `<div class="card prow"><div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div><a class="btn btn-line btn-sm" href="${p[2]}">${p[3]}</a></div>`).join("") : `<div class="card prow"><div><b>No papers yet</b><small>Write or photograph an answer in the AI Checker and it goes to Sir Fazil for marking.</small></div><a class="btn btn-sm" href="/ai-checker">Open AI Checker</a></div>`) : D.papers.map(p => `<div class="card prow"><div><b>${p[0]}</b><small>${p[1].startsWith("Done") ? p[1] : "Assigned by Sir Fazil"}</small></div>${p[1].startsWith("Done") ? `<a class="btn btn-line btn-sm" href="${p[2]}">Review</a>` : `<span class="due">${p[1]}</span><a class="btn btn-sm" href="${p[2]}">Start</a>`}</div>`).join("");
+    document.getElementById("paperList").innerHTML = REAL ? (D.papers.length ? D.papers.map(p => `<div class="card prow"><div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div><a class="btn btn-line btn-sm" href="${p[2]}">${p[3]}</a></div>`).join("") : `<div class="card prow"><div><b>No papers yet</b><small>Write or photograph an answer in Paper Checking and the MFM team marks it.</small></div><a class="btn btn-sm" href="/ai-checker">Open Paper Checking</a></div>`) : D.papers.map(p => `<div class="card prow"><div><b>${p[0]}</b><small>${p[1].startsWith("Done") ? p[1] : "Assigned by Sir Fazil"}</small></div>${p[1].startsWith("Done") ? `<a class="btn btn-line btn-sm" href="${p[2]}">Review</a>` : `<span class="due">${p[1]}</span><a class="btn btn-sm" href="${p[2]}">Start</a>`}</div>`).join("");
     chart(); table(); progChart(); drawMistakes();
   }
   const topicName = id => (D.topics.find(t => t[0] === id) || [, , ""])[2];
@@ -211,7 +211,7 @@
     document.getElementById("lecFilters").innerHTML = `<button class="pill${on === "all" ? " on" : ""}" data-f="all">All<i>${D.lectures.length}</i></button>`
       + seen.map(([id, name, n]) => `<button class="pill${on === id ? " on" : ""}" data-f="${esc(id)}">${esc(name)}<i>${n}</i></button>`).join("");
   }
-  /* ---------- assignments: Sir's assignment, done on paper, photographed and sent from the AI checker ---------- */
+  /* ---------- assignments: Sir's assignment, done on paper, photographed and sent from the paper checking ---------- */
   const A_ST = { todo: ["To do", "todo"], checking: ["Sent · being checked", "wait"], waiting: ["Checked · Sir Fazil is approving", "wait"], marked: ["Marked", "ok"], returned: ["Returned", "bad"], incomplete: ["Needs one more thing", "bad"] };
   const dueWhen = t => { if (!t) return ""; const d = new Date(t), h = (d - Date.now()) / 3600000;
     const txt = d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -356,7 +356,7 @@
   function drawMistakes() {
     const m = MISTAKES, top = m ? (m.kinds || []).filter(k => k.kind !== "other").slice(0, 3) : [];
     const max = Math.max(1, ...top.map(k => k.n));
-    const html = !m ? `<p class="muted">Loading…</p>` : !top.length ? `<p class="muted">${m.checks ? "No repeated mistakes in your recent answers. Keep it up!" : "Shows after your next checked answer: the checker counts every mistake it finds."}</p>`
+    const html = !m ? `<p class="muted">Loading…</p>` : !top.length ? `<p class="muted">${m.checks ? "No repeated mistakes in your recent answers. Keep it up!" : "Shows after your next checked answer: the MFM team notes every mistake it finds."}</p>`
       : `<ol class="mist-l">${top.map((k, i) => { const t = MIST[k.kind] || [k.kind, ""]; return `<li><span class="mist-n">${i + 1}</span><div><b>${esc(t[0])}</b><small>${esc(t[1])}</small><span class="mist-bar"><i style="width:${k.n / max * 100}%"></i></span></div><em><b>${k.n}</b>${k.n === 1 ? "time" : "times"}<small>in ${k.answers} of ${m.checks}</small></em></li>`; }).join("")}</ol>
         <p class="muted mist-note">From your last ${m.checks} checked ${m.checks === 1 ? "answer" : "answers"}.</p>`;
     document.querySelectorAll("[data-mist]").forEach(el => el.innerHTML = html);
@@ -368,7 +368,7 @@
     if (FEE) return feeLockChecker();
     if (chkF) return;
     chkF = document.createElement("iframe");
-    chkF.className = "chk-frame"; chkF.title = "AI checker"; chkF.src = "/ai-checker?embed=1";
+    chkF.className = "chk-frame"; chkF.title = "paper checking"; chkF.src = "/ai-checker?embed=1";
     chkF.addEventListener("load", () => {
       const l = document.getElementById("chkLoad"); if (l) l.remove();
       let doc = null; try { doc = chkF.contentDocument; } catch (e) {}
@@ -382,7 +382,7 @@
     document.getElementById("chkWrap").appendChild(chkF);
   }
 
-  /* ---------- fee due: the student stays signed in; lectures and the AI checker lock until the team approves
+  /* ---------- fee due: the student stays signed in; lectures and the paper checking lock until the team approves
      a fee slip sent from here (fee.js). The card sits under the greeting; the portal re-checks every 90 s ---------- */
   let FEE = null, feeT = null;
   const feeOpen = () => window.XA_FEE && XA_FEE.open({ who: "student", onSent: () => feeRefresh(true) });
@@ -392,7 +392,7 @@
     if (FEE) {
       if (chkF) { chkF.remove(); chkF = null; }
       const l = document.getElementById("chkLoad"); if (l) l.remove();
-      if (!b) { w.insertAdjacentHTML("afterbegin", `<div class="fee-lockbox" id="feeLockbox"><span class="fee-ic">${XA_FEE.LOCK}</span><h3>The AI checker is locked</h3><p>Your fee for ${esc(FEE.month)} is pending. ${FEE.sent ? "Your slip is with Sir Fazil's team; this opens as soon as it's approved." : "Upload your fee slip and it opens as soon as Sir Fazil's team approves it."}</p><button class="btn btn-ember" type="button" data-fee-open>${FEE.sent ? "Send a different slip" : "Upload fee slip"}</button></div>`); }
+      if (!b) { w.insertAdjacentHTML("afterbegin", `<div class="fee-lockbox" id="feeLockbox"><span class="fee-ic">${XA_FEE.LOCK}</span><h3>Paper checking is locked</h3><p>Your fee for ${esc(FEE.month)} is pending. ${FEE.sent ? "Your slip is with Sir Fazil's team; this opens as soon as it's approved." : "Upload your fee slip and it opens as soon as Sir Fazil's team approves it."}</p><button class="btn btn-ember" type="button" data-fee-open>${FEE.sent ? "Send a different slip" : "Upload fee slip"}</button></div>`); }
     } else if (b) { b.remove(); if (curView === "checker") openChecker(); }
   }
   async function feeRefresh(quiet) {
@@ -405,7 +405,7 @@
     const lb = document.getElementById("feeLockbox"); if (lb) lb.remove();
     feeLockChecker(); if (was && !FEE && curView === "checker") openChecker();
     clearInterval(feeT); if (FEE) feeT = setInterval(() => { if (!document.hidden) feeRefresh(true); }, 90e3);
-    if (was && !FEE) { try { XA.sfx.success(); } catch (e) {} const n = document.getElementById("hello"); if (n) n.insertAdjacentHTML("afterend", '<p class="fee-ok" id="feeOk">Your fee is confirmed. Lectures and the AI checker are open again.</p>'); setTimeout(() => { const o = document.getElementById("feeOk"); if (o) o.remove(); }, 9000); loadLectures(); }
+    if (was && !FEE) { try { XA.sfx.success(); } catch (e) {} const n = document.getElementById("hello"); if (n) n.insertAdjacentHTML("afterend", '<p class="fee-ok" id="feeOk">Your fee is confirmed. Lectures and paper checking are open again.</p>'); setTimeout(() => { const o = document.getElementById("feeOk"); if (o) o.remove(); }, 9000); loadLectures(); }
     if (FEE && !quiet && location.hash === "#fee") feeOpen();
   }
   document.addEventListener("click", e => {
@@ -567,7 +567,7 @@
       ${r.kind === "assignment" ? asgBlock(r) : ""}
       ${r.classwork && r.kind !== "assignment" ? `<section class="ls-cw"><span class="ls-cw__k">Classwork</span><p class="ls-cw__q">${esc(r.classwork).replace(/\n/g, "<br>")}</p>
         <a class="btn ls-cw__go" href="/ai-checker?cw=${encodeURIComponent(r.id)}">Check your classwork now</a>
-        <small class="muted">Write it or take photos of your answer: the AI checker marks it in a few minutes. It uses one of your practice checks.</small></section>` : ""}
+        <small class="muted">Write it or take photos of your answer: the MFM team checks it and sends it back within 24–48 hours. It uses one of your practice checks.</small></section>` : ""}
       ${!notes.length && !r.classwork ? `<p class="muted">Nothing has been added to this class yet.</p>` : ""}
       <div class="rate">${rateBox(r.id)}</div>`;
     drawPics(body);
@@ -614,10 +614,10 @@
     if (!m && !r.open) return `<section class="ls-cw as-box"><span class="ls-cw__k">Assignment · out of ${r.max}</span>${q}${due}<p class="as-msg as-msg--bad">The due date has passed and Sir Fazil has closed this assignment.</p></section>`;
     if (!m) return `<section class="ls-cw as-box"><span class="ls-cw__k">Assignment · out of ${r.max}</span>${q}${due}
       <a class="btn ls-cw__go" href="/ai-checker?as=${encodeURIComponent(r.id)}">Send your answer</a>
-      <small class="muted">Do it on paper, then take clear photos of every page. It's checked in the next batch, within about 2 hours${r.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You can send it once; it doesn't use your practice checks.${r.due && new Date(r.due) < new Date() ? " It will be marked as late." : ""}</small></section>`;
+      <small class="muted">Do it on paper, then take clear photos of every page. It's checked in the next batch, within 24–48 hours${r.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You can send it once; it doesn't use your practice checks.${r.due && new Date(r.due) < new Date() ? " It will be marked as late." : ""}</small></section>`;
     const st = A_ST[m.state] || [m.state, ""], pct = m.marks != null && m.max ? Math.round(m.marks / m.max * 100) : null;
     return `<section class="ls-cw as-box"><span class="ls-cw__k">Assignment · out of ${r.max}</span>${q}${due}
-      <div class="as-res as-res--${st[1]}">${m.state === "marked" ? `<b>${+m.marks}<small>/${m.max}</small></b><span>${pct}%${m.late ? " · sent late" : ""}</span>` : `<b class="as-res__t">${st[0]}</b><span>${m.state === "checking" ? "Back within about 2 hours, with a notification." : m.state === "waiting" ? "You'll get a notification when your marks are approved." : m.late ? "Sent late." : ""}</span>`}</div>
+      <div class="as-res as-res--${st[1]}">${m.state === "marked" ? `<b>${+m.marks}<small>/${m.max}</small></b><span>${pct}%${m.late ? " · sent late" : ""}</span>` : `<b class="as-res__t">${st[0]}</b><span>${m.state === "checking" ? "Back within 24–48 hours, with a notification." : m.state === "waiting" ? "You'll get a notification when your marks are approved." : m.late ? "Sent late." : ""}</span>`}</div>
       <a class="btn btn-line ls-cw__go" href="/ai-checker#mine">See the full feedback</a></section>`;
   }
 
