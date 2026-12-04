@@ -140,3 +140,11 @@ html.xa-modal-on{overflow:hidden}
 .campus .pa-where{background:var(--paper-2);color:var(--text-2);border:1px solid var(--rule)}
 .campus .pa-where b{color:var(--text)}
 .campus .pa-side .pa-add{color:var(--royal);border-color:var(--rule-2)}
+
+/* checker: "Signed in as … · Sign out" */
+.campus .signed-chip{background:color-mix(in oklab,var(--g-700,#195739) 10%,var(--paper));color:var(--text);border:1px solid var(--rule-2);border-radius:8px;font-family:var(--display);font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.campus .so-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;margin-left:6px;border-radius:8px;border:1px solid var(--rule-2);background:var(--paper);color:var(--text);
+  font-family:var(--display);font-weight:800;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;cursor:pointer;transition:border-color .2s,color .2s}
+.campus .so-btn:hover{border-color:var(--g-700,#195739);color:var(--royal)}
+.campus .so-i,.campus .so-i svg{display:inline-grid;width:16px;height:16px;flex:none}
+.campus-checker > section:first-child{padding-top:revert}

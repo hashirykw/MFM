@@ -283,7 +283,7 @@ table.cf.iv{min-width:520px}
 
 <link rel="stylesheet" href="/assets/cmdk.css?v=2">
 <link rel="stylesheet" href="/assets/top.css?v=1">
-<!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/ai.css?v=a08dc7aa"><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=03eaa89d"><!-- campus:head:end -->
+<!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/ai.css?v=a08dc7aa"><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=d9d39fe6"><!-- campus:head:end -->
 </head>
 <body data-page="ai-checker" class="fp fp-ai-checker">
 <a class="skip" href="#main">Skip to content</a>
@@ -448,7 +448,8 @@ table.cf.iv{min-width:520px}
   </div>
 </section>
 
-<!-- campus:main:start --><section class="section workspace-sec" id="workspace" aria-labelledby="ws-title">
+<!-- campus:main:start --><div class="campus campus-checker">
+<section class="section workspace-sec" id="workspace" aria-labelledby="ws-title">
 <div class="wrap"><div class="paused" id="paused" role="status" hidden>
       <span class="paused__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>
       <span class="paused__t"><b>Paper checking is paused for a short while</b><span>Sir Fazil's team is improving it. It'll be back soon, and your past checks are safe.</span></span>
@@ -456,7 +457,7 @@ table.cf.iv{min-width:520px}
    </div>
   <div class="wrap">
     <div class="section-head">
-      <h2 id="ws-title">The checker</h2>
+      <h2 id="ws-title">Send your paper</h2>
       <p class="lede" id="wsLede">Sign in with the student ID Sir Fazil's team sent you to start checking.</p>
     </div>
     <div class="ws-shell" id="wsShell">
@@ -485,7 +486,7 @@ table.cf.iv{min-width:520px}
           <div class="field"><label for="w-qno">Question number <small>(optional)</small></label><input id="w-qno" maxlength="40" autocomplete="off" placeholder="e.g. Q2(b) or Section B, Q5"></div>
           <div class="field" id="maxBox"><label for="w-max">Marks it carries</label><input id="w-max" type="number" inputmode="decimal" min="1" max="100" step="0.5" placeholder="e.g. 25"><span class="err">Enter how many marks the question carries (1 to 100).</span></div>
         </div>
-        <div class="field" id="qBox"><label for="w-q">The question or essay title</label>
+        <div class="field" id="qBox"><label for="w-q">The question</label>
           <textarea id="w-q" rows="4" maxlength="6000" placeholder="Type or paste the question exactly as it's written. For a summary or comprehension, include the instructions."></textarea>
           <label class="tick"><input type="checkbox" id="w-qpages"><span>The question is in my photos or PDF instead <small>(put it as the first page)</small></span></label>
           <span class="err" id="qErr">Add the question, or tick the box and include it as the first page.</span>
@@ -550,7 +551,7 @@ table.cf.iv{min-width:520px}
     </div>
   </form>
 </div>
-<!-- campus:main:end -->
+</div><!-- campus:main:end -->
 <footer class="foot s-ink">
   <div class="wrap">
     <p class="foot-big">When you learn, teach. When you get, <span>give.</span></p>

@@ -57,7 +57,7 @@ def apply(path):
             f = s.index("</footer>") + 9
             s = s[:f] + "\n" + block("post", (SRC / "portal-post.html").read_text(encoding="utf-8")) + s[f:]
     if slug == "ai-checker":
-        frag = (SRC / "checker-workspace.html").read_text(encoding="utf-8")
+        frag = '<div class="campus campus-checker">\n' + (SRC / "checker-workspace.html").read_text(encoding="utf-8") + "</div>"
         if "<!-- campus:main:start -->" in s:
             s = re.sub(r"<!-- campus:main:start -->.*?<!-- campus:main:end -->", lambda m: block("main", frag), s, flags=re.S)
         else:
