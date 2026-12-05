@@ -72,7 +72,7 @@
     const span = nx ? nx[1] - st[1] : 10, into = Math.min(100, (avg - st[1]) / span * 100);
     document.getElementById("stageCard").innerHTML = `<span class="card-k">Your stage</span>
       <div class="stages">${STAGES.map((x, k) => `<span class="stg${k === si ? " on" : k < si ? " done" : ""}" style="--sc:${x[2]}"><i></i><b>${x[0]}</b><small>${x[1]}%+</small></span>`).join("")}</div>
-      ${nx ? `<div class="stg-bar"><i style="--w:${into.toFixed(0)}%;--sc:${st[2]}"></i></div><p class="muted">${(nx[1] - avg).toFixed(1)}% more to reach <b style="color:${nx[2]}">${nx[0]}</b>. Average ${Math.ceil(nx[1] / 2)}/50 or more in your next tests to move up.</p>` : `<p class="muted">Top stage. Keep it here.</p>`}`;
+      ${nx ? `<div class="stg-bar"><i style="--w:${into.toFixed(0)}%;--sc:${st[2]}"></i></div><p class="muted">${(nx[1] - avg).toFixed(1)}% more to reach <b style="color:${nx[2]}">${nx[0]}</b>. Average ${Math.ceil(nx[1])}% or more in your next tests to move up.</p>` : `<p class="muted">Top stage. Keep it here.</p>`}`;
     posChart(); renderBoard(document.querySelector("#lbFilters .pill.on").dataset.f, s);
   }
   function renderBoard(scope, s) {
@@ -139,7 +139,7 @@
     document.getElementById("profName").textContent = s.name;
     document.getElementById("profMeta").textContent = `${s.id} · ${D.profile.syllabus}`;
     const sp = document.getElementById("profStage"); sp.style.setProperty("--sc", st[2]); sp.innerHTML = `<i></i>${st[0]} stage`;
-    document.getElementById("profStats").innerHTML = [[done.length, "tests marked"], [done.length ? Math.round(avg) + "%" : "–", "average"], [done.length ? Math.max(...done.map(r => r[2])) + "/50" : "–", "best mark"], [done.length && all.me.pos ? "#" + all.me.pos : "–", "class position"]].map(x => `<div class="card pst"><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
+    document.getElementById("profStats").innerHTML = [[done.length, "tests marked"], [done.length ? Math.round(avg) + "%" : "–", "average"], [done.length ? Math.round(Math.max(...done.map(r => r[2])) * 2) + "%" : "–", "best mark"], [done.length && all.me.pos ? "#" + all.me.pos : "–", "class position"]].map(x => `<div class="card pst"><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
     const P = D.profile;
     document.getElementById("profDl").innerHTML = [["Student ID", s.id], ["Syllabus", P.syllabus], ["Campus", P.campus], ["Batch", P.batch], ["WhatsApp", P.phone], ["Joined", P.joined], ["Signed in on", P.devices]].map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("");
     document.getElementById("lbShow").checked = REAL ? !REAL.board_hidden : !lbHidden();
@@ -176,7 +176,7 @@
     chart(); table(); progChart(); drawMistakes();
   }
   const topicName = id => (D.topics.find(t => t[0] === id) || [, , ""])[2];
-  /* one block per topic, in syllabus order; f = "all" | "Reading" | "Writing" */
+  /* one block per topic, in syllabus order; f = "all" | "Paper 1" | "Paper 2" */
   function byTopic(items, f, card, unit) {
     let n = 0;
     return D.topics.map(([id, paper, name]) => {
@@ -292,10 +292,10 @@
     let bars = "";
     done.forEach((r, i) => {
       const h = (r[2] / 50) * (H - P * 2), x = P + i * bw + bw * .2, y = H - P - h;
-      bars += `<rect x="${x}" y="${y}" width="${bw * .6}" height="${h}" rx="8" fill="${i === done.length - 1 ? "#195739" : "#141A16"}"/><text x="${x + bw * .3}" y="${y - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="#141A16">${r[2]}</text><text x="${x + bw * .3}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#5C655F">${r[1]}</text>`;
+      bars += `<rect x="${x}" y="${y}" width="${bw * .6}" height="${h}" rx="8" fill="${i === done.length - 1 ? "#195739" : "#141A16"}"/><text x="${x + bw * .3}" y="${y - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="#141A16">${Math.round(r[2] * 2)}%</text><text x="${x + bw * .3}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#5C655F">${r[1]}</text>`;
     });
-    const grid = [0, 25, 50].map(v => { const y = H - P - (v / 50) * (H - P * 2); return `<line x1="${P}" x2="${W - P}" y1="${y}" y2="${y}" stroke="rgba(20,26,22,.1)"/><text x="${P - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5C655F">${v}</text>`; }).join("");
-    document.getElementById("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Test marks rising from 29 to 41 out of 50" font-family="Onest, sans-serif">${grid}${bars}</svg>`;
+    const grid = [0, 25, 50].map(v => { const y = H - P - (v / 50) * (H - P * 2); return `<line x1="${P}" x2="${W - P}" y1="${y}" y2="${y}" stroke="rgba(20,26,22,.1)"/><text x="${P - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5C655F">${v * 2}%</text>`; }).join("");
+    document.getElementById("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your approved test marks, as a percentage" font-family="Onest, sans-serif">${grid}${bars}</svg>`;
   }
   function table() {
     document.querySelector("#resTable tbody").innerHTML = !D.results.length ? `<tr><td colspan="4" class="muted">Nothing marked yet.</td></tr>` : D.results.map(r => {
@@ -425,7 +425,7 @@
     if (tests.length && REAL.avg != null) { const st = stageOf(+REAL.avg); for (let i = 1; i <= st; i++) out.push({ k: "stage" + i, t: STAGES[i][0] + " stage", d: `Your average is ${Math.round(+REAL.avg)}%.`, i: "stage", c: STAGES[i][2] }); }
     if (REAL && REAL.position) { [[10, "Top 10"], [3, "Top 3"], [1, "Number 1"]].forEach(([n, t]) => { if (REAL.position <= n) out.push({ k: "top" + n, t: t + " of Sir Fazil's students", d: `You're ${posTxt(REAL.position)} overall.`, i: "rank" }); }); }
     const best = Math.max(0, ...tests.map(r => +r.marks50 || 0));
-    if (tests.length >= 2 && best > 0) out.push({ k: "best" + best, t: "New personal best", d: `${best} out of 50 in a test.`, i: "best", pb: true });
+    if (tests.length >= 2 && best > 0) out.push({ k: "best" + best, t: "New personal best", d: `${Math.round(best * 2)}% in a test.`, i: "best", pb: true });
     return out;
   }
   function celebrate(s, signedIn) {

@@ -160,10 +160,10 @@
     const narrow = innerWidth < 600, d = k.results.filter(r => r[2] != null), W = narrow ? 340 : 640, H = narrow ? 220 : 230, P = narrow ? 28 : 34, bw = (W - P * 2) / d.length;
     const bars = d.map((r, i) => {
       const h = (r[2] / 50) * (H - P * 2), x = P + i * bw + bw * .2, y = H - P - h, last = i === d.length - 1;
-      return `<rect x="${x}" y="${y}" width="${bw * .6}" height="${h}" rx="8" fill="${last ? "#195739" : "#141A16"}"/><text x="${x + bw * .3}" y="${y - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="#141A16">${r[2]}</text><text x="${x + bw * .3}" y="${H - P + 16}" text-anchor="middle" font-size="10.5" fill="#5C655F">${r[1]}</text>`;
+      return `<rect x="${x}" y="${y}" width="${bw * .6}" height="${h}" rx="8" fill="${last ? "#195739" : "#141A16"}"/><text x="${x + bw * .3}" y="${y - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="#141A16">${Math.round(r[2] * 2)}%</text><text x="${x + bw * .3}" y="${H - P + 16}" text-anchor="middle" font-size="10.5" fill="#5C655F">${r[1]}</text>`;
     }).join("");
-    const grid = [0, 25, 50].map(v => { const y = H - P - (v / 50) * (H - P * 2); return `<line x1="${P}" x2="${W - P}" y1="${y}" y2="${y}" stroke="rgba(20,26,22,.1)"/><text x="${P - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5C655F">${v}</text>`; }).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(first(k))}'s test marks from ${d[0][2]} to ${d[d.length - 1][2]} out of 50" font-family="Onest, sans-serif">${grid}${bars}</svg>`;
+    const grid = [0, 25, 50].map(v => { const y = H - P - (v / 50) * (H - P * 2); return `<line x1="${P}" x2="${W - P}" y1="${y}" y2="${y}" stroke="rgba(20,26,22,.1)"/><text x="${P - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5C655F">${v * 2}%</text>`; }).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(first(k))}'s test marks from ${d[0][2]} to ${d[d.length - 1][2]} %" font-family="Onest, sans-serif">${grid}${bars}</svg>`;
   }
   function posChart(k) {
     if (k.positions.length < 2) return `<p class="muted">The position line starts after ${esc(first(k))}'s second approved test.</p>`;
@@ -208,10 +208,10 @@
         </article>`}
         ${k.skills.length ? `<article class="card skills"><span class="card-k">Skills</span><div class="rings">${k.skills.map(s => `<div class="ring2"><i style="--p:${s[1]}"><b>${s[1]}</b></i>${s[0]}</div>`).join("")}</div></article>` : ""}
         <article class="card wait"><span class="card-k">Waiting for Sir Fazil</span>${wait.length ? `<ul class="mini">${wait.map(w => `<li><span>${esc(w[0])}</span><span>${w[1]}</span></li>`).join("")}</ul><p class="muted pa-small">Marks appear here once Sir Fazil approves them.</p>` : `<p class="muted pa-small">Nothing waiting. Every test so far is approved.</p>`}</article>
-        <article class="card chart-card pa-wide"><span class="card-k">Test marks, out of 50</span>${marksChart(k)}</article>
+        <article class="card chart-card pa-wide"><span class="card-k">Test marks (%)</span>${marksChart(k)}</article>
         <article class="card pa-wide"><span class="card-k">Class position after each test</span>${posChart(k)}</article>
         <div class="table-wrap scroll-x pa-wide"><table class="results"><thead><tr><th>Test</th><th>Date</th><th>Mark</th><th>Status</th></tr></thead><tbody>
-          ${!k.results.length ? `<tr><td colspan="4" class="muted">No tests marked yet.</td></tr>` : ""}${k.results.map((r, i) => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2] == null || !r[3] ? "–" : (k.real && k.raw[i] ? k.raw[i].marks + "/" + k.raw[i].max : r[2] + "/50")}</td><td><span class="st ${r[3] ? "ok" : "wait"}">${r[3] ? "Approved" : "With Sir Fazil"}</span></td></tr>`).join("")}
+          ${!k.results.length ? `<tr><td colspan="4" class="muted">No tests marked yet.</td></tr>` : ""}${k.results.map((r, i) => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2] == null || !r[3] ? "–" : (k.real && k.raw[i] ? k.raw[i].marks + "/" + k.raw[i].max : Math.round(r[2] * 2) + "%")}</td><td><span class="st ${r[3] ? "ok" : "wait"}">${r[3] ? "Approved" : "With Sir Fazil"}</span></td></tr>`).join("")}
         </tbody></table></div>
         <article class="card news pa-wide"><span class="card-k">Announcements</span><ul class="ann">${(k.real ? (k.ann.length ? k.ann : [["No announcements yet", ""]]) : ANN).map(x => `<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join("")}</ul></article>
         ${portalGives(fn)}
