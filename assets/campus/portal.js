@@ -139,6 +139,14 @@
     document.getElementById("profName").textContent = s.name;
     document.getElementById("profMeta").textContent = `${s.id} · ${D.profile.syllabus}`;
     const sp = document.getElementById("profStage"); sp.style.setProperty("--sc", st[2]); sp.innerHTML = `<i></i>${st[0]} stage`;
+    { const last = done.length ? done[done.length - 1][2] : null, ps = document.getElementById("psStats"), ms = document.getElementById("meStage");
+      if (ps) ps.innerHTML = [
+        ["Average", done.length ? Math.round(avg) + "<small>%</small>" : "–", done.length ? `across ${done.length} approved test${done.length > 1 ? "s" : ""}` : "after your first approved test"],
+        ["Position", done.length && all.me.pos ? "#" + all.me.pos : "–", done.length && all.me.pos ? `${st[0]} stage` : "in Sir Fazil's class"],
+        ["Latest test", last != null ? Math.round(last * 2) + "<small>%</small>" : "–", last != null ? "approved by Sir Fazil" : "nothing marked yet"],
+        ["Waiting", String(D.wait.length), D.wait.length ? "with the MFM team" : "nothing waiting"]
+      ].map(x => `<div class="ps-st"><span>${x[0]}</span><b>${x[1]}</b><small>${esc(x[2])}</small></div>`).join("");
+      if (ms) { ms.textContent = done.length ? st[0] : ""; ms.hidden = !done.length; } }
     document.getElementById("profStats").innerHTML = [[done.length, "tests marked"], [done.length ? Math.round(avg) + "%" : "–", "average"], [done.length ? Math.round(Math.max(...done.map(r => r[2])) * 2) + "%" : "–", "best mark"], [done.length && all.me.pos ? "#" + all.me.pos : "–", "class position"]].map(x => `<div class="card pst"><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
     const P = D.profile;
     document.getElementById("profDl").innerHTML = [["Student ID", s.id], ["Syllabus", P.syllabus], ["Campus", P.campus], ["Batch", P.batch], ["WhatsApp", P.phone], ["Joined", P.joined], ["Signed in on", P.devices]].map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("");
@@ -461,8 +469,11 @@
   });
   function go(v, fromBack) {
     if (!fromBack && v !== curView) { try { curView === null ? history.replaceState({ xaView: v }, "") : history.pushState({ xaView: v }, ""); } catch (e) {} }
-    const prevView = curView; curView = v;
+    const prevView = curView; curView = v; dash.dataset.view = v;
     document.querySelectorAll(".dn").forEach(b => { if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    { const nb = document.querySelector(`.dn[data-v="${v}"]`), t = document.getElementById("psTitle"), sb = document.getElementById("psSub");
+      if (t) t.textContent = nb ? (nb.querySelector(".dn-t, .dn-l") || nb).textContent.trim() : (v === "profile" ? "Your profile" : v);
+      if (sb) sb.textContent = nb ? ((nb.querySelector(".dn-sub") || {}).textContent || "") : (v === "profile" ? "Details, photo and devices" : ""); }
     document.querySelectorAll(".view").forEach(x => x.hidden = x.dataset.view !== v);
     if (v === "results") { chart(); progChart(); }
     if (v === "rank") posChart();

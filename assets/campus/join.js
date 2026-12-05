@@ -74,9 +74,11 @@
 
   /* ---------------------------------------------------------------- top bar: Sign in · Register */
   function topBar() {
+    const me0 = signedIn(); barKey = me0 ? me0.id + "|" + (me0.name || "") : "";
     $$(".top .top-r, .nav-actions").forEach(box => {
-      if (box.dataset.joinBar) return; box.dataset.joinBar = "1";
-      const old = $(".nav-cta, .top-cta", box);
+      const prev = $(".jn-bar", box);
+      if (box.dataset.joinBar && !prev) return; box.dataset.joinBar = "1";
+      const old = prev || $(".nav-cta, .top-cta", box);
       const wrap = document.createElement("span"); wrap.className = "jn-bar";
       const me = signedIn();
       wrap.innerHTML = me
@@ -87,6 +89,10 @@
     });
     sheetFoot();
   }
+  /* the portal signs in (or out) after the page has loaded: keep the top bar in step with this device's session */
+  let barKey = null;
+  const barSync = () => { const me = signedIn(), k = me ? me.id + "|" + (me.name || "") : ""; if (barKey !== null && k !== barKey) topBar(); };
+  addEventListener("storage", barSync); setInterval(barSync, 1500);
   /* Sign out asks for a second tap, then clears this device's session */
   function wireOut(out) {
     if (!out) return;
@@ -100,7 +106,7 @@
   }
   /* the phone menu gets the same choices: Sign in and Register (or the ID and Sign out), then Search */
   function sheetFoot() {
-    const foot = $("#menu .mf-act, #sheet .sheet-foot"); if (!foot || foot.dataset.joinBar) return; foot.dataset.joinBar = "1";
+    const foot = $("#menu .mf-act, #sheet .sheet-foot"); if (!foot || foot.dataset.joinBar === barKey) return; foot.dataset.joinBar = barKey;
     const search = $("[data-open-palette]", foot), me = signedIn();
     foot.classList.add("jn-foot");
     foot.innerHTML = me

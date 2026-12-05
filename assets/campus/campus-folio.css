@@ -161,3 +161,63 @@ html.xa-modal-on{overflow:hidden}
 .campus .pa-tag{display:inline-flex;align-items:center;gap:10px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;
   font:800 .66rem/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink,oklch(55% .1 80))}
 .campus .pa-tag .dot{width:22px;height:1px;border-radius:0;background:currentColor;box-shadow:none;animation:none}
+
+/* ---------------------------------------------------------------- form rhythm (the grid Sir Xahid's base gave these forms) */
+:is(.campus,.jn-overlay,.modal) .form-grid:not(.fstep),:is(.campus,.jn-overlay,.modal) .fstep.on{display:grid;gap:18px;min-width:0}
+:is(.campus,.jn-overlay,.modal) .field{display:grid;gap:8px;align-content:start;min-width:0}
+:is(.campus,.jn-overlay,.modal) .field label small{font-weight:500;opacity:.75;text-transform:none;letter-spacing:0}
+:is(.campus,.jn-overlay,.modal) .field :is(input,select,textarea){width:100%;min-height:50px;padding:12px 16px;border-radius:12px;border-width:1.5px;border-style:solid;font-size:1rem;margin:0;box-sizing:border-box}
+:is(.campus,.jn-overlay,.modal) .field textarea{min-height:96px;resize:vertical;line-height:1.5}
+:is(.campus,.jn-overlay,.modal) .field .err{display:none;font-size:.8rem;font-weight:600;line-height:1.35}
+:is(.campus,.jn-overlay,.modal) .field.invalid .err{display:block}
+:is(.campus,.jn-overlay,.modal) .field.invalid :is(input,select,textarea,.xsel-btn){border-color:#A93A2C;box-shadow:0 0 0 3px rgba(169,58,44,.16)}
+@media (min-width:640px){:is(.campus,.jn-overlay,.modal) .form-grid.two{grid-template-columns:1fr 1fr}:is(.campus,.jn-overlay,.modal) .field.full{grid-column:1/-1}}
+:is(.campus,.jn-overlay,.modal) .seg{display:flex;flex-wrap:wrap;gap:8px}
+:is(.campus,.jn-overlay,.modal) .seg label{position:relative;cursor:pointer}
+:is(.campus,.jn-overlay,.modal) .seg input{position:absolute;opacity:0;pointer-events:none;min-height:0;width:auto}
+:is(.campus,.jn-overlay,.modal) .seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--rule-2);background:var(--paper);color:var(--text);font-weight:600;font-size:.9rem;white-space:nowrap}
+:is(.campus,.jn-overlay,.modal) .seg input:checked + span{background:var(--g-700,#195739);color:#F7F6EF;border-color:var(--g-700,#195739)}
+:is(.campus,.jn-overlay,.modal) .seg input:focus-visible + span{outline:2px solid var(--gold-ink);outline-offset:2px}
+.campus .auth-card{gap:20px}
+.campus .auth-card h2{margin:0}
+.campus .auth-card .btn{min-height:52px}
+
+/* sign-in and the campus-slip block: breathing room, never touching */
+.campus .auth{padding-bottom:clamp(56px,7vw,96px)}
+.campus .verify{padding-top:clamp(56px,7vw,96px);border-top:1px solid var(--rule)}
+.campus .verify-grid{align-items:start}
+.campus .verify-tag{display:inline-flex;align-items:center;gap:10px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;margin-bottom:16px;
+  font:800 .66rem/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
+.campus .verify-tag::before{content:"";width:22px;height:1px;background:currentColor}
+/* step header: count left, step name as a quiet gold label right, both on one baseline */
+.campus .fs-count{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.campus .fs-name{font:800 .66rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+
+/* header: solid enough that page text never shows through behind the name */
+.top.solid{background:color-mix(in oklch,var(--paper) 96%,transparent)}
+
+/* ---------------------------------------------------------------- checker inside the portal (/ai-checker?embed=1 in a frame) */
+html.embed body > *:not(main){display:none!important}
+html.embed main > *:not(.campus-checker){display:none!important}
+html.embed :is(.top,.dock,.foot,.menu,.menu-scrim,#ws-title,#wsLede,#so,.skip){display:none!important}
+html.embed,html.embed body{background:transparent!important;background-image:none!important;min-height:0!important}
+html.embed body::before,html.embed body::after{display:none!important}
+html.embed main{padding:0!important;margin:0!important}
+html.embed .campus-checker > section{padding:0 0 24px!important;background:none!important;border:0!important}
+html.embed .campus-checker > section:first-child{padding-top:2px!important}
+html.embed .campus-checker .wrap{padding:0!important;max-width:none!important;width:auto!important}
+html.embed .campus-checker .section-head{margin-bottom:12px}
+html.embed .campus-checker .mine-sec .section-head h2{font-size:1.2rem}
+/* step forms: the same rhythm as every other form */
+.campus .fstep.on,.jn-overlay .fstep.on{gap:18px}
+.campus .fs-count{margin-bottom:6px}
+.campus .xsel-btn .ph,.campus .xsel-btn span{background:none!important;box-shadow:none!important}
+
+/* "ph" is also the site's photo-frame class; inside the themed dropdowns it is only the placeholder text */
+@layer fpbridge{
+  :root:root:root:root:root:root body .xsel-btn .ph,:root:root:root:root:root:root body .xsel-btn span{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;
+    position:static!important;overflow:visible!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;width:auto!important;isolation:auto!important}
+  :root:root:root:root:root:root body .xsel-btn .ph::before,:root:root:root:root:root:root body .xsel-btn .ph::after{content:none!important;display:none!important}
+}
+/* photos show as photographs in the paper theme (an old rule inverted them, turning the crash-course photo into a negative) */
+@layer fpbridge{ html[data-theme="light"]:root:root:root:root:root body .ph>img{filter:none!important} }
