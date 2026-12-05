@@ -249,6 +249,9 @@ body.portal-in .campus-portal > section:not(.dash){display:none!important}
   :root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn[aria-current="page"] :is(.dn-t,.dn-l,.dn-s){color:#10241A!important}
   :root:root:root:root:root:root body.fp.fp .campus .dash-side{border-width:0 0 1px!important}
 }
+@media (hover:hover) and (pointer:fine){
+  :root:root:root:root:root:root body.fp.fp .campus .dash .card:not(.next),:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn:not([aria-current="page"]){background-image:radial-gradient(260px circle at var(--mx,-30%) var(--my,-30%),rgba(201,168,90,.09),transparent 60%)!important}
+}
 }
 
 /* top 3 mistakes: big numerals, ruled rows (like the folio's numbered lists) */
@@ -283,3 +286,94 @@ body.portal-in .campus-portal > section:not(.dash){display:none!important}
 }
 .ps-two > *{min-width:0}
 .ps-web,.campus .dash-side .signout{letter-spacing:.08em;white-space:nowrap}
+
+/* =========================================================================
+   Portal FX (portal-fx.js): the seal, page turns, the ribbon, lamp light
+   ========================================================================= */
+/* ---- the seal ---- */
+.fx-sealing,.fx-sealing body{overflow:hidden}
+.fx-seal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;cursor:pointer;color:var(--text,#141A16);
+  --seal-paper:var(--paper,#FAFAF6);--seal-grid:color-mix(in oklab,var(--text,#141A16) 6%,transparent)}
+.fx-leaf{position:absolute;top:0;bottom:0;width:50.5%;background-color:var(--seal-paper);
+  background-image:linear-gradient(var(--seal-grid) 1px,transparent 1px),linear-gradient(90deg,var(--seal-grid) 1px,transparent 1px);background-size:22px 22px;
+  transition:transform .75s cubic-bezier(.7,0,.2,1),box-shadow .75s}
+.fx-leaf--l{left:0;transform-origin:left center;box-shadow:inset -1px 0 0 color-mix(in oklab,var(--text,#141A16) 10%,transparent)}
+.fx-leaf--r{right:0;transform-origin:right center}
+.fx-seal.is-open .fx-leaf--l{transform:translateX(-102%);box-shadow:30px 0 60px -20px rgba(0,0,0,.25)}
+.fx-seal.is-open .fx-leaf--r{transform:translateX(102%);box-shadow:-30px 0 60px -20px rgba(0,0,0,.25)}
+.fx-seal__in{position:relative;display:grid;justify-items:center;gap:14px;padding:24px;text-align:center;transition:opacity .35s,transform .5s cubic-bezier(.7,0,.2,1)}
+.fx-seal.is-open .fx-seal__in{opacity:0;transform:scale(.96)}
+.fx-mark{position:relative;width:148px;height:148px;display:grid;place-items:center}
+.fx-mark img{width:92px;height:92px;border-radius:50%;opacity:0;transform:scale(1.35) rotate(-8deg);filter:blur(2px)}
+.fx-seal.is-on .fx-mark img{transition:opacity .4s .55s,transform .32s cubic-bezier(.3,1.6,.5,1) .62s,filter .3s .6s;opacity:1;transform:none;filter:none}
+.fx-seal.is-stamped .fx-mark{animation:fxThud .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes fxThud{0%{transform:scale(1)}30%{transform:scale(.93)}100%{transform:scale(1)}}
+.fx-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.fx-ring circle{fill:none;stroke-width:2.2}
+.fx-ring__track{stroke:color-mix(in oklab,var(--text,#141A16) 10%,transparent)}
+.fx-ring__draw{stroke:#C9A85A;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.fx-seal.is-on .fx-ring__draw{transition:stroke-dashoffset .8s cubic-bezier(.65,0,.25,1) .05s;stroke-dashoffset:0}
+.fx-ring__ticks line{stroke:color-mix(in oklab,#C9A85A 70%,transparent);stroke-width:1.2;opacity:0}
+.fx-seal.is-stamped .fx-ring__ticks line{transition:opacity .4s;opacity:1}
+.fx-seal.is-stamped .fx-ring{animation:fxSpin 6s linear infinite}
+@keyframes fxSpin{to{transform:rotate(270deg)}}
+.fx-mark::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid #C9A85A;opacity:0;transform:scale(.7)}
+.fx-seal.is-stamped .fx-mark::after{animation:fxWave .9s ease-out}
+@keyframes fxWave{0%{opacity:.7;transform:scale(.75)}100%{opacity:0;transform:scale(1.5)}}
+.fx-kick{margin:6px 0 0;font:800 .68rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--g-700,#195739);opacity:0;transform:translateY(6px)}
+[data-theme="dark"] .fx-kick{color:#7FC79C}
+.fx-seal.is-stamped .fx-kick{transition:opacity .4s .05s,transform .5s .05s;opacity:1;transform:none}
+.fx-word{margin:0;font:900 clamp(1.7rem,1.1rem + 3vw,3.2rem)/1 var(--display);text-transform:uppercase;letter-spacing:-.005em;white-space:nowrap}
+.fx-word i{display:inline-block;font-style:normal;opacity:0;transform:translateY(.45em);clip-path:inset(0 0 100% 0)}
+.fx-seal.is-stamped .fx-word i{transition:opacity .3s,transform .55s cubic-bezier(.2,.9,.25,1),clip-path .55s cubic-bezier(.2,.9,.25,1);transition-delay:calc(.12s + var(--i) * 28ms);opacity:1;transform:none;clip-path:inset(-10% 0 -10% 0)}
+.fx-meta{margin:0;font-size:.82rem;color:var(--text-3,#5C655F);opacity:0}
+.fx-seal.is-stamped .fx-meta{transition:opacity .5s .7s;opacity:1}
+.fx-skip{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font:800 .58rem/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--text-3,#5C655F);opacity:0}
+.fx-seal.is-on .fx-skip{transition:opacity .4s .9s;opacity:.7}
+
+/* ---- the shell settles in, sections turn ---- */
+.campus .dash.fx-enter :is(.dash-nav .dn,.dash-side .me,.ps-foot > *){animation:fxSlide .55s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--fx-d,0ms)}
+@keyframes fxSlide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.campus .dash.fx-enter .ps-bar{animation:fxDrop .5s cubic-bezier(.2,.9,.25,1) both .1s}
+@keyframes fxDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.campus .dash .fx-rise{animation:fxRise .6s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--fx-d,0ms)}
+@keyframes fxRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---- the student's name, underlined in Sir Fazil's gold ---- */
+.campus .dash .fx-name{font-style:normal;color:var(--g-700,#195739);background:linear-gradient(#C9A85A,#C9A85A) 0 92%/0 .14em no-repeat;padding-bottom:.04em;animation:fxInk .9s cubic-bezier(.65,0,.25,1) .35s forwards}
+[data-theme="dark"] .campus .dash .fx-name{color:#8FD3A8}
+@keyframes fxInk{to{background-size:100% .14em}}
+
+/* ---- the bookmark ribbon ---- */
+.campus .dash-nav{position:relative}
+.fx-ribbon{position:absolute;left:-16px;top:0;width:5px;border-radius:0 3px 3px 0;background:linear-gradient(#D9BC72,#A8843A);box-shadow:0 0 0 1px rgba(168,132,58,.25),2px 0 10px rgba(201,168,90,.45);
+  pointer-events:none;opacity:0;transition:transform .5s cubic-bezier(.2,.9,.25,1),height .5s cubic-bezier(.2,.9,.25,1),opacity .3s}
+.fx-ribbon::after{content:"";position:absolute;left:0;bottom:-6px;border-left:5px solid #A8843A;border-bottom:6px solid transparent}
+@media (max-width:999px){.fx-ribbon{display:none}}
+
+/* ---- lamp light ---- */
+@media (hover:hover) and (pointer:fine){
+  .campus .dash :is(.card,.dash-nav .dn,.dash-side .me){background-image:radial-gradient(260px circle at var(--mx,-30%) var(--my,-30%),rgba(201,168,90,.09),transparent 60%)}
+  .campus .dash .card.next{--lamp:rgba(255,236,190,.12)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-seal{display:none}
+  .campus .dash .fx-name{animation:none;background-size:100% .14em}
+  .fx-ribbon{transition:none}
+}
+
+/* ---- ink theme: a deep sidebar with quiet cards (the light green panel read as a different site).
+   An old rule paints sidebars light green with very high priority, so these sit in the folio layer. ---- */
+[data-theme="dark"] .campus .dash{--ps-card:rgba(255,255,255,.035);--ps-edge:rgba(230,240,232,.09);--ps-shelf:rgba(0,0,0,.42)}
+@layer fpbridge{
+  html[data-theme="dark"]:root:root:root:root:root body .campus .dash-side{background:#0C1E15!important;background-image:none!important}
+  html[data-theme="dark"]:root:root:root:root:root body .campus .dash-side :is(.me,.ps-set,.ps-web,.signout){background-color:rgba(255,255,255,.035)!important;border-color:rgba(230,240,232,.09)!important}
+  html[data-theme="dark"]:root:root:root:root:root body .campus .dash-nav .dn:not([aria-current="page"]){background-color:rgba(255,255,255,.035)!important;border-color:rgba(230,240,232,.09)!important;color:#E6EEE8!important}
+  html[data-theme="dark"]:root:root:root:root:root body .campus .ps-bar{background:color-mix(in oklch,#0E2117 92%,transparent)!important}
+}
+[data-theme="dark"] .campus .dash-side .dn-ic{background:rgba(255,255,255,.06);color:#CFE3D6}
+[data-theme="dark"] .campus .dash-side .me .avatar,[data-theme="dark"] .ps-av .me-av{box-shadow:0 0 0 2px #0C1E15,0 0 0 3.5px rgba(210,178,106,.6)}
+[data-theme="dark"] .ps-btn{background:rgba(255,255,255,.04);border-color:rgba(230,240,232,.14);color:var(--text)}
+[data-theme="dark"] .fx-seal{--seal-paper:#0C1E15;--seal-grid:rgba(230,240,232,.05)}
+@layer fpbridge{ :root:root:root:root:root:root body .fx-seal .fx-word{text-transform:uppercase!important;font-family:var(--display)!important;font-weight:900!important;letter-spacing:-.005em!important} }

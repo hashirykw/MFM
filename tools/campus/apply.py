@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC, CAMPUS = ROOT / "tools/campus/src", ROOT / "assets/campus"
 
 PAGE_CSS = {"portal": ["portal.css"], "parent": ["portal.css", "parent.css"], "ai-checker": ["ai.css"]}
-PAGE_JS = {"portal": ["slip.js", "notify.js", "fee.js", "portal.js", "reader.js", "steps.js"],
+PAGE_JS = {"portal": ["slip.js", "notify.js", "fee.js", "portal.js", "reader.js", "steps.js", "portal-fx.js"],
            "parent": ["notify.js", "slip.js", "fee.js", "parent.js"], "ai-checker": ["notify.js", "ai.js"]}
 PRE = {"parent": '<script>window.XA_DB_KEY = "mfm-auth-parent";</script>'}
 SKIP = {"404.html", "offline.html"}
