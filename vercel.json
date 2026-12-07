@@ -111,5 +111,23 @@
       "destination": "/:path*",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/auth/v1/:path*",
+      "destination": "https://xgrqzlfmnkdosbaahkvn.supabase.co/auth/v1/:path*"
+    },
+    {
+      "source": "/rest/v1/:path*",
+      "destination": "https://xgrqzlfmnkdosbaahkvn.supabase.co/rest/v1/:path*"
+    },
+    {
+      "source": "/storage/v1/:path*",
+      "destination": "https://xgrqzlfmnkdosbaahkvn.supabase.co/storage/v1/:path*"
+    },
+    {
+      "source": "/functions/v1/:path*",
+      "destination": "https://xgrqzlfmnkdosbaahkvn.supabase.co/functions/v1/:path*"
+    }
   ]
 }
