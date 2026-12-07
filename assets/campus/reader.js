@@ -8,7 +8,7 @@
    - Remembers the last page per book on this device
    Book data: assets/campus/books-data.js (made from the approved PDFs) */
 (function () {
-  const BOOKS = (window.XA_BOOKS || []).filter(b => b.dir), shelf = document.getElementById("shelf");
+  const BOOKS = (window.XA_BOOKS || []).filter(b => b.dir), shelf = document.getElementById("shelf"), wbShelf = document.getElementById("wbShelf");
   if (!document.getElementById("bookReader")) return;
   const token = async () => { try { const s = window.XA_DB && (await XA_DB.auth.getSession()).data.session; return s ? s.access_token : ""; } catch (e) { return ""; } };
   let refused = null;
@@ -23,40 +23,45 @@
   const saved = id => +(XA.pref.get("xa-bk-" + id) || 0);
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  /* ---------- shelf ---------- */
-  function card(b) {
-    const at = saved(b.id), pct = at ? Math.round(at / b.pages * 100) : 0;
-    return `<article class="card bk-card v-mfm" data-tag="${esc(b.tag)}">
-        <button class="bk-cover" type="button" data-open="${b.id}" aria-label="Open ${esc(b.title)}"><img src="/assets/img/books/covers/${b.id}-front.webp" alt="" width="420" height="594" loading="lazy"></button>
-        <div class="bk-info">
-          <span class="card-k">${esc(b.kind)} · ${esc(b.tag)}</span>
+  /* ---------- shelves: Notes tab and Workbooks tab ---------- */
+  const ARW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+  function card(b, i) {
+    const at = saved(b.id), pct = at ? Math.max(1, Math.round(at / b.pages * 100)) : 0, unit = b.kind === "Notes" ? "topics" : "questions";
+    return `<article class="sp-card" data-tag="${esc(b.tag)}" style="--i:${i}">
+        <button class="sp-cover" type="button" data-open="${b.id}" aria-label="Open ${esc(b.title)}"><span class="sp-book"><img src="/assets/img/books/covers/${b.id}-front.webp" alt="" width="420" height="594" loading="lazy" draggable="false"></span></button>
+        <div class="sp-body">
+          <span class="sp-tag">${esc(b.tag)}</span>
           <h3>${esc(b.title)}</h3>
-          <p class="muted">${b.pages} pages · ${b.chapters.length} ${b.kind === "Notes" ? "topics" : "questions"}</p>
-          <div class="bk-prog" aria-label="${pct}% read"><i style="width:${pct}%"></i></div>
-          <div class="bk-acts"><button class="btn btn-sm" type="button" data-open="${b.id}">${at > 1 ? `Continue from page ${at}` : "Start reading"}</button></div>
-          ${b.chapters.length ? `<details class="bk-ch"><summary>${b.kind === "Notes" ? "Topics" : "Questions"}</summary><ol>${b.chapters.map(c => `<li><button type="button" data-open="${b.id}" data-page="${c[1]}">${esc(c[0])}<span>p. ${c[1]}</span></button></li>`).join("")}</ol></details>` : ""}
+          <ul class="sp-meta"><li><b>${b.pages}</b> pages</li><li><b>${b.chapters.length}</b> ${unit}</li><li>${b.kind === "Notes" ? "Study notes" : "With marking schemes"}</li></ul>
+          <div class="sp-prog" aria-label="${pct}% read"><span><i style="width:${pct}%"></i></span><small>${at > 1 ? `${pct}% read · page ${at}` : "Not started"}</small></div>
+          <div class="sp-acts"><button class="btn btn-sm sp-go" type="button" data-open="${b.id}">${at > 1 ? `Continue reading` : "Start reading"} ${ARW}</button></div>
+          ${b.chapters.length ? `<details class="sp-toc"><summary>All ${b.chapters.length} ${unit}</summary><ol>${b.chapters.map(c => `<li><button type="button" data-open="${b.id}" data-page="${c[1]}"><span>${esc(c[0])}</span><small>p. ${c[1]}</small></button></li>`).join("")}</ol></details>` : ""}
         </div>
       </article>`;
   }
   function renderShelf() {
-    if (!shelf || !BOOKS.length) return;
-    const group = (k, h, sub) => { const list = BOOKS.filter(b => b.kind === k); return list.length ? `<h2 class="bk-group">${h}<small>${sub}</small></h2><div class="shelf-row">${list.map(card).join("")}</div>` : ""; };
-    shelf.innerHTML = group("Notes", "Notes", "Sir Fazil's study notes, section by section") + group("Workbook", "Workbooks", "Past-paper questions, answer space and marking schemes");
+    if (!BOOKS.length) return;
+    if (shelf) shelf.innerHTML = BOOKS.filter(b => b.kind === "Notes").map(card).join("");
+    if (wbShelf) wbShelf.innerHTML = BOOKS.filter(b => b.kind === "Workbook").map(card).join("");
+    [["noteFilters", shelf], ["wbFilters", wbShelf]].forEach(([id, sh]) => { const on = document.querySelector(`#${id} .pill.on`); if (on && sh) filt(sh, on.dataset.f); });
   }
+  const filt = (sh, f) => sh.querySelectorAll(".sp-card").forEach(c => { c.hidden = f !== "all" && !c.dataset.tag.startsWith(f); });
   renderShelf();
-  /* the Paper 1 / Paper 2 filters on the Notes tab filter the books too */
-  const nf = document.getElementById("noteFilters");
-  if (nf && shelf) nf.addEventListener("click", e => {
-    const b = e.target.closest(".pill"); if (!b) return;
-    const f = b.dataset.f;
-    shelf.querySelectorAll(".bk-card").forEach(c => { c.hidden = f !== "all" && !c.dataset.tag.startsWith(f); });
-    shelf.querySelectorAll(".shelf-row").forEach(r => { const h = r.previousElementSibling; const any = [...r.children].some(c => !c.hidden); r.hidden = !any; if (h) h.hidden = !any; });
+  /* Paper 1 / Paper 2: the Notes filters also filter the class notes (portal.js); the Workbooks tab has its own */
+  [["noteFilters", shelf], ["wbFilters", wbShelf]].forEach(([id, sh]) => {
+    const bar = document.getElementById(id); if (!bar || !sh) return;
+    bar.addEventListener("click", e => {
+      const b = e.target.closest(".pill"); if (!b) return;
+      if (id === "wbFilters") bar.querySelectorAll(".pill").forEach(p => p.classList.toggle("on", p === b));
+      filt(sh, b.dataset.f);
+    });
   });
-  if (shelf) shelf.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) open(t.dataset.open, +t.dataset.page || 0); });
+  [shelf, wbShelf].forEach(sh => sh && sh.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) open(t.dataset.open, +t.dataset.page || 0); }));
 
   /* ---------- reader ---------- */
   const modal = document.getElementById("bookReader"), scroller = document.getElementById("brScroll"), pages = document.getElementById("brPages");
   const sel = document.getElementById("brChapter"), where = document.getElementById("brWhere"), bar = document.getElementById("brBar");
+  const kind = document.getElementById("brKind"), thumb = document.getElementById("brThumb"), zl = document.getElementById("brZ");
   let book = null, io = null, cur = 1, zoom = 1;
   XA.refreshSelects(); /* the chapter list uses the site's own themed dropdown (bottom sheet on phones) */
 
@@ -72,8 +77,9 @@
     sel.closest(".br-ch").hidden = false;
     mark();
     document.getElementById("br-title").textContent = book.title;
+    kind.textContent = `${book.kind === "Notes" ? "Notes" : "Workbook"} · ${book.tag}`; thumb.hidden = false; thumb.src = `/assets/img/books/covers/${book.id}-front.webp`;
     modal.className = modal.className.replace(/\bv-\w+/g, "").trim() + " v-mfm"; refused = null;
-    sel.innerHTML = `<option value="">Chapters</option>` + book.chapters.map(c => `<option value="${c[1]}">${esc(c[0])}</option>`).join("");
+    sel.innerHTML = `<option value="">${book.kind === "Notes" ? "Jump to a topic" : "Jump to a question"}</option>` + book.chapters.map(c => `<option value="${c[1]}">${esc(c[0])}</option>`).join("");
     let html = "";
     for (let n = 1; n <= book.pages; n++) html += `<div class="br-page" data-n="${n}" style="aspect-ratio:1075/1520"><span class="br-num">${n}</span></div>`;
     pages.innerHTML = html;
@@ -130,7 +136,7 @@
     if (!book) return;
     const h = pages.firstElementChild ? pages.firstElementChild.offsetHeight + 12 : 1;
     cur = Math.max(1, Math.min(book.pages, Math.floor((scroller.scrollTop + scroller.clientHeight * .35) / h) + 1));
-    where.textContent = `Page ${cur} of ${book.pages}`;
+    where.innerHTML = `Page <b>${cur}</b> of ${book.pages}`;
     bar.style.transform = `scaleX(${cur / book.pages})`;
     const ch = [...book.chapters].reverse().find(c => c[1] <= cur), v = ch ? String(ch[1]) : ""; if (sel.value !== v) { sel.value = v; if (sel._x) sel._x.sync(); }
     clearTimeout(rt); rt = setTimeout(() => { if (book) XA.pref.set((book.pdf ? "xa-nt-" : "xa-bk-") + book.id, cur); }, 400);
@@ -139,11 +145,13 @@
 
   /* zoom: the page column widens; pinch-zoom still works on phones */
   function setZoom(z) {
-    const keep = cur; zoom = Math.max(.7, Math.min(2.2, z)); pages.style.setProperty("--z", zoom);
+    const keep = cur; zoom = Math.round(Math.max(.6, Math.min(2.2, z)) * 10) / 10; pages.style.setProperty("--z", zoom); if (zl) zl.textContent = Math.round(zoom * 100) + "%";
     requestAnimationFrame(() => { jump(keep, false); if (book && book.pdf) redrawPdf(); });
   }
   document.getElementById("brIn").addEventListener("click", () => setZoom(zoom + .2));
   document.getElementById("brOut").addEventListener("click", () => setZoom(zoom - .2));
+  document.getElementById("brPrev").addEventListener("click", () => book && jump(cur - 1, true));
+  document.getElementById("brNext").addEventListener("click", () => book && jump(cur + 1, true));
   modal.addEventListener("keydown", e => {
     if (e.target === sel) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); jump(cur + 1, true); }
@@ -180,6 +188,7 @@
     book = { id: o.id, title: o.title, pages: 1, chapters: [], pdf: true, doc: null };
     mark();
     document.getElementById("br-title").textContent = o.title;
+    kind.textContent = "Class notes"; thumb.hidden = true;
     sel.closest(".br-ch").hidden = true;
     where.textContent = "Opening…"; bar.style.transform = "scaleX(0)";
     pages.innerHTML = `<div class="br-page" style="aspect-ratio:1000/1414"><span class="br-num">1</span></div>`;

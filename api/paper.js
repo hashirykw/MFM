@@ -1,7 +1,7 @@
 /* Same-site copy of a Cambridge past paper, so phones can draw it with PDF.js.
    Only fetches files from the public past-paper archive, nothing else. */
 const SRC = "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/";
-const OK = /^(2058|0493)_[msw]\d{2}_[a-z]{2}_\d{1,2}\.pdf$/i;
+const OK = /^(2058|0493)_[msw]\d{2}_(?:(?:qp|ms|in|pm)_\d{1,2}|er|gt)\.pdf$/i;
 
 module.exports = async (req, res) => {
   const f = String((req.query && req.query.f) || "");

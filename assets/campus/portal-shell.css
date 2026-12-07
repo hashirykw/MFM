@@ -5,7 +5,7 @@
    footer step aside while a student is signed in (body.portal-in, set by portal.js).
    Loaded after portal.css and campus-folio.css, on /portal only.
    ========================================================================= */
-body.portal-in .top,body.portal-in .dock,body.portal-in .foot,body.portal-in .menu,body.portal-in .menu-scrim{display:none!important}
+body.portal-in .dock,body.portal-in .foot{display:none!important}
 body.portal-in main#main{padding:0!important}
 body.portal-in .campus-portal > section:not(.dash){display:none!important}
 
@@ -219,7 +219,7 @@ body.portal-in .campus-portal > section:not(.dash){display:none!important}
 /* ---------------------------------------------------------------- the folio bridge (layer fpbridge) sets cards and dash padding as !important;
    important rules in an earlier layer win, so these overrides join that same layer with higher specificity */
 @layer fpbridge{
-:root:root:root:root:root:root body.fp.fp.portal-in .campus .dash{padding-top:0!important}
+:root:root:root:root:root:root body.fp.fp.portal-in .campus .dash{padding-top:var(--ptop,72px)!important}
 :root:root:root:root:root:root body.fp.fp .campus .dash .card{background:var(--ps-card)!important;border:1px solid var(--ps-edge)!important;border-radius:20px!important;
   box-shadow:0 6px 0 -2px var(--ps-shelf),0 26px 40px -34px rgba(20,26,22,.5)!important}
 :root:root:root:root:root:root body.fp.fp .campus .dash .card:hover{border-color:var(--rule-2,rgba(20,26,22,.22))!important}

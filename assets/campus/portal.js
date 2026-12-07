@@ -114,7 +114,7 @@
   let ML = null;
   async function loadMyLogin() {
     const box = document.getElementById("myLogin"); if (!box || !DB) return;
-    const { data: r } = await DB.rpc("my_login").catch(() => ({ data: null })); if (!r || !r.ok) { box.hidden = true; return; }
+    const { data: r } = await Promise.resolve(DB.rpc("my_login")).catch(() => ({ data: null })); if (!r || !r.ok) { box.hidden = true; return; }
     ML = r; box.hidden = false;
     document.getElementById("mlId").textContent = r.login_id;
     const pw = document.getElementById("mlPw"); pw.dataset.hidden = "1"; pw.textContent = r.password ? "••••••••••••" : "Ask Sir Fazil's team for a new one";
@@ -1076,6 +1076,8 @@
     });
   })();
   const so = document.getElementById("signOut"), soB = so.querySelector("b"), soS = so.querySelector("small"); let soT = null;
+  /* sign out lives in the site's top bar, next to sound, theme and the menu (shown only while signed in) */
+  { const tr = document.querySelector(".top .top-r"), mb = document.getElementById("menuBtn"); if (tr) tr.insertBefore(so, mb && mb.parentNode === tr ? mb : null); }
   function soReset() { so.classList.remove("confirm"); soB.textContent = "Sign out"; soS.textContent = "On this device"; }
   so.addEventListener("click", () => {
     /* first tap asks, second tap signs out, so nobody gets logged out by a stray tap */

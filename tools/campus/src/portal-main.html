@@ -20,6 +20,7 @@
           <div class="field"><label for="l-pw">Password</label><div class="pw-wrap"><input id="l-pw" name="pw" type="password" autocomplete="current-password" required><button class="pw-eye" type="button" id="pwEye" data-plain aria-label="Show password" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><span class="err">Enter your password.</span></div>
           <button class="btn" type="submit">Sign in</button>
         </div>
+        <div class="auth-demo" id="authDemo" hidden><span class="ad-k">Just looking? Try a demo ID</span><div class="ad-row" id="authDemoRow"></div></div>
         <p class="auth-foot">One ID works on up to 2 devices. <a href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%2C%20I%20need%20my%20portal%20login." target="_blank" rel="noopener">Lost your login?</a> · <a href="/#register">Not registered yet?</a> · <a href="/parent">Parent access</a></p>
         <a class="auth-slip" href="#verify"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M9 12h7M9 16h5"/></svg></span><span><b>Already at a campus?</b> Get your login with your fee slip</span><svg class="as-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </form>
@@ -88,36 +89,28 @@
 <section class="dash" id="dash" data-view="home" hidden aria-label="Student dashboard">
   <div class="dash-wrap">
     <aside class="dash-side">
-      <a class="ps-brand" href="/" data-plain aria-label="Sir Fazil Maniya, website home"><img src="/mfm-logo.webp?v=3" alt="" width="40" height="40"><span><b>Sir Fazil Maniya</b><small>Student portal</small></span></a>
       <button class="me" type="button" id="meBtn" data-plain aria-label="Open your profile"><span class="avatar" id="avatar">A</span><span class="me-tx"><b id="meName">Student</b><small id="meMeta">MFM-0001</small><em class="me-go">View profile</em></span><span class="me-stage" id="meStage"></span></button>
       <nav class="dash-nav" aria-label="Portal sections">
         <span class="dn-g">Today</span>
         <button class="dn" data-v="home" aria-current="page"><i class="dn-no" aria-hidden="true">01</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="dn-tx"><span class="dn-t">Home</span><small class="dn-sub">Your week at a glance</small></span></button>
         <span class="dn-g">Study</span>
         <button class="dn" data-v="checker"><i class="dn-no" aria-hidden="true">02</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/><path d="m14 6 3 3"/></svg></span><span class="dn-tx"><span class="dn-t">Checker</span><small class="dn-sub">Send an answer</small></span></button>
-        <button class="dn" data-v="notes"><i class="dn-no" aria-hidden="true">03</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></span><span class="dn-tx"><span class="dn-t">Notes</span><small class="dn-sub">Every topic</small></span></button>
-        <button class="dn" data-v="lectures"><i class="dn-no" aria-hidden="true">04</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="dn-tx"><span class="dn-t">Lectures</span><small class="dn-sub">Recorded classes</small></span></button>
-        <button class="dn" data-v="assignments"><i class="dn-no" aria-hidden="true">05</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 13 2 2 4-4"/></svg></span><span class="dn-tx"><span class="dn-l">Assignments</span><span class="dn-s">Tasks</span><small class="dn-sub">Sir Fazil's tasks</small></span><b class="dn-n" id="asgN" hidden></b></button>
-        <button class="dn" data-v="books"><i class="dn-no" aria-hidden="true"></i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7"/></svg></span><span class="dn-tx"><span class="dn-t">Books</span><small class="dn-sub"></small></span></button>
-        <button class="dn" data-v="papers"><i class="dn-no" aria-hidden="true">06</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg></span><span class="dn-tx"><span class="dn-t">Papers</span><small class="dn-sub">Timed past papers</small></span></button>
+        <button class="dn" data-v="notes"><i class="dn-no" aria-hidden="true">03</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7"/></svg></span><span class="dn-tx"><span class="dn-t">Notes</span><small class="dn-sub">Sir Fazil's study notes</small></span></button>
+        <button class="dn" data-v="books"><i class="dn-no" aria-hidden="true">04</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 9h8M8 13h8M8 17h5"/><path d="m14 3v4h5"/></svg></span><span class="dn-tx"><span class="dn-t">Workbooks</span><small class="dn-sub">Practice and marking</small></span></button>
+        <button class="dn" data-v="lectures"><i class="dn-no" aria-hidden="true">05</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="dn-tx"><span class="dn-t">Lectures</span><small class="dn-sub">Recorded classes</small></span></button>
+        <button class="dn" data-v="assignments"><i class="dn-no" aria-hidden="true">06</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 13 2 2 4-4"/></svg></span><span class="dn-tx"><span class="dn-l">Assignments</span><span class="dn-s">Tasks</span><small class="dn-sub">Sir Fazil's tasks</small></span><b class="dn-n" id="asgN" hidden></b></button>
+        <button class="dn" data-v="papers"><i class="dn-no" aria-hidden="true">07</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg></span><span class="dn-tx"><span class="dn-t">Papers</span><small class="dn-sub">Past papers, open here</small></span></button>
         <span class="dn-g">Progress</span>
-        <button class="dn" data-v="results"><i class="dn-no" aria-hidden="true">07</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="dn-tx"><span class="dn-t">Results</span><small class="dn-sub">Test by test</small></span></button>
-        <button class="dn" data-v="rank"><i class="dn-no" aria-hidden="true">08</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="dn-tx"><span class="dn-t">Rank</span><small class="dn-sub">Position and stage</small></span></button>
+        <button class="dn" data-v="results"><i class="dn-no" aria-hidden="true">08</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="dn-tx"><span class="dn-t">Results</span><small class="dn-sub">Test by test</small></span></button>
+        <button class="dn" data-v="rank"><i class="dn-no" aria-hidden="true">09</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="dn-tx"><span class="dn-t">Rank</span><small class="dn-sub">Position and stage</small></span></button>
       </nav>
-      <div class="ps-foot">
-        <div class="ps-set"><span class="ps-set-t"><b>Settings</b><small>Sound · theme</small></span>
-          <button class="ps-btn ps-snd" type="button" data-sound-toggle data-plain>Sound</button>
-          <button class="ps-btn ps-thm" type="button" data-theme-btn data-plain aria-label="Switch between the paper and ink themes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Theme</span></button></div>
-        <div class="ps-two"><a class="ps-web" href="/" data-plain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Website</a>
-        <button class="signout" type="button" id="signOut" data-plain aria-label="Sign out of the portal">
-          <span class="so-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg></span>
-          <span class="so-tx"><b>Sign out</b><small>On this device</small></span>
-        </button>
-        </div>
-      </div>
     </aside>
 
     <div class="dash-main">
+      <button class="signout top-so" type="button" id="signOut" data-plain aria-label="Sign out of the portal">
+          <span class="so-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg></span>
+          <span class="so-tx"><b>Sign out</b><small>On this device</small></span>
+        </button>
       <div class="ps-bar"><div class="ps-bar-t"><b id="psTitle">Home</b><small id="psSub">Your week at a glance</small></div>
         <div class="ps-bar-r"><button class="ps-ic" type="button" data-cmdk data-plain aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="ps-av" type="button" data-go="profile" data-plain aria-label="Your profile"><span class="me-av">A</span></button></div></div>
       <div class="dash-top">
@@ -142,13 +135,23 @@
         <p class="muted chk-pub">The checker also has its own page: <a href="/ai-checker" target="_blank" rel="noopener">mohammadfazilmaniya.com/ai-checker</a></p>
       </div>
       <div class="view" data-view="notes" hidden>
-        <div class="filters" id="noteFilters"><button class="pill on" data-f="all">All</button><button class="pill" data-f="Paper 1">Paper 1</button><button class="pill" data-f="Paper 2">Paper 2</button></div>
+        <header class="sp-hero" data-k="notes">
+          <div class="sp-hero-t"><span class="sp-kick">Study notes · Sir Fazil Maniya</span><h2>Your notes, <em>section by section</em></h2><p>Every topic Sir Fazil teaches, written the way he wants you to answer it. Pick a book and read it full screen.</p></div>
+          <ul class="sp-safe" aria-label="How your books are protected"><li><b>Opens here only</b><span>No downloads or links</span></li><li><b>Your ID on every page</b><span>Each copy is traceable</span></li><li><b>Screenshots blocked</b><span>The screen goes black</span></li></ul>
+        </header>
+        <div class="filters sp-filters" id="noteFilters"><button class="pill on" data-f="all">All notes</button><button class="pill" data-f="Paper 1">Paper 1</button><button class="pill" data-f="Paper 2">Paper 2</button></div>
+        <div class="shelf sp-shelf" id="shelf"></div>
+        <h2 class="bk-group" id="classNotesH">Class notes<small>Topic notes added for your classes</small></h2>
         <div class="topics" id="noteGrid"></div>
       </div>
 
       <div class="view" data-view="books" hidden>
-        <p class="muted bk-lede">Sir Fazil's handbooks, page for page. They open here only: no downloads, and the pages blur if a screenshot is taken.</p>
-        <div class="shelf" id="shelf"></div>
+        <header class="sp-hero" data-k="books">
+          <div class="sp-hero-t"><span class="sp-kick">Workbooks · Sir Fazil Maniya</span><h2>Practise it, <em>then mark it</em></h2><p>Past-paper questions with answer space, followed by Sir Fazil's marking scheme for each one. Read them full screen, write your answers on paper.</p></div>
+          <ul class="sp-safe" aria-label="How your books are protected"><li><b>Opens here only</b><span>No downloads or links</span></li><li><b>Your ID on every page</b><span>Each copy is traceable</span></li><li><b>Screenshots blocked</b><span>The screen goes black</span></li></ul>
+        </header>
+        <div class="filters sp-filters" id="wbFilters"><button class="pill on" data-f="all">All workbooks</button><button class="pill" data-f="Paper 1">Paper 1</button><button class="pill" data-f="Paper 2">Paper 2</button></div>
+        <div class="shelf sp-shelf" id="wbShelf"></div>
       </div>
 
       <div class="view" data-view="lectures" hidden>
@@ -167,8 +170,18 @@
       </div>
 
       <div class="view" data-view="papers" hidden>
+        <section class="pp-box card" id="ppBox" aria-labelledby="ppH">
+          <div class="pp-head"><div><span class="card-k">Cambridge past papers</span><h2 id="ppH">Every paper, opened right here</h2><p class="muted">Pick your syllabus, year and series. Question papers, mark schemes and examiner reports open inside the portal.</p></div></div>
+          <div class="pp-ctl">
+            <div class="seg pp-seg" id="ppCode" role="group" aria-label="Syllabus"><button type="button" data-v="2058" aria-pressed="true">O Level 2058</button><button type="button" data-v="0493" aria-pressed="false">IGCSE 0493</button></div>
+            <div class="pp-years" id="ppYears" role="group" aria-label="Year"></div>
+            <div class="seg pp-seg" id="ppSess" role="group" aria-label="Series"></div>
+          </div>
+          <div class="pp-sbar" id="ppSbar"></div>
+          <div class="pp-list" id="ppList"></div>
+        </section>
+        <h2 class="bk-group">Your checked papers<small>Answers Sir Fazil's team has marked</small></h2>
         <div class="paper-list" id="paperList"></div>
-        <a class="btn btn-line" href="/past-papers">Browse all past papers</a>
       </div>
 
       <div class="view" data-view="rank" hidden>
@@ -229,16 +242,31 @@
 </div>
 <div class="modal" id="bookReader" role="dialog" aria-modal="true" aria-labelledby="br-title">
   <div class="modal-box br-box">
-    <div class="br-bar">
-      <div class="br-id"><b id="br-title">Book</b><small id="brWhere">Page 1</small></div>
-      <div class="br-ch field"><label for="brChapter" class="sr-only">Jump to a chapter</label><select id="brChapter"></select></div>
-      <div class="br-zoom" role="group" aria-label="Zoom"><button type="button" id="brOut" aria-label="Zoom out" data-plain>−</button><button type="button" id="brIn" aria-label="Zoom in" data-plain>+</button></div>
-      <button class="modal-close br-close" type="button" aria-label="Close the book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div class="br-scroll" id="brScroll"><div class="br-pages" id="brPages"></div></div>
-    <span class="br-trace" id="brTrace" aria-hidden="true"></span>
+    <header class="br-bar">
+      <button class="modal-close br-back" type="button" aria-label="Close the book and go back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span></button>
+      <img class="br-thumb" id="brThumb" alt="" width="34" height="48">
+      <div class="br-id"><small class="br-kind" id="brKind">Notes</small><b id="br-title">Book</b></div>
+      <div class="br-tools">
+        <div class="br-ch field"><label for="brChapter" class="sr-only">Jump to a chapter</label><select id="brChapter"></select></div>
+        <div class="br-zoom" role="group" aria-label="Zoom"><button type="button" id="brOut" aria-label="Zoom out" data-plain>−</button><span id="brZ">100%</span><button type="button" id="brIn" aria-label="Zoom in" data-plain>+</button></div>
+      </div>
+    </header>
     <div class="br-prog" aria-hidden="true"><i id="brBar"></i></div>
+    <div class="br-scroll" id="brScroll"><div class="br-pages" id="brPages"></div></div>
+    <nav class="br-pager" aria-label="Pages"><button type="button" id="brPrev" aria-label="Previous page" data-plain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span id="brWhere">Page 1</span><button type="button" id="brNext" aria-label="Next page" data-plain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></nav>
+    <span class="br-trace" id="brTrace" aria-hidden="true"></span>
     <div class="shield br-shield" role="button" tabindex="-1"><b>Protected book</b><span>Screenshots aren't allowed on Sir Fazil's books. Every page carries your student ID. Tap to keep reading.</span></div>
+  </div>
+</div>
+<div class="modal pv-modal" id="ppViewer" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <div class="modal-box pv-box">
+    <header class="br-bar pv-bar">
+      <button class="modal-close br-back" type="button" aria-label="Close the paper and go back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span></button>
+      <div class="br-id"><small class="br-kind" id="pvSub">Past paper</small><b id="pvTitle">Paper</b></div>
+      <div class="pv-tabs" id="pvTabs" role="tablist" aria-label="Documents"></div>
+      <button class="pv-split" type="button" id="pvSplit" aria-pressed="false" data-plain hidden>Side by side</button>
+    </header>
+    <div class="pv-panes" id="pvPanes"></div>
   </div>
 </div>
 <div class="modal" id="lesson" role="dialog" aria-modal="true" aria-labelledby="ls-title">
