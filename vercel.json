@@ -129,5 +129,10 @@
       "source": "/functions/v1/:path*",
       "destination": "https://xgrqzlfmnkdosbaahkvn.supabase.co/functions/v1/:path*"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "android-builds": false
+    }
+  }
 }

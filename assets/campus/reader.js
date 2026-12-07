@@ -1,34 +1,47 @@
-/* Portal book reader: Sir Fazil's handbooks page by page, for registered students.
-   - Pages are images drawn as backgrounds (no "save image", no drag, no right click), loaded only as they scroll into view
-   - The student's ID is watermarked across every page, and the reader blurs on screenshot keys, app switching and printing (portal.js)
+/* Portal book reader: Sir Fazil's Study Pack (workbooks and notes) page by page, for registered students.
+   - Every page comes from /api/book with the student's own session: the server checks the account, decrypts
+     that one page and sends only its picture (no file links, nothing cached). Demo accounts get a short preview.
+   - Pages are drawn as backgrounds (no "save image", no drag, no right click), loaded only as they scroll into view,
+     and dropped again when far away
+   - The student's ID is watermarked across every page and moves across the screen; the reader blacks out on
+     screenshot keys, app switching and printing. In the Android app the system blacks out every screenshot.
    - Remembers the last page per book on this device
-   Book data: assets/js/books-data.js. Once Supabase storage is connected, point SRC at signed URLs instead of /assets/books */
+   Book data: assets/campus/books-data.js (made from the approved PDFs) */
 (function () {
   const BOOKS = (window.XA_BOOKS || []).filter(b => b.dir), shelf = document.getElementById("shelf");
   if (!document.getElementById("bookReader")) return;
-  const SRC = (b, n) => `/assets/books/${b.dir}/${String(n).padStart(3, "0")}.webp`;
-  const RATIO = 1414 / 1000; /* A4 */
+  const token = async () => { try { const s = window.XA_DB && (await XA_DB.auth.getSession()).data.session; return s ? s.access_token : ""; } catch (e) { return ""; } };
+  let refused = null;
+  async function SRC(b, n) {
+    const t = await token();
+    if (!t) throw Object.assign(new Error("signed_out"), { code: "signed_out" });
+    const r = await fetch(`/api/book?b=${encodeURIComponent(b.id)}&p=${n}`, { headers: { Authorization: "Bearer " + t }, cache: "no-store", credentials: "omit" });
+    if (!r.ok) { let c = "error"; try { c = (await r.json()).error || c; } catch (e) {} throw Object.assign(new Error(c), { code: c }); }
+    return URL.createObjectURL(await r.blob());
+  }
   const me = () => { try { return JSON.parse(localStorage.getItem("xa-student")) || {}; } catch (e) { return {}; } };
   const saved = id => +(XA.pref.get("xa-bk-" + id) || 0);
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   /* ---------- shelf ---------- */
-  function renderShelf() {
-    if (!shelf || !BOOKS.length) return;
-    shelf.innerHTML = BOOKS.map(b => {
-      const at = saved(b.id), pct = at ? Math.round(at / b.pages * 100) : 0;
-      return `<article class="card bk-card v-${b.theme}">
-        <button class="bk-cover" type="button" data-open="${b.id}" aria-label="Open the ${esc(b.title)}"><img src="/assets/img/books/covers/${b.id}-front.webp" alt="" width="840" height="1189" loading="lazy"></button>
+  function card(b) {
+    const at = saved(b.id), pct = at ? Math.round(at / b.pages * 100) : 0;
+    return `<article class="card bk-card v-mfm">
+        <button class="bk-cover" type="button" data-open="${b.id}" aria-label="Open ${esc(b.title)}"><img src="/assets/img/books/covers/${b.id}-front.webp" alt="" width="420" height="594" loading="lazy"></button>
         <div class="bk-info">
-          <span class="card-k">Book ${b.no} · ${esc(b.tag)}</span>
+          <span class="card-k">${esc(b.kind)} · ${esc(b.tag)}</span>
           <h3>${esc(b.title)}</h3>
-          <p class="muted">${b.pages} pages · ${b.chapters.filter(c => /^\d|Unit/.test(c[0])).length || b.chapters.length} chapters</p>
+          <p class="muted">${b.pages} pages · ${b.chapters.length} ${b.kind === "Notes" ? "topics" : "questions"}</p>
           <div class="bk-prog" aria-label="${pct}% read"><i style="width:${pct}%"></i></div>
           <div class="bk-acts"><button class="btn btn-sm" type="button" data-open="${b.id}">${at > 1 ? `Continue from page ${at}` : "Start reading"}</button></div>
-          <details class="bk-ch"><summary>Chapters</summary><ol>${b.chapters.map(c => `<li><button type="button" data-open="${b.id}" data-page="${c[1]}">${esc(c[0])}<span>p. ${c[1]}</span></button></li>`).join("")}</ol></details>
+          ${b.chapters.length ? `<details class="bk-ch"><summary>${b.kind === "Notes" ? "Topics" : "Questions"}</summary><ol>${b.chapters.map(c => `<li><button type="button" data-open="${b.id}" data-page="${c[1]}">${esc(c[0])}<span>p. ${c[1]}</span></button></li>`).join("")}</ol></details>` : ""}
         </div>
       </article>`;
-    }).join("");
+  }
+  function renderShelf() {
+    if (!shelf || !BOOKS.length) return;
+    const group = (k, h, sub) => { const list = BOOKS.filter(b => b.kind === k); return list.length ? `<h2 class="bk-group">${h}<small>${sub}</small></h2><div class="shelf-row">${list.map(card).join("")}</div>` : ""; };
+    shelf.innerHTML = group("Notes", "Notes", "Sir Fazil's study notes, section by section") + group("Workbook", "Workbooks", "Past-paper questions, answer space and marking schemes");
   }
   renderShelf();
   if (shelf) shelf.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) open(t.dataset.open, +t.dataset.page || 0); });
@@ -51,10 +64,10 @@
     sel.closest(".br-ch").hidden = false;
     mark();
     document.getElementById("br-title").textContent = book.title;
-    modal.className = modal.className.replace(/\bv-\w+/g, "").trim() + " v-" + book.theme;
+    modal.className = modal.className.replace(/\bv-\w+/g, "").trim() + " v-mfm"; refused = null;
     sel.innerHTML = `<option value="">Chapters</option>` + book.chapters.map(c => `<option value="${c[1]}">${esc(c[0])}</option>`).join("");
     let html = "";
-    for (let n = 1; n <= book.pages; n++) html += `<div class="br-page" data-n="${n}" style="aspect-ratio:1000/1414"><span class="br-num">${n}</span></div>`;
+    for (let n = 1; n <= book.pages; n++) html += `<div class="br-page" data-n="${n}" style="aspect-ratio:1075/1520"><span class="br-num">${n}</span></div>`;
     pages.innerHTML = html;
     if (io) io.disconnect();
     io = new IntersectionObserver(seen, { root: scroller, rootMargin: "120% 0px" });
@@ -69,13 +82,36 @@
     entries.forEach(en => {
       const p = en.target;
       if (en.isIntersecting && !p.dataset.on) {
-        p.dataset.on = 1; const url = SRC(book, +p.dataset.n), im = new Image();
-        im.onload = () => { if (p.dataset.on) { p.style.backgroundImage = `url("${url}")`; p.classList.add("in"); } };
-        im.src = url;
+        p.dataset.on = 1; const b = book, n = +p.dataset.n;
+        if (refused) return lockPage(p, refused);
+        SRC(b, n).then(url => {
+          if (!p.dataset.on || book !== b) return URL.revokeObjectURL(url);
+          const im = new Image();
+          im.onload = () => { if (p.dataset.on && book === b) { p.style.backgroundImage = `url("${url}")`; p._url = url; p.classList.add("in"); } else URL.revokeObjectURL(url); };
+          im.src = url;
+        }).catch(e => {
+          delete p.dataset.on;
+          if (["preview", "fee_due", "signed_out", "paused", "not_student"].includes(e.code)) {
+            if (e.code !== "preview") refused = e.code;
+            lockPage(p, e.code); p.dataset.on = 1;
+          }
+        });
       } else if (!en.isIntersecting && p.dataset.on) {
         delete p.dataset.on; p.style.backgroundImage = ""; p.classList.remove("in");
+        if (p._url) { URL.revokeObjectURL(p._url); p._url = null; }
       }
     });
+  }
+  const LOCK = {
+    preview: ["Demo preview", "The demo shows the first pages of each book. Sign in with your own student ID to read the whole book."],
+    fee_due: ["Fee due", "Your books open again as soon as this month's fee is cleared."],
+    signed_out: ["Signed out", "Sign in again with your student ID to keep reading."],
+    paused: ["Account paused", "Message Sir Fazil's team on WhatsApp."],
+    not_student: ["Students only", "Sir Fazil's books open with a student ID."]
+  };
+  function lockPage(p, code) {
+    const [h, t] = LOCK[code] || LOCK.signed_out;
+    if (!p.querySelector(".br-lock")) p.insertAdjacentHTML("beforeend", `<div class="br-lock"><b>${h}</b><span>${t}</span></div>`);
   }
   function jump(n, smooth) {
     const p = pages.querySelector(`[data-n="${Math.max(1, Math.min(book.pages, n))}"]`);
@@ -110,7 +146,7 @@
   /* when the reader closes, free the pages and refresh "continue from" on the shelf */
   new MutationObserver(() => {
     if (!modal.classList.contains("open") && book) {
-      if (io) io.disconnect(); pages.innerHTML = ""; XA.pref.set((book.pdf ? "xa-nt-" : "xa-bk-") + book.id, cur);
+      if (io) io.disconnect(); pages.querySelectorAll(".br-page").forEach(p => { if (p._url) URL.revokeObjectURL(p._url); }); pages.innerHTML = ""; XA.pref.set((book.pdf ? "xa-nt-" : "xa-bk-") + book.id, cur);
       if (book.doc) { try { book.doc.destroy(); } catch (e) {} }
       const wasPdf = book.pdf; book = null; if (!wasPdf) renderShelf();
     }

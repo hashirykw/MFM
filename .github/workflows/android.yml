@@ -1,0 +1,46 @@
+name: Android app
+# Builds Sir Fazil's Android app (app-android/) and puts the unsigned files on the android-builds branch.
+# They are signed afterwards with Sir's upload key, which never goes into this repository.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app-android/**', '.github/workflows/android.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Capacitor
+        working-directory: app-android
+        run: npm ci
+      - name: Build the app bundle and the APK
+        working-directory: app-android/android
+        run: chmod +x gradlew && ./gradlew --no-daemon bundleRelease assembleRelease
+      - name: Collect the files
+        run: |
+          mkdir out
+          cp app-android/android/app/build/outputs/bundle/release/app-release.aab out/
+          cp app-android/android/app/build/outputs/apk/release/app-release-unsigned.apk out/
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cp "$BT/lib/apksigner.jar" out/ && cp "$BT/zipalign" out/
+          if [ -d "$BT/lib64" ]; then cp -r "$BT/lib64" out/lib64; fi
+          echo "$GITHUB_SHA $(basename "$BT")" > out/build.txt
+      - name: Publish to the android-builds branch
+        run: |
+          cd out
+          git init -q -b android-builds
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -q -m "Android build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" android-builds

@@ -390,7 +390,14 @@ a.rankc{text-decoration:none;color:inherit}
 
 /* ---------- Books tab + protected book reader ---------- */
 .bk-lede{margin:0 0 16px;max-width:60ch}
-.shelf{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.shelf{display:block}
+.shelf-row{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));margin-bottom:28px}
+.bk-group{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:6px 0 14px;font-size:1.25rem}
+.bk-group small{font-family:var(--body,inherit);font-size:.84rem;font-weight:500;color:var(--muted)}
+.br-page{position:relative}
+.br-lock{position:absolute;inset:0;z-index:3;display:grid;place-content:center;gap:8px;text-align:center;padding:24px;background:rgba(250,248,242,.94);color:#14201b}
+.br-lock b{font-size:1.1rem}
+.br-lock span{max-width:32ch;font-size:.9rem;color:#4a5852}
 .bk-card{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start}
 .bk-cover{all:unset;cursor:pointer;display:block;border-radius:4px 7px 7px 4px;overflow:hidden;box-shadow:0 18px 30px -18px rgba(20,26,22,.7),inset 4px 0 6px rgba(0,0,0,.2);transition:transform .35s var(--ease-o)}
 .bk-cover:hover{transform:translateY(-4px) rotate(-1deg)}
@@ -864,3 +871,10 @@ button.ls-pdf{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .xa00:has(.xsel.open){position:relative;z-index:30}
 .xa00.busy{opacity:.6;pointer-events:none}
 @media (max-width:640px){.xa00-f{flex:1 1 40%}.xa00 .xsel-btn,.xa00-f--c .xsel-btn{width:100%}.xa00__t{flex:1 1 60%}}
+
+/* demo ID buttons under the sign-in */
+.auth-demo{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(201,162,75,.6);display:grid;gap:10px}
+.auth-demo .ad-k{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ad-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.ad-btn{display:grid!important;justify-items:start;gap:2px;text-align:left;padding:10px 14px!important}
+.ad-btn small{font-weight:500;opacity:.7;font-size:.78rem}

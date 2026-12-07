@@ -1059,6 +1059,20 @@
     loginForm.classList.remove("sending"); loginForm.reset();
     set(s); JUST_IN = true; show(s); loadProgress(); loadMistakes(); window.XA_NOTIFY && XA_NOTIFY.start(DB);
   });
+  /* demo IDs (config.js → demoLogins): one tap fills the form and signs in. Demo accounts see a preview of the books */
+  (function demoButtons() {
+    const list = ((window.RA_CONFIG || {}).demoLogins || []).filter(d => d && d.id && d.pw), box = document.getElementById("authDemo");
+    if (!box || !list.length) return;
+    const row = document.getElementById("authDemoRow");
+    row.innerHTML = list.map((d, i) => `<button class="btn btn-line btn-sm ad-btn" type="button" data-i="${i}"><b>${esc(d.label || "Demo")}</b><small>${esc(d.id)}</small></button>`).join("");
+    box.hidden = false;
+    row.addEventListener("click", e => {
+      const b = e.target.closest(".ad-btn"); if (!b) return;
+      const d = list[+b.dataset.i];
+      loginForm.querySelector("[name=id]").value = d.id; loginForm.querySelector("[name=pw]").value = d.pw;
+      loginForm.requestSubmit ? loginForm.requestSubmit() : loginForm.dispatchEvent(new Event("submit", { cancelable: true }));
+    });
+  })();
   const so = document.getElementById("signOut"), soB = so.querySelector("b"), soS = so.querySelector("small"); let soT = null;
   function soReset() { so.classList.remove("confirm"); soB.textContent = "Sign out"; soS.textContent = "On this device"; }
   so.addEventListener("click", () => {

@@ -21,7 +21,13 @@ window.RA_CONFIG = {
   /* 2. CONTACT -------------------------------------------------------------- */
   // ADD HIS WHATSAPP NUMBER HERE. While it is blank, every "message" button copies the
   // ready-written message and opens his Instagram instead, and the WhatsApp cards stay hidden.
-  whatsapp:     '923332488819',    // international format, digits only, e.g. '923001234567'
+  whatsapp:     '923332488819',
+  // Demo logins shown as one-tap buttons under the portal sign-in. Make them in the admin panel (Students → Add),
+  // then paste the ID and password here. Demo accounts open only the first pages of each book.
+  demoLogins: [
+    // { label: 'Demo · O Level 2058', id: 'MFM-0000', pw: 'MFM-2058-XXXX-XXXX' },
+    // { label: 'Demo · IGCSE 0493',   id: 'MFM-0000', pw: 'MFM-2058-XXXX-XXXX' },
+  ],    // international format, digits only, e.g. '923001234567'
   phoneDisplay: '0333 2488819',    // how it shows on the site, e.g. '0300 123 4567'
   phone2:       '',                // optional second number; blank = hidden
   email:        '',                // blank = hidden

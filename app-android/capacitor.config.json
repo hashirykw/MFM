@@ -1,0 +1,15 @@
+{
+  "appId": "com.mohammadfazilmaniya.portal",
+  "appName": "Sir Fazil Maniya",
+  "webDir": "www",
+  "server": {
+    "url": "https://mohammadfazilmaniya.com/portal",
+    "allowNavigation": ["mohammadfazilmaniya.com", "*.mohammadfazilmaniya.com", "xgrqzlfmnkdosbaahkvn.supabase.co"]
+  },
+  "android": {
+    "appendUserAgent": "MFMApp/1.0",
+    "backgroundColor": "#062A20",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}
