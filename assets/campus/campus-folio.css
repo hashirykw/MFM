@@ -148,7 +148,8 @@ html.xa-modal-on{overflow:hidden}
 .campus .so-btn:hover{border-color:var(--g-700,#195739);color:var(--royal)}
 .campus .so-i,.campus .so-i svg{display:inline-grid;width:16px;height:16px;flex:none}
 .campus-checker > section:first-child{padding-top:revert}
-/* the books shelf holds Sir Fazil's Study Pack (workbooks and notes), read in the protected reader */
+/* Sir Fazil's Study Pack (notes and workbooks) sits at the top of the Notes tab, so the separate Books tab stays hidden */
+.campus .dn[data-v="books"],.campus .mob-nav [data-v="books"]{display:none!important}
 /* dock on the student pages: the page you are on is the one lit; Join steps back */
 .fp-portal .dock .dk-cta,.fp-ai-checker .dock .dk-cta,.fp-parent .dock .dk-cta{color:oklch(95% .02 85 / .66);background:transparent}
 .fp-portal .dock .dk-cta:hover,.fp-ai-checker .dock .dk-cta:hover,.fp-parent .dock .dk-cta:hover{color:var(--on-dark);background:transparent}

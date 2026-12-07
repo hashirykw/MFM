@@ -330,7 +330,7 @@ table.cf.iv{min-width:520px}
 
 <link rel="stylesheet" href="/assets/cmdk.css?v=2">
 <link rel="stylesheet" href="/assets/top.css?v=1">
-<!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/portal.css?v=4f6de767"><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=2ca95c69"><link rel="stylesheet" href="/assets/campus/portal-shell.css?v=6624977a"><!-- campus:head:end -->
+<!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/portal.css?v=4f6de767"><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=5c40c846"><link rel="stylesheet" href="/assets/campus/portal-shell.css?v=6624977a"><!-- campus:head:end -->
 </head>
 <body data-page="portal" class="fp fp-portal">
 <a class="skip" href="#main">Skip to content</a>
@@ -495,7 +495,7 @@ table.cf.iv{min-width:520px}
         <button class="dn" data-v="notes"><i class="dn-no" aria-hidden="true">03</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></span><span class="dn-tx"><span class="dn-t">Notes</span><small class="dn-sub">Every topic</small></span></button>
         <button class="dn" data-v="lectures"><i class="dn-no" aria-hidden="true">04</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="dn-tx"><span class="dn-t">Lectures</span><small class="dn-sub">Recorded classes</small></span></button>
         <button class="dn" data-v="assignments"><i class="dn-no" aria-hidden="true">05</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 13 2 2 4-4"/></svg></span><span class="dn-tx"><span class="dn-l">Assignments</span><span class="dn-s">Tasks</span><small class="dn-sub">Sir Fazil's tasks</small></span><b class="dn-n" id="asgN" hidden></b></button>
-        <button class="dn" data-v="books"><i class="dn-no" aria-hidden="true"></i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7"/></svg></span><span class="dn-tx"><span class="dn-t">Study Pack</span><small class="dn-sub"></small></span></button>
+        <button class="dn" data-v="books"><i class="dn-no" aria-hidden="true"></i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7"/></svg></span><span class="dn-tx"><span class="dn-t">Books</span><small class="dn-sub"></small></span></button>
         <button class="dn" data-v="papers"><i class="dn-no" aria-hidden="true">06</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg></span><span class="dn-tx"><span class="dn-t">Papers</span><small class="dn-sub">Timed past papers</small></span></button>
         <span class="dn-g">Progress</span>
         <button class="dn" data-v="results"><i class="dn-no" aria-hidden="true">07</i><span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="dn-tx"><span class="dn-t">Results</span><small class="dn-sub">Test by test</small></span></button>
@@ -540,12 +540,14 @@ table.cf.iv{min-width:520px}
       </div>
       <div class="view" data-view="notes" hidden>
         <div class="filters" id="noteFilters"><button class="pill on" data-f="all">All</button><button class="pill" data-f="Paper 1">Paper 1</button><button class="pill" data-f="Paper 2">Paper 2</button></div>
+        <p class="muted bk-lede">Sir Fazil's notes and workbooks, page for page. They open here only: no downloads, every page carries your student ID, and the screen goes black if a screenshot is taken.</p>
+        <div class="shelf" id="shelf"></div>
+        <h2 class="bk-group" id="classNotesH">Class notes<small>Topic notes added for your classes</small></h2>
         <div class="topics" id="noteGrid"></div>
       </div>
 
       <div class="view" data-view="books" hidden>
-        <p class="muted bk-lede">Sir Fazil's notes and workbooks, page for page. They open here only: no downloads, every page carries your student ID, and the screen goes black if a screenshot is taken.</p>
-        <div class="shelf" id="shelf"></div>
+        
       </div>
 
       <div class="view" data-view="lectures" hidden>
@@ -756,6 +758,6 @@ table.cf.iv{min-width:520px}
 <script src="/assets/folio/shell.js?v=3d2dc008"></script>
 
 
-<!-- campus:tail:start --><script src="/assets/campus/supabase.js?v=bcb55476"></script><script src="/assets/campus/xa.js?v=9efb4f78"></script><script src="/assets/campus/slip.js?v=7c6b6008"></script><script src="/assets/campus/notify.js?v=c7797d55"></script><script src="/assets/campus/fee.js?v=948819ac"></script><script src="/assets/campus/portal.js?v=89bb48ed"></script><script src="/assets/campus/books-data.js?v=9cd5131d"></script><script src="/assets/campus/reader.js?v=a180d0a1"></script><script src="/assets/campus/steps.js?v=bc94d66e"></script><script src="/assets/campus/portal-fx.js?v=d03f2b99"></script><script src="/assets/campus/join.js?v=d4e79e69"></script><!-- campus:tail:end -->
+<!-- campus:tail:start --><script src="/assets/campus/supabase.js?v=bcb55476"></script><script src="/assets/campus/xa.js?v=9efb4f78"></script><script src="/assets/campus/slip.js?v=7c6b6008"></script><script src="/assets/campus/notify.js?v=c7797d55"></script><script src="/assets/campus/fee.js?v=948819ac"></script><script src="/assets/campus/portal.js?v=f25e5146"></script><script src="/assets/campus/books-data.js?v=9cd5131d"></script><script src="/assets/campus/reader.js?v=c0e527e7"></script><script src="/assets/campus/steps.js?v=bc94d66e"></script><script src="/assets/campus/portal-fx.js?v=d03f2b99"></script><script src="/assets/campus/join.js?v=d4e79e69"></script><!-- campus:tail:end -->
 </body>
 </html>

@@ -26,7 +26,7 @@
   /* ---------- shelf ---------- */
   function card(b) {
     const at = saved(b.id), pct = at ? Math.round(at / b.pages * 100) : 0;
-    return `<article class="card bk-card v-mfm">
+    return `<article class="card bk-card v-mfm" data-tag="${esc(b.tag)}">
         <button class="bk-cover" type="button" data-open="${b.id}" aria-label="Open ${esc(b.title)}"><img src="/assets/img/books/covers/${b.id}-front.webp" alt="" width="420" height="594" loading="lazy"></button>
         <div class="bk-info">
           <span class="card-k">${esc(b.kind)} · ${esc(b.tag)}</span>
@@ -44,6 +44,14 @@
     shelf.innerHTML = group("Notes", "Notes", "Sir Fazil's study notes, section by section") + group("Workbook", "Workbooks", "Past-paper questions, answer space and marking schemes");
   }
   renderShelf();
+  /* the Paper 1 / Paper 2 filters on the Notes tab filter the books too */
+  const nf = document.getElementById("noteFilters");
+  if (nf && shelf) nf.addEventListener("click", e => {
+    const b = e.target.closest(".pill"); if (!b) return;
+    const f = b.dataset.f;
+    shelf.querySelectorAll(".bk-card").forEach(c => { c.hidden = f !== "all" && !c.dataset.tag.startsWith(f); });
+    shelf.querySelectorAll(".shelf-row").forEach(r => { const h = r.previousElementSibling; const any = [...r.children].some(c => !c.hidden); r.hidden = !any; if (h) h.hidden = !any; });
+  });
   if (shelf) shelf.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) open(t.dataset.open, +t.dataset.page || 0); });
 
   /* ---------- reader ---------- */

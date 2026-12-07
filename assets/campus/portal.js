@@ -200,8 +200,10 @@
   function renderNotes(f) {
     const real = D.lectures.map((l, i) => [l, i]).filter(([l]) => (l[6] || 0) > 0 || l[5] === "notes");
     const grid = document.getElementById("noteGrid");
+    const cnh = document.getElementById("classNotesH"), hasBooks = (window.XA_BOOKS || []).length > 0;
+    if (cnh) cnh.hidden = !real.length;
     if (!real.length) {
-      grid.innerHTML = `<p class="muted notes-empty">${get() ? "Sir Fazil's class notes will appear here as soon as they're added to your classes." : "Sign in to see Sir Fazil's class notes."}</p>`;
+      grid.innerHTML = hasBooks ? "" : `<p class="muted notes-empty">${get() ? "Sir Fazil's class notes will appear here as soon as they're added to your classes." : "Sign in to see Sir Fazil's class notes."}</p>`;
       return;
     }
     grid.innerHTML = byTopic(real.map(([l, i]) => [l[0], l, i]), f,
