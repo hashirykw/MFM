@@ -910,3 +910,21 @@ ol.tp-steps li::before{content:counter(s);display:grid;place-items:center;width:
 @media (max-width:900px){.about-photo{margin-inline:auto}.about-photo .award{right:-10px;bottom:-62px;width:128px}.about-foot{margin-top:40px}}
 @media (max-width:560px){.about-foot .facts{grid-template-columns:minmax(0,1fr)}}
 html[data-theme="dark"] .about-photo .award{--rib:oklch(40% .085 158)}
+.trust .trust-row .tile{overflow:hidden;grid-template-rows:minmax(0,1fr)}.trust .trust-row .tile img{width:82%;height:72%;max-height:76px;object-fit:contain}
+@media (max-width:860px){.trust .trust-row .tile{padding:8px}.trust .trust-row .tile img{width:90%;height:86%}}
+/* Teaches at: mornings, then evenings, then online; 8 cards each, "Show all" opens the rest (Dec 2026) */
+.trust-g{margin-top:clamp(22px,3vw,30px)}
+.trust-gh{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.trust-gh b{font:900 .8rem/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--royal)}
+.trust-gh span{font:700 .72rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.trust .trust-g .trust-row{margin-top:0}
+.trust-g:not(.open) .trust-row .tile:nth-child(n+9){display:none}
+.trust-g.open .trust-row .tile:nth-child(n+9){animation:trustIn .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes trustIn{from{opacity:0;transform:translateY(8px)}}
+.trust .trust-row .tile.tile-t{padding:12px}
+.trust .trust-row .tile-t b{font:700 .66rem/1.3 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:oklch(30% .03 158);text-wrap:balance}
+.trust-more{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 2px;border:0;background:none;cursor:pointer;font:900 .72rem/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--royal);border-bottom:2px solid var(--saffron,oklch(77% .105 82))}
+.trust-more svg{width:16px;height:16px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.trust-g.open .trust-more svg{transform:rotate(180deg)}
+.trust-more:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.trust-g.open .trust-row .tile{animation:none}}

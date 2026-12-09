@@ -55,15 +55,37 @@ window.RA_CONFIG = {
     ] },
     { name: 'Recorded course', note: 'LearnedGuys · Urdu', text: 'A 54-hour topical recorded course for 2058 and 0493, to watch at your own pace.', centres: [{ n: 'LearnedGuys', a: 'Recorded', logo: '/logos/learnedguys.webp' }] }
   ],
-  /* Morning classes at schools, and schools he has taught at before. */
+  /* Morning classes at schools now, and the schools he has taught at before. */
   morning: [
     { n: 'Head Start School System', logo: '/logos/hss.webp' }, { n: 'Froebel’s Education Centre', logo: '/logos/fec.webp' }, { n: 'Credo School', logo: '/logos/credo.webp' }, { n: 'The Academy', logo: '/logos/academy.webp' }
   ],
   previously: [
-    { n: 'The Cedar School', logo: '/logos/cedar.webp' }, { n: 'The City School (PAF Chapter)' }, { n: 'Beaconhouse School System', logo: '/logos/bss.webp' },
-    { n: 'The Patriots School' }, { n: 'Hexis College' }, { n: 'Highbrow College' }, { n: 'Falconhouse Grammar School' },
-    { n: 'Yen Academy' }, { n: 'Mama Baby Care School' }, { n: 'Huffaz Exclusive Academy' }
+    { n: 'The Cedar School', logo: '/logos/cedar.webp' }, { n: 'The City School (PAF Chapter)', logo: '/logos/tcs.webp' }, { n: 'Beaconhouse School System', logo: '/logos/bss.webp' },
+    { n: 'The Patriots School', logo: '/logos/patriots.webp' }, { n: 'Hexis College', logo: '/logos/hexis.webp' }, { n: 'Highbrow College', logo: '/logos/highbrow.webp' }, { n: 'Worth Schooling System', logo: '/logos/worth.webp' },
+    { n: 'Yen Academy', logo: '/logos/yen.webp' }, { n: 'Mama Baby Care School', logo: '/logos/mbcs.webp' }, { n: 'Huffaz Exclusive Academy', logo: '/logos/huffaz.webp' }
   ],
+  /* Affiliations on the home page and the About page: mornings, evenings, online.
+     Current places first, then earlier ones, with no label between them.
+     Got a logo? Put the file in /logos and add  logo: '/logos/name.webp'  to that line. */
+  affiliations: {
+    morning: [
+      { n: 'Head Start School System', logo: '/logos/hss.webp' }, { n: 'Froebel’s Education Centre', logo: '/logos/fec.webp' },
+      { n: 'Credo School', logo: '/logos/credo.webp' }, { n: 'The Academy', logo: '/logos/academy.webp' },
+      { n: 'The Cedar School', logo: '/logos/cedar.webp' }, { n: 'The City School (PAF Chapter)', logo: '/logos/tcs.webp' }, { n: 'Beaconhouse School System', logo: '/logos/bss.webp' },
+      { n: 'The Patriots School', logo: '/logos/patriots.webp' }, { n: 'Hexis College', logo: '/logos/hexis.webp' }, { n: 'Highbrow College', logo: '/logos/highbrow.webp' }, { n: 'Worth Schooling System', logo: '/logos/worth.webp' },
+      { n: 'Yen Academy', logo: '/logos/yen.webp' }, { n: 'Mama Baby Care School', logo: '/logos/mbcs.webp' }, { n: 'Huffaz Exclusive Academy', logo: '/logos/huffaz.webp' }
+    ],
+    evening: [
+      { n: 'Maniya’s Academy', logo: '/logos/maniyas.webp' }, { n: 'Burraq Institute', logo: '/logos/burraq.webp' }, { n: 'The Professionals Core', logo: '/logos/tpc.webp' }, { n: 'The Classroom', logo: '/logos/tcr.webp' },
+      { n: 'SWK Solutions', logo: '/logos/swk.webp' }, { n: 'Askari Degree College', logo: '/logos/askari.webp' }, { n: 'The System' }, { n: 'CIE Network' },
+      { n: 'The Edge Learning Center' }, { n: 'The Cambridge Center' }, { n: 'Zai Academy' }, { n: 'Hamza Dakhni Institute' },
+      { n: 'Calibre Institute' }, { n: 'Students Forum' }, { n: 'AZ Academy' }
+    ],
+    online: [
+      { n: 'Online directly with MFM', logo: '/mfm-logo.webp?v=3', a: 'Online directly with MFM' }, { n: 'Forte Institute', logo: '/logos/forte.webp' }, { n: 'Gives', logo: '/logos/gives.webp' }, { n: 'Max Academy', logo: '/logos/max.webp' },
+      { n: 'VIFHE' }, { n: 'Noon Academy' }, { n: 'Learned Guys', logo: '/logos/learnedguys.webp' }, { n: 'Prep Up' }, { n: 'ED 360', logo: '/logos/ed360.webp' }, { n: 'The Platform' }
+    ]
+  },
   /* Students each session, from Sir Fazil's own record. [session, where, students] */
   JOURNEY: [
     ['2012–13', 'Teach For Pakistan', 200], ['2013–14', 'Teach For Pakistan', 200], ['2014–15', '', 200], ['2015–16', '', 250],

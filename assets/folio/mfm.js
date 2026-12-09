@@ -272,7 +272,7 @@ if (matchMedia('(max-width:560px)').matches) document.querySelectorAll('[data-sh
     var cs = (list[i] && list[i].centres) || [];
     ul.innerHTML = cs.length ? cs.map(function (c) { return item(c, 'li'); }).join('') : '<li class="tbc">Centre list · to be confirmed</li>';
   });
-  var GROUPS = { evening: (list[0] || {}).centres, online: (list[1] || {}).centres, morning: C.morning, previously: C.previously };
+  var GROUPS = { evening: (list[0] || {}).centres, online: (list[1] || {}).centres, morning: C.morning, previously: C.previously, 'aff-morning': (C.affiliations || {}).morning, 'aff-evening': (C.affiliations || {}).evening, 'aff-online': (C.affiliations || {}).online };
   document.querySelectorAll('[data-aff-group]').forEach(function (ul) {
     var cs = GROUPS[ul.getAttribute('data-aff-group')] || [];
     if (!cs.length) { var sec = ul.closest('.sw-g'); if (sec) sec.hidden = true; return; }

@@ -1,5 +1,12 @@
 # Sir Fazil Maniya · Islamiyat website
 
+## Dec 2026: affiliations (Teaches at)
+
+- `config.js` → `affiliations`: three ordered lists (`morning`, `evening`, `online`), current places first, then earlier ones.
+  A logo goes in `/logos` and on its line as `logo: '/logos/name.webp'`.
+- The About page reads these lists directly. The home page "Teaches at" wall is plain HTML built from them:
+  run `python3 tools/affiliations.py` after editing the lists. Each group shows 8 cards; "Show all" opens the rest.
+
 ## Dec 2026: the student campus is live (portal, parents, AI checker, sign-up)
 
 The portal, the parent page, the AI checker workspace and the Sign in / Register panel now run on a real
