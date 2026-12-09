@@ -3,7 +3,7 @@
 
 Mornings, then evenings, then online. In each group the current places (now: 1)
 sit on their own row at the top and the earlier ones follow below. Rows are
-balanced (14 cards become 7 + 7, 9 become 5 + 4), so no row is left with one card.
+balanced (11 cards become 6 + 5 on desktop, 4 + 4 + 3 on a phone), so no row is left with one card.
 Every logo is sized by its shape so a wide wordmark and a round badge look the
 same size, and each one sits in the middle of its card.
 
@@ -17,7 +17,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = [('morning', 'Mornings', 'Schools'), ('evening', 'Evenings', 'Centres and colleges'), ('online', 'Online', 'Online academies')]
-PER_ROW = {'d': 8, 'm': 4}          # cards per row: desktop, phone
+PER_ROW = {'d': 10, 't': 6, 'm': 4}   # cards per row: desktop, tablet, phone
 
 # Optical sizing, as a share of the card's inner width (the inner box is about 4 wide by 3 tall).
 AREA, MAX_W, MAX_H = 0.33, 0.92, 0.68

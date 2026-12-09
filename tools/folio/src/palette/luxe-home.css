@@ -274,3 +274,10 @@ ol.tp-steps li::before{content:counter(s);display:grid;place-items:center;width:
 @media (max-width:860px){.trust .trust-g .trust-row .brk-d:not(.brk-m){display:none}}
 .trust .trust-g .trust-row .tile img{width:calc(var(--w,60) * 1%)}
 @media (max-width:860px){.trust .trust-g .trust-row .tile img{width:calc(var(--w,60) * 1.16%)}.trust .trust-g .trust-row .tile{padding:7px}}
+/* more logos per line: 10 on desktop, 6 on tablets, 4 on phones; each size breaks only at its own row ends */
+.trust .trust-g .trust-row{--cols:10}
+.trust .trust-g .trust-row .brk:not(.brk-sec){display:none}
+@media (min-width:1101px){.trust .trust-g .trust-row .brk-d:not(.brk-sec){display:block}}
+@media (min-width:861px) and (max-width:1100px){.trust .trust-g .trust-row{--cols:6}.trust .trust-g .trust-row .brk-t:not(.brk-sec){display:block}}
+@media (max-width:860px){.trust .trust-g .trust-row{--cols:4}.trust .trust-g .trust-row .brk-m:not(.brk-sec){display:block}}
+@media (min-width:861px){.trust .trust-g .trust-row .tile{padding:12px}}
