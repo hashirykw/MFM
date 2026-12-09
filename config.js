@@ -78,7 +78,7 @@ window.RA_CONFIG = {
     evening: [
       { n: 'Maniya’s Academy', logo: '/logos/maniyas.webp' }, { n: 'Burraq Institute', logo: '/logos/burraq.webp' }, { n: 'The Professionals Core', logo: '/logos/tpc.webp' }, { n: 'The Classroom', logo: '/logos/tcr.webp' },
       { n: 'SWK Solutions', logo: '/logos/swk.webp' }, { n: 'Askari Degree College', logo: '/logos/askari.webp' }, { n: 'The System', logo: '/logos/thesystem.webp' }, { n: 'CIE Network', logo: '/logos/cienetwork.webp' },
-      { n: 'The Edge Learning Center', logo: '/logos/edge.webp' }, { n: 'The Cambridge Center' }, { n: 'Zai Academy', logo: '/logos/zai.webp' }, { n: 'Hamza Dakhni Institute', logo: '/logos/hdi.webp' },
+      { n: 'The Edge Learning Center', logo: '/logos/edge.webp' }, { n: 'The Cambridge Center', logo: '/logos/cambridge.webp' }, { n: 'Zai Academy', logo: '/logos/zai.webp' }, { n: 'Hamza Dakhni Institute', logo: '/logos/hdi.webp' },
       { n: 'Calibre Institute', logo: '/logos/calibre.webp' }, { n: 'Students Forum', logo: '/logos/studentsforum.webp' }, { n: 'AZ Academy', logo: '/logos/az.webp' }
     ],
     online: [
