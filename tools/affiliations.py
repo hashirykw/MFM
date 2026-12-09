@@ -2,8 +2,8 @@
 """Rebuild the home page "Teaches at" logo wall from config.js (affiliations).
 
 Mornings, then evenings, then online. In each group the current places (now: 1)
-sit on their own row at the top and the earlier ones follow below. Rows are
-balanced (11 cards become 6 + 5 on desktop, 4 + 4 + 3 on a phone), so no row is left with one card.
+come first and the earlier ones follow in the same queue, never mixed. Up to 7 cards
+a row on desktop, balanced (14 become 7 + 7, 15 become 5 + 5 + 5), so no row is left with one card.
 Every logo is sized by its shape so a wide wordmark and a round badge look the
 same size, and each one sits in the middle of its card.
 
@@ -17,7 +17,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = [('morning', 'Mornings', 'Schools'), ('evening', 'Evenings', 'Centres and colleges'), ('online', 'Online', 'Online academies')]
-PER_ROW = {'d': 10, 't': 6, 'm': 4}   # cards per row: desktop, tablet, phone
+PER_ROW = {'d': 7, 't': 5, 'm': 4}    # cards per row: desktop, tablet, phone
 
 # Optical sizing, as a share of the card's inner width (the inner box is about 4 wide by 3 tall).
 AREA, MAX_W, MAX_H = 0.33, 0.92, 0.68
@@ -67,7 +67,7 @@ for key, name, sub in GROUPS:
     now = [c for c in items if c.get('now')]
     was = [c for c in items if not c.get('now')]
     was = [c for c in was if c.get('logo')] + [c for c in was if not c.get('logo')]
-    parts = segment(now) + (['<i class="brk brk-sec" aria-hidden="true"></i>'] if now and was else []) + segment(was)
+    parts = segment(now + was)      # one queue: current places first, then earlier ones, never mixed
     blocks.append(f'''    <div class="trust-g" id="aff-{key}">
       <p class="trust-gh"><b>{name}</b><span>{sub}</span></p>
       <div class="trust-row">

@@ -956,3 +956,7 @@ html[data-theme="dark"] .about-photo .award{--rib:oklch(40% .085 158)}
 @media (min-width:861px) and (max-width:1100px){.trust .trust-g .trust-row{--cols:6}.trust .trust-g .trust-row .brk-t:not(.brk-sec){display:block}}
 @media (max-width:860px){.trust .trust-g .trust-row{--cols:4}.trust .trust-g .trust-row .brk-m:not(.brk-sec){display:block}}
 @media (min-width:861px){.trust .trust-g .trust-row .tile{padding:12px}}
+/* 7 a row on desktop, 5 on tablets, 4 on phones; current and earlier places in one queue */
+@media (min-width:1101px){.trust .trust-g .trust-row{--cols:7}}
+@media (min-width:861px) and (max-width:1100px){.trust .trust-g .trust-row{--cols:5}}
+@media (min-width:861px){.trust .trust-g .trust-row .tile{padding:16px}}
