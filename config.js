@@ -78,12 +78,12 @@ window.RA_CONFIG = {
     evening: [
       { n: 'Maniya’s Academy', logo: '/logos/maniyas.webp' }, { n: 'Burraq Institute', logo: '/logos/burraq.webp' }, { n: 'The Professionals Core', logo: '/logos/tpc.webp' }, { n: 'The Classroom', logo: '/logos/tcr.webp' },
       { n: 'SWK Solutions', logo: '/logos/swk.webp' }, { n: 'Askari Degree College', logo: '/logos/askari.webp' }, { n: 'The System', logo: '/logos/thesystem.webp' }, { n: 'CIE Network', logo: '/logos/cienetwork.webp' },
-      { n: 'The Edge Learning Center', logo: '/logos/edge.webp' }, { n: 'The Cambridge Center', logo: '/logos/cambridge.webp' }, { n: 'Zai Academy', logo: '/logos/zai.webp' }, { n: 'Hamza Dakhni Institute', logo: '/logos/hdi.webp' },
+      { n: 'The Edge Learning Center', logo: '/logos/edge.webp?v=2' }, { n: 'The Cambridge Center', logo: '/logos/cambridge.webp' }, { n: 'Zai Academy', logo: '/logos/zai.webp' }, { n: 'Hamza Dakhni Institute', logo: '/logos/hdi.webp' },
       { n: 'Calibre Institute', logo: '/logos/calibre.webp' }, { n: 'Students Forum', logo: '/logos/studentsforum.webp' }, { n: 'AZ Academy', logo: '/logos/az.webp' }
     ],
     online: [
       { n: 'Online directly with MFM', logo: '/mfm-logo.webp?v=3', a: 'Online directly with MFM' }, { n: 'Forte Institute', logo: '/logos/forte.webp' }, { n: 'Gives', logo: '/logos/gives.webp' }, { n: 'Max Academy', logo: '/logos/max.webp' },
-      { n: 'VIFHE', logo: '/logos/vifhe.webp' }, { n: 'Noon Academy', logo: '/logos/noon.webp' }, { n: 'Learned Guys', logo: '/logos/learnedguys.webp' }, { n: 'Prep Up', logo: '/logos/prepup.webp' }, { n: 'ED 360', logo: '/logos/ed360.webp' }, { n: 'The Platform', logo: '/logos/platform.webp' }
+      { n: 'VIFHE', logo: '/logos/vifhe.webp' }, { n: 'Noon Academy', logo: '/logos/noon.webp' }, { n: 'Learned Guys', logo: '/logos/learnedguys.webp' }, { n: 'Prep Up', logo: '/logos/prepup.webp' }, { n: 'ED 360', logo: '/logos/ed360.webp' }, { n: 'The Platform', logo: '/logos/platform.webp?v=2' }
     ]
   },
   /* Students each session, from Sir Fazil's own record. [session, where, students] */
