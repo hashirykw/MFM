@@ -934,3 +934,8 @@ html[data-theme="dark"] .about-photo .award{--rib:oklch(40% .085 158)}
 .trust .trust-g .trust-row{--cols:8;--gap:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
 .trust .trust-g .trust-row .tile{flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));min-width:0}
 @media (max-width:860px){.trust .trust-g .trust-row{--cols:4;--gap:8px}}
+/* logos always show; only the name cards wait behind Show all */
+.trust-g:not(.open) .trust-row .tile:nth-child(n+9){display:grid}
+.trust-g:not(.open) .trust-row .tile.more{display:none}
+.trust-g.open .trust-row .tile:nth-child(n+9){animation:none}
+.trust-g.open .trust-row .tile.more{animation:trustIn .45s cubic-bezier(.16,1,.3,1) both}

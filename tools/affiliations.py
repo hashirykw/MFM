@@ -13,7 +13,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = [('morning', 'Mornings', 'Schools'), ('evening', 'Evenings', 'Centres and colleges'), ('online', 'Online', 'Online academies')]
-SHOW = 8
 
 cfg = json.loads(subprocess.check_output(['node', '-e', "global.window={};require('./config.js');console.log(JSON.stringify(window.RA_CONFIG.affiliations))"], cwd=ROOT))
 
@@ -21,14 +20,14 @@ def tile(c):
     n = html.escape(c['n'])
     if c.get('logo'):
         return f'<div class="tile" title="{n}"><img src="{html.escape(c["logo"])}" alt="{n}" loading="lazy" decoding="async"></div>'
-    return f'<div class="tile tile-t" title="{n}"><b>{n}</b></div>'
+    return f'<div class="tile tile-t more" title="{n}"><b>{n}</b></div>'
 
 blocks = []
 for key, name, sub in GROUPS:
     items = [c for c in cfg.get(key, []) if 'mfm-logo' not in (c.get('logo') or '')]
     items = [c for c in items if c.get('logo')] + [c for c in items if not c.get('logo')]
     more = (f'\n      <button class="trust-more" type="button" aria-expanded="false" data-more="{len(items)}">'
-            f'<span>Show all {len(items)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>') if len(items) > SHOW else ''
+            f'<span>Show all {len(items)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>') if any(not c.get('logo') for c in items) else ''
     blocks.append(f'''    <div class="trust-g" id="aff-{key}">
       <p class="trust-gh"><b>{name}</b><span>{sub}</span></p>
       <div class="trust-row">
