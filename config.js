@@ -83,7 +83,7 @@ window.RA_CONFIG = {
     ],
     online: [
       { n: 'Online directly with MFM', logo: '/mfm-logo.webp?v=3', a: 'Online directly with MFM' }, { n: 'Forte Institute', logo: '/logos/forte.webp' }, { n: 'Gives', logo: '/logos/gives.webp' }, { n: 'Max Academy', logo: '/logos/max.webp' },
-      { n: 'VIFHE' }, { n: 'Noon Academy' }, { n: 'Learned Guys', logo: '/logos/learnedguys.webp' }, { n: 'Prep Up' }, { n: 'ED 360', logo: '/logos/ed360.webp' }, { n: 'The Platform', logo: '/logos/platform.webp' }
+      { n: 'VIFHE', logo: '/logos/vifhe.webp' }, { n: 'Noon Academy', logo: '/logos/noon.webp' }, { n: 'Learned Guys', logo: '/logos/learnedguys.webp' }, { n: 'Prep Up' }, { n: 'ED 360', logo: '/logos/ed360.webp' }, { n: 'The Platform', logo: '/logos/platform.webp' }
     ]
   },
   /* Students each session, from Sir Fazil's own record. [session, where, students] */
