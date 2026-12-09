@@ -285,3 +285,27 @@ ol.tp-steps li::before{content:counter(s);display:grid;place-items:center;width:
 @media (min-width:1101px){.trust .trust-g .trust-row{--cols:7}}
 @media (min-width:861px) and (max-width:1100px){.trust .trust-g .trust-row{--cols:5}}
 @media (min-width:861px){.trust .trust-g .trust-row .tile{padding:16px}}
+/* Study pack: the four 2026-27 notes covers, fanned like books on a desk */
+.pack-art.pack-fan{aspect-ratio:1/1;max-width:600px;width:100%}
+.pack-fan .pf{position:absolute;top:8%;width:46%;height:auto;border-radius:5px;transform-origin:50% 100%;
+  box-shadow:0 28px 50px -24px oklch(8% .03 158 / .85),0 0 0 1px oklch(100% 0 0 / .06);transition:transform .6s var(--ease-out),z-index 0s}
+.pack-fan .pf-1{left:2%;transform:rotate(-12deg) translateY(4%);z-index:1}
+.pack-fan .pf-2{left:18%;transform:rotate(-4deg) translateY(-1%);z-index:2}
+.pack-fan .pf-3{left:36%;transform:rotate(4deg) translateY(-1%);z-index:3}
+.pack-fan .pf-4{left:52%;transform:rotate(12deg) translateY(4%);z-index:4}
+.pack-fan .pf:hover{z-index:6;transform:rotate(0deg) translateY(-6%) scale(1.04)}
+.pack-fan .pk-tag{left:34%;bottom:6%;z-index:7}
+@media (max-width:900px){.pack-art.pack-fan{max-width:440px;margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.pack-fan .pf{transition:none}}
+.pack-fan .pf{box-shadow:0 28px 50px -24px oklch(4% .02 158 / .9),0 0 0 1px oklch(85% .06 85 / .18)}
+.pack-fan .pk-tag{bottom:12%}
+@media (max-width:560px){
+  .pack-art.pack-fan{aspect-ratio:1/.92}
+  .pack-fan .pf{width:44%;top:6%}
+  .pack-fan .pf-1{left:5%;transform:rotate(-9deg) translateY(4%)}
+  .pack-fan .pf-2{left:19%;transform:rotate(-3deg)}
+  .pack-fan .pf-3{left:35%;transform:rotate(3deg)}
+  .pack-fan .pf-4{left:51%;transform:rotate(9deg) translateY(4%)}
+  .pack-fan .pk-tag{left:28%;bottom:4%;font-size:1.1rem}
+}
+.pack-fan .pk-tag{bottom:19%}@media (max-width:560px){.pack-fan .pk-tag{bottom:9%}}
