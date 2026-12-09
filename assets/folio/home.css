@@ -984,3 +984,15 @@ html[data-theme="dark"] .about-photo .award{--rib:oklch(40% .085 158)}
   .pack-fan .pk-tag{left:28%;bottom:4%;font-size:1.1rem}
 }
 .pack-fan .pk-tag{bottom:19%}@media (max-width:560px){.pack-fan .pk-tag{bottom:9%}}
+/* Currently / Previously: a small ruled label above each part, and a gold edge on the current cards */
+.trust-sub{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 12px;max-width:520px;
+  font:800 .64rem/1 var(--f-display);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)}
+.trust-sub::before,.trust-sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--rule-2))}
+.trust-sub::after{background:linear-gradient(90deg,var(--rule-2),transparent)}
+.trust-gh+.trust-sub{margin-top:6px}
+.trust-row.trust-now+.trust-sub{margin-top:26px}
+.trust-row.trust-now+.trust-sub,.trust-g .trust-sub:not(:nth-of-type(2)){color:var(--text-3)}
+.trust-g .trust-gh+.trust-sub span{color:var(--royal)}
+.trust .trust-g .trust-row.trust-now .tile{background:linear-gradient(oklch(99.4% .002 100),oklch(99.4% .002 100)) padding-box,linear-gradient(160deg,oklch(80% .11 84),oklch(66% .12 78)) border-box;
+  box-shadow:0 12px 26px -18px oklch(56% .115 76 / .7)}
+.trust-g+.trust-g{margin-top:clamp(36px,5vw,56px)}.trust-gh+.trust-sub{margin-top:10px}

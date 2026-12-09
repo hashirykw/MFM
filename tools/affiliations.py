@@ -2,8 +2,8 @@
 """Rebuild the home page "Teaches at" logo wall from config.js (affiliations).
 
 Mornings, then evenings, then online. In each group the current places (now: 1)
-come first and the earlier ones follow in the same queue, never mixed. Up to 7 cards
-a row on desktop, balanced (14 become 7 + 7, 15 become 5 + 5 + 5), so no row is left with one card.
+sit under "Currently" and the earlier ones under "Previously". Up to 7 cards a row
+on desktop, balanced (10 become 5 + 5, 11 become 6 + 5), so no row is left with one card.
 Every logo is sized by its shape so a wide wordmark and a round badge look the
 same size, and each one sits in the middle of its card.
 
@@ -67,12 +67,16 @@ for key, name, sub in GROUPS:
     now = [c for c in items if c.get('now')]
     was = [c for c in items if not c.get('now')]
     was = [c for c in was if c.get('logo')] + [c for c in was if not c.get('logo')]
-    parts = segment(now + was)      # one queue: current places first, then earlier ones, never mixed
+    rows = []
+    for label, part, cls in (('Currently', now, ' trust-now'), ('Previously', was, '')):
+        if not part: continue
+        rows.append(f'''      <p class="trust-sub"><span>{label}</span></p>
+      <div class="trust-row{cls}">
+        {(chr(10) + '        ').join(segment(part))}
+      </div>''')
     blocks.append(f'''    <div class="trust-g" id="aff-{key}">
       <p class="trust-gh"><b>{name}</b><span>{sub}</span></p>
-      <div class="trust-row">
-        {(chr(10) + '        ').join(parts)}
-      </div>
+{chr(10).join(rows)}
     </div>''')
 
 section = f'''<section class="trust s-paper" aria-labelledby="trust-h">
