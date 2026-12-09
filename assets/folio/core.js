@@ -960,6 +960,7 @@ function motion() {
 /* ---------------------------------------------------------------- boot */
 RA.boot = function () {
   bindConfig(); smooth(); nav(); modalWire(); dock(); cmdk(); bot(); cursor(); uiSounds(); counters();
+  if (/[?&]search=1\b/.test(location.search) && RA.cmdk) setTimeout(RA.cmdk, 350);
   /* v2: no intro screen and no page curtain: the page is the first thing you see */
   $$('.ldx,.pt').forEach(n => n.remove()); root.classList.remove('ld-on', 'pt-on');
   const L = Promise.resolve();

@@ -1022,3 +1022,20 @@ ol.lx-pop-dates b{font:900 .9rem/1.3 var(--f-display);color:var(--saffron)}
   :root:root:root:root:root:root:root:root body .top .tsw{width:72px!important}
   :root:root:root:root:root:root:root:root[data-theme="dark"] body .top .tsw-knob{left:35px}
 }
+
+/* ===== One top bar and one dock on every page (Dec 2026) =====
+   base.css loads on every page, so these rules make the home page, the inner pages and the
+   student pages (portal, parents, paper checking) share the same controls and the same dock. */
+.top .top-ic{position:relative;width:44px;height:44px;color:var(--text);background:var(--paper)}
+.top .top-ic svg{width:19px;height:19px}
+@media (max-width:640px){:root:root:root:root:root:root:root:root body .top .top-ic:not(.top-cart.has){display:none!important}}
+/* dock: solid green everywhere; only the page you're on is filled; Join is always a gold outline */
+:root:root:root:root:root:root:root:root body .dock{background:oklch(36% .075 158);-webkit-backdrop-filter:none;backdrop-filter:none}
+:root:root:root:root:root:root:root:root body .dock .dk-cta:not([aria-current="true"]){background:transparent;color:var(--saffron);box-shadow:inset 0 0 0 1.5px var(--saffron)}
+:root:root:root:root:root:root:root:root body .dock .dk-cta:not([aria-current="true"]):hover{background:var(--saffron);color:oklch(19% .03 158)}
+:root:root:root:root:root:root:root:root body .dock a[aria-current="true"]{color:oklch(19% .03 158);background:var(--saffron)}
+/* phones: the same five everywhere (Home, Courses, Lab, Join, More), so student pages don't swap Join out */
+@media (max-width:720px){
+  :root:root:root:root:root:root:root:root body .dock .dk-hide-m{display:none!important}
+  :root:root:root:root:root:root:root:root body .dock .dk-cta{display:grid!important}
+}
