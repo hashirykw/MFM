@@ -928,3 +928,9 @@ html[data-theme="dark"] .about-photo .award{--rib:oklch(40% .085 158)}
 .trust-g.open .trust-more svg{transform:rotate(180deg)}
 .trust-more:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.trust-g.open .trust-row .tile{animation:none}}
+/* centred: titles, cards (a short last row sits in the middle) and Show all */
+.trust .wrap{text-align:center}
+.trust-gh{justify-content:center}
+.trust .trust-g .trust-row{--cols:8;--gap:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
+.trust .trust-g .trust-row .tile{flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));min-width:0}
+@media (max-width:860px){.trust .trust-g .trust-row{--cols:4;--gap:8px}}
