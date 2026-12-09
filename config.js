@@ -65,24 +65,24 @@ window.RA_CONFIG = {
     { n: 'Yen Academy', logo: '/logos/yen.webp' }, { n: 'Mama Baby Care School', logo: '/logos/mbcs.webp' }, { n: 'Huffaz Exclusive Academy', logo: '/logos/huffaz.webp' }
   ],
   /* Affiliations on the home page and the About page: mornings, evenings, online.
-     Current places first, then earlier ones, with no label between them.
+     Current places (now: 1) come first and sit on their own row; earlier ones follow below.
      Got a logo? Put the file in /logos and add  logo: '/logos/name.webp'  to that line. */
   affiliations: {
     morning: [
-      { n: 'Head Start School System', logo: '/logos/hss.webp' }, { n: 'Froebel’s Education Centre', logo: '/logos/fec.webp' },
-      { n: 'Credo School', logo: '/logos/credo.webp' }, { n: 'The Academy', logo: '/logos/academy.webp' },
+      { n: 'Head Start School System', now: 1, logo: '/logos/hss.webp' }, { n: 'Froebel’s Education Centre', now: 1, logo: '/logos/fec.webp' },
+      { n: 'Credo School', now: 1, logo: '/logos/credo.webp' }, { n: 'The Academy', now: 1, logo: '/logos/academy.webp' },
       { n: 'The Cedar School', logo: '/logos/cedar.webp' }, { n: 'The City School (PAF Chapter)', logo: '/logos/tcs.webp' }, { n: 'Beaconhouse School System', logo: '/logos/bss.webp' },
       { n: 'The Patriots School', logo: '/logos/patriots.webp' }, { n: 'Hexis College', logo: '/logos/hexis.webp' }, { n: 'Highbrow College', logo: '/logos/highbrow.webp' }, { n: 'Worth Schooling System', logo: '/logos/worth.webp' },
       { n: 'Yen Academy', logo: '/logos/yen.webp' }, { n: 'Mama Baby Care School', logo: '/logos/mbcs.webp' }, { n: 'Huffaz Exclusive Academy', logo: '/logos/huffaz.webp' }
     ],
     evening: [
-      { n: 'Maniya’s Academy', logo: '/logos/maniyas.webp' }, { n: 'Burraq Institute', logo: '/logos/burraq.webp' }, { n: 'The Professionals Core', logo: '/logos/tpc.webp' }, { n: 'The Classroom', logo: '/logos/tcr.webp' },
+      { n: 'Maniya’s Academy', now: 1, logo: '/logos/maniyas.webp' }, { n: 'Burraq Institute', now: 1, logo: '/logos/burraq.webp' }, { n: 'The Professionals Core', now: 1, logo: '/logos/tpc.webp' }, { n: 'The Classroom', now: 1, logo: '/logos/tcr.webp' },
       { n: 'SWK Solutions', logo: '/logos/swk.webp' }, { n: 'Askari Degree College', logo: '/logos/askari.webp' }, { n: 'The System', logo: '/logos/thesystem.webp' }, { n: 'CIE Network', logo: '/logos/cienetwork.webp' },
-      { n: 'The Edge Learning Center', logo: '/logos/edge.webp?v=2' }, { n: 'The Cambridge Center', logo: '/logos/cambridge.webp' }, { n: 'Zai Academy', logo: '/logos/zai.webp' }, { n: 'Hamza Dakhni Institute', logo: '/logos/hdi.webp' },
+      { n: 'The Edge Learning Center', logo: '/logos/edge.webp?v=3' }, { n: 'The Cambridge Center', logo: '/logos/cambridge.webp' }, { n: 'Zai Academy', logo: '/logos/zai.webp' }, { n: 'Hamza Dakhni Institute', logo: '/logos/hdi.webp' },
       { n: 'Calibre Institute', logo: '/logos/calibre.webp' }, { n: 'Students Forum', logo: '/logos/studentsforum.webp' }, { n: 'AZ Academy', logo: '/logos/az.webp' }
     ],
     online: [
-      { n: 'Online directly with MFM', logo: '/mfm-logo.webp?v=3', a: 'Online directly with MFM' }, { n: 'Forte Institute', logo: '/logos/forte.webp' }, { n: 'Gives', logo: '/logos/gives.webp' }, { n: 'Max Academy', logo: '/logos/max.webp' },
+      { n: 'Online directly with MFM', now: 1, logo: '/mfm-logo.webp?v=3', a: 'Online directly with MFM' }, { n: 'Forte Institute', now: 1, logo: '/logos/forte.webp' }, { n: 'Gives', now: 1, logo: '/logos/gives.webp' }, { n: 'Max Academy', now: 1, logo: '/logos/max.webp' },
       { n: 'VIFHE', logo: '/logos/vifhe.webp' }, { n: 'Noon Academy', logo: '/logos/noon.webp' }, { n: 'Learned Guys', logo: '/logos/learnedguys.webp' }, { n: 'Prep Up', logo: '/logos/prepup.webp' }, { n: 'ED 360', logo: '/logos/ed360.webp' }, { n: 'The Platform', logo: '/logos/platform.webp?v=2' }
     ]
   },

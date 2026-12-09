@@ -5,7 +5,9 @@
 - `config.js` → `affiliations`: three ordered lists (`morning`, `evening`, `online`), current places first, then earlier ones.
   A logo goes in `/logos` and on its line as `logo: '/logos/name.webp'`.
 - The About page reads these lists directly. The home page "Teaches at" wall is plain HTML built from them:
-  run `python3 tools/affiliations.py` after editing the lists. Each group shows 8 cards; "Show all" opens the rest.
+  run `python3 tools/affiliations.py` after editing the lists or adding a logo. In each group the current places
+  (`now: 1`) sit on their own row and earlier ones follow below; rows are balanced so no card is left alone on a row,
+  and every logo is sized by its shape so they all look the same size.
 
 ## Dec 2026: the student campus is live (portal, parents, AI checker, sign-up)
 
