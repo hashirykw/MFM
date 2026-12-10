@@ -469,3 +469,10 @@ body.fee-due #workspace{opacity:.45;filter:saturate(.3);pointer-events:none}
 :root[data-theme="dark"] .aq{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
 :root[data-theme="dark"] .aq-go{border-color:#a3c7ae;color:#cfe8d6}:root[data-theme="dark"] .aq-go.on{background:#a3c7ae;color:#0b1f17}
 :root[data-theme="dark"] .aset-h p b,:root[data-theme="dark"] .aq-q{color:var(--text)}
+/* picker alignment: cards share the row evenly, the set's details sit under its heading */
+.aq-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.aset-h{display:grid;justify-content:start;align-items:start;gap:4px}
+.asg-pick,.aset{min-width:0}
+section#workspace{padding-top:clamp(56px,7vw,96px)!important}
+section#workspace .section-head{display:grid;gap:10px;margin-bottom:22px}
+section#workspace .section-head h2,section#workspace .section-head .lede{margin:0}
