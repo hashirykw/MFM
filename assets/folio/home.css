@@ -1022,3 +1022,34 @@ html[data-theme="dark"] .about-photo .award{--rib:oklch(40% .085 158)}
   #salah .sp-count-w .lbl{order:0}#salah .sp-count-w .sp-count{order:1;margin-left:auto}#salah .sp-count-w small{order:2;width:100%;text-align:left}
   #salah .sp-next b#spNextName{font-size:clamp(1.7rem,11cqi,2.6rem)!important}
 }
+
+/* photo viewer on phones: a full-screen dark-green viewer made for the phone. Counter and close up top,
+   photo and caption in one card, previous / dots / next in a bar at the bottom (never over the photo),
+   photos slide in from the side they come from */
+@media (max-width:760px){
+  html body .lbx{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;place-items:stretch!important;align-content:stretch;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))!important;
+    background:radial-gradient(120% 70% at 50% 0%,oklch(30% .06 158 / .96),oklch(13% .03 158 / .97) 70%)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+  html body .lbx .lbx-card{grid-row:2;grid-column:1;align-self:center;width:100%!important;max-height:100%!important;display:flex!important;flex-direction:column;gap:0!important;padding:0!important;overflow:auto!important;border-radius:20px!important;
+    background:var(--paper,#F7F6EF)!important;border:1px solid oklch(80% .04 90 / .35)!important;box-shadow:0 30px 70px -30px oklch(0% 0 0 / .8)!important}
+  html body .lbx .lbx-card img,html body .lbx #lbxImg{flex:none;width:100%!important;height:auto;max-height:52svh!important;object-fit:cover!important;border-radius:0!important;background:oklch(20% .03 158)!important;display:block}
+  html body .lbx .lbx-t{padding:16px 18px 18px;gap:6px}
+  html body .lbx .lbx-t b{font-size:1.12rem!important;line-height:1.1!important}
+  html body .lbx .lbx-t p{font-size:.92rem!important;line-height:1.55!important}
+  /* top: counter on the left, close on the right */
+  html body .lbx .c{position:static!important;grid-row:1;grid-column:1;align-self:center;justify-self:start;padding:9px 12px!important;border-radius:10px;background:oklch(100% 0 0 / .08);border:1px solid oklch(100% 0 0 / .12);color:oklch(96% .01 100 / .9)!important;font:800 .66rem/1 var(--f-display)!important;letter-spacing:.16em!important}
+  html body .lbx .iconbtn{width:46px!important;height:46px!important;border-radius:14px!important;background:oklch(100% 0 0 / .1)!important;border:1px solid oklch(100% 0 0 / .16)!important;color:#F7F6EF!important;box-shadow:none!important;transform:none!important}
+  html body .lbx .x{position:absolute!important;top:calc(12px + env(safe-area-inset-top))!important;right:14px!important;left:auto!important}
+  /* bottom bar: previous and next, out of the photo's way */
+  html body .lbx .p,html body .lbx .n{position:static!important;grid-row:3;grid-column:1;top:auto!important;align-self:center}
+  html body .lbx .p{justify-self:start}
+  html body .lbx .n{justify-self:end}
+  html body .lbx .lbx-dots{grid-row:3;grid-column:1;justify-self:center;align-self:center;display:flex;gap:6px}
+  html body .lbx .lbx-dots i{width:7px;height:7px;border-radius:4px;background:oklch(100% 0 0 / .28);transition:width .3s,background .3s}
+  html body .lbx .lbx-dots i.on{width:22px;background:#CDB27A}
+  html body .lbx .iconbtn:active{background:oklch(100% 0 0 / .2)!important}
+  html body .lbx.sw-n .lbx-card{animation:lbxIn-n .42s cubic-bezier(.2,.9,.25,1)}
+  html body .lbx.sw-p .lbx-card{animation:lbxIn-p .42s cubic-bezier(.2,.9,.25,1)}
+}
+@media (min-width:761px){.lbx-dots{display:none}}
+@keyframes lbxIn-n{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes lbxIn-p{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}

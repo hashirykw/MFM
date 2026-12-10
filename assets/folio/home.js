@@ -43,11 +43,13 @@ const segVal = el => { const b = $('button[aria-pressed="true"]', el); return b 
 const Lbx = (() => {
   const el = $('#lbx'), img = $('#lbxImg'), cap = $('#lbxC'); let list = [], i = 0, last = null;
   const tx = $('#lbxT'), esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let dots = el.querySelector('.lbx-dots'); if (!dots) { dots = document.createElement('div'); dots.className = 'lbx-dots'; dots.setAttribute('aria-hidden', 'true'); el.appendChild(dots); }
   const show = () => { const it = list[i]; img.src = it.src; img.alt = it.alt; cap.textContent = `${i + 1} / ${list.length}`;
+    dots.innerHTML = list.length > 1 ? list.map((_, k) => `<i${k === i ? ' class="on"' : ''}></i>`).join('') : '';
     if (tx) tx.innerHTML = `<b>${esc(it.alt)}</b>${it.hand ? `<i>${esc(it.hand)}</i>` : ''}${it.text ? `<p>${esc(it.text)}</p>` : ''}`; };
   const open = (l, k) => { list = l; i = k; last = document.activeElement; show(); el.classList.add('open'); $('#lbxX').focus({ preventScroll: true }); };
   const close = () => { el.classList.remove('open'); last && last.focus && last.focus({ preventScroll: true }); };
-  const step = d => { i = (i + d + list.length) % list.length; show(); };
+  const step = d => { i = (i + d + list.length) % list.length; show(); el.classList.remove('sw-n', 'sw-p'); void el.offsetWidth; el.classList.add(d > 0 ? 'sw-n' : 'sw-p'); };
   $('#lbxX').onclick = close; $('#lbxP').onclick = () => step(-1); $('#lbxN').onclick = () => step(1);
   el.addEventListener('click', e => { if (e.target === el) close(); });
   addEventListener('keydown', e => { if (!el.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });

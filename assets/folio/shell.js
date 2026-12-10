@@ -138,3 +138,28 @@ $$('[data-count]').forEach(el => { if (!el.closest('[data-cnt-legacy]')) cntIO.o
     c.classList.add('tilt'); c.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); c.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
   }, { passive: true });
 })();
+
+/* ---------- popups pause the page: while the cart, menu, a sheet, the photo viewer, search, the assistant or any
+   other popup is open, the page behind it can't scroll; only the popup scrolls ---------- */
+(() => {
+  const root = document.documentElement;
+  const SEL = '#cart,#bot,#modal,.modal,#cmdk,.lbx,#menu,.dn-sheet,#bookReader,#ppViewer,.jn-panel,.jn-sheet';
+  const isOpen = el => !el.hidden && (el.classList.contains('open') || el.getAttribute('aria-hidden') === 'false' || (el.classList.contains('dn-sheet') && !el.hidden));
+  let locked = false, y = 0;
+  const set = on => {
+    if (on === locked) return; locked = on;
+    const L = window.RA && RA.lenis;
+    if (on) {
+      y = scrollY;
+      root.style.setProperty('--sbw', Math.max(0, innerWidth - root.clientWidth) + 'px');
+      root.classList.add('ui-lock'); if (L) L.stop();
+    } else {
+      root.classList.remove('ui-lock'); if (L) L.start();
+      if (Math.abs(scrollY - y) > 2) scrollTo(0, y);
+    }
+  };
+  const check = () => set(root.classList.contains('menu-open') || [...document.querySelectorAll(SEL)].some(isOpen));
+  let q = 0; const soon = () => { if (!q) q = requestAnimationFrame(() => { q = 0; check(); }); };
+  new MutationObserver(soon).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-hidden'] });
+  check();
+})();
