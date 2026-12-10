@@ -535,15 +535,18 @@
     if (dash.hidden) return;
     const v = e.state && e.state.xaView; go(v || "home", true);
   });
+  /* one tab, two parts: Notes & workbooks, and Checked (checked papers + test results) */
+  const VIEW_OF = { books: "notes", results: "checked" }, PARTS = { notes: ["notes", "books"], checked: ["checked", "results"] };
   function go(v, fromBack) {
+    v = VIEW_OF[v] || v;
     if (!fromBack && v !== curView) { try { curView === null ? history.replaceState({ xaView: v }, "") : history.pushState({ xaView: v }, ""); } catch (e) {} }
     const prevView = curView; curView = v; dash.dataset.view = v;
     document.querySelectorAll(".dn").forEach(b => { if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     { const nb = document.querySelector(`.dn[data-v="${v}"]`), t = document.getElementById("psTitle"), sb = document.getElementById("psSub");
       if (t) t.textContent = nb ? (nb.querySelector(".dn-t, .dn-l") || nb).textContent.trim() : (v === "profile" ? "Your profile" : v);
       if (sb) sb.textContent = nb ? ((nb.querySelector(".dn-sub") || {}).textContent || "") : (v === "profile" ? "Details, photo and devices" : ""); }
-    document.querySelectorAll(".view").forEach(x => x.hidden = x.dataset.view !== v);
-    if (v === "results") { chart(); progChart(); }
+    { const parts = PARTS[v] || [v]; document.querySelectorAll(".view").forEach(x => x.hidden = !parts.includes(x.dataset.view)); }
+    if (v === "checked") { chart(); progChart(); }
     if (v === "rank") posChart();
     if (v === "checked") loadChecked();
     if (v === "checker") openChecker();
