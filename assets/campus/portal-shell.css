@@ -536,3 +536,37 @@ section#verify{padding-top:clamp(56px,7vw,104px)!important;padding-bottom:calc(c
 @layer fpbridge{:root:root:root:root:root:root body.fp.fp .campus .dash-side .me .me-go{max-width:none!important;padding:6px 9px!important;letter-spacing:.06em!important}}
 
 @layer fpbridge{:root:root:root:root:root:root body.fp.fp .campus .dash-side .me .me-go{width:70px!important;padding:6px 4px!important;letter-spacing:.04em!important;white-space:normal!important;word-spacing:70px}}
+
+/* profile card v3: name, ID and a "View profile" line on the left, a quiet arrow button on the right;
+   sign out at the foot of the sidebar */
+@layer fpbridge{
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me{grid-template-columns:auto minmax(0,1fr) 30px!important;gap:2px 12px!important;padding:12px!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me .me-tx b{grid-column:2;grid-row:1}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me .me-tx small{grid-column:2;grid-row:2}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me .avatar{grid-row:1/4!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me .me-go{grid-column:2!important;grid-row:3!important;display:inline-flex!important;width:auto!important;max-width:none!important;padding:0!important;margin-top:3px;border:0!important;background:none!important;border-radius:0!important;place-items:initial;text-align:left;font:600 .72rem/1.2 var(--body,system-ui)!important;letter-spacing:0!important;word-spacing:normal!important;text-transform:none!important;color:var(--gold-ink,#8A6A22)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me::after{content:"";grid-column:3;grid-row:1/4;align-self:center;width:30px;height:30px;border-radius:9px;border:1px solid var(--ps-edge,oklch(86% .01 158));background:var(--paper,#F7F6EF) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23195739' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/15px no-repeat;transition:background-color .25s,transform .25s}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me:hover::after{background-color:oklch(93% .03 158);transform:translateX(2px)}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me:hover .me-go{color:var(--g-700,#195739)!important}
+:root:root:root:root:root:root body.fp.fp .campus .side-out{display:none}
+@media (min-width:1000px){
+:root:root:root:root:root:root body.fp.fp .campus .side-out{display:block;padding-top:clamp(6px,1vh,12px);border-top:1px solid var(--ps-edge,oklch(86% .01 158))}
+:root:root:root:root:root:root body.fp.fp .campus .side-so{display:flex;align-items:center;gap:12px;width:100%;min-height:clamp(40px,5.4vh,50px);padding:0 14px;border-radius:12px;border:1px solid var(--ps-edge,oklch(86% .01 158));background:var(--ps-card,#FBFAF6);color:var(--text);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,color .2s}
+:root:root:root:root:root:root body.fp.fp .campus .side-so svg{flex:none;width:16px;height:16px;color:#A93A2C}
+:root:root:root:root:root:root body.fp.fp .campus .side-so span{display:flex;align-items:baseline;gap:8px;min-width:0}
+:root:root:root:root:root:root body.fp.fp .campus .side-so b{font:900 .74rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+:root:root:root:root:root:root body.fp.fp .campus .side-so small{font:500 .72rem/1 var(--body,system-ui);color:var(--text-3)}
+:root:root:root:root:root:root body.fp.fp .campus .side-so:hover{border-color:#A93A2C;background:oklch(97% .015 30)}
+:root:root:root:root:root:root body.fp.fp .campus .side-so.confirm{border-color:#A93A2C;background:#A93A2C;color:#FFF7F3}
+:root:root:root:root:root:root body.fp.fp .campus .side-so.confirm svg,:root:root:root:root:root:root body.fp.fp .campus .side-so.confirm small{color:#FFE3DB}
+}
+}
+:root:root:root:root:root:root[data-theme="dark"] body.fp.fp .campus .dash-side .me::after{background-color:rgba(255,255,255,.06);border-color:rgba(230,240,232,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E6F0E8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E")}
+:root:root:root:root:root:root[data-theme="dark"] body.fp.fp .campus .side-so{background:rgba(255,255,255,.035);border-color:rgba(230,240,232,.09)}
+
+@layer fpbridge{@media (min-width:1000px){
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .side-so{border:1px solid var(--ps-edge,oklch(84% .01 158))!important;background:var(--ps-card,#FBFAF6)!important;border-radius:12px!important;box-shadow:0 4px 0 -1px var(--ps-shelf,oklch(88% .01 158))!important;padding:0 14px!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .side-so:hover{border-color:#A93A2C!important;background:oklch(97% .015 30)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .side-so.confirm{border-color:#A93A2C!important;background:#A93A2C!important;color:#FFF7F3!important}
+}}
+:root:root:root:root:root:root[data-theme="dark"] body.fp.fp .campus .dash-side .side-so{background:rgba(255,255,255,.035)!important;border-color:rgba(230,240,232,.12)!important;box-shadow:none!important}

@@ -1163,6 +1163,12 @@
     if (!so.classList.contains("confirm")) { so.classList.add("confirm"); soB.textContent = "Tap again"; soS.textContent = "to sign out"; XA.sfx.pop(); clearTimeout(soT); soT = setTimeout(soReset, 3500); return; }
     clearTimeout(soT); soReset(); signOutHere(); scrollTo(0, 0); XA.sfx.close();
   });
+  /* the same two-tap sign out at the bottom of the sidebar */
+  { const sd = document.getElementById("sideOut"); if (sd) { const b = sd.querySelector("b"), m = sd.querySelector("small"); let t = null;
+    const rs = () => { sd.classList.remove("confirm"); b.textContent = "Sign out"; m.textContent = "On this device"; };
+    sd.addEventListener("click", () => {
+      if (!sd.classList.contains("confirm")) { sd.classList.add("confirm"); b.textContent = "Tap again"; m.textContent = "to sign out"; XA.sfx.pop(); clearTimeout(t); t = setTimeout(rs, 3500); return; }
+      clearTimeout(t); rs(); signOutHere(); scrollTo(0, 0); XA.sfx.close(); }); } }
   /* signing out ends the session on this device: from here on get_lecture answers nothing, so a
      copied /portal?l=… link or a reopened tab can't play a lecture until a student signs in again */
   async function signOutHere(why) {
