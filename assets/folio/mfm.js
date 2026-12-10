@@ -266,8 +266,8 @@ if (matchMedia('(max-width:560px)').matches) document.querySelectorAll('[data-sh
     return L.length ? '<span class="lg' + (L.length > 1 ? ' lg-2' : '') + '">' + L.map(function (src) { return '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">'; }).join('') + '</span>'
       : '<span class="lg lg-m" aria-hidden="true">' + esc(mono(c.n)) + '</span>';
   };
-  /* the name is already in the logo, so a logo stands alone (the area stays, if there is one) */
-  var item = function (c, tag) { c = norm(c); var hl = !!c.logo; return '<' + tag + ' class="aff-i' + (hl ? ' aff-logo' : '') + '"' + (hl ? ' aria-label="' + esc(c.n) + '"' : '') + '>' + logo(c) + ((!hl || c.a) ? '<span class="aff-t">' + (hl ? '' : '<b>' + esc(c.n) + '</b>') + (c.a ? '<small>' + esc(c.a) + '</small>' : '') + '</span>' : '') + '</' + tag + '>'; };
+  /* every school shows its name next to its logo, so a row is never just a small logo in an empty box */
+  var item = function (c, tag) { c = norm(c); var hl = !!c.logo; return '<' + tag + ' class="aff-i' + (hl ? ' aff-logo' : '') + '"' + (hl ? ' aria-label="' + esc(c.n) + '"' : '') + '>' + logo(c) + '<span class="aff-t"><b>' + esc(c.n) + '</b>' + (c.a && String(c.a).toLowerCase() !== String(c.n).toLowerCase() ? '<small>' + esc(c.a) + '</small>' : '') + '</span>' + '</' + tag + '>'; };
   document.querySelectorAll('.pl-aff[data-aff]').forEach(function (ul, i) {
     var cs = (list[i] && list[i].centres) || [];
     ul.innerHTML = cs.length ? cs.map(function (c) { return item(c, 'li'); }).join('') : '<li class="tbc">Centre list · to be confirmed</li>';

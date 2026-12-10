@@ -92,4 +92,13 @@ a = s.index('<section class="trust s-paper"'); b = s.index('</section>', a) + le
 s = s[:a] + section + s[b:]
 s = re.sub(r'\n?<script>document\.querySelectorAll\("\.trust-more"\).*?</script>\n?', '\n', s, flags=re.S)
 p.write_text(s)
+# the About page shows the same wall (same tiles, same groups), inside its "Schools & centres" section
+pa = ROOT / 'about.html'
+t = pa.read_text()
+a = t.index('<div class="sw">') if '<div class="sw">' in t else t.index('<div class="trust trust-about">')
+end_tag = '\n    </div>\n  </div>\n</section>'
+b = t.index(end_tag, a) + len('\n    </div>')
+wall = '<div class="trust trust-about">\n' + '\n'.join(blocks) + '\n    </div>'
+t = t[:a] + wall + t[b:]
+pa.write_text(t)
 print('ok:', {k: (sum(1 for c in cfg.get(k, []) if c.get('now')), len(cfg.get(k, []))) for k, _, _ in GROUPS})

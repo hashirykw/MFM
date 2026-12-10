@@ -321,3 +321,7 @@ ol.tp-steps li::before{content:counter(s);display:grid;place-items:center;width:
 .trust .trust-g .trust-row.trust-now .tile{background:linear-gradient(oklch(99.4% .002 100),oklch(99.4% .002 100)) padding-box,linear-gradient(160deg,oklch(80% .11 84),oklch(66% .12 78)) border-box;
   box-shadow:0 12px 26px -18px oklch(56% .115 76 / .7)}
 .trust-g+.trust-g{margin-top:clamp(36px,5vw,56px)}.trust-gh+.trust-sub{margin-top:10px}
+.trust-g+.trust-g{margin-top:clamp(36px,5vw,56px)}.trust-gh+.trust-sub{margin-top:10px}
+/* course cards: keep the paper label clear of the round expand button in the corner */
+:root:root:root body .courses .course>.code{padding-right:46px!important;align-items:flex-start}
+:root:root:root body .courses .course>.code .lbl{text-align:right;line-height:1.35}

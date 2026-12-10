@@ -1,0 +1,68 @@
+/* the 'Teaches at' logo tiles, shared by the home page and About (rebuilt by tools/affiliations.py) */
+.trust { padding-block: clamp(48px, 7vw, 80px); }
+.trust-row { display: grid; grid-template-columns: repeat(7, minmax(0px, 1fr)); gap: 10px; margin-top: var(--space-lg); }
+@media (max-width: 860px) {.trust-row { grid-template-columns: repeat(4, minmax(0px, 1fr)); }}
+@media (max-width: 420px) {.trust-row { grid-template-columns: repeat(3, minmax(0px, 1fr)); }}
+.trust-row { grid-template-columns: repeat(8, minmax(0px, 1fr)); }
+@media (max-width: 860px) {.trust-row { grid-template-columns: repeat(4, minmax(0px, 1fr)); }}
+@media (max-width: 420px) {.trust-row { grid-template-columns: repeat(3, minmax(0px, 1fr)); }}
+@media (max-width: 560px) {.trust-row { grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 8px; }}
+.trust .trust-row .tile { aspect-ratio: 5 / 4; padding: 16px; gap: 0px; border: 1px solid transparent; border-radius: 14px; background: linear-gradient(oklch(99.4% .002 100),oklch(99.4% .002 100)) padding-box,var(--silver-metal) border-box; box-shadow: oklch(0.165 0.012 158 / 0.45) 0px 10px 22px -18px; }
+.trust .trust-row .tile:hover { transform: translateY(-4px); box-shadow: oklch(0.165 0.012 158 / 0.5) 0px 18px 30px -18px; }
+.trust .trust-row .tile img { width: 82%; max-height: 76px; object-fit: contain; }
+.trust .trust-row .tile { overflow: hidden; grid-template-rows: minmax(0px, 1fr); }
+.trust .trust-row .tile img { width: 82%; height: 72%; max-height: 76px; object-fit: contain; }
+@media (max-width: 860px) {.trust .trust-row .tile { padding: 8px; }.trust .trust-row .tile img { width: 90%; height: 86%; }}
+.trust-g { margin-top: clamp(22px, 3vw, 30px); }
+.trust-gh { display: flex; align-items: baseline; gap: 12px; margin: 0px 0px 12px; }
+.trust-gh b { font: 900 .8rem/1 var(--f-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--royal); }
+.trust-gh span { font: 700 .72rem/1 var(--f-display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.trust .trust-g .trust-row { margin-top: 0px; }
+.trust-g:not(.open) .trust-row .tile:nth-child(n+9) { display: none; }
+.trust-g.open .trust-row .tile:nth-child(n+9) { animation: 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0s 1 normal both running trustIn; }
+.trust .trust-row .tile.tile-t { padding: 12px; }
+.trust .trust-row .tile-t b { font: 700 .66rem/1.3 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.3 0.03 158); text-wrap: balance; }
+.trust-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 2px; border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; background: none; cursor: pointer; font: 900 .72rem/1 var(--f-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--royal); border-bottom: 2px solid var(--saffron,oklch(77% .105 82)); }
+.trust-more svg { width: 16px; height: 16px; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.trust-g.open .trust-more svg { transform: rotate(180deg); }
+.trust-more:focus-visible { outline: 2px solid var(--royal); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {.trust-g.open .trust-row .tile { animation: auto ease 0s 1 normal none running none; }}
+.trust .wrap { text-align: center; }
+.trust-gh { justify-content: center; }
+.trust .trust-g .trust-row { --cols: 8; --gap: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.trust .trust-g .trust-row .tile { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0px; }
+@media (max-width: 860px) {.trust .trust-g .trust-row { --cols: 4; --gap: 8px; }}
+.trust-g:not(.open) .trust-row .tile:nth-child(n+9) { display: grid; }
+.trust-g:not(.open) .trust-row .tile.more { display: none; }
+.trust-g.open .trust-row .tile:nth-child(n+9) { animation: auto ease 0s 1 normal none running none; }
+.trust-g.open .trust-row .tile.more { animation: 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0s 1 normal both running trustIn; }
+.trust .trust-g .trust-row .tile { display: flex; align-items: center; justify-content: center; }
+.trust .trust-g .trust-row .tile img { height: auto; max-height: none; max-width: 100%; object-fit: contain; flex: 0 0 auto; }
+.trust .trust-g .trust-row .brk { flex: 0 0 100%; height: 0px; margin-top: calc(var(--gap) * -1); }
+.trust .trust-g .trust-row .brk-sec { margin-top: calc(var(--gap) * .4); }
+@media (min-width: 861px) {.trust .trust-g .trust-row .brk-m:not(.brk-d) { display: none; }}
+@media (max-width: 860px) {.trust .trust-g .trust-row .brk-d:not(.brk-m) { display: none; }}
+.trust .trust-g .trust-row .tile img { width: calc(var(--w,60) * 1%); }
+@media (max-width: 860px) {.trust .trust-g .trust-row .tile img { width: calc(var(--w,60) * 1.16%); }.trust .trust-g .trust-row .tile { padding: 7px; }}
+.trust .trust-g .trust-row { --cols: 10; }
+.trust .trust-g .trust-row .brk:not(.brk-sec) { display: none; }
+@media (min-width: 1101px) {.trust .trust-g .trust-row .brk-d:not(.brk-sec) { display: block; }}
+@media (min-width: 861px) and (max-width: 1100px) {.trust .trust-g .trust-row { --cols: 6; }.trust .trust-g .trust-row .brk-t:not(.brk-sec) { display: block; }}
+@media (max-width: 860px) {.trust .trust-g .trust-row { --cols: 4; }.trust .trust-g .trust-row .brk-m:not(.brk-sec) { display: block; }}
+@media (min-width: 861px) {.trust .trust-g .trust-row .tile { padding: 12px; }}
+@media (min-width: 1101px) {.trust .trust-g .trust-row { --cols: 7; }}
+@media (min-width: 861px) and (max-width: 1100px) {.trust .trust-g .trust-row { --cols: 5; }}
+@media (min-width: 861px) {.trust .trust-g .trust-row .tile { padding: 16px; }}
+.trust-sub { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px auto 12px; max-width: 520px; font: 800 .64rem/1 var(--f-display); letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-3); }
+.trust-sub::before, .trust-sub::after { content: ""; flex: 1 1 0%; height: 1px; background: linear-gradient(90deg,transparent,var(--rule-2)); }
+.trust-sub::after { background: linear-gradient(90deg,var(--rule-2),transparent); }
+.trust-gh + .trust-sub { margin-top: 6px; }
+.trust-row.trust-now + .trust-sub { margin-top: 26px; }
+.trust-row.trust-now + .trust-sub, .trust-g .trust-sub:not(:nth-of-type(2)) { color: var(--text-3); }
+.trust-g .trust-gh + .trust-sub span { color: var(--royal); }
+.trust .trust-g .trust-row.trust-now .tile { background: linear-gradient(oklch(0.994 0.002 100), oklch(0.994 0.002 100)) padding-box padding-box, linear-gradient(160deg, oklch(0.8 0.11 84), oklch(0.66 0.12 78)) border-box border-box; box-shadow: oklch(0.56 0.115 76 / 0.7) 0px 12px 26px -18px; }
+.trust-g + .trust-g { margin-top: clamp(36px, 5vw, 56px); }
+.trust-gh + .trust-sub { margin-top: 10px; }
+/* on About the wall sits inside the "Schools & centres" section, so it has no section padding of its own */
+.trust.trust-about{padding:0!important;background:none!important;margin-top:clamp(20px,3vw,32px)}
+.trust.trust-about::before,.trust.trust-about::after{content:none!important}

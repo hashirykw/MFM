@@ -462,6 +462,72 @@
     el.addEventListener("click", bye); setTimeout(bye, a.welcome ? 2600 : 3800);
   }
 
+  /* ---- Checked papers: every checked answer, with a report of Sir Fazil's skills at the top ---- */
+  let CK = null, CK_F = "all";
+  const CK_SKILLS = [
+    { k: "Details", part: "a", kinds: ["missing_detail", "no_names_dates"], tip: "Who, when, where: names, dates, places" },
+    { k: "Correct facts", part: "a", kinds: ["wrong_fact"], tip: "Every fact accurate" },
+    { k: "Relevant", part: "*", kinds: ["off_question"], tip: "Everything answers this question" },
+    { k: "References", part: "a", kinds: ["no_evidence"], tip: "A verse or Hadith where it fits" },
+    { k: "Well sequenced", part: "a", kinds: ["out_of_order"], tip: "Events in the right order" },
+    { k: "Reasons", part: "b", kinds: ["not_developed", "history_in_b"], tip: "Why it matters, not more history" },
+    { k: "Examples", part: "b", kinds: ["no_example_today"], tip: "Real examples from life today" }];
+  const ckPart = r => /b$/.test(r.task || "") ? "b" : /a$|q1$/.test(r.task || "") ? "a" : /full/.test(r.task || "") ? "ab" : "a";
+  const ckPct = r => r.marks != null && +r.max ? Math.round(+r.marks / +r.max * 100) : null;
+  const ckLevel = r => { const m = String(r.band || "").match(/Level\s*(\d)/i); return m ? +m[1] : null; };
+  async function loadChecked() {
+    if (!DB) return;
+    try { const { data } = await DB.rpc("student_checked"); if (data && data.ok) CK = data.list || []; } catch (e) {}
+    drawChecked();
+  }
+  function drawChecked() {
+    const rep = document.getElementById("ckReport"), list = document.getElementById("ckList"); if (!rep || !list) return;
+    const L = CK || [], marked = L.filter(r => ckPct(r) != null);
+    if (!L.length) { rep.innerHTML = `<div class="cpk-none"><b>No checked papers yet</b><span>Send an answer from the AI checker. Once it's checked and approved, it shows here with your marks, your level and what to fix.</span><a class="btn btn-primary" href="/ai-checker">Send an answer</a></div>`; list.innerHTML = ""; return; }
+    const pcts = marked.map(ckPct), avg = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null, best = pcts.length ? Math.max(...pcts) : null;
+    const last = marked[0], prev = marked[1], delta = last && prev ? ckPct(last) - ckPct(prev) : null;
+    // skills: the share of papers (of the right part) with no mistake of that kind
+    const sk = CK_SKILLS.map(s => { const pool = marked.filter(r => s.part === "*" || ckPart(r).includes(s.part)); if (!pool.length) return { ...s, v: null, n: 0 };
+      const bad = pool.filter(r => (r.kinds || []).some(x => s.kinds.includes(x.kind))).length; return { ...s, v: Math.round((pool.length - bad) / pool.length * 100), n: pool.length }; });
+    const lv = [4, 3, 2, 1].map(n => ({ n, c: marked.filter(r => ckLevel(r) === n).length })), lvMax = Math.max(1, ...lv.map(x => x.c));
+    // trend: oldest to newest
+    const tr = marked.slice(0, 12).reverse(), W = 320, H = 92, P = 8;
+    const xs = i => tr.length < 2 ? W / 2 : P + i * (W - 2 * P) / (tr.length - 1), ys = v => H - P - v / 100 * (H - 2 * P);
+    const line = tr.map((r, i) => `${i ? "L" : "M"}${xs(i).toFixed(1)} ${ys(ckPct(r)).toFixed(1)}`).join(" ");
+    const area = tr.length > 1 ? `${line} L${xs(tr.length - 1).toFixed(1)} ${H - P} L${xs(0).toFixed(1)} ${H - P} Z` : "";
+    const weak = sk.filter(s => s.v != null).sort((a, b) => a.v - b.v)[0];
+    rep.innerHTML = `<div class="cpk-figs">
+        <div class="cpk-fig"><span>Papers checked</span><b>${L.length}</b><small>${marked.length} with marks</small></div>
+        <div class="cpk-fig"><span>Average</span><b>${avg != null ? avg + "%" : "–"}</b><small>across all your marks</small></div>
+        <div class="cpk-fig"><span>Best</span><b>${best != null ? best + "%" : "–"}</b><small>your top paper</small></div>
+        <div class="cpk-fig"><span>Latest</span><b>${last ? ckPct(last) + "%" : "–"}</b><small>${delta == null ? "your newest paper" : delta === 0 ? "same as the one before" : `<em class="${delta > 0 ? "up" : "down"}">${delta > 0 ? "▲" : "▼"} ${Math.abs(delta)}</em> on the one before`}</small></div></div>
+      <div class="cpk-panels">
+        <article class="cpk-panel cpk-skills"><header><b>Sir Fazil's checklist</b><small>How often your answers get each one right</small></header>
+          ${sk.map(s => `<div class="cpk-sk${s.v == null ? " cpk-sk--na" : ""}"><div class="cpk-sk__t"><b>${s.k}</b><small>${s.tip}</small></div><div class="cpk-sk__b"><i style="width:${s.v ?? 0}%" class="${s.v == null ? "" : s.v >= 75 ? "hi" : s.v >= 50 ? "mid" : "lo"}"></i></div><span>${s.v == null ? "–" : s.v + "%"}</span></div>`).join("")}
+          ${weak && weak.v < 75 ? `<p class="cpk-tip"><b>Work on next:</b> ${weak.k.toLowerCase()}. ${weak.tip}.</p>` : ""}</article>
+        <div class="cpk-side">
+          <article class="cpk-panel cpk-trend"><header><b>Your marks over time</b><small>The last ${tr.length} ${tr.length === 1 ? "paper" : "papers"}, in %</small></header>
+            <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Marks over time">${[25, 50, 75].map(g => `<line x1="${P}" x2="${W - P}" y1="${ys(g)}" y2="${ys(g)}" class="g"/>`).join("")}${area ? `<path d="${area}" class="a"/>` : ""}<path d="${line}" class="l"/>${tr.map((r, i) => `<circle cx="${xs(i).toFixed(1)}" cy="${ys(ckPct(r)).toFixed(1)}" r="3.4"><title>${esc(r.paper)}: ${ckPct(r)}%</title></circle>`).join("")}</svg></article>
+          <article class="cpk-panel cpk-lv"><header><b>Your levels</b><small>Which level your answers reach</small></header>
+            ${lv.map(x => `<div class="cpk-lvr"><span>Level ${x.n}</span><div><i style="width:${x.c / lvMax * 100}%"></i></div><b>${x.c}</b></div>`).join("")}</article>
+        </div></div>`;
+    const F = CK_F === "all" ? L : L.filter(r => CK_F === "assignment" ? r.assignment : CK_F === "test" ? r.mode === "test" : r.mode === "practice" && !r.assignment);
+    list.innerHTML = F.length ? F.map(r => { const p = ckPct(r), fixes = (r.points || []).filter(x => x.kind === "fix"), goods = (r.points || []).filter(x => x.kind === "good");
+      return `<details class="cpk-c"><summary>
+          <div class="cpk-c__m${p == null ? " na" : p >= 75 ? " hi" : p >= 50 ? " mid" : " lo"}"><b>${r.marks != null ? +r.marks : "–"}</b><small>/${+r.max || "–"}</small></div>
+          <div class="cpk-c__t"><b>${esc(String(r.paper || "").replace(/^Assignment · /, ""))}</b><span>${new Date(r.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · ${r.assignment ? "Assignment" : r.mode === "test" ? "Test" : "Practice"}${r.band ? " · " + esc(r.band) : ""}${r.late ? " · late" : ""}</span>
+            ${fixes.length ? `<ul class="cpk-c__fx">${fixes.slice(0, 3).map(x => `<li>${esc(x.title)}</li>`).join("")}</ul>` : r.state === "returned" ? `<ul class="cpk-c__fx"><li>${esc(r.why || "Sent back with comments")}</li></ul>` : ""}</div>
+          <span class="cpk-c__o" aria-hidden="true"></span></summary>
+        <div class="cpk-c__d">${r.summary ? `<p>${esc(r.summary)}</p>` : ""}${r.comment ? `<p class="cpk-c__sir"><b>Sir Fazil:</b> ${esc(r.comment)}</p>` : ""}
+          ${goods.length ? `<h4>What earned marks</h4><ul class="good">${goods.map(x => `<li><b>${esc(x.title)}</b> ${esc(x.comment || "")}</li>`).join("")}</ul>` : ""}
+          ${fixes.length ? `<h4>What to fix</h4><ul class="fix">${fixes.map(x => `<li><b>${esc(x.title)}</b> ${esc(x.comment || "")}</li>`).join("")}</ul>` : ""}
+          ${(r.errors || []).length ? `<h4>Facts to correct</h4><ul class="err">${r.errors.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${(r.next || []).length ? `<h4>Next time</h4><ol>${r.next.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}</div></details>`; }).join("")
+      : `<p class="cpk-empty">Nothing here yet.</p>`;
+  }
+  document.getElementById("ckFilter")?.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; CK_F = b.dataset.f;
+    document.querySelectorAll("#ckFilter [data-f]").forEach(x => x.classList.toggle("on", x === b)); drawChecked(); });
+
   /* view switching */
   /* each portal tab is a history step, so the phone's back button returns to the last tab, not off the site */
   let curView = null;
@@ -479,6 +545,7 @@
     document.querySelectorAll(".view").forEach(x => x.hidden = x.dataset.view !== v);
     if (v === "results") { chart(); progChart(); }
     if (v === "rank") posChart();
+    if (v === "checked") loadChecked();
     if (v === "checker") openChecker();
     else if (prevView === "checker") { loadProgress(); loadMistakes(); }
     if (innerWidth < 1000) scrollTo({ top: 0, behavior: XA.reduce ? "auto" : "smooth" });
