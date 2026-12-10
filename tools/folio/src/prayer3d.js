@@ -213,9 +213,11 @@ function init() {
   o.ty = -.6;
   const look = new THREE.Vector3(), dir = new THREE.Vector3(); let dist = 1;
   function size() {
-    const r = stage.getBoundingClientRect(), w = Math.max(1, r.width), h = Math.max(1, r.height);
+    // the canvas bleeds past the stage (frameless: nothing is cut off at a box edge), so the view is
+    // sized from the canvas and the camera moves back by the same ratio to keep everything the same size
+    const sr = stage.getBoundingClientRect(), r = canvas.getBoundingClientRect(), w = Math.max(1, r.width), h = Math.max(1, r.height), f = h / Math.max(1, sr.height);
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    const k = (w / h < .95 ? 1.15 : 1) * (w < 480 ? .86 : 1);
+    const k = (sr.width / Math.max(1, sr.height) < .95 ? 1.15 : 1) * (sr.width < 480 ? .86 : 1) * f;
     look.set(0, w < 480 ? .8 : .5, 0); dir.set(0, 5.6 * k, 10.4 * k).sub(look); dist = dir.length(); dir.normalize();
     aim(THREE, camera, look, dir, dist, o.pitch);
   }

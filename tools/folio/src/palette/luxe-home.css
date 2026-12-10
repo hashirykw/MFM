@@ -325,3 +325,13 @@ ol.tp-steps li::before{content:counter(s);display:grid;place-items:center;width:
 /* course cards: keep the paper label clear of the round expand button in the corner */
 :root:root:root body .courses .course>.code{padding-right:46px!important;align-items:flex-start}
 :root:root:root body .courses .course>.code .lbl{text-align:right;line-height:1.35}
+#salah{overflow-x:clip}
+#salah .salah-stage{z-index:1}
+#salah .salah-stage canvas#salahCanvas{left:-20%!important;top:-20%!important;right:auto!important;bottom:auto!important;width:140%!important;height:140%!important;max-width:none!important;max-height:none!important;background:transparent!important;
+  -webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+#salah .salah-panel{position:relative;z-index:2}
+#salah .salah-note{z-index:2}
+/* next prayer: the name and the countdown never run into each other */
+#salah .sp-next{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+#salah .sp-next b#spNextName{font-size:clamp(1.6rem,2.5vw,2.3rem)!important;overflow-wrap:anywhere}
+#salah .sp-count{font-size:clamp(1.3rem,2vw,1.85rem)!important}
