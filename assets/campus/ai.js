@@ -426,27 +426,30 @@
     const isB = r => /^B/.test(r.part || "") || /b$/.test(r.task || "");
     const tail = /\s*\(\s*[ab]\s*\)\s*$/i;
     const base = r => tail.test(lab(r)) ? lab(r).replace(tail, "").trim().toLowerCase() : "#" + r.id;
-    const st = r => r.state === "marked" ? `<span class="aq-st aq-st--ok">${+r.marks}/${+r.max}</span>`
-      : r.state === "todo" ? (r.missed ? `<span class="aq-st aq-st--bad">Missed</span>` : "")
-      : `<span class="aq-st">${r.state === "returned" ? "Returned" : r.state === "incomplete" ? "Needs a fix" : "Being checked"}</span>`;
     const pn = r => isB(r) ? "Part (b)" : "Part (a)";
+    const IC_UP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>`;
+    const IC_OK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
+    const IC_WAIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`;
+    const stTxt = r => r.state === "marked" ? `${+r.marks}/${+r.max}` : r.state === "returned" ? "Returned" : r.state === "incomplete" ? "Needs a fix" : r.missed ? "Missed" : "Being checked";
     const btn = r => r.state === "todo" && !r.missed
-      ? `<button class="aq-go" type="button" data-asg="${h(r.id)}"><b>Upload ${pn(r)}</b><small>${+r.max} marks</small></button>`
-      : `<div class="aq-go aq-go--done"><b>${pn(r)}</b>${st(r) || `<small>${+r.max} marks</small>`}</div>`;
+      ? `<button class="aq-go" type="button" data-asg="${h(r.id)}"><span class="aq-go__i">${IC_UP}</span><span class="aq-go__t"><b>Upload ${pn(r)}</b><small>${+r.max} marks · photos or PDF</small></span></button>`
+      : `<div class="aq-go aq-go--done aq-go--${r.state === "marked" ? "ok" : r.missed ? "bad" : "wait"}"><span class="aq-go__i">${r.state === "marked" ? IC_OK : IC_WAIT}</span><span class="aq-go__t"><b>${pn(r)}</b><small>${stTxt(r)}</small></span></div>`;
+    const dueTxt = d => new Date(d).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
     let out = "";
     for (const [k, rows] of sets) {
-      const S = SET.get(k), head = S ? S.title : rows[0].title, todo = rows.filter(r => r.state === "todo" && !r.missed).length;
+      const S = SET.get(k), head = S ? S.title : rows[0].title, sent = rows.filter(r => r.state !== "todo").length;
       const groups = new Map(); rows.forEach(r => { const g = rows.length > 1 ? base(r) : "#" + r.id; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); });
-      const cards = [...groups.values()].map(g => { g.sort((a, b) => isB(a) - isB(b)); const nm = S ? (lab(g[0]).replace(tail, "") || lab(g[0])) : "The question";
-        return `<article class="aq"><div class="aq-h"><b>${h(nm)}</b><span>${g.map(pn).join(" + ")} · ${g.reduce((t, r) => t + +r.max, 0)} marks</span></div>
-          ${g.map(r => `<p class="aq-q"><i>${isB(r) ? "b" : "a"}</i><span>${h(String(r.q || "").replace(/^\s*Q?\d+\s*\(\s*[ab]\s*\)\s*/i, ""))}</span></p>`).join("")}
+      const cards = [...groups.values()].map(g => { g.sort((a, b) => isB(a) - isB(b)); const nm = S ? (lab(g[0]).replace(tail, "") || lab(g[0])) : "Q";
+        return `<article class="aq${g.every(r => r.state !== "todo") ? " aq--done" : ""}"><header class="aq-h"><span class="aq-n">${h(nm)}</span><span class="aq-m">${g.map(pn).join(" + ")}<b>${g.reduce((t, r) => t + +r.max, 0)} marks</b></span></header>
+          <div class="aq-qs">${g.map(r => `<p class="aq-q"><i>${isB(r) ? "b" : "a"}</i><span>${h(String(r.q || "").replace(/^\s*Q?\d+\s*\(\s*[ab]\s*\)\s*/i, ""))}</span></p>`).join("")}</div>
           <div class="aq-btns">${g.map(btn).join("")}</div></article>`; }).join("");
-      const due = rows[0].due ? ` · due ${new Date(rows[0].due).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}` : "";
-      out += `<section class="aset"><header class="aset-h"><div><span class="aset-k">Assignment</span><h3>${h(head)}</h3></div>
-        <p>${S ? `Out of <b>${+S.max}</b>${+S.ontime_max ? ` · ${+S.ontime_max} for sending every part on time` : ""}${S.marked ? ` · <b>${+S.marks}/${+S.max}</b> so far` : ""}` : `Out of <b>${+rows[0].max}</b>`}${due}${todo ? ` · <b>${todo}</b> to send` : " · all sent"}</p></header>
+      const max = S ? +S.max : +rows[0].max, pct = Math.round(sent / rows.length * 100);
+      out += `<section class="aset"><header class="aset-h"><div class="aset-t"><span class="aset-k">Assignment</span><h3>${h(head)}</h3>
+          <div class="aset-meta"><span><b>${max}</b> marks</span>${S && +S.ontime_max ? `<span>+${+S.ontime_max} for sending every part on time</span>` : ""}${rows[0].due ? `<span>Due ${dueTxt(rows[0].due)}</span>` : ""}${S && S.marked ? `<span class="aset-sc"><b>${+S.marks}/${max}</b> so far</span>` : ""}</div></div>
+        <div class="aset-prog" role="img" aria-label="${sent} of ${rows.length} parts sent"><span><b>${sent}</b>/${rows.length} sent</span><i><u style="width:${pct}%"></u></i></div></header>
         <div class="aq-row">${cards}</div></section>`;
     }
-    box.innerHTML = `<div class="asg-pick__h"><b>Your assignments</b><span>Pick a question and add the photos of your answer. The question and marks are filled in for you.</span></div>` + out;
+    box.innerHTML = `<div class="asg-pick__h"><b>Your assignments</b><span>Pick a question and add the photos of your answer. Sir's question and the marks are filled in for you.</span></div>` + out;
     box.hidden = false;
   }
   document.addEventListener("click", e => {
