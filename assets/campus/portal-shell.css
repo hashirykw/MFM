@@ -491,3 +491,6 @@ body.portal-in .campus-portal > section:not(.dash){display:none!important}
 :root:root:root:root:root:root body.fp.fp .cpk .cpk-c__d :is(h4){border:0!important;padding:0!important}
 }
 @layer fpbridge{:root:root:root:root:root:root body.fp.fp .cpk .cpk-c__fx li{width:auto!important;flex:none!important;max-width:100%}}
+/* "Already at a campus?": real breathing room, and enough at the bottom for the footer's torn edge */
+@layer fpbridge{:root:root:root:root:root:root body.fp.fp section#verify{padding-top:clamp(56px,7vw,104px)!important;padding-bottom:calc(clamp(56px,7vw,104px) + 48px)!important;height:auto!important}}
+section#verify{padding-top:clamp(56px,7vw,104px)!important;padding-bottom:calc(clamp(56px,7vw,104px) + 48px)!important;height:auto!important}

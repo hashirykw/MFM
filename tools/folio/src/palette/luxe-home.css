@@ -335,3 +335,14 @@ ol.tp-steps li::before{content:counter(s);display:grid;place-items:center;width:
 #salah .sp-next{grid-template-columns:minmax(0,1fr) auto;align-items:end}
 #salah .sp-next b#spNextName{font-size:clamp(1.6rem,2.5vw,2.3rem)!important;overflow-wrap:anywhere}
 #salah .sp-count{font-size:clamp(1.3rem,2vw,1.85rem)!important}
+/* next prayer: sized by the card's own width, so the name and the countdown can never collide at any zoom */
+#salah .salah-panel{container-type:inline-size}
+#salah .sp-next b#spNextName{font-size:clamp(1.5rem,9.5cqi,2.6rem)!important;line-height:.95!important;white-space:nowrap;overflow-wrap:normal}
+#salah .sp-count{font-size:clamp(1.35rem,7cqi,2rem)!important;white-space:nowrap}
+#salah .sp-count-w{min-width:0}
+@container (max-width:520px){
+  #salah .sp-next{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+  #salah .sp-count-w{display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;text-align:left!important;padding:12px 14px}
+  #salah .sp-count-w .lbl{order:0}#salah .sp-count-w .sp-count{order:1;margin-left:auto}#salah .sp-count-w small{order:2;width:100%;text-align:left}
+  #salah .sp-next b#spNextName{font-size:clamp(1.7rem,11cqi,2.6rem)!important}
+}
