@@ -24,8 +24,14 @@
 html.ui-lock,html.ui-lock body{overflow:hidden!important;overscroll-behavior:none}
 html.ui-lock body{padding-right:var(--sbw,0px)}
 :is(#cart,#bot,.modal,.modal-box,#cmdk,.lbx,.lbx-card,#menu,.menu-in,.dn-sheet,.cart-b,.bot-log,.cmdk-list){overscroll-behavior:contain}
-/* every popup that scrolls gets the site's thin green scrollbar */
-:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b){scrollbar-width:thin;scrollbar-color:oklch(48% .07 158 / .55) transparent}
-:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b)::-webkit-scrollbar{width:6px;height:6px}
-:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b)::-webkit-scrollbar-track{background:transparent}
-:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b)::-webkit-scrollbar-thumb{background:oklch(48% .07 158 / .55);border-radius:6px}
+/* every popup that scrolls gets the site's scrollbar: a slim green thumb set inside the card, clear of its
+   rounded corners (Chrome, Edge, Safari, Android); Firefox gets its thin green bar */
+:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b,.lx-pop-card)::-webkit-scrollbar{width:14px;height:14px}
+:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b,.lx-pop-card)::-webkit-scrollbar-track{background:transparent;margin:24px 0}
+:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b,.lx-pop-card)::-webkit-scrollbar-thumb{background:oklch(46% .08 158 / .5) padding-box;border:5px solid transparent;border-radius:10px;min-height:40px}
+:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b,.lx-pop-card)::-webkit-scrollbar-thumb:hover{background-color:oklch(40% .09 158 / .75)}
+:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b,.lx-pop-card)::-webkit-scrollbar-corner{background:transparent}
+[data-theme="dark"] :is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b,.lx-pop-card)::-webkit-scrollbar-thumb{background-color:oklch(80% .06 150 / .35)}
+/* the page sets scrollbar-color on <html>, which popups inherit and which makes Chrome ignore the styles above */
+@supports not (-moz-appearance:none){:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b,.lx-pop-card){scrollbar-color:auto!important;scrollbar-width:auto!important}}
+@supports (-moz-appearance:none){:is(.cart,.modal-box,.lbx-card,.menu-in,.dn-sheet,.bot-log,.cmdk-list,.cart-b,.lx-pop-card){scrollbar-width:thin;scrollbar-color:oklch(46% .08 158 / .55) transparent}}
