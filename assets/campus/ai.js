@@ -150,12 +150,12 @@
   document.querySelectorAll("input[name=via]").forEach(r => r.addEventListener("change", () => {
     const photo = via() === "photo";
     $("typeBox").hidden = photo; $("photoBox").hidden = !photo; qPages.closest(".tick").hidden = !photo;
-    if (!photo) qPages.checked = false;
+    qPages.checked = photo;   /* practice: the question is written at the top of the first page, the answer below it */
   }));
   qPages.closest(".tick").hidden = true;
 
   /* ---- pages: camera one at a time, or several from the gallery / files, PDFs too. Up to 10. ---- */
-  const MAX_PAGES = 20, PAGES = [];   // { file, url, pdf, n }
+  const MAX_PAGES = 5, PAGES = [];   /* Sir's rule: one answer is at most 5 photos (or a PDF of up to 5 pages) */   // { file, url, pdf, n }
   const pagesEl = $("pages"), pc = $("pageCount");
   const total = () => PAGES.reduce((a, p) => a + (p.n || 1), 0);
   async function pdfPages(file) {
@@ -232,7 +232,7 @@
   function shrink(file) {
     return new Promise(res => {
       const odd = !/^image\/(jpeg|png|webp)$/.test(file.type);
-      if (!odd && file.size < 900 * 1024) return res(file);
+      /* always resized to 1600px on the long side: clear for handwriting, and keeps each check cheap */
       const url = URL.createObjectURL(file), img = new Image();
       img.onload = () => {
         const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
@@ -298,17 +298,17 @@
       lis[1].className = "done";
       const ai = AIQ && AIQ.on, wasMock = MOCK, wasSir = TO_SIR, wasAs = AS; TO_SIR = false;
       if (wasAs) { asClear(true); result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Assignment sent</span></p><p>Your <b>${h(wasAs.title)}</b> is checked in the next batch, within 24–48 hours${wasAs.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You'll get a notification when your marks are in, and they show on the Assignments page of your portal.</p><p><a class="btn btn-sm" href="#mine">See my checks</a> <a class="btn btn-sm btn-line" href="/portal#assignments">My assignments</a></p>`);
-        aiRefresh(student(), true); text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = false; maxTouched = false; taskChanged(); clearPages();
+        aiRefresh(student(), true); text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = !$("photoBox").hidden; maxTouched = false; taskChanged(); clearPages();
         try { localStorage.removeItem("xa-draft2"); } catch (e) {} XA.sfx.success && XA.sfx.success(); btn.disabled = false; return; }
       if (wasSir) { result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Sent to Sir Fazil</span></p><p>Your test went straight to Sir Fazil. He checks it himself, and you'll get a notification when your marks are in.</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`);
-        aiRefresh(student(), true); text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = false; maxTouched = false; taskChanged(); clearPages();
+        aiRefresh(student(), true); text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = !$("photoBox").hidden; maxTouched = false; taskChanged(); clearPages();
         try { localStorage.removeItem("xa-draft2"); } catch (e) {} XA.sfx.success && XA.sfx.success(); btn.disabled = false; return; }
       if (wasMock) { useMock(null); loadMocks(); }
       result.insertAdjacentHTML("beforeend", wasMock ? `<p><span class="status wait">Mock sent</span></p><p>Your ${h(wasMock.title)} answer is checked by the MFM team, then Sir Fazil approves your marks. You'll get a notification.</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>` : ai
         ? `<p><span class="status ${test || AIQ.practice_batch ? "wait" : "ok"}">${test ? "Sent to your teacher" : AIQ.practice_batch ? "Back within 24–48 hours" : "Checking now"}</span></p><p>${test ? "Your campus teacher approves it, then it's checked by the MFM team with your class. Your teacher reviews the marks and releases them to everyone together, and you'll get a notification." : (AIQ.practice_batch ? "It comes back to you within 24–48 hours. Your result shows under Your recent checks, with a notification." : "Your result shows under Your recent checks in a minute or two, with a notification when it's ready.")}</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`
         : `<p><span class="status ${test ? "wait" : "ok"}">With Sir Fazil for marking</span></p><p>${test ? "Your test answer is with Sir Fazil. Your marks appear once he approves them, and you'll get a notification." : "Your answer is with Sir Fazil's team. Marks and comments appear under Your recent checks, with a notification when they're ready."}</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`);
       aiRefresh(student(), true);
-      text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = false; maxTouched = false; taskChanged(); clearPages();
+      text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = !$("photoBox").hidden; maxTouched = false; taskChanged(); clearPages();
       try { localStorage.removeItem("xa-draft2"); } catch (e) {}
       XA.sfx.success && XA.sfx.success();
     } catch (e) {
