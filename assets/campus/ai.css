@@ -524,3 +524,27 @@ section#workspace .section-head h2,section#workspace .section-head .lede{margin:
 .ws.is-asg .pick-btn b,.ws.is-asg .pick-btn strong{font-size:.95rem}
 .ws.is-asg #pageCount{font-weight:500!important;font-size:.82rem!important;line-height:1.45!important;font-family:inherit!important;letter-spacing:0!important;color:var(--muted)!important;text-align:left}
 @media (max-width:560px){.ws.is-asg .ws-foot{display:grid}.ws.is-asg #wSubmit{width:100%;justify-content:center}.ws.is-asg #cwBar{padding:14px}}
+/* phones: an assignment's questions sit side by side in a swipeable row, compact, so there's little scrolling */
+@media (max-width:640px){
+  .asg-pick{gap:16px;padding-bottom:18px}
+  .asg-pick__h span{font-size:.84rem}
+  .aset{padding:14px;gap:12px;border-radius:18px}
+  .aset-h{gap:10px}.aset-t h3{font-size:1rem}.aset-meta span{font-size:.74rem;padding:4px 8px}
+  .aset-prog{min-width:0;width:100%;justify-items:stretch;grid-template-columns:auto 1fr;align-items:center;gap:10px}.aset-prog i{width:100%}
+  .aq-row{display:grid;grid-auto-flow:column;grid-auto-columns:86%;grid-template-columns:none;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-inline:2px;margin:0 -14px;padding:2px 14px 10px;scrollbar-width:none}
+  .aq-row::-webkit-scrollbar{display:none}
+  .aq-row:has(.aq:only-child){grid-auto-columns:100%}
+  .aq{scroll-snap-align:start;padding:14px;gap:10px;border-radius:14px}
+  .aq:hover{transform:none}
+  .aq-n{min-width:44px;height:34px;font-size:.9rem;border-radius:10px}
+  .aq-m{font-size:.7rem}.aq-m b{font-size:.84rem}
+  .aq-q{font-size:.84rem;line-height:1.45;grid-template-columns:20px 1fr;gap:8px}
+  .aq-q i{width:20px;height:20px;font-size:.68rem}
+  .aq-q span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .aq-btns{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+  .aq-go{padding:9px 10px;gap:8px;border-radius:11px}
+  .aq-go__i{width:26px;height:26px;border-radius:8px}.aq-go__i svg{width:15px;height:15px}
+  .aq-go__t b{font-size:.8rem;white-space:nowrap}.aq-go__t small{font-size:.68rem}
+  .aq-both{padding:9px 10px;gap:8px;border-radius:11px}.aq-both span{font-size:.8rem}.aq-both small{font-size:.68rem}
+}

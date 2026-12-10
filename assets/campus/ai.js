@@ -446,7 +446,7 @@
     const IC_WAIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`;
     const stTxt = r => r.state === "marked" ? `${+r.marks}/${+r.max}` : r.state === "returned" ? "Returned" : r.state === "incomplete" ? "Needs a fix" : r.missed ? "Missed" : "Being checked";
     const btn = r => r.state === "todo" && !r.missed
-      ? `<button class="aq-go" type="button" data-asg="${h(r.id)}"><span class="aq-go__i">${IC_UP}</span><span class="aq-go__t"><b>Upload ${pn(r)}</b><small>${+r.max} marks · photos or PDF</small></span></button>`
+      ? `<button class="aq-go" type="button" data-asg="${h(r.id)}"><span class="aq-go__i">${IC_UP}</span><span class="aq-go__t"><b>Upload ${pn(r)}</b><small>${+r.max} marks</small></span></button>`
       : `<div class="aq-go aq-go--done aq-go--${r.state === "marked" ? "ok" : r.missed ? "bad" : "wait"}"><span class="aq-go__i">${r.state === "marked" ? IC_OK : IC_WAIT}</span><span class="aq-go__t"><b>${pn(r)}</b><small>${stTxt(r)}</small></span></div>`;
     const dueTxt = d => new Date(d).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
     let out = "";
@@ -456,7 +456,7 @@
       const cards = [...groups.values()].map(g => { g.sort((a, b) => isB(a) - isB(b)); const nm = S ? (lab(g[0]).replace(tail, "") || lab(g[0])) : "Q";
         return `<article class="aq${g.every(r => r.state !== "todo") ? " aq--done" : ""}"><header class="aq-h"><span class="aq-n">${h(nm)}</span><span class="aq-m">${g.map(pn).join(" + ")}<b>${g.reduce((t, r) => t + +r.max, 0)} marks</b></span></header>
           <div class="aq-qs">${g.map(r => `<p class="aq-q"><i>${isB(r) ? "b" : "a"}</i><span>${h(String(r.q || "").replace(/^\s*Q?\d+\s*\(\s*[ab]\s*\)\s*/i, ""))}</span></p>`).join("")}</div>
-          <div class="aq-btns">${g.map(btn).join("")}</div>${g.length === 2 && g.every(r => r.state === "todo" && !r.missed) ? `<button class="aq-both" type="button" data-asg="${h(g[0].id)}" data-asg-b="${h(g[1].id)}">${IC_UP}<span>Upload both parts together <small>one PDF or one set of photos</small></span></button>` : ""}</article>`; }).join("");
+          <div class="aq-btns">${g.map(btn).join("")}</div>${g.length === 2 && g.every(r => r.state === "todo" && !r.missed) ? `<button class="aq-both" type="button" data-asg="${h(g[0].id)}" data-asg-b="${h(g[1].id)}">${IC_UP}<span>Both parts together <small>one PDF or one set of photos</small></span></button>` : ""}</article>`; }).join("");
       const max = S ? +S.max : +rows[0].max, pct = Math.round(sent / rows.length * 100);
       out += `<section class="aset"><header class="aset-h"><div class="aset-t"><span class="aset-k">Assignment</span><h3>${h(head)}</h3>
           <div class="aset-meta"><span><b>${max}</b> marks</span>${S && +S.ontime_max ? `<span>+${+S.ontime_max} for sending every part on time</span>` : ""}${rows[0].due ? `<span>Due ${dueTxt(rows[0].due)}</span>` : ""}${S && S.marked ? `<span class="aset-sc"><b>${+S.marks}/${max}</b> so far</span>` : ""}</div></div>

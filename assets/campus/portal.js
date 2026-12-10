@@ -484,6 +484,15 @@
     if (innerWidth < 1000) scrollTo({ top: 0, behavior: XA.reduce ? "auto" : "smooth" });
   }
   document.querySelectorAll(".dn").forEach(b => b.addEventListener("click", () => go(b.dataset.v)));
+  /* phone bar: the four main sections stay in the bar, the rest open from More */
+  { const mo = document.getElementById("dnMore"), sh = document.getElementById("dnSheet"), sc = document.getElementById("dnScrim");
+    const set = o => { sh.hidden = !o; sc.hidden = !o; mo.setAttribute("aria-expanded", o ? "true" : "false"); };
+    if (mo && sh && sc) {
+      mo.addEventListener("click", () => set(sh.hidden)); sc.addEventListener("click", () => set(false));
+      document.getElementById("dnClose").addEventListener("click", () => set(false));
+      sh.querySelectorAll(".dns").forEach(b => b.addEventListener("click", () => set(false)));
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && !sh.hidden) { set(false); mo.focus(); } });
+    } }
   document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.dataset.go); } });
   [["noteFilters", f => renderNotes(f)], ["lecFilters", f => renderLectures(f)]].forEach(([id, fn]) =>
     document.getElementById(id).addEventListener("click", e => {
