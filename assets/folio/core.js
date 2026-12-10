@@ -178,15 +178,19 @@ const AO = [["AO1","Knowledge",68],["AO2","Understanding",32]];
 
 /* Notes catalogue. Prices are never shown on the site: his team quotes them on WhatsApp. */
 const PRODUCTS = [
- {id:"p1-notes", code:"2058", lvl:"O Level · IGCSE", t:"Paper 1 Notes", d:"The history of the Qur'an, the life of the Prophet and the first Islamic community, written as 10-mark answers.", cc:"var(--c-accent)"},
- {id:"p2-notes", code:"2058", lvl:"O Level · IGCSE", t:"Paper 2 Notes", d:"The history of the Hadiths, the Rightly Guided Caliphs, and the Articles of Faith and Pillars of Islam.", cc:"var(--c-cool)"},
- {id:"passages", code:"2058", lvl:"O Level · IGCSE", t:"The 15 Qur'anic Passages", d:"Every set passage with its themes, importance today and linked verses for evidence.", cc:"var(--c-eco)"},
- {id:"hadiths", code:"2058", lvl:"O Level · IGCSE", t:"The 20 Hadiths", d:"Each set Hadith with its teaching and how Muslims act on it, ready for Paper 2 Question 1.", cc:"var(--c-pink)"},
- {id:"seerah", code:"2058", lvl:"O Level · IGCSE", t:"Seerah Timeline & Battles", d:"The Prophet's life from 570 to 632 in order, with the dates, numbers and names examiners look for.", cc:"var(--c-bad)"},
- {id:"part-b", code:"2058", lvl:"O Level · IGCSE", t:"Part (b) Answer Bank", d:"Model 4-mark answers that explain significance and lessons for Muslims today.", cc:"var(--c-accent)"},
- {id:"top-p1", code:"2058", lvl:"Past papers", t:"Topical Past Papers · Paper 1", d:"Paper 1 questions sorted by topic, with mark-scheme points alongside.", cc:"var(--c-cool)"},
- {id:"top-p2", code:"2058", lvl:"Past papers", t:"Topical Past Papers · Paper 2", d:"Paper 2 questions sorted by topic, with mark-scheme points alongside.", cc:"var(--c-eco)"},
- {id:"mfm-book", code:"2058 · 0493", lvl:"New edition 2026–27", t:"O Level & IGCSE Islamiyat — the MFM book", d:"Sir Mohammad Fazil Maniya's own Islamiyat book, new edition for the 2026 and 2027 exams.", cc:"var(--c-eco)", img:"mfm-book.webp"}
+ {id:"nt-1-12", code:"Sections 1.1 & 1.2", lvl:"Notes booklet · Paper 1", t:"The Holy Qur'an", d:"Allah in Himself, the created world, Allah's Messengers, revelation, compilation, major themes and sources of Islamic law.", cc:"var(--c-accent)", img:"/assets/img/books/covers/nt-1-12-front.webp"},
+ {id:"nt-1-34", code:"Sections 1.3 & 1.4", lvl:"Notes booklet · Paper 1", t:"Life of the Prophet ﷺ & the First Islamic Community", d:"The life of the Holy Prophet and the first Islamic community, written for the exam.", cc:"var(--c-accent)", img:"/assets/img/books/covers/nt-1-34-front.webp"},
+ {id:"nt-2-12", code:"Sections 2.1 & 2.2", lvl:"Notes booklet · Paper 2", t:"Hadith", d:"The 20 Hadiths, compilation, types, authenticity, Hadith books, themes, and Hadith as a source of guidance and law.", cc:"var(--c-accent)", img:"/assets/img/books/covers/nt-2-12-front.webp"},
+ {id:"nt-2-34", code:"Sections 2.3 & 2.4", lvl:"Notes booklet · Paper 2", t:"Caliphate, Faith & Pillars", d:"The Rightly Guided Caliphs, the Articles of Faith, Jihad and the Pillars of Islam.", cc:"var(--c-accent)", img:"/assets/img/books/covers/nt-2-34-front.webp"},
+ {id:"wb-1-1", code:"Paper 1 · Section 1", lvl:"Workbook · marking scheme", t:"15 Passages of the Holy Qur'an", d:"Allah in Himself, the created world and Allah's Messengers, with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-1-1-front.webp"},
+ {id:"wb-1-2", code:"Paper 1 · Section 2", lvl:"Workbook · marking scheme", t:"History & Importance of the Qur'an", d:"Revelation, compilation, major themes and sources of Islamic law, with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-1-2-front.webp"},
+ {id:"wb-1-3", code:"Paper 1 · Section 3", lvl:"Workbook · marking scheme", t:"The Life of the Holy Prophet ﷺ", d:"Makkah, Madinah, his qualities, relations and the position of women, with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-1-3-front.webp"},
+ {id:"wb-1-4", code:"Paper 1 · Section 4", lvl:"Workbook · marking scheme", t:"The First Islamic Community", d:"The Ten Blessed, the Mothers of the Believers, his descendants, the Muhajirun and Ansar, and the scribes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-1-4-front.webp"},
+ {id:"wb-2-1", code:"Paper 2 · Section 1", lvl:"Workbook · marking scheme", t:"20 Hadiths of the Holy Prophet ﷺ", d:"Every set Hadith with its teaching and how Muslims act on it, with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-2-1-front.webp"},
+ {id:"wb-2-2", code:"Paper 2 · Section 2", lvl:"Workbook · marking scheme", t:"History & Importance of Hadith", d:"Compilation, types, authenticity, the Hadith books, themes, and Hadith as a source of guidance and law.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-2-2-front.webp"},
+ {id:"wb-2-3", code:"Paper 2 · Section 3", lvl:"Workbook · marking scheme", t:"The 4 Rightly Guided Caliphs", d:"Hazrat Abu Bakr, Hazrat Umar, Hazrat Usman and Hazrat Ali (R), with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-2-3-front.webp"},
+ {id:"wb-2-4", code:"Paper 2 · Section 4", lvl:"Workbook · marking scheme", t:"Articles of Faith & Pillars of Islam", d:"The Articles of Faith, Jihad and the Pillars of Islam, with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-2-4-front.webp"},
+ {id:"mfm-book", code:"2058 · 0493", lvl:"New edition 2026–27", t:"O Level & IGCSE Islamiyat — the MFM book", d:"Sir Mohammad Fazil Maniya's own Islamiyat book, new edition for the 2026 and 2027 exams.", cc:"var(--c-eco)", img:"/mfm-book.webp"}
 ];
 
 /* Key terms. [term, meaning, topic] */

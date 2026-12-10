@@ -132,13 +132,13 @@
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i></i><span>Notes store</span></nav>
       <h1 class="display" data-split>Notes that <em>score.</em></h1>
-      <p class="lede" data-rv>Paper 1 and 2 notes, the passages, the Hadiths and topicals. Printed or PDF.</p>
+      <p class="lede" data-rv>Sir Fazil&rsquo;s notes booklets and workbooks with marking schemes, for Paper 1 and Paper 2. Printed or PDF.</p>
       <div class="phero-meta" data-rv><button class="btn btn-pri" type="button" data-cart-open>View cart <span class="n-badge" data-cart-n></span></button><button class="btn btn-ghost" type="button" id="nBot">Help me choose</button></div>
     </div>
     <div class="n-stack" aria-hidden="true" data-rv="scale">
-      <div class="p-book b1"><div class="p-front"><small>O Level &middot; IGCSE</small><i>Sir Fazil Maniya</i><b>2058</b><em>Paper 1 Notes</em></div></div>
-      <div class="p-book b2"><div class="p-front"><small>O Level &middot; IGCSE</small><i>Sir Fazil Maniya</i><b>2058</b><em>The 15 Qur&rsquo;anic Passages</em></div></div>
-      <div class="p-book b3"><div class="p-front"><small>O Level &middot; IGCSE</small><i>Sir Fazil Maniya</i><b>0493</b><em>The 20 Hadiths</em></div></div>
+      <div class="p-book p-cover b1"><img src="/assets/img/books/covers/nt-1-12-front.webp" alt="" width="420" height="594" decoding="async"></div>
+      <div class="p-book p-cover b2"><img src="/assets/img/books/covers/nt-1-34-front.webp" alt="" width="420" height="594" decoding="async"></div>
+      <div class="p-book p-cover b3"><img src="/assets/img/books/covers/nt-2-12-front.webp" alt="" width="420" height="594" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -180,7 +180,7 @@
 <section class="s-paper n-main">
   <div class="wrap">
     <div class="n-tools card">
-      <div class="seg" id="nFilter"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="notes">Notes &amp; booklets</button><button type="button" aria-pressed="false" data-f="pp">Past-paper books</button></div>
+      <div class="seg" id="nFilter"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="notes">Notes booklets</button><button type="button" aria-pressed="false" data-f="wb">Workbooks</button></div>
       <div class="seg seg-sm" id="nFmt" aria-label="Format"><button type="button" aria-pressed="true" data-f="print">Printed</button><button type="button" aria-pressed="false" data-f="pdf">PDF</button></div>
     </div>
     <div class="shop" id="shop"></div>
@@ -236,13 +236,13 @@
 <script src="/config.js?v=20"></script>
 <script src="/assets/folio/luxe.js?v=36c47334"></script>
 <script src="/assets/folio/mfm.js?v=4ce80491"></script>
-<script src="/assets/folio/core.js?v=881e00d1"></script>
+<script src="/assets/folio/core.js?v=e8f9a36b"></script>
 <script src="/assets/folio/shell.js?v=3d2dc008"></script>
 <script>/* notes store · prices are quoted by his team, so the page never shows a number it can't stand behind */
 RA.page(function () {
 const { $, $$, esc } = RA, D = RA.DATA;
 let filt = 'all', fmt = 'print';
-const inF = (p, f) => f === 'all' || (f === 'pp' && /Past papers/.test(p.lvl)) || (f === 'notes' && !/Past papers/.test(p.lvl));
+const inF = (p, f) => f === 'all' || (f === 'notes' && /^Notes/.test(p.lvl)) || (f === 'wb' && /^Workbook/.test(p.lvl));
 const book = p => p.img ? '<div class="p-book p-cover"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"></div>' : '<div class="p-book"><div class="p-front"><small>' + esc(p.lvl) + '</small><i>Sir Fazil Maniya</i><b>' + p.code + '</b><em>' + esc(p.t) + '</em></div></div>';
 function render() {
   const list = D.PRODUCTS.filter(p => inF(p, filt));
