@@ -292,13 +292,15 @@
       }
       const lis = result.querySelectorAll("li"); lis[0].className = "done"; lis[1].className = "now";
       const q = qText.value.trim(), no = qno.value.trim();
-      const { error } = await DB.from("submissions").insert({ student_id: u.user.id, mode: test ? "test" : "practice",
+      const row = { student_id: u.user.id, mode: test ? "test" : "practice",
         paper: (label + (no ? " · " + no : "")).slice(0, 160), task: task.value, question_no: no || null, max_marks: Number(maxIn.value),
-        question: q || null, question_in_pages: photo && qPages.checked, answer_text: photo ? null : text.value.trim().slice(0, 20000), image_paths: paths, mock_id: MOCK && !AS ? MOCK.id : null, to_sir: TO_SIR && test && !MOCK && !AS, lecture_id: AS ? AS.id : null });
+        question: q || null, question_in_pages: photo && qPages.checked, answer_text: photo ? null : text.value.trim().slice(0, 20000), image_paths: paths, mock_id: MOCK && !AS ? MOCK.id : null, to_sir: TO_SIR && test && !MOCK && !AS, lecture_id: AS ? AS.id : null };
+      // both parts in one upload: the same pages go in as one row per part, each marked on its own
+      const { error } = await DB.from("submissions").insert(AS && AS.both ? AS.both.map(x => ({ ...row, lecture_id: x.id, both_parts: true })) : row);
       if (error) throw error;
       lis[1].className = "done";
       const ai = AIQ && AIQ.on, wasMock = MOCK, wasSir = TO_SIR, wasAs = AS; TO_SIR = false;
-      if (wasAs) { asClear(true); loadPick(); result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Assignment sent</span></p><p>Your <b>${h(wasAs.title)}</b> is checked in the next batch, within 24–48 hours${wasAs.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You'll get a notification when your marks are in, and they show on the Assignments page of your portal.</p><p><a class="btn btn-sm" href="#mine">See my checks</a> <a class="btn btn-sm btn-line" href="/portal#assignments">My assignments</a></p>`);
+      if (wasAs) { asClear(true); loadPick(); result.insertAdjacentHTML("beforeend", `<p><span class="status wait">${wasAs.both ? "Both parts sent" : "Sent"}</span></p><p>Your <b>${h((wasAs.both || [wasAs]).map(x => String(x.title).split(" · ").slice(-1)[0]).join(" + "))}</b> is checked in the next batch, within 24–48 hours${wasAs.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You'll get a notification when your marks are in, and they show on the Assignments page of your portal.</p><p><a class="btn btn-sm" href="#mine">See my checks</a> <a class="btn btn-sm btn-line" href="/portal#assignments">My assignments</a></p>`);
         aiRefresh(student(), true); text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = !$("photoBox").hidden; maxTouched = false; taskChanged(); clearPages();
         try { localStorage.removeItem("xa-draft2"); } catch (e) {} XA.sfx.success && XA.sfx.success(); btn.disabled = false; return; }
       if (wasSir) { result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Sent to Sir Fazil</span></p><p>Your test went straight to Sir Fazil. He checks it himself, and you'll get a notification when your marks are in.</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`);
@@ -388,30 +390,42 @@
   function asClear(keepUrl) {
     AS = null; const bar = document.getElementById("cwBar"); if (bar) bar.hidden = true;
     qText.readOnly = false; maxIn.readOnly = false; ws.classList.remove("is-asg"); document.querySelectorAll(".aq-go.on").forEach(b => b.classList.remove("on"));
+    const sb = $("wSubmit"), hn = $("wHint"); if (sb.dataset.label) sb.textContent = sb.dataset.label; if (hn.dataset.label) hn.textContent = hn.dataset.label;
     if (!keepUrl) { qText.value = ""; qno.value = ""; maxTouched = false; taskChanged(); }
     try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {}
   }
-  async function loadAssignment(id) {
-    let r = null; try { r = (await DB.rpc("lecture_extras", { p_lecture: id })).data; } catch (e) {}
+  async function loadAssignment(id, idB) {
+    const get = async x => { try { return (await DB.rpc("lecture_extras", { p_lecture: x })).data; } catch (e) { return null; } };
+    const [r, rb] = await Promise.all([get(id), idB ? get(idB) : null]);
     let bar = document.getElementById("cwBar");
     if (!bar) { bar = document.createElement("div"); bar.id = "cwBar"; bar.className = "cw-bar"; $("wMocks").before(bar); }
-    if (!r || !r.ok || r.kind !== "assignment") { bar.innerHTML = `<span class="cw-bar__k">Assignment</span><div><b>This assignment isn't open for you</b><span>Open it again from the Assignments page of your portal.</span></div>`; bar.hidden = false; return; }
-    if (r.mine) { bar.innerHTML = `<span class="cw-bar__k">Assignment</span><div><b>${h(r.title)}: already sent</b><span>${r.mine.state === "marked" ? `Your marks: ${+r.mine.marks}/${r.mine.max}.` : "It's being checked; you'll get a notification."} See it on the Assignments page of your portal.</span></div><a class="link-btn" href="/portal#assignments">Open</a>`; bar.hidden = false; return; }
-    if (!r.open) { bar.innerHTML = `<span class="cw-bar__k">Assignment</span><div><b>${h(r.title)} is closed</b><span>The due date has passed.</span></div>`; bar.hidden = false; return; }
-    AS = r; if (MOCK) useMock(null);
+    const stop = (t, s) => { bar.innerHTML = `<span class="cw-bar__k">Assignment</span><div><b>${t}</b><span>${s}</span></div><button class="link-btn" type="button" id="cwOff">Back</button>`; bar.hidden = false; $("cwOff").addEventListener("click", () => asClear()); };
+    for (const x of idB ? [r, rb] : [r]) {
+      if (!x || !x.ok || x.kind !== "assignment") return stop("This question isn't open for you", "Open it again from the Assignments page of your portal.");
+      if (x.mine) return stop(`${h(x.title)}: already sent`, x.mine.state === "marked" ? `Your marks: ${+x.mine.marks}/${x.mine.max}.` : "It's being checked; you'll get a notification.");
+      if (!x.open) return stop(`${h(x.title)} is closed`, "The due date has passed.");
+    }
+    AS = r; AS.both = idB ? [r, rb] : null; if (MOCK) useMock(null);
     const p = document.querySelector("input[name=mode][value=practice]"); if (p) { p.checked = true; p.dispatchEvent(new Event("change", { bubbles: true })); }
     if (r.task && [...task.options].some(o => o.value === r.task)) { task.value = r.task; task.dispatchEvent(new Event("change")); if (task._x) task._x.sync(); }
     maxIn.value = r.max; maxTouched = true; maxIn.readOnly = true;
     qText.value = r.classwork || ""; qText.readOnly = true; qno.value = ("Assignment · " + r.title).slice(0, 40);
+    const all = AS.both || [r], name = x => String(x.title).split(" · ").slice(-1)[0], tot = all.reduce((t, x) => t + +x.max, 0);
     const late = r.due && new Date(r.due) < new Date();
-    bar.innerHTML = `<span class="cw-bar__k">Assignment</span><div><b>${h(r.title)} · out of ${r.max}</b><span>${r.due ? (late ? "The due date has passed: it will be marked late. " : "Due " + new Date(r.due).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + ". ") : ""}Sir Fazil's question and marks are filled in. Add clear photos of every page of your work and send it. You can send it once, and it doesn't use your practice checks.</span></div><button class="link-btn" type="button" id="cwOff">Not now</button>`;
+    const due = r.due ? (late ? "Past the due date: it will be marked late." : "Due " + new Date(r.due).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + ".") : "";
+    bar.innerHTML = `<span class="cw-bar__k">${AS.both ? "Both parts" : "Uploading"}</span>
+      <div><b>${h(all.map(name).join(" + "))} · ${tot} marks</b>
+        ${all.map(x => `<q class="cw-bar__q">${h(x.classwork || "")}</q>`).join("")}
+        <span class="cw-bar__n">${AS.both ? "Put both answers in one PDF or one set of photos, part (a) first, then part (b)." : "Add clear photos or a PDF of your answer."} Up to 5 pages. ${due}</span></div>
+      <button class="link-btn" type="button" id="cwOff">Back</button>`;
     bar.hidden = false;
-    $("cwOff").addEventListener("click", () => asClear());
-    if (r.classwork) bar.querySelector("div").insertAdjacentHTML("beforeend", `<q class="cw-bar__q">${h(r.classwork)}</q>`);
-    // the question, task and marks are Sir's: hide them and go straight to the photos
+    $("cwOff").addEventListener("click", () => { asClear(); const pk = document.getElementById("asgPick"); if (pk) pk.scrollIntoView({ block: "start", behavior: XA.reduce ? "auto" : "smooth" }); });
+    // only the question, the upload and the send button: the rest of the form is hidden
     ws.classList.add("is-asg");
     const ph = document.querySelector("input[name=via][value=photo]"); if (ph && !ph.checked) { ph.checked = true; ph.dispatchEvent(new Event("change", { bubbles: true })); }
-    setTimeout(() => bar.scrollIntoView({ block: "start", behavior: XA.reduce ? "auto" : "smooth" }), 250);
+    $("wSubmit").dataset.label = $("wSubmit").dataset.label || $("wSubmit").textContent; $("wSubmit").textContent = AS.both ? "Send both parts" : "Send " + name(r);
+    $("wHint").dataset.label = $("wHint").dataset.label || $("wHint").textContent; $("wHint").textContent = "Checked in the next batch. You'll get a notification when your marks are in.";
+    setTimeout(() => bar.scrollIntoView({ block: "start", behavior: XA.reduce ? "auto" : "smooth" }), 200);
   }
   /* ---- the assignment picker: every assignment as cards, one question per card; Part (a) and Part (b)
      of the same question sit side by side, so the student picks one and only adds the photos ---- */
@@ -442,7 +456,7 @@
       const cards = [...groups.values()].map(g => { g.sort((a, b) => isB(a) - isB(b)); const nm = S ? (lab(g[0]).replace(tail, "") || lab(g[0])) : "Q";
         return `<article class="aq${g.every(r => r.state !== "todo") ? " aq--done" : ""}"><header class="aq-h"><span class="aq-n">${h(nm)}</span><span class="aq-m">${g.map(pn).join(" + ")}<b>${g.reduce((t, r) => t + +r.max, 0)} marks</b></span></header>
           <div class="aq-qs">${g.map(r => `<p class="aq-q"><i>${isB(r) ? "b" : "a"}</i><span>${h(String(r.q || "").replace(/^\s*Q?\d+\s*\(\s*[ab]\s*\)\s*/i, ""))}</span></p>`).join("")}</div>
-          <div class="aq-btns">${g.map(btn).join("")}</div></article>`; }).join("");
+          <div class="aq-btns">${g.map(btn).join("")}</div>${g.length === 2 && g.every(r => r.state === "todo" && !r.missed) ? `<button class="aq-both" type="button" data-asg="${h(g[0].id)}" data-asg-b="${h(g[1].id)}">${IC_UP}<span>Upload both parts together <small>one PDF or one set of photos</small></span></button>` : ""}</article>`; }).join("");
       const max = S ? +S.max : +rows[0].max, pct = Math.round(sent / rows.length * 100);
       out += `<section class="aset"><header class="aset-h"><div class="aset-t"><span class="aset-k">Assignment</span><h3>${h(head)}</h3>
           <div class="aset-meta"><span><b>${max}</b> marks</span>${S && +S.ontime_max ? `<span>+${+S.ontime_max} for sending every part on time</span>` : ""}${rows[0].due ? `<span>Due ${dueTxt(rows[0].due)}</span>` : ""}${S && S.marked ? `<span class="aset-sc"><b>${+S.marks}/${max}</b> so far</span>` : ""}</div></div>
@@ -453,9 +467,9 @@
     box.hidden = false;
   }
   document.addEventListener("click", e => {
-    const b = e.target.closest(".aq-go[data-asg]"); if (!b) return;
-    document.querySelectorAll(".aq-go.on").forEach(x => x.classList.remove("on")); b.classList.add("on");
-    loadAssignment(b.dataset.asg);
+    const b = e.target.closest("[data-asg]"); if (!b) return;
+    document.querySelectorAll(".aq-go.on,.aq-both.on").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    loadAssignment(b.dataset.asg, b.dataset.asgB || null);
   });
 
   async function loadClasswork() {

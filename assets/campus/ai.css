@@ -498,3 +498,29 @@ section#workspace .section-head h2,section#workspace .section-head .lede{margin:
 :root[data-theme="dark"] .aq-q i{color:#a3c7ae}
 :root[data-theme="dark"] .aset-meta span,:root[data-theme="dark"] .aq-go--done{background:rgba(255,255,255,.06);color:var(--text)}
 :root[data-theme="dark"] .aq-go--ok{color:#8fd1a8}
+/* both parts in one upload */
+.aq-both{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;border:1.5px dashed rgba(25,87,57,.45);background:transparent;color:var(--ag,#195739);font:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.aq-both svg{width:18px;height:18px;flex:none}.aq-both span{display:grid;gap:1px;font-weight:700;font-size:.86rem}.aq-both small{font-weight:500;font-size:.72rem;opacity:.75}
+.aq-both:hover{background:rgba(25,87,57,.06);border-style:solid}.aq-both.on{background:var(--gold,#a8843a);border-color:var(--gold,#a8843a);color:#fff}
+:root[data-theme="dark"] .aq-both{color:#cfe8d6;border-color:rgba(163,199,174,.45)}
+/* uploading an assignment: only the question, the pages and the send button */
+.ws.is-asg #asgPick,.ws.is-asg #wStep2,.ws.is-asg #wQuota,.ws.is-asg #wAsk,.ws.is-asg #wMocks{display:none!important}
+.ws.is-asg #cwBar:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:start;padding:18px;border-radius:16px;border:1px solid rgba(25,87,57,.2);background:rgba(25,87,57,.05)}
+.ws.is-asg #cwBar .cw-bar__k{grid-column:1/-1;font:700 .66rem/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:#195739}
+.ws.is-asg #cwBar>div{display:grid;gap:8px;min-width:0}.ws.is-asg #cwBar>div>b{font-family:var(--display);font-size:1.05rem}
+.ws.is-asg #cwBar .cw-bar__q{margin:0;padding:10px 12px;border-radius:10px;background:#fdfdfa;border:1px solid rgba(20,26,22,.08);color:var(--ink-3,#2c3a31)}
+.ws.is-asg #cwBar .cw-bar__n{color:var(--muted);font-size:.84rem;line-height:1.5}
+.ws.is-asg #cwBar #cwOff{grid-row:2;grid-column:2;align-self:start}
+.ws.is-asg #photoBox{padding:16px;border-radius:16px;border:1px solid rgba(20,26,22,.1)}
+.ws.is-asg #photoBox>.label{display:none}
+:root[data-theme="dark"] .ws.is-asg #cwBar{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+:root[data-theme="dark"] .ws.is-asg #cwBar .cw-bar__q{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:var(--text)}
+:root[data-theme="dark"] .ws.is-asg #cwBar .cw-bar__k{color:#a3c7ae}
+.ws.is-asg #cwBar .cw-bar__k{padding:0;border-radius:0;background:none}
+.ws.is-asg #cwBar .cw-bar__k{grid-row:1;grid-column:1;align-self:center}
+.ws.is-asg #cwBar #cwOff{grid-row:1;grid-column:2;align-self:center}
+.ws.is-asg #cwBar>div{grid-row:2;grid-column:1/-1}
+.ws.is-asg .pick-btn,.ws.is-asg .pick-btn *{text-transform:none!important;letter-spacing:0!important}
+.ws.is-asg .pick-btn b,.ws.is-asg .pick-btn strong{font-size:.95rem}
+.ws.is-asg #pageCount{font-weight:500!important;font-size:.82rem!important;line-height:1.45!important;font-family:inherit!important;letter-spacing:0!important;color:var(--muted)!important;text-align:left}
+@media (max-width:560px){.ws.is-asg .ws-foot{display:grid}.ws.is-asg #wSubmit{width:100%;justify-content:center}.ws.is-asg #cwBar{padding:14px}}
