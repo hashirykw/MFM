@@ -494,3 +494,18 @@ body.portal-in .campus-portal > section:not(.dash){display:none!important}
 /* "Already at a campus?": real breathing room, and enough at the bottom for the footer's torn edge */
 @layer fpbridge{:root:root:root:root:root:root body.fp.fp section#verify{padding-top:clamp(56px,7vw,104px)!important;padding-bottom:calc(clamp(56px,7vw,104px) + 48px)!important;height:auto!important}}
 section#verify{padding-top:clamp(56px,7vw,104px)!important;padding-bottom:calc(clamp(56px,7vw,104px) + 48px)!important;height:auto!important}
+
+/* desktop: every tab fits on screen at any laptop height (125% scaling included), no sidebar scrolling */
+@layer fpbridge{
+@media (min-width:1000px){
+:root:root:root:root:root:root body.fp.fp .campus .dash-side{gap:clamp(6px,1.2vh,14px)!important;padding:clamp(10px,1.6vh,18px) 14px clamp(10px,1.4vh,16px)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me{padding:clamp(7px,1.1vh,12px) 12px!important;gap:10px!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-side .me .avatar{width:clamp(36px,5.4vh,46px)!important;height:clamp(36px,5.4vh,46px)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-nav{flex:1 1 auto!important;min-height:0!important;gap:clamp(3px,.7vh,8px)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn{flex:1 1 0!important;min-height:34px!important;max-height:58px!important;padding:3px 12px!important;gap:12px!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn-ic{width:clamp(28px,4.2vh,36px)!important;height:clamp(28px,4.2vh,36px)!important;border-radius:9px!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn-ic svg{width:clamp(15px,2.2vh,18px)!important;height:clamp(15px,2.2vh,18px)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn-g{margin:clamp(2px,.6vh,8px) 4px 0!important}
+}
+@media (min-width:1000px) and (max-height:900px){:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn-sub{display:none!important}:root:root:root:root:root:root body.fp.fp .campus .dash-side .me-go{display:none!important}}
+}
