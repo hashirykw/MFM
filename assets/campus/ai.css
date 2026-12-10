@@ -443,3 +443,29 @@ body.fee-due #workspace{opacity:.45;filter:saturate(.3);pointer-events:none}
 :root:root:root .sample-grid .fb li.plus::before{background:rgba(163,199,174,.22)!important;color:#cfe8d6!important}
 :root:root:root .sample-grid .fb li.minus::before{background:rgba(212,175,95,.22)!important;color:#e7c983!important}
 :root:root:root .sample-grid .script-head span+span{color:oklch(30% .014 158)!important;opacity:1!important}
+/* ---- assignment picker: one card per question, Part (a) and Part (b) side by side ---- */
+.asg-pick{display:grid;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--rule,rgba(20,26,22,.12))}
+.asg-pick__h{display:grid;gap:4px}.asg-pick__h b{font-family:var(--display);font-size:1.15rem}.asg-pick__h span{color:var(--muted);font-size:.9rem;line-height:1.5}
+.aset{display:grid;gap:12px}
+.aset-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px}
+.aset-h h3{margin:2px 0 0;font-size:1.05rem}.aset-k{font:700 .68rem/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--ember,#195739)}
+.aset-h p{margin:0;color:var(--muted);font-size:.86rem}.aset-h p b{color:var(--ink,#141a16)}
+.aq-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.aq{display:grid;gap:10px;align-content:start;padding:16px;border-radius:16px;border:1px solid var(--rule,rgba(20,26,22,.14));background:var(--paper,#fdfdfa);box-shadow:0 14px 30px -26px rgba(20,26,22,.5)}
+.aq-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.aq-h b{font-family:var(--display);font-size:1rem}.aq-h span{color:var(--muted);font-size:.78rem;white-space:nowrap}
+.aq-q{margin:0;display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.88rem;line-height:1.5;color:var(--ink-3,#2c3a31)}
+.aq-q i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(25,87,57,.1);color:var(--ember,#195739);font:800 .72rem/1 var(--f-mono,monospace);font-style:normal}
+.aq-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:2px}
+.aq-go{display:grid;gap:2px;justify-items:start;padding:11px 13px;border-radius:12px;border:1.5px solid var(--ember,#195739);background:transparent;color:var(--ember,#195739);font:inherit;text-align:left;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.aq-go b{font-size:.88rem}.aq-go small{font-size:.74rem;opacity:.75}
+.aq-go[data-asg]:hover{background:rgba(25,87,57,.08)}.aq-go[data-asg]:active{transform:scale(.98)}
+.aq-go.on{background:var(--ember,#195739);color:#fff}
+.aq-go--done{border-style:dashed;border-color:var(--rule,rgba(20,26,22,.2));color:var(--muted);cursor:default}
+.aq-st{display:inline-block;margin-top:2px;padding:3px 8px;border-radius:7px;background:rgba(20,26,22,.06);font-size:.74rem;font-weight:700;color:var(--ink-3,#2c3a31)}
+.aq-st--ok{background:rgba(31,122,71,.12);color:#1F7A47}.aq-st--bad{background:rgba(180,60,40,.1);color:#a3402b}
+.cw-bar__q{display:block;margin-top:6px;font-style:normal;font-size:.86rem;line-height:1.5;quotes:none}
+/* a picked assignment: Sir's question, task and marks are fixed, so only the photo step shows */
+.ws.is-asg #wStep1,.ws.is-asg #wBar1,.ws.is-asg #qBox,.ws.is-asg .ws-bar--2,.ws.is-asg #typeBox{display:none!important}
+:root[data-theme="dark"] .aq{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+:root[data-theme="dark"] .aq-go{border-color:#a3c7ae;color:#cfe8d6}:root[data-theme="dark"] .aq-go.on{background:#a3c7ae;color:#0b1f17}
+:root[data-theme="dark"] .aset-h p b,:root[data-theme="dark"] .aq-q{color:var(--text)}

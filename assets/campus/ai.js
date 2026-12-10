@@ -71,7 +71,7 @@
       if (DB) { try { await DB.auth.signOut({ scope: "local" }); } catch (e) {} }
     });
     setTimeout(() => aiRefresh(s), 0);
-    if (s) setTimeout(() => loadClasswork(), 0);
+    if (s) setTimeout(() => { loadClasswork(); loadPick(); }, 0);
   }
   /* opening the page: a saved session is checked with the database; offline it stays signed in */
   (async () => {
@@ -298,7 +298,7 @@
       if (error) throw error;
       lis[1].className = "done";
       const ai = AIQ && AIQ.on, wasMock = MOCK, wasSir = TO_SIR, wasAs = AS; TO_SIR = false;
-      if (wasAs) { asClear(true); result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Assignment sent</span></p><p>Your <b>${h(wasAs.title)}</b> is checked in the next batch, within 24–48 hours${wasAs.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You'll get a notification when your marks are in, and they show on the Assignments page of your portal.</p><p><a class="btn btn-sm" href="#mine">See my checks</a> <a class="btn btn-sm btn-line" href="/portal#assignments">My assignments</a></p>`);
+      if (wasAs) { asClear(true); loadPick(); result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Assignment sent</span></p><p>Your <b>${h(wasAs.title)}</b> is checked in the next batch, within 24–48 hours${wasAs.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You'll get a notification when your marks are in, and they show on the Assignments page of your portal.</p><p><a class="btn btn-sm" href="#mine">See my checks</a> <a class="btn btn-sm btn-line" href="/portal#assignments">My assignments</a></p>`);
         aiRefresh(student(), true); text.value = ""; qText.value = ""; qno.value = ""; qPages.checked = !$("photoBox").hidden; maxTouched = false; taskChanged(); clearPages();
         try { localStorage.removeItem("xa-draft2"); } catch (e) {} XA.sfx.success && XA.sfx.success(); btn.disabled = false; return; }
       if (wasSir) { result.insertAdjacentHTML("beforeend", `<p><span class="status wait">Sent to Sir Fazil</span></p><p>Your test went straight to Sir Fazil. He checks it himself, and you'll get a notification when your marks are in.</p><p><a class="btn btn-sm" href="#mine">See my checks</a></p>`);
@@ -387,7 +387,7 @@
   let CW = null, cwTried = false, AS = null;
   function asClear(keepUrl) {
     AS = null; const bar = document.getElementById("cwBar"); if (bar) bar.hidden = true;
-    qText.readOnly = false; maxIn.readOnly = false; document.getElementById("wForm") && document.getElementById("wForm").classList.remove("is-asg");
+    qText.readOnly = false; maxIn.readOnly = false; ws.classList.remove("is-asg"); document.querySelectorAll(".aq-go.on").forEach(b => b.classList.remove("on"));
     if (!keepUrl) { qText.value = ""; qno.value = ""; maxTouched = false; taskChanged(); }
     try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {}
   }
@@ -407,8 +407,54 @@
     bar.innerHTML = `<span class="cw-bar__k">Assignment</span><div><b>${h(r.title)} · out of ${r.max}</b><span>${r.due ? (late ? "The due date has passed: it will be marked late. " : "Due " + new Date(r.due).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + ". ") : ""}Sir Fazil's question and marks are filled in. Add clear photos of every page of your work and send it. You can send it once, and it doesn't use your practice checks.</span></div><button class="link-btn" type="button" id="cwOff">Not now</button>`;
     bar.hidden = false;
     $("cwOff").addEventListener("click", () => asClear());
-    setTimeout(() => $("w-q").scrollIntoView({ block: "center", behavior: XA.reduce ? "auto" : "smooth" }), 350);
+    if (r.classwork) bar.querySelector("div").insertAdjacentHTML("beforeend", `<q class="cw-bar__q">${h(r.classwork)}</q>`);
+    // the question, task and marks are Sir's: hide them and go straight to the photos
+    ws.classList.add("is-asg");
+    const ph = document.querySelector("input[name=via][value=photo]"); if (ph && !ph.checked) { ph.checked = true; ph.dispatchEvent(new Event("change", { bubbles: true })); }
+    setTimeout(() => bar.scrollIntoView({ block: "start", behavior: XA.reduce ? "auto" : "smooth" }), 250);
   }
+  /* ---- the assignment picker: every assignment as cards, one question per card; Part (a) and Part (b)
+     of the same question sit side by side, so the student picks one and only adds the photos ---- */
+  async function loadPick() {
+    const box = document.getElementById("asgPick"); if (!box || !DB) return;
+    let d = null; try { d = (await DB.rpc("assignment_student")).data; } catch (e) {}
+    const L = d && d.ok ? (d.list || []) : [];
+    if (!L.length) { box.hidden = true; return; }
+    const sets = new Map(), SET = new Map((d.sets || []).map(x => [x.id, x]));
+    L.forEach(r => { const k = r.set_id || r.id; if (!sets.has(k)) sets.set(k, []); sets.get(k).push(r); });
+    const lab = r => r.set_id ? String(r.title).split(" · ").slice(1).join(" · ") || r.title : r.title;
+    const isB = r => /^B/.test(r.part || "") || /b$/.test(r.task || "");
+    const tail = /\s*\(\s*[ab]\s*\)\s*$/i;
+    const base = r => tail.test(lab(r)) ? lab(r).replace(tail, "").trim().toLowerCase() : "#" + r.id;
+    const st = r => r.state === "marked" ? `<span class="aq-st aq-st--ok">${+r.marks}/${+r.max}</span>`
+      : r.state === "todo" ? (r.missed ? `<span class="aq-st aq-st--bad">Missed</span>` : "")
+      : `<span class="aq-st">${r.state === "returned" ? "Returned" : r.state === "incomplete" ? "Needs a fix" : "Being checked"}</span>`;
+    const pn = r => isB(r) ? "Part (b)" : "Part (a)";
+    const btn = r => r.state === "todo" && !r.missed
+      ? `<button class="aq-go" type="button" data-asg="${h(r.id)}"><b>Upload ${pn(r)}</b><small>${+r.max} marks</small></button>`
+      : `<div class="aq-go aq-go--done"><b>${pn(r)}</b>${st(r) || `<small>${+r.max} marks</small>`}</div>`;
+    let out = "";
+    for (const [k, rows] of sets) {
+      const S = SET.get(k), head = S ? S.title : rows[0].title, todo = rows.filter(r => r.state === "todo" && !r.missed).length;
+      const groups = new Map(); rows.forEach(r => { const g = rows.length > 1 ? base(r) : "#" + r.id; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); });
+      const cards = [...groups.values()].map(g => { g.sort((a, b) => isB(a) - isB(b)); const nm = S ? (lab(g[0]).replace(tail, "") || lab(g[0])) : "The question";
+        return `<article class="aq"><div class="aq-h"><b>${h(nm)}</b><span>${g.map(pn).join(" + ")} · ${g.reduce((t, r) => t + +r.max, 0)} marks</span></div>
+          ${g.map(r => `<p class="aq-q"><i>${isB(r) ? "b" : "a"}</i><span>${h(String(r.q || "").replace(/^\s*Q?\d+\s*\(\s*[ab]\s*\)\s*/i, ""))}</span></p>`).join("")}
+          <div class="aq-btns">${g.map(btn).join("")}</div></article>`; }).join("");
+      const due = rows[0].due ? ` · due ${new Date(rows[0].due).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}` : "";
+      out += `<section class="aset"><header class="aset-h"><div><span class="aset-k">Assignment</span><h3>${h(head)}</h3></div>
+        <p>${S ? `Out of <b>${+S.max}</b>${+S.ontime_max ? ` · ${+S.ontime_max} for sending every part on time` : ""}${S.marked ? ` · <b>${+S.marks}/${+S.max}</b> so far` : ""}` : `Out of <b>${+rows[0].max}</b>`}${due}${todo ? ` · <b>${todo}</b> to send` : " · all sent"}</p></header>
+        <div class="aq-row">${cards}</div></section>`;
+    }
+    box.innerHTML = `<div class="asg-pick__h"><b>Your assignments</b><span>Pick a question and add the photos of your answer. The question and marks are filled in for you.</span></div>` + out;
+    box.hidden = false;
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".aq-go[data-asg]"); if (!b) return;
+    document.querySelectorAll(".aq-go.on").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    loadAssignment(b.dataset.asg);
+  });
+
   async function loadClasswork() {
     if (cwTried || !DB) return; cwTried = true;
     let id = "", aid = ""; try { const u = new URLSearchParams(location.search); id = u.get("cw") || ""; aid = u.get("as") || ""; } catch (e) {}
