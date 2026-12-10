@@ -272,6 +272,10 @@
 .quota.out{background:#F1F4EF;color:var(--ember-deep);border:1px solid rgba(25,87,57,.25)}
 .quota.out b{color:var(--ember-deep)}
 .mine-sec{padding-top:0}
+section#mine.mine-sec{padding-block:clamp(44px,6vw,80px)!important}
+#mine .section-head{display:grid;gap:10px;margin-bottom:22px;max-width:640px}
+#mine .section-head h2,#mine .section-head .lede{margin:0}
+#mineList>.muted{margin:0;padding:18px 20px;border-radius:var(--r-lg,18px);border:1px dashed var(--rule,rgba(20,26,22,.18))}
 .mine-list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));align-items:start}
 .chk{border-radius:var(--r-lg);padding:18px 20px;color:var(--ink);display:grid;gap:10px;min-width:0}
 .chk header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -429,3 +433,13 @@ html.embed .mine-sec .section-head h2{font-size:1.2rem}
 .fee-lockbox .fee-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--ember);color:#fff}.fee-lockbox .fee-ic svg{width:26px;height:26px}
 .fee-lockbox h3{margin:4px 0 0}.fee-lockbox p{margin:0 0 6px;color:var(--muted);line-height:1.55}
 body.fee-due #workspace{opacity:.45;filter:saturate(.3);pointer-events:none}
+/* the sample score ring: the ring's own gradient draws the inner disc, so no white cover over the score */
+.score-card .big-ring::before{content:none!important;display:none!important}
+/* sample answer on the green card: readable in both themes */
+:root:root:root .sample-grid .comment{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:none!important;color:oklch(97% .004 100)!important}
+:root:root:root .sample-grid .comment b{color:oklch(97% .004 100)!important}
+:root:root:root .sample-grid .comment span{color:oklch(97% .004 100 / .78)!important}
+:root:root:root .sample-grid .script-head span:first-child{color:#195739!important;opacity:1!important}
+:root:root:root .sample-grid .fb li.plus::before{background:rgba(163,199,174,.22)!important;color:#cfe8d6!important}
+:root:root:root .sample-grid .fb li.minus::before{background:rgba(212,175,95,.22)!important;color:#e7c983!important}
+:root:root:root .sample-grid .script-head span+span{color:oklch(30% .014 158)!important;opacity:1!important}

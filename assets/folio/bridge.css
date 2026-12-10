@@ -686,7 +686,7 @@ html:root:root:root[data-theme="dark"] body.fp.fp{background-image:linear-gradie
 :root:root:root:root:root body.fp.fp :is(.s-ink,.s-lapis,.s-sandstone) .btn:not(.btn-ghost):not(.btn--line):hover{color:oklch(97% .004 100)!important}
 
 /* ---------- AI checker sign-in gate: a clean paper card over a quietly locked workspace ---------- */
-:root:root:root:root:root body.fp.fp .ws:not(.on){filter:blur(2.5px) saturate(.6)!important;opacity:.2!important}
+:root:root:root:root:root body.fp.fp .ws-shell.locked .ws{filter:blur(2.5px) saturate(.6)!important;opacity:.2!important}
 :root:root:root:root:root body.fp.fp .gate{--text:oklch(16.5% .012 158);--text-2:oklch(32% .014 158);--paper:oklch(99% .003 100);--fb:var(--g-700);--ff:oklch(97% .004 100);
   background-color:oklch(99% .003 100)!important;background-image:linear-gradient(oklch(16.5% .012 158 / .05) 1px,transparent 1px),linear-gradient(90deg,oklch(16.5% .012 158 / .05) 1px,transparent 1px),url(/assets/folio/img/paper/paper-light.webp)!important;
   background-size:22px 22px,22px 22px,1024px 1024px!important;background-blend-mode:normal,normal,multiply!important;
@@ -1435,7 +1435,7 @@ html:root:root:root[data-theme="dark"] body.fp.fp{background-image:linear-gradie
 :root:root:root:root:root body.fp.fp :is(.s-ink,.s-lapis,.s-sandstone) .btn:not(.btn-ghost):not(.btn--line):hover{color:oklch(97% .004 100)!important}
 
 /* ---------- AI checker sign-in gate: a clean paper card over a quietly locked workspace ---------- */
-:root:root:root:root:root body.fp.fp .ws:not(.on){filter:blur(2.5px) saturate(.6)!important;opacity:.2!important}
+:root:root:root:root:root body.fp.fp .ws-shell.locked .ws{filter:blur(2.5px) saturate(.6)!important;opacity:.2!important}
 :root:root:root:root:root body.fp.fp .gate{--text:oklch(16.5% .012 158);--text-2:oklch(32% .014 158);--paper:oklch(99% .003 100);--fb:var(--g-700);--ff:oklch(97% .004 100);
   background-color:oklch(99% .003 100)!important;background-image:linear-gradient(oklch(16.5% .012 158 / .05) 1px,transparent 1px),linear-gradient(90deg,oklch(16.5% .012 158 / .05) 1px,transparent 1px),url(/assets/folio/img/paper/paper-light.webp)!important;
   background-size:22px 22px,22px 22px,1024px 1024px!important;background-blend-mode:normal,normal,multiply!important;

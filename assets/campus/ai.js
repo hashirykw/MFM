@@ -61,6 +61,7 @@
   })();
   function setSignedIn(s) {
     shell.classList.toggle("locked", !s);
+    ws.classList.toggle("on", !!s);   // the page style keeps the form faded and untappable until this is set
     ws.setAttribute("aria-hidden", !s);
     lede.innerHTML = s ? `Signed in as <span class="signed-chip">${String(s.name).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])} · ${String(s.id).replace(/[^A-Za-z0-9-]/g, "")}</span> <button class="so-btn" type="button" id="so" data-plain aria-label="Sign out of the portal"><span class="so-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg></span>Sign out</button>` : "Sign in with the student ID Sir Fazil's team sent you to start checking.";
     const so = document.getElementById("so");
