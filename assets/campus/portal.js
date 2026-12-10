@@ -819,6 +819,8 @@
   document.addEventListener("dragstart", e => { if (e.target.closest && e.target.closest("#reader, #player, #bookReader, #lesson")) e.preventDefault(); });
 
   document.getElementById("meBtn").addEventListener("click", () => go("profile"));
+  /* the ID chip in the site's top bar (and in the phone menu) opens the same profile while in the portal */
+  document.addEventListener("click", e => { const m = e.target.closest(".top .jn-me, .jn-fme"); if (!m || dash.hidden) return; e.preventDefault(); if (document.documentElement.classList.contains("menu-open")) dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); go("profile"); }, true);
   document.getElementById("lbFilters").addEventListener("click", e => {
     const b = e.target.closest(".pill"); if (!b) return;
     document.querySelectorAll("#lbFilters .pill").forEach(p => p.classList.toggle("on", p === b)); renderBoard(b.dataset.f, get());

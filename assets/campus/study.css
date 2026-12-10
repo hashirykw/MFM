@@ -9,7 +9,7 @@
 
 body.portal-in .top .top-cart,body.portal-in .top .top-cta{display:none!important}
 .top .top-so{display:none}
-body.portal-in .top .top-so{display:inline-flex}
+body.portal-in .top .top-so{display:none}
 body.portal-in .campus .dash{padding-top:var(--ptop,72px)!important}
 body.portal-in .ps-bar .ps-ic{display:none}
 .top .signout.top-so{position:relative;align-items:center;gap:8px;height:44px;margin:0;padding:0 14px;border-radius:12px;cursor:pointer;flex:none;white-space:nowrap;
@@ -249,12 +249,12 @@ html body #bookReader.modal,html body #ppViewer.modal{z-index:500!important;padd
 html body #bookReader .br-box,html body #ppViewer .pv-box{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;padding:0!important;transform:none!important;box-shadow:none!important;display:grid!important;grid-template-rows:auto auto minmax(0,1fr)!important;overflow:hidden!important;background:radial-gradient(90% 60% at 50% 0%,rgba(31,106,69,.35),transparent 70%),linear-gradient(#0A2219,#04140D)!important;color:var(--sp-cream)!important}
 html body #ppViewer .pv-box{grid-template-rows:auto minmax(0,1fr)!important}
 html body :is(#bookReader,#ppViewer) .br-back{position:static!important;inset:auto!important;flex:none!important;display:inline-flex!important;align-items:center!important;gap:6px!important;width:auto!important;height:42px!important;padding:0 14px 0 10px!important;border-radius:12px!important;border:1px solid rgba(226,200,135,.35)!important;background:rgba(255,255,255,.06)!important;color:#fff!important;cursor:pointer!important;font:800 .62rem/1 var(--f-display)!important;letter-spacing:.14em!important;text-transform:uppercase!important;box-shadow:none!important;transform:none!important}
-body.portal-in .top{display:block!important;transform:none!important;background:color-mix(in oklch,var(--paper) 94%,transparent)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;box-shadow:0 1px 0 var(--rule)!important}
+body.portal-in .top{display:block!important;transform:none!important}
 html body #bookReader .br-ch .xsel-btn{min-height:42px!important;border-radius:12px!important;border:1px solid rgba(205,178,122,.32)!important;background:rgba(255,255,255,.06)!important;color:#F7F6EF!important;box-shadow:none!important}
 html body #bookReader .br-ch .xsel-btn :is(span,.ph){color:inherit!important}
 html body #bookReader .br-ch .xsel-btn svg{color:#CDB27A!important}
 html body .top .signout.top-so{width:auto!important;min-width:0!important;min-height:0!important;height:44px!important;max-width:none!important;flex:none!important;margin:0!important}
-html body.portal-in .top .jn-bar{display:none!important}
+html body.portal-in .top .top-so{display:none!important}
 html body #dash .sp-hero h2{color:#fff!important}
 html body #dash .sp-hero h2 em{color:var(--sp-gold2)!important;-webkit-text-fill-color:var(--sp-gold2)!important;-webkit-text-stroke:0!important}
 html body #dash .sp-hero p{color:rgba(247,246,239,.82)!important}
