@@ -1036,6 +1036,8 @@ BIZ.fmt = n => Math.abs(n) >= 1000 ? Math.round(n).toLocaleString('en-PK') : (Ma
     Snd.chime(); RA.send(msg, 'order');
   });
   badge();
+  /* the home page's bag links here with #cart: open the cart straight away */
+  if (location.hash === '#cart') { setTimeout(open, 350); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
 })();
 
 /* ---------------------------------------------------------------- copy buttons */

@@ -213,12 +213,15 @@
      chips or by searching ("letter" finds every letter lecture). A video and a notes-only class sit in the same list. */
   let LQ = "";
   const lecNo = (l, k) => { const m = /^\s*(\d{1,4})\s*[.)\-–:]\s*/.exec(l[1]); return m ? +m[1] : k + 1; };
+  /* assignments live in their own tab, so the Lectures tab lists and counts only lectures and class notes */
+  const isLec = l => l[5] !== "assignment";
   const lecTitle = l => l[1].replace(/^\s*\d{1,4}\s*[.)\-–:]\s*/, "") || l[1];
   function lecChips() {
     const seen = [];
-    D.lectures.forEach(l => { const t = seen.find(x => x[0] === l[0]); t ? t[2]++ : seen.push([l[0], topicName(l[0]), 1]); });
+    const LS = D.lectures.filter(isLec);
+    LS.forEach(l => { const t = seen.find(x => x[0] === l[0]); t ? t[2]++ : seen.push([l[0], topicName(l[0]), 1]); });
     const on = (document.querySelector("#lecFilters .pill.on") || {}).dataset?.f || "all";
-    document.getElementById("lecFilters").innerHTML = `<button class="pill${on === "all" ? " on" : ""}" data-f="all">All<i>${D.lectures.length}</i></button>`
+    document.getElementById("lecFilters").innerHTML = `<button class="pill${on === "all" ? " on" : ""}" data-f="all">All<i>${LS.length}</i></button>`
       + seen.map(([id, name, n]) => `<button class="pill${on === id ? " on" : ""}" data-f="${esc(id)}">${esc(name)}<i>${n}</i></button>`).join("");
   }
   /* ---------- assignments: Sir's assignment, done on paper, photographed and sent from the paper checking ---------- */
@@ -262,19 +265,20 @@
   document.getElementById("asgHero") && document.getElementById("asgHero").addEventListener("click", e => { const b = e.target.closest("[data-asgo]"); if (b) openLesson(D.lectures[+b.dataset.asgo][4]); });
   function renderLectures(f) {
     const q = LQ.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+    const LS = D.lectures.filter(isLec);
     const rows = D.lectures.map((l, i) => [l, i, lecNo(l, i)])
-      .filter(([l]) => (f === "all" || l[0] === f) && (!words.length || words.every(w => (l[1] + " " + topicName(l[0])).toLowerCase().includes(w))));
+      .filter(([l]) => isLec(l) && (f === "all" || l[0] === f) && (!words.length || words.every(w => (l[1] + " " + topicName(l[0])).toLowerCase().includes(w))));
     const ext = l => (l[6] ? `<span class="lec-chip">${l[6]} ${l[6] === 1 ? "note" : "notes"}</span>` : "") + (l[7] ? `<span class="lec-chip lec-chip--cw">Classwork</span>` : "");
-    const total = D.lectures.length;
+    const total = LS.length;
     const hero = document.getElementById("lecHero");
     if (hero) {
-      const vids = D.lectures.filter(l => l[5] === "video"), seen = D.lectures.filter(l => l[3] >= 100).length;
+      const vids = LS.filter(l => l[5] === "video"), seen = LS.filter(l => l[3] >= 100).length;
       const mins = vids.reduce((a, l) => a + (parseInt(l[2], 10) || 0), 0), pct = total ? Math.round(seen * 100 / total) : 0;
-      const next = D.lectures.find(l => l[3] > 0 && l[3] < 100) || D.lectures.find(l => !l[3]);
+      const next = LS.find(l => l[3] > 0 && l[3] < 100) || LS.find(l => !l[3]);
       hero.hidden = !total;
       hero.innerHTML = total ? `<div class="lh-ring" style="--p:${pct}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="lh-ring__v" cx="22" cy="22" r="19" pathLength="100"/></svg><b>${pct}<small>%</small></b></div>
         <div class="lh-m"><span class="lh-k">Sir Fazil's lectures</span><b>${seen} of ${total} done</b>
-          <span class="lh-stats"><span><i>${total}</i> lectures</span><span><i>${mins >= 60 ? Math.floor(mins / 60) + "h " + (mins % 60) + "m" : mins + "m"}</i> of video</span><span><i>${new Set(D.lectures.map(l => l[0])).size}</i> topics</span></span></div>
+          <span class="lh-stats"><span><i>${total}</i> ${total === 1 ? "lecture" : "lectures"}</span>${mins ? `<span><i>${mins >= 60 ? Math.floor(mins / 60) + "h " + (mins % 60) + "m" : mins + "m"}</i> of video</span>` : ""}${(t => `<span><i>${t}</i> ${t === 1 ? "topic" : "topics"}</span>`)(new Set(LS.map(l => l[0])).size)}</span></div>
         ${next ? `<button class="lh-go" type="button" data-l="${D.lectures.indexOf(next)}"><span>${next[3] > 0 ? "Continue" : seen ? "Up next" : "Start here"}</span><b>${String(lecNo(next, D.lectures.indexOf(next))).padStart(2, "0")} · ${esc(lecTitle(next))}</b></button>` : ""}` : "";
     }
     document.getElementById("lecCount").textContent = !total ? "" : rows.length === total ? `${total} ${total === 1 ? "lecture" : "lectures"} from Sir Fazil` : `${rows.length} of ${total} lectures`;

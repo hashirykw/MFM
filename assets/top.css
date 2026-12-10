@@ -13,3 +13,9 @@
   .menu-scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:oklch(20% .04 158 / .38)!important}
   html[data-theme="dark"] .menu-scrim{background:oklch(8% .02 158 / .55)!important}
 }
+
+/* notes bag on every page's top bar (home included): count bubble outside the button */
+.top .top-cart{position:relative;overflow:visible!important}
+.top .top-cart i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg,oklch(83% .11 84),oklch(74% .12 78));color:oklch(22% .04 158);font:800 .66rem/1 var(--f-body,system-ui);font-style:normal;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--paper,#f7f7f4),0 4px 10px -3px oklch(30% .08 80 / .5);pointer-events:none}
+.top .top-cart i:empty{display:none}
+@media (max-width:640px){.top .top-cart:not(.has){display:none!important}}

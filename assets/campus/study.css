@@ -7,7 +7,7 @@
 
 /* ---------------------------------------------------------------- top bar while signed in */
 
-body.portal-in .top .top-cart,body.portal-in .top .top-cta{display:none!important}
+body.portal-in .top .top-cta{display:none!important}
 .top .top-so{display:none}
 body.portal-in .top .top-so{display:none}
 body.portal-in .campus .dash{padding-top:var(--ptop,72px)!important}
