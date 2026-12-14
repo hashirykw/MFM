@@ -9,7 +9,7 @@ PAGES = {
  'courses': ('Two papers, taught the way', 'they’re marked.', 'O Level 2058 · IGCSE 0493 · recorded course', 'kaaba'),
  'syllabus': ('Every topic, ticked off as', 'you learn it.', '83 topics · passages, Hadiths, Seerah, Caliphs', 'quran'),
  'lab': ('Learn it here before', 'the exam asks.', 'Zakat · timeline · passages · Hadiths · key terms', 'quran'),
- 'ai-checker': ('Your answer,', 'marked within hours.', 'Part (a) knowledge · part (b) understanding', 'mihrab'),
+ 'paper-checker': ('Your answer,', 'marked within hours.', 'Part (a) knowledge · part (b) understanding', 'mihrab'),
  'portal': ('Your course,', 'in one place.', 'Notes · lectures · results · rank · fees', 'nabawi'),
  'parent': ('Your child’s progress,', 'without asking twice.', 'Marks · position · attendance · fees', 'mihrab'),
  'past-papers': ('Sit it like', 'the real thing.', '2058 & 0493 papers 2020–2026 · timed', 'badr'),

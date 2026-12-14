@@ -7,7 +7,7 @@ dressed in his folio by assets/campus/campus-folio.css. The pages keep Sir Fazil
 menu, dock, footer); only these parts change:
   portal.html      the whole <main> becomes tools/campus/src/portal-main.html (+ the branch pop-up)
   parent.html      the whole <main> becomes tools/campus/src/parent-main.html
-  ai-checker.html  the workspace and "your checks" sections become checker-workspace.html
+  paper-checker.html  the workspace and "your checks" sections become checker-workspace.html
   every page       Sign in / Register in the top bar (assets/campus/join.js)
 Running it again replaces what it put in before (marked with campus:start / campus:end), so it is safe to repeat.
 """
@@ -16,9 +16,9 @@ import hashlib, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC, CAMPUS = ROOT / "tools/campus/src", ROOT / "assets/campus"
 
-PAGE_CSS = {"portal": ["portal.css"], "parent": ["portal.css", "parent.css"], "ai-checker": ["ai.css"]}
+PAGE_CSS = {"portal": ["portal.css"], "parent": ["portal.css", "parent.css"], "paper-checker": ["ai.css"]}
 PAGE_JS = {"portal": ["slip.js", "notify.js", "fee.js", "portal.js", "books-data.js", "reader.js", "papers.js", "steps.js", "portal-fx.js"],
-           "parent": ["notify.js", "slip.js", "fee.js", "parent.js"], "ai-checker": ["notify.js", "ai.js"]}
+           "parent": ["notify.js", "slip.js", "fee.js", "parent.js"], "paper-checker": ["notify.js", "ai.js"]}
 PRE = {"parent": '<script>window.XA_DB_KEY = "mfm-auth-parent";</script>'}
 SKIP = {"404.html", "offline.html"}
 
@@ -56,7 +56,7 @@ def apply(path):
         if slug == "portal":
             f = s.index("</footer>") + 9
             s = s[:f] + "\n" + block("post", (SRC / "portal-post.html").read_text(encoding="utf-8")) + s[f:]
-    if slug == "ai-checker":
+    if slug == "paper-checker":
         frag = '<div class="campus campus-checker">\n' + (SRC / "checker-workspace.html").read_text(encoding="utf-8") + "</div>"
         if "<!-- campus:main:start -->" in s:
             s = re.sub(r"<!-- campus:main:start -->.*?<!-- campus:main:end -->", lambda m: block("main", frag), s, flags=re.S)
@@ -69,7 +69,7 @@ def apply(path):
 
     css = PAGE_CSS.get(slug, []) + ["campus-folio.css"] + (["portal-shell.css", "study.css"] if slug == "portal" else [])
     head = "".join(f'<link rel="stylesheet" href="/assets/campus/{n}?v={v(n)}">' for n in css)
-    if slug == "ai-checker":  # inside the portal's Checker tab: only the checker and the student's own checks
+    if slug == "paper-checker":  # inside the portal's Checker tab: only the checker and the student's own checks
         head = '<script>if(/[?&]embed=1(&|$)/.test(location.search)&&window.top!==window.self)document.documentElement.classList.add("embed");</script>' + head
     s = s.replace("</head>", block("head", head) + "\n</head>", 1)
     js = (["supabase.js"] if slug in PAGE_JS else []) + ["xa.js"] + PAGE_JS.get(slug, []) + ["join.js"]

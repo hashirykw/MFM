@@ -4,10 +4,10 @@
    Top bar: signed out → "Sign in" (plain) + "Register" (orange); signed in → the student's ID + "Sign out".
    Register opens two doors:
      I'm a new student        name, WhatsApp, email, live selfie. Nothing else; Sir's team calls them.
-     Already a student of Sir 3 short steps: you → campus → proof (fee slip + live selfie). The careful AI
+     Already a student of Sir 3 short steps: you → campus → proof (fee slip + live selfie). The careful checker
                               checks the slip in the background and the login arrives by email.
      Renew a month            student ID, registered WhatsApp, fee slip, live selfie.
-   The slip photo is shrunk on the phone and checked by a quick AI look the moment it's picked
+   The slip photo is shrunk on the phone and checked by a quick automatic look the moment it's picked
    (slip-check?a=gate), so a fee card cover is turned back in seconds while the student keeps typing.
    A half-filled form reopens at the same step. The device that registered (or renewed) signs in by
    itself once approved (slip-check?a=claim → one-time token → /portal).
@@ -241,7 +241,7 @@
     return [0, 1, 2].map(i => { const n = k + i; return (n % 2 ? "Oct/Nov " : "May/June ") + (y + Math.floor(n / 2)); });
   }
 
-  /* ---------------------------------------------------------------- the slip: shrink, then a quick AI look */
+  /* ---------------------------------------------------------------- the slip: shrink, then a quick automatic look */
   function slipBox() {
     return `<div class="jn-up" data-up="slip">
       <p class="jn-guide"><b>Send this month's payment:</b> the bank or app screenshot, or the fee card page showing this month's entry. <u>Not the front cover.</u></p>
@@ -492,7 +492,7 @@
     if (kind === "existing" && view.step < 2) { sfx("pop"); go("existing", view.step + 1); return; }
 
     const go_ = $(".jn-go", form); go_.classList.add("busy"); go_.disabled = true; $(".jn-go span", form).textContent = "Sending…";
-    /* a quick AI look still running: wait a moment for it (never more than a few seconds) */
+    /* a quick automatic look still running: wait a moment for it (never more than a few seconds) */
     if (wantSlip && GATE && typeof GATE.then === "function") await Promise.race([GATE, new Promise(r => setTimeout(r, 4000))]);
     if (wantSlip && GATE && GATE.verdict && GATE.verdict !== "payment") { $(".jn-go span", form).textContent = "Send"; return fail(form, "gate"); }
 

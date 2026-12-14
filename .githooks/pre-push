@@ -1,0 +1,3 @@
+#!/bin/sh
+# blocks a push when students could see "AI" or "AI checker" anywhere
+node tools/check-wording.mjs || { echo "Push stopped: fix the wording above first."; exit 1; }

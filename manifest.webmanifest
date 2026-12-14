@@ -1,7 +1,7 @@
 {
   "name": "Mohammad Fazil Maniya · Islamiyat",
   "short_name": "Sir Fazil",
-  "description": "O Level 2058 and IGCSE 0493 Islamiyat with Mohammad Fazil Maniya: student portal, AI checker, past papers and notes.",
+  "description": "O Level 2058 and IGCSE 0493 Islamiyat with Mohammad Fazil Maniya: student portal, paper checking, past papers and notes.",
   "id": "/",
   "start_url": "/?source=app",
   "scope": "/",
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "AI checker",
+      "name": "Paper checking",
       "short_name": "Checker",
       "description": "Get an answer marked against the levels",
       "url": "/portal?source=shortcut#checker",

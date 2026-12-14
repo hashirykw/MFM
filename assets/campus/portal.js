@@ -180,7 +180,7 @@
     document.getElementById("contBox").innerHTML = c ? `<div class="cont-row"><span class="thumb"><span class="play"></span></span><div style="display:grid;gap:6px;flex:1"><b>${esc(c[1])}</b><small class="muted">${esc(topicName(c[0]))}${c[2] ? " · " + esc(c[2]) : ""}</small><div class="prog"><i style="--w:${c[3]}%"></i></div></div></div>` : `<p class="muted">Sir Fazil's recorded lectures appear here as soon as he adds them.</p>`;
     document.getElementById("annList").innerHTML = D.ann.length ? D.ann.map(a => `<li><b>${esc(a[0])}</b><small>${esc(a[1] || "")}</small></li>`).join("") : `<li><small>No announcements yet.</small></li>`;
     renderNotes("all"); lecChips(); renderLectures("all");
-    document.getElementById("paperList").innerHTML = REAL ? (D.papers.length ? D.papers.map(p => `<div class="card prow"><div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div><a class="btn btn-line btn-sm" href="${p[2]}">${p[3]}</a></div>`).join("") : `<div class="card prow"><div><b>No papers yet</b><small>Write or photograph an answer in Paper Checking and the MFM team marks it.</small></div><a class="btn btn-sm" href="/ai-checker">Open Paper Checking</a></div>`) : D.papers.map(p => `<div class="card prow"><div><b>${p[0]}</b><small>${p[1].startsWith("Done") ? p[1] : "Assigned by Sir Fazil"}</small></div>${p[1].startsWith("Done") ? `<a class="btn btn-line btn-sm" href="${p[2]}">Review</a>` : `<span class="due">${p[1]}</span><a class="btn btn-sm" href="${p[2]}">Start</a>`}</div>`).join("");
+    document.getElementById("paperList").innerHTML = REAL ? (D.papers.length ? D.papers.map(p => `<div class="card prow"><div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div><a class="btn btn-line btn-sm" href="${p[2]}">${p[3]}</a></div>`).join("") : `<div class="card prow"><div><b>No papers yet</b><small>Write or photograph an answer in Paper Checking and the MFM team marks it.</small></div><a class="btn btn-sm" href="/paper-checker">Open Paper Checking</a></div>`) : D.papers.map(p => `<div class="card prow"><div><b>${p[0]}</b><small>${p[1].startsWith("Done") ? p[1] : "Assigned by Sir Fazil"}</small></div>${p[1].startsWith("Done") ? `<a class="btn btn-line btn-sm" href="${p[2]}">Review</a>` : `<span class="due">${p[1]}</span><a class="btn btn-sm" href="${p[2]}">Start</a>`}</div>`).join("");
     chart(); table(); progChart(); drawMistakes();
   }
   const topicName = id => (D.topics.find(t => t[0] === id) || [, , ""])[2];
@@ -376,13 +376,13 @@
     document.querySelectorAll("[data-mist]").forEach(el => el.innerHTML = html);
   }
 
-  /* ---------- the checker, inside the portal (the same page as /ai-checker, without its header and footer) ---------- */
+  /* ---------- the checker, inside the portal (the same page as /paper-checker, without its header and footer) ---------- */
   let chkF = null;
   function openChecker() {
     if (FEE) return feeLockChecker();
     if (chkF) return;
     chkF = document.createElement("iframe");
-    chkF.className = "chk-frame"; chkF.title = "paper checking"; chkF.src = "/ai-checker?embed=1";
+    chkF.className = "chk-frame"; chkF.title = "paper checking"; chkF.src = "/paper-checker?embed=1";
     chkF.addEventListener("load", () => {
       const l = document.getElementById("chkLoad"); if (l) l.remove();
       let doc = null; try { doc = chkF.contentDocument; } catch (e) {}
@@ -487,7 +487,7 @@
   function drawChecked() {
     const rep = document.getElementById("ckReport"), list = document.getElementById("ckList"); if (!rep || !list) return;
     const L = CK || [], marked = L.filter(r => ckPct(r) != null);
-    if (!L.length) { rep.innerHTML = `<div class="cpk-none"><b>No checked papers yet</b><span>Send an answer from the paper checker. Once it's checked and approved, it shows here with your marks, your level and what to fix.</span><a class="btn btn-primary" href="/ai-checker">Send an answer</a></div>`; list.innerHTML = ""; return; }
+    if (!L.length) { rep.innerHTML = `<div class="cpk-none"><b>No checked papers yet</b><span>Send an answer from the paper checker. Once it's checked and approved, it shows here with your marks, your level and what to fix.</span><a class="btn btn-primary" href="/paper-checker">Send an answer</a></div>`; list.innerHTML = ""; return; }
     const pcts = marked.map(ckPct), avg = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null, best = pcts.length ? Math.max(...pcts) : null;
     const last = marked[0], prev = marked[1], delta = last && prev ? ckPct(last) - ckPct(prev) : null;
     // skills: the share of papers (of the right part) with no mistake of that kind
@@ -597,7 +597,7 @@
     const px = document.getElementById("plExtra");
     px.hidden = !(l[6] || l[7]);
     px.innerHTML = (l[6] ? `<button class="btn btn-line btn-sm" type="button" data-lnotes="${esc(l[4])}">Notes for this class (${l[6]})</button>` : "")
-      + (l[7] ? `<a class="btn btn-sm" href="/ai-checker?cw=${encodeURIComponent(l[4])}">Check your classwork now</a>` : "");
+      + (l[7] ? `<a class="btn btn-sm" href="/paper-checker?cw=${encodeURIComponent(l[4])}">Check your classwork now</a>` : "");
     const pr = document.getElementById("plRate"); pr.innerHTML = rateBox(l[4]); pr.hidden = false;
     openLecture(l[4]);
   });
@@ -662,7 +662,7 @@
       ${pics.length ? `<div class="ls-pics"><span class="wm" style="--wm:${wm.replace(/"/g, "'")}"></span>${pics.map(n => `<figure class="ls-pic" data-npic="${notes.indexOf(n)}"><div class="ls-pic__c"><span class="ls-spin"></span></div><figcaption>${esc(n.name)}</figcaption></figure>`).join("")}</div>` : ""}
       ${r.kind === "assignment" ? asgBlock(r) : ""}
       ${r.classwork && r.kind !== "assignment" ? `<section class="ls-cw"><span class="ls-cw__k">Classwork</span><p class="ls-cw__q">${esc(r.classwork).replace(/\n/g, "<br>")}</p>
-        <a class="btn ls-cw__go" href="/ai-checker?cw=${encodeURIComponent(r.id)}">Check your classwork now</a>
+        <a class="btn ls-cw__go" href="/paper-checker?cw=${encodeURIComponent(r.id)}">Check your classwork now</a>
         <small class="muted">Write it or take photos of your answer: the MFM team checks it and sends it back within 24–48 hours. It uses one of your practice checks.</small></section>` : ""}
       ${!notes.length && !r.classwork ? `<p class="muted">Nothing has been added to this class yet.</p>` : ""}
       <div class="rate">${rateBox(r.id)}</div>`;
@@ -709,12 +709,12 @@
     const q = `<p class="ls-cw__q">${esc(r.classwork || "").replace(/\n/g, "<br>")}</p>`;
     if (!m && !r.open) return `<section class="ls-cw as-box"><span class="ls-cw__k">Assignment · out of ${r.max}</span>${q}${due}<p class="as-msg as-msg--bad">The due date has passed and Sir Fazil has closed this assignment.</p></section>`;
     if (!m) return `<section class="ls-cw as-box"><span class="ls-cw__k">Assignment · out of ${r.max}</span>${q}${due}
-      <a class="btn ls-cw__go" href="/ai-checker?as=${encodeURIComponent(r.id)}">Send your answer</a>
+      <a class="btn ls-cw__go" href="/paper-checker?as=${encodeURIComponent(r.id)}">Send your answer</a>
       <small class="muted">Do it on paper, then take clear photos of every page. It's checked in the next batch, within 24–48 hours${r.release === "sir" ? ", then Sir Fazil approves your marks" : ""}. You can send it once; it doesn't use your practice checks.${r.due && new Date(r.due) < new Date() ? " It will be marked as late." : ""}</small></section>`;
     const st = A_ST[m.state] || [m.state, ""], pct = m.marks != null && m.max ? Math.round(m.marks / m.max * 100) : null;
     return `<section class="ls-cw as-box"><span class="ls-cw__k">Assignment · out of ${r.max}</span>${q}${due}
       <div class="as-res as-res--${st[1]}">${m.state === "marked" ? `<b>${+m.marks}<small>/${m.max}</small></b><span>${pct}%${m.late ? " · sent late" : ""}</span>` : `<b class="as-res__t">${st[0]}</b><span>${m.state === "checking" ? "Back within 24–48 hours, with a notification." : m.state === "waiting" ? "You'll get a notification when your marks are approved." : m.late ? "Sent late." : ""}</span>`}</div>
-      <a class="btn btn-line ls-cw__go" href="/ai-checker#mine">See the full feedback</a></section>`;
+      <a class="btn btn-line ls-cw__go" href="/paper-checker#mine">See the full feedback</a></section>`;
   }
 
   /* The address bar only ever shows /portal?l=<lecture number>. That number is useless on its own:
@@ -1005,7 +1005,7 @@
     D.wait = (p.waiting || []).map(w => [w.paper, w.mode === "test" ? "Test" : "Practice"]);
     D.skills = skills();
     D.ann = (p.announcements || []).map(a => [a.title, a.body]);
-    D.papers = (p.waiting || []).map(w => [w.paper, "With Sir Fazil for marking", "/ai-checker", "Check another"])
+    D.papers = (p.waiting || []).map(w => [w.paper, "With Sir Fazil for marking", "/paper-checker", "Check another"])
       .concat((p.results || []).slice(-3).reverse().map(r => [r.paper, (r.status === "approved" ? "Marked · " + r.marks + "/" + r.max : "Returned with comments"), "/portal#results", "See result"]));
     D.profile = { syllabus: SYL[p.syllabus] ? SYL_LONG[p.syllabus] : "Syllabus not set", campus: p.campus || "Not set", batch: p.session ? "Exam session: " + p.session : (p.campus || ""),
       joined: p.joined ? new Date(p.joined).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "", phone: p.phone ? p.phone.replace(/^(\+?\d{4})\d+(\d{3})$/, "$1 ••• $2") : "",

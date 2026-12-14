@@ -348,7 +348,7 @@ body.ai-paused #heroOpen{opacity:.6}
 .q-dots .q-plus{align-self:center;font-weight:700;color:var(--ember);font-size:.9rem;line-height:1;margin:0 2px}
 .q-dots i.q-test{border-radius:4px}
 
-/* ---------- inside the student portal (/ai-checker?embed=1 in a frame): just the checker and the student's checks ---------- */
+/* ---------- inside the student portal (/paper-checker?embed=1 in a frame): just the checker and the student's checks ---------- */
 html.embed{scroll-padding-top:12px}
 html.embed :is(.nav,.sheet,.page-hero,#how,#sample,.modes,#reviews,.footer,.xc,.xc-fab,.xc-tease,.xp,.xl,.dock,.ck,#ws-title,#wsLede,#so,.skip){display:none!important}
 html.embed body{background:transparent;min-height:0;overflow:hidden}

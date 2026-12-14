@@ -226,7 +226,7 @@ INIT['p-ab'] = () => {
   $('#abSend').addEventListener('click', async () => {
     const txt = `${Q[t].q}\n\n${a.value}`;
     try { await navigator.clipboard.writeText(txt); $('#abCopied').textContent = 'Copied. Paste it into the checker.'; } catch (e) { $('#abCopied').textContent = ''; }
-    window.open('/ai-checker', '_blank', 'noopener');
+    window.open('/paper-checker', '_blank', 'noopener');
   });
   render();
 };

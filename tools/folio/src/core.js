@@ -614,7 +614,7 @@ function cmdk() {
   const inp = $('#cmdkIn'), list = $('#cmdkList');
   const PAGES = [['Home', 'index.html', 'Start'], ['Courses', 'courses.html', '2058 · 0493 papers'], ['Syllabus tracker', 'syllabus.html', 'Every topic'], ['Past papers', 'past-papers.html', 'QP · MS · timer'],
     ['Islamiyat Lab', 'lab.html', 'Five tools'], ['Notes store', 'notes.html', 'Order by message'], ['About Sir Fazil', 'about.html', 'Story'], ['Enrol & contact', 'contact.html', 'Book a seat'],
-    ['AI answer checker', 'ai-checker.html', 'Get an answer marked'], ['Student portal', 'portal.html', 'Notes · lectures · results · fees'], ['Parents', 'parent.html', 'Your child’s progress'], ['Crash course', 'crash-course.html', 'Before the exam'], ['Reviews', 'reviews.html', 'Students']];
+    ['AI answer checker', 'paper-checker.html', 'Get an answer marked'], ['Student portal', 'portal.html', 'Notes · lectures · results · fees'], ['Parents', 'parent.html', 'Your child’s progress'], ['Crash course', 'crash-course.html', 'Before the exam'], ['Reviews', 'reviews.html', 'Students']];
   const TOOLS = [['zakat', 'Zakat calculator'], ['timeline', 'Seerah and Caliphate timeline'], ['passages', 'The 15 Qur\'anic passages'], ['hadith', 'The 20 Hadiths: flashcards'], ['terms', 'Key-term flashcards and quiz']];
   const items = [];
   PAGES.forEach(p => items.push({ g: 'Pages', i: '→', t: p[0], s: p[2], go: p[1] }));
@@ -857,7 +857,7 @@ function loader() {
 }
 
 /* ---------------------------------------------------------------- page curtain: the next page's name rises and fills, then lifts */
-const PAGES = { 'index.html': ['Home', 'f.01'], '': ['Home', 'f.01'], 'ai-checker.html': ['Paper Checking', 'f.02'], 'portal.html': ['Portal', 'f.03'], 'parent.html': ['Parents', 'f.04'], 'past-papers.html': ['Past papers', 'f.05'], 'notes.html': ['Notes', 'f.06'], 'crash-course.html': ['Crash course', 'f.07'], 'courses.html': ['Courses', 'f.08'], 'syllabus.html': ['Syllabus', 'f.09'], 'lab.html': ['The Lab', 'f.10'], 'reviews.html': ['Reviews', 'f.11'], 'about.html': ['About', 'f.12'], 'contact.html': ['Contact', 'f.13'], '404.html': ['Not found', 'f.00'] };
+const PAGES = { 'index.html': ['Home', 'f.01'], '': ['Home', 'f.01'], 'paper-checker.html': ['Paper Checking', 'f.02'], 'portal.html': ['Portal', 'f.03'], 'parent.html': ['Parents', 'f.04'], 'past-papers.html': ['Past papers', 'f.05'], 'notes.html': ['Notes', 'f.06'], 'crash-course.html': ['Crash course', 'f.07'], 'courses.html': ['Courses', 'f.08'], 'syllabus.html': ['Syllabus', 'f.09'], 'lab.html': ['The Lab', 'f.10'], 'reviews.html': ['Reviews', 'f.11'], 'about.html': ['About', 'f.12'], 'contact.html': ['Contact', 'f.13'], '404.html': ['Not found', 'f.00'] };
 function ptWord(label, folio) {
   const pt = $('.pt'); if (!pt) return;
   $('.pt-f', pt).textContent = (folio || '') + ' — Mohammad Fazil Maniya';

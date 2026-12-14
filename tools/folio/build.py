@@ -27,7 +27,7 @@ PAGES = {
     'courses':      ('Courses', 'O Level 2058, IGCSE 0493, recorded', 'i-book', 'pplpi'),
     'syllabus':     ('Syllabus', 'Every topic, ticked as you learn it', 'i-paper', 'ppi'),
     'lab':          ('Islamiyat Lab', 'Zakat, timeline, passages, Hadiths', 'i-lab', 'ppl'),
-    'ai-checker':   ('AI Checker', 'Answers marked against the levels', 'i-ai', 'ppippl p'),
+    'paper-checker':   ('AI Checker', 'Answers marked against the levels', 'i-ai', 'ppippl p'),
     'portal':       ('Student portal', 'Notes, lectures, results, fees', 'i-portal', 'ppp'),
     'parent':       ('Parents', 'Marks, position, attendance, fees', 'i-users', 'pp'),
     'past-papers':  ('Past papers', '2020–2026, side by side, timed', 'i-paper', 'ppip'),
@@ -38,14 +38,14 @@ PAGES = {
     'contact':      ('Enrol & contact', 'WhatsApp, centres, batches', 'i-phone', 'ppl'),
     '404':          ('Not found', '', 'i-home', 'p'),
 }
-MENU = ['courses', 'syllabus', 'lab', 'ai-checker', 'portal', 'parent', 'past-papers', 'notes', 'crash-course', 'reviews', 'about', 'contact']
-DOCK = [('index', 'Home', 'i-home'), ('courses', 'Courses', 'i-book'), ('lab', 'Lab', 'i-lab'), ('portal', 'Portal', 'i-portal'), ('ai-checker', 'AI Check', 'i-ai')]
+MENU = ['courses', 'syllabus', 'lab', 'paper-checker', 'portal', 'parent', 'past-papers', 'notes', 'crash-course', 'reviews', 'about', 'contact']
+DOCK = [('index', 'Home', 'i-home'), ('courses', 'Courses', 'i-book'), ('lab', 'Lab', 'i-lab'), ('portal', 'Portal', 'i-portal'), ('paper-checker', 'AI Check', 'i-ai')]
 BAND = {'p': 's-paper', 'i': 's-ink', 'l': 's-lapis', 's': 's-sandstone'}
 TAPE = {
     'courses': ['2058 · O Level', 'Paper 1 · 50 marks', 'Paper 2 · 50 marks', '0493 · IGCSE', 'Part (a) · 10 marks', 'Part (b) · 4 marks', 'Recorded · 180 hours'],
     'syllabus': ['15 passages', '20 Hadiths', 'The Seerah', 'The first community', 'Four Caliphs', 'Articles of Faith', 'Five Pillars'],
     'lab': ['Zakat · 2.5%', 'Nisab', 'Which came first', '570 to 661', '15 passages', '20 Hadiths', 'Key terms'],
-    'ai-checker': ['Write it', 'Snap or type', 'Marked in levels', 'Sir Fazil approves', 'Fix and resend', 'Level 1 to Level 4'],
+    'paper-checker': ['Write it', 'Snap or type', 'Marked in levels', 'Sir Fazil approves', 'Fix and resend', 'Level 1 to Level 4'],
     'portal': ['Notes', 'Lectures', 'Results', 'Rank', 'Fees', 'AI checks', 'Profile'],
     'parent': ['Marks', 'Class position', 'Attendance', 'Fees', 'Every child', 'Read-only'],
     'past-papers': ['2020', '2021', '2022', '2023', '2024', '2025', '2026', 'QP + MS side by side', 'Sit it timed'],
@@ -187,7 +187,7 @@ def dock(slug):
     a = []
     for s, t, ic in DOCK:
         cur = 'true' if s == slug else 'false'
-        hide = ' class="dk-hide-m"' if s in ('portal', 'ai-checker') else ''
+        hide = ' class="dk-hide-m"' if s in ('portal', 'paper-checker') else ''
         a.append(f'<a href="{url(s)}"{hide} aria-current="{cur}"><svg><use href="#{ic}"/></svg>{t}</a>')
     join_cur = 'true' if slug == 'contact' else 'false'
     join = '#register' if slug == 'index' else url('contact') + '#enrol'

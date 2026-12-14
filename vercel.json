@@ -110,6 +110,16 @@
       "source": "/v5/:path*",
       "destination": "/:path*",
       "permanent": true
+    },
+    {
+      "source": "/ai-checker",
+      "destination": "/paper-checker",
+      "permanent": true
+    },
+    {
+      "source": "/ai-checker.html",
+      "destination": "/paper-checker",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -134,5 +144,6 @@
     "deploymentEnabled": {
       "android-builds": false
     }
-  }
+  },
+  "ignoreCommand": "node tools/check-wording.mjs --vercel"
 }
