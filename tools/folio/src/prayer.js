@@ -77,6 +77,25 @@ function localDay(c, offsetDays) {
     date: { hijri: { day: String(hj.day), month: { en: HM_EN[hj.month - 1], ar: HM_AR[hj.month - 1], number: hj.month }, year: String(hj.year) },
             gregorian: { date: pad(d) + '-' + pad(m) + '-' + y, day: String(d), weekday: { en: base.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' }) }, month: { en: base.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' }) }, year: String(y) } } };
 }
+/* Pakistan's Hijri date follows the Ruet-e-Hilal Committee, often a day behind the Saudi date the
+   times service gives. RA_CONFIG.hijriOffsetPK moves the date (and the Ramadan and Eid countdowns)
+   for the Pakistani cities: -1 = one day behind. */
+const hOff = c => c && c.c === 'Pakistan' ? (+((window.RA_CONFIG || {}).hijriOffsetPK) || 0) : 0;
+const shiftDMY = (s, n) => { const [d, m, y] = s.split('-').map(Number), x = new Date(Date.UTC(y, m - 1, d + n, 12)); return pad(x.getUTCDate()) + '-' + pad(x.getUTCMonth() + 1) + '-' + x.getUTCFullYear(); };
+function shiftHijri(T, off) {
+  if (!off || !T || !T.date) return;
+  const [d, m, y] = T.date.gregorian.date.split('-').map(Number), hj = hijri(new Date(Date.UTC(y, m - 1, d + off, 12)));
+  if (hj) T.date.hijri = { day: String(hj.day), month: { en: HM_EN[hj.month - 1], ar: HM_AR[hj.month - 1], number: hj.month }, year: String(hj.year) };
+}
+function localise() {
+  const off = hOff(S.city); if (!off) return;
+  shiftHijri(S.today, off); shiftHijri(S.tomorrow, off);
+}
+function localiseRamadan() {
+  const off = hOff(S.city), R = S.ramadan; if (!off || !R) return;
+  if (R.start) R.start = shiftDMY(R.start, -off);
+  if (R.eid) R.eid = shiftDMY(R.eid, -off);
+}
 function localRamadan(today) {
   const h = today.date.hijri, now = +h.month.number === 9, want = now ? [10, 1] : [9, 1];
   const t0 = new Date(); for (let i = 1; i < 400; i++) { const d = new Date(Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth(), t0.getUTCDate() + i, 12)), hj = hijri(d); if (hj && hj.month === want[0] && hj.day === want[1]) { const s = pad(d.getUTCDate()) + '-' + pad(d.getUTCMonth() + 1) + '-' + d.getUTCFullYear(); return now ? { now: true, day: +h.day, y: +h.year, eid: s } : { now: false, y: hj.year, start: s }; } }
@@ -94,11 +113,12 @@ async function load() {
       const [x, y] = local === fmtD(tm) ? [b, await timings(city, fmtD(new Date(Date.now() + 2 * 864e5)))] : [await timings(city, local), a];
       S.today = x; S.tomorrow = y;
     }
-    await ramadan();
+    localise();
+    await ramadan(); localiseRamadan();
     box.classList.remove('loading', 'offline');
   } catch (e) {
     try {
-      S.city = city; S.today = localDay(city, 0); S.tomorrow = localDay(city, 1); S.tz = S.today.meta.timezone; S.ramadan = localRamadan(S.today);
+      S.city = city; S.today = localDay(city, 0); S.tomorrow = localDay(city, 1); S.tz = S.today.meta.timezone; localise(); S.ramadan = localRamadan(S.today); localiseRamadan();
       box.classList.remove('loading', 'offline'); box.classList.add('local');
       const src = box.querySelector('.sp-src'); if (src) src.textContent = 'Worked out on this device (the times service could not be reached): Karachi-method angles, Hanafi Asr. Confirm with your local masjid.';
     } catch (e2) {
@@ -171,6 +191,6 @@ sel.innerHTML = CITIES.map(c => `<option value="${c.id}"${c.id === city.id ? ' s
 sel.addEventListener('change', () => { city = CITIES.find(c => c.id === sel.value) || CITIES[0]; ls.set('mfm-salah-city', city.id); load(); });
 
 let started = false;
-const go = () => { if (started) return; started = true; load(); setInterval(() => { tick(); const n = cityNow(S.tz); if (S.today && n.date !== S.today.date.gregorian.date) load(); }, 1000); };
+const go = () => { if (started) return; if (document.readyState === 'loading') { addEventListener('DOMContentLoaded', go, { once: true }); return; } started = true; load(); /* waits for config.js (hijriOffsetPK) */ setInterval(() => { tick(); const n = cityNow(S.tz); if (S.today && n.date !== S.today.date.gregorian.date) load(); }, 1000); };
 if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { go(); o.disconnect(); } }, { rootMargin: '600px' }).observe(box); else go();
 })();

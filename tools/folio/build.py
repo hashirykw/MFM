@@ -42,7 +42,7 @@ MENU = ['courses', 'syllabus', 'lab', 'ai-checker', 'portal', 'parent', 'past-pa
 DOCK = [('index', 'Home', 'i-home'), ('courses', 'Courses', 'i-book'), ('lab', 'Lab', 'i-lab'), ('portal', 'Portal', 'i-portal'), ('ai-checker', 'AI Check', 'i-ai')]
 BAND = {'p': 's-paper', 'i': 's-ink', 'l': 's-lapis', 's': 's-sandstone'}
 TAPE = {
-    'courses': ['2058 · O Level', 'Paper 1 · 50 marks', 'Paper 2 · 50 marks', '0493 · IGCSE', 'Part (a) · 10 marks', 'Part (b) · 4 marks', 'Recorded · 54 hours'],
+    'courses': ['2058 · O Level', 'Paper 1 · 50 marks', 'Paper 2 · 50 marks', '0493 · IGCSE', 'Part (a) · 10 marks', 'Part (b) · 4 marks', 'Recorded · 180 hours'],
     'syllabus': ['15 passages', '20 Hadiths', 'The Seerah', 'The first community', 'Four Caliphs', 'Articles of Faith', 'Five Pillars'],
     'lab': ['Zakat · 2.5%', 'Nisab', 'Which came first', '570 to 661', '15 passages', '20 Hadiths', 'Key terms'],
     'ai-checker': ['Write it', 'Snap or type', 'Marked in levels', 'Sir Fazil approves', 'Fix and resend', 'Level 1 to Level 4'],

@@ -53,7 +53,7 @@ window.RA_CONFIG = {
       { n: 'Gives', a: 'Online', logo: '/logos/gives.webp' },
       { n: 'Max Academy', a: 'Online', logo: '/logos/max.webp' }
     ] },
-    { name: 'Recorded course', note: 'LearnedGuys · Urdu', text: 'A 54-hour topical recorded course for 2058 and 0493, to watch at your own pace.', centres: [{ n: 'LearnedGuys', a: 'Recorded', logo: '/logos/learnedguys.webp' }] }
+    { name: 'Recorded course', note: 'LearnedGuys · Urdu', text: 'A 180-hour topical recorded course for 2058 and 0493, to watch at your own pace.', centres: [{ n: 'LearnedGuys', a: 'Recorded', logo: '/logos/learnedguys.webp' }] }
   ],
   /* Morning classes at schools now, and the schools he has taught at before. */
   morning: [
@@ -112,6 +112,12 @@ window.RA_CONFIG = {
   REVIEWS: [],
 
   /* 4. SITE ----------------------------------------------------------------- */
+  /* Prayer corner: the Hijri date for Karachi, Lahore and Islamabad. The times service gives
+     the Saudi (Umm al-Qura) date; Pakistan follows the Ruet-e-Hilal Committee, which is often a
+     day behind. -1 = one day behind Saudi, 0 = the same. Check it when each new month is announced.
+     (Rajab 1448 began on Friday 11 December 2026 in Pakistan, a day after Saudi Arabia.) */
+  hijriOffsetPK: -1,
+
   siteUrl:   'https://mohammadfazilmaniya.com',
   agency:    'Nexlyr Solutions',
   agencyUrl: 'https://nexlyr.solutions'
