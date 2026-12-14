@@ -615,7 +615,7 @@
     const test = document.querySelector("input[name=mode]:checked").value === "test", ai = !AIQ || AIQ.on;
     $("wHint").textContent = PAUSED ? "The checker is paused for an upgrade." : MOCK ? "Your mock is checked by the MFM team, then Sir Fazil approves the marks before you see them."
       : test ? "Tests are checked by the MFM team, then Sir Fazil approves the marks before you see them."
-      : ai ? ((document.querySelector("input[name=speed]:checked") || {}).value === "reviewed" ? "Checked by the AI, then approved by an MFM assistant. Back within 24 hours, with a notification." : "Checked by the AI and sent straight to you, in about 1–2 hours, with a notification.") : "Practice answers come back once Sir Fazil's team marks them.";
+      : ai ? ((document.querySelector("input[name=speed]:checked") || {}).value === "reviewed" ? "Checked, then approved by an experienced MFM examiner. Back within 24 hours, with a notification." : "Checked by the MFM team and sent straight to you, usually within 1–2 hours, with a notification.") : "Practice answers come back once Sir Fazil's team marks them.";
     const sp = $("wSpeed"); if (sp) sp.hidden = test || !!MOCK || !!AS || !ai || PAUSED;
     if (MOCK && AIQ && AIQ.on && !PAUSED) { $("wSubmit").disabled = false; return; }
     if (AIQ && AIQ.on && !PAUSED) $("wSubmit").disabled = test ? (AIQ.test_limit != null && (AIQ.tests_used ?? 0) >= AIQ.test_limit) : AIQ.used >= AIQ.limit;
@@ -642,9 +642,9 @@
     const st = c.stage && STAGES.some(x => x[0] === c.stage) ? [STAGES.find(x => x[0] === c.stage)[1], c.stage === "released" ? "ok" : "wait"] : STATE[c.status] || ["With Sir Fazil", "wait"], f = c.feedback || {}, done = c.marks != null;
     const when = new Date(c.at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
     const pts = (f.points || []).map(p => `<li class="pt ${p.kind === "good" ? "good" : "fix"}"><b>${h(p.title)}</b>${p.quote ? `<q>${h(p.quote)}</q>` : ""}<span>${h(p.comment)}</span></li>`).join("");
-    if (c.mode === "practice" && c.speed === "reviewed" && (c.status === "ai_done" || c.status === "pending_review")) st[0] = "With an MFM assistant";
+    if (c.mode === "practice" && c.speed === "reviewed" && (c.status === "ai_done" || c.status === "pending_review")) st[0] = "With an MFM examiner";
     const back = c.speed === "quick" ? "Back to you in about 1–2 hours. You'll get a notification." : c.speed === "reviewed" ? "Back to you within 24 hours. You'll get a notification." : "Back to you within 24–48 hours. You'll get a notification.";
-    const wait = c.stage && STAGE_NOTE[c.stage] ? STAGE_NOTE[c.stage] : c.mode === "practice" && c.speed === "reviewed" && (c.status === "ai_done" || c.status === "pending_review") ? "Checked by the AI. An MFM assistant is approving it, and it comes to you within 24 hours of sending."
+    const wait = c.stage && STAGE_NOTE[c.stage] ? STAGE_NOTE[c.stage] : c.mode === "practice" && c.speed === "reviewed" && (c.status === "ai_done" || c.status === "pending_review") ? "Checked. An experienced MFM examiner is approving it, and it comes to you within 24 hours of sending."
       : c.status === "queued" ? (c.mode === "test" ? "Being checked. It comes back to you with everyone in your class." : back)
       : c.status === "marking" ? "This usually takes a minute or two."
       : c.status === "ai_done" ? "Checked. Sir Fazil approves test marks before you see them."
@@ -660,7 +660,7 @@
       ${c.model_answer ? `<details><summary>Model answer</summary><div class="chk-model">${h(c.model_answer)}</div></details>` : ""}
       ${f.transcript ? `<details><summary>Parts the team couldn't read</summary><div class="chk-model">${h(f.transcript)}</div></details>` : ""}
       ${c.lite ? `<p class="chk-lite">Checked with the quick checker this time, to keep this month's checking within budget. <button type="button" class="chk-lite-a" data-askmore>Ask Sir Fazil for more</button></p>` : ""}
-      ${c.by_ai && c.mode === "practice" && c.speed ? `<p class="chk-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>${c.speed === "quick" ? "Checked by the AI and sent straight to you" : "Checked by the AI · sent to you after 23 hours"}</p>` : ""}${c.by_ai && c.mode === "test" ? `<p class="chk-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Checked by the MFM team for Sir Fazil's standard</p>` : ""}`
+      ${!c.by_ai && c.mode === "practice" && c.speed === "reviewed" && c.status === "approved" ? `<p class="chk-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Approved by an experienced MFM examiner</p>` : ""}${c.by_ai && c.mode === "practice" && c.speed ? `<p class="chk-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Checked by the MFM team</p>` : ""}${c.by_ai && c.mode === "test" ? `<p class="chk-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Checked by the MFM team for Sir Fazil's standard</p>` : ""}`
       : `<p class="muted">${wait}</p>${c.comment ? `<p class="chk-sir"><b>Sir Fazil:</b> ${h(c.comment)}</p>` : ""}`}
       ${c.stage && c.stage !== "sent_back" ? track(c.stage) : ""}
       ${c.stage === "sent_back" ? `<p class="chk-fix">${h(c.reason || "Your teacher sent this back.")}</p><p class="muted">This didn't use your test for the month. Send it again when it's ready.</p>` : ""}

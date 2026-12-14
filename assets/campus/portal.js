@@ -487,7 +487,7 @@
   function drawChecked() {
     const rep = document.getElementById("ckReport"), list = document.getElementById("ckList"); if (!rep || !list) return;
     const L = CK || [], marked = L.filter(r => ckPct(r) != null);
-    if (!L.length) { rep.innerHTML = `<div class="cpk-none"><b>No checked papers yet</b><span>Send an answer from the AI checker. Once it's checked and approved, it shows here with your marks, your level and what to fix.</span><a class="btn btn-primary" href="/ai-checker">Send an answer</a></div>`; list.innerHTML = ""; return; }
+    if (!L.length) { rep.innerHTML = `<div class="cpk-none"><b>No checked papers yet</b><span>Send an answer from the paper checker. Once it's checked and approved, it shows here with your marks, your level and what to fix.</span><a class="btn btn-primary" href="/ai-checker">Send an answer</a></div>`; list.innerHTML = ""; return; }
     const pcts = marked.map(ckPct), avg = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null, best = pcts.length ? Math.max(...pcts) : null;
     const last = marked[0], prev = marked[1], delta = last && prev ? ckPct(last) - ckPct(prev) : null;
     // skills: the share of papers (of the right part) with no mistake of that kind
