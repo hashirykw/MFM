@@ -1,5 +1,19 @@
 # Sir Fazil Maniya · Islamiyat website
 
+## 14 Dec 2026 (v2): home page, second pass
+
+Order now: hero (one slim "go straight to" bar + footer-style YouTube / Instagram / WhatsApp icons) → affiliations → meet
+your teacher → free answer check → syllabus breakdown (4 sections per paper, no course cards) → notes store (notes pack
+Rs 4,000, workbook pack Rs 4,000, both Rs 8,000) → one section's recorded lectures (`#sections`, until the June 2027 exams,
+2 devices, priced by the team) → portal + leaderboard (new premium card, sample rows; real rows when
+`RA_CONFIG.leaderboardLive` is on and the `public_leaderboard` RPC reports 50+ checked papers) + "how your score is worked
+out" (tests 50%, homework 20%, attendance 10%, spiritual 10%, physical 10%) → full halls → FAQ → admission form. The prayer
+corner is off the home page.
+
+Free check: question photo(s) → answer pages (up to 5) → details → send. Once per student: locked on this device
+(localStorage + cookie) and for any phone number already used here. Locking across devices and the AI marking (Haiku,
+own tab in the admin panel) need the backend in ADMIN-MFM; not built yet.
+
 ## 14 Dec 2026: home page redesign
 
 Order: hero (with "Go straight to" links and YouTube / Instagram / WhatsApp channel) → affiliations (`#affiliations`) →

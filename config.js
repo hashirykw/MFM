@@ -111,6 +111,10 @@ window.RA_CONFIG = {
   /* { name: 'Ayesha K.', meta: '2058 · 2027', text: 'What they actually said.' } */
   REVIEWS: [],
 
+  /* Home page leaderboard: false shows the sample board. Set true once the public_leaderboard
+     function exists in the database; the real board then replaces the sample after 50 checked papers. */
+  leaderboardLive: false,
+
   /* 4. SITE ----------------------------------------------------------------- */
   /* Prayer corner: the Hijri date for Karachi, Lahore and Islamabad. The times service gives
      the Saudi (Umm al-Qura) date; Pakistan follows the Ruet-e-Hilal Committee, which is often a
