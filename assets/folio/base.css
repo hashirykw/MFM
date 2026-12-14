@@ -1039,3 +1039,21 @@ ol.lx-pop-dates b{font:900 .9rem/1.3 var(--f-display);color:var(--saffron)}
   :root:root:root:root:root:root:root:root body .dock .dk-hide-m{display:none!important}
   :root:root:root:root:root:root:root:root body .dock .dk-cta{display:grid!important}
 }
+
+/* ---- 14 Dec: every standalone action is a real button, sitewide (no bare underlined links for actions) ---- */
+.link,.more-link,.fc-alt{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;margin-top:0;padding:0 16px!important;border:0;border-radius:var(--r-ui,10px);
+  font:800 .64rem/1 var(--f-display)!important;letter-spacing:.12em;text-transform:uppercase;text-decoration:none!important;white-space:nowrap;cursor:pointer;
+  color:var(--text)!important;background:var(--paper)!important;box-shadow:inset 0 0 0 1.5px var(--rule-2),0 6px 14px -10px oklch(19% .03 158 / .35);
+  transition:box-shadow var(--dur-2) var(--ease-out),color var(--dur-2) var(--ease-out),transform var(--dur-1) var(--ease-out)}
+.link:hover,.more-link:hover,.fc-alt:hover{color:var(--royal)!important;box-shadow:inset 0 0 0 1.5px var(--royal),0 10px 20px -12px oklch(19% .03 158 / .45);transform:translateY(-1px)}
+.link:active,.more-link:active,.fc-alt:active{transform:translateY(0)}
+.link:focus-visible,.more-link:focus-visible,.fc-alt:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.link svg,.more-link svg{width:14px;height:14px;flex:none}
+.more-link:hover{gap:9px}
+.more-link{margin-top:18px}
+.s-ink :is(.link,.more-link,.fc-alt),.s-lapis :is(.link,.more-link,.fc-alt),.s-sandstone :is(.link,.more-link,.fc-alt),[data-theme="dark"] :is(.link,.more-link,.fc-alt){
+  color:var(--on-dark)!important;background:oklch(100% 0 0 / .06)!important;box-shadow:inset 0 0 0 1.5px var(--on-dark-rule)}
+.s-ink :is(.link,.more-link,.fc-alt):hover,.s-lapis :is(.link,.more-link,.fc-alt):hover,.s-sandstone :is(.link,.more-link,.fc-alt):hover,[data-theme="dark"] :is(.link,.more-link,.fc-alt):hover{
+  color:var(--saffron)!important;box-shadow:inset 0 0 0 1.5px var(--saffron)}
+.link,.more-link,.fc-alt{border:0!important}
+.link::before,.link::after,.more-link::before,.more-link::after,.fc-alt::before,.fc-alt::after{content:none!important;display:none!important}
