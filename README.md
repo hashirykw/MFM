@@ -1,5 +1,24 @@
 # Sir Fazil Maniya · Islamiyat website
 
+## 14 Dec 2026: home page redesign
+
+Order: hero (with "Go straight to" links and YouTube / Instagram / WhatsApp channel) → affiliations (`#affiliations`) →
+meet your teacher → **free answer check** (`#free-check`) → **syllabus breakdown** (`#syllabus`: the course cards and the
+13 topic cards; each topic pop-up carries the syllabus map era, the MFM method and that section's notes) → **notes store**
+(`#notes`) → student & parent portal + **leaderboard** (`#leaderboard`) → prayer corner → full halls (each photo links to
+its section) → FAQ (one open at a time) → admission form. The Islamiyat Lab, the old paper-checking block, "Where he
+teaches", the Seerah era strip and "Free on this site" are gone from the home page (their pages still exist).
+
+- `assets/folio/home-shop.js`: the free check, the store and cart, the topic pop-up data (`window.MFM_SYL`) and the FAQ.
+- Free check: up to 5 questions (a bank of 2058/0493-style questions or the student's own), photos (shrunk on the phone)
+  or typing; name, email and two different phone numbers (strict: Pakistani mobile 03xx xxxxxxx, or + and a country code).
+  It saves a row in Queries (`submit_query`, kind `other`, second number in the parent phone column), then the pages go to
+  the team on WhatsApp (the phone's share sheet attaches them). Storing the photos on the site needs a public upload
+  bucket in the MFM Supabase project (ADMIN-MFM), which doesn't exist yet.
+- Store: two packs, the notes pack (Rs 4,000) and the workbook pack (Rs 4,000), or both together (Rs 8,000), plus single
+  section workbooks priced by the team. The cart is the same `ilm-cart` as /notes (pack IDs added to `core.js` PRODUCTS).
+  Orders save to Queries (`submit_query`, kind `book`) and offer a WhatsApp message.
+
 ## Dec 2026: affiliations (Teaches at)
 
 - `config.js` → `affiliations`: three ordered lists (`morning`, `evening`, `online`), current places first, then earlier ones.

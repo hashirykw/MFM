@@ -91,12 +91,15 @@ const Lbx = (() => {
     const b = e.target.closest('.tp'); if (!b || !window.MFMPop) return;
     const t = T.find(x => x[0] === b.dataset.id); if (!t) return;
     const [id, pp, title, meta, img, intro, steps, exam] = t;
+    const X = window.MFM_SYL ? window.MFM_SYL.extra(id) : { html: '', product: null };
     const html = `<figure class="tp-pop-img"><img src="${IMG(img)}" alt=""></figure><p class="lx-pop-lead">${esc(intro)}</p>`
       + `<h4>How it works</h4><ol class="tp-steps">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`
-      + `<h4>In the exam</h4><p>${esc(exam)}</p>`;
+      + `<h4>In the exam</h4><p>${esc(exam)}</p>` + X.html;
     const mk = (href, label, cls, ext) => { const a = document.createElement('a'); a.href = href; a.className = 'btn btn--sm ' + (cls || ''); if (ext) { a.target = '_blank'; a.rel = 'noopener'; } a.innerHTML = esc(label) + ' ' + ARR; return a; };
-    window.MFMPop.open(title, html, { kicker: `Paper ${pp} · ${meta}`, from: b, actions: [
-      mk('/syllabus', 'Track it in the syllabus'),
+    const buy = X.product ? (() => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn--sm btn--gold'; x.innerHTML = 'Add this section’s notes ' + ARR; x.onclick = () => { window.MFM_SYL.addToCart(X.product.id, 'print'); window.MFMPop.close(); setTimeout(() => window.MFM_SYL.openCart(), 380); }; return x; })() : null;
+    window.MFMPop.open(title, html, { kicker: `Paper ${pp} · ${meta}`, from: b, wide: true, actions: [
+      ...(buy ? [buy] : []),
+      mk('/syllabus', 'Track it in the syllabus', 'btn--line'),
       mk(`https://wa.me/${WA}?text=${encodeURIComponent('Assalam o Alaikum Sir Fazil! A question about: ' + title)}`, 'Ask Sir Fazil', 'btn--line', true),
     ] });
   });
@@ -108,113 +111,6 @@ const Lbx = (() => {
   const items = $$('button[data-src]', g).map(b => ({ src: b.dataset.src, alt: $('img', b).alt }));
   g.addEventListener('click', e => { const b = e.target.closest('button[data-src]'); if (b) Lbx.open(items, $$('button[data-src]', g).indexOf(b)); });
 })();
-
-/* ---------- Islamiyat Lab ---------- */
-const tabs = $$('.lab-tab'), inited = {}, INIT = {};
-function openTab(t) {
-  tabs.forEach(x => x.setAttribute('aria-selected', String(x === t)));
-  $$('.panel').forEach(p => p.classList.toggle('active', p.id === t.getAttribute('aria-controls')));
-  const id = t.getAttribute('aria-controls'); if (!inited[id]) { inited[id] = true; INIT[id] && INIT[id](); }
-}
-tabs.forEach(t => t.addEventListener('click', () => openTab(t)));
-$('.lab-tabs').addEventListener('keydown', e => {
-  if (!/Arrow(Left|Right)/.test(e.key)) return;
-  const i = tabs.indexOf(document.activeElement); if (i < 0) return;
-  const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; n.focus(); openTab(n);
-});
-$$('[data-tab]').forEach(a => a.addEventListener('click', () => { const t = $('#t-' + a.dataset.tab); t && openTab(t); }));
-
-INIT['p-time'] = () => {
-  const E = D.EVENTS || [], pair = $('#tlPair'), msg = $('#tlMsg');
-  let era = 'all', streak = 0, best = +(ls.get('mfmBest') || 0), ok = 0, n = 0, cur = null, done = false;
-  $('#tlBest').textContent = best;
-  const pool = () => E.filter(([y]) => era === 'all' || (era === 'mak' ? y < 622 : y >= 622));
-  function next() {
-    const P = pool(); let a, b;
-    do { a = P[Math.floor(Math.random() * P.length)]; b = P[Math.floor(Math.random() * P.length)]; } while (!a || !b || a[0] === b[0]);
-    cur = [a, b]; done = false; msg.textContent = '';
-    pair.innerHTML = `<button class="ev" type="button" data-i="0">${esc(a[1])}<span class="yr">${a[0]} CE</span></button><span class="tl-or">or</span><button class="ev" type="button" data-i="1">${esc(b[1])}<span class="yr">${b[0]} CE</span></button>`;
-  }
-  pair.addEventListener('click', e => {
-    const b = e.target.closest('.ev'); if (!b || done) return; done = true; n++;
-    const i = +b.dataset.i, first = cur[0][0] < cur[1][0] ? 0 : 1, right = i === first;
-    $$('.ev', pair).forEach((x, k) => { x.classList.add('shown'); x.disabled = true; if (k === first) x.classList.add('right'); else if (k === i) x.classList.add('wrong'); });
-    if (right) { ok++; streak++; if (streak > best) { best = streak; ls.set('mfmBest', best); } msg.textContent = `Correct. ${cur[first][1]} came first, in ${cur[first][0]}.`; }
-    else { streak = 0; msg.textContent = `Not quite: ${cur[first][1]} (${cur[first][0]}) came before ${cur[1 - first][1]} (${cur[1 - first][0]}).`; }
-    $('#tlStreak').textContent = streak; $('#tlBest').textContent = best; $('#tlScore').textContent = `${ok} / ${n}`;
-  });
-  seg($('#tlEra'), v => { era = v; next(); });
-  $('#tlNext').addEventListener('click', next);
-  next();
-};
-INIT['p-figs'] = () => {
-  const deck = shuffle(D.FIGS || []); let known = 0, i = 0;
-  const fc = $('#fc'), F = $('#fcF'), B = $('#fcB');
-  $('#fcCount').textContent = deck.length;
-  function draw() {
-    const [n, sub, pts] = deck[i % deck.length]; fc.classList.remove('flip');
-    F.innerHTML = `<small>who was…</small><b>${esc(n)}</b><span class="lbl">tap to flip</span>`;
-    B.innerHTML = `<b>${esc(n)}</b><span class="lbl">${esc(sub)}</span><ul>${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
-  }
-  fc.addEventListener('click', () => fc.classList.toggle('flip'));
-  $('#fcYes').onclick = () => { known = Math.min(deck.length, known + 1); $('#fcKnown').textContent = known; i++; draw(); };
-  $('#fcNo').onclick = () => { const k = i % deck.length, c = deck.splice(k, 1)[0]; deck.splice(Math.min(deck.length, k + 2), 0, c); draw(); };
-  draw();
-};
-INIT['p-ab'] = () => {
-  const Q = D.ABQ || {}, a = $('#abA'), g = $('#abGuide'); let t = '10';
-  const words = s => s.trim() ? s.trim().split(/\s+/).length : 0;
-  const tests = {
-    date: s => /\b(\d{1,2}(st|nd|rd|th)?\s+ramadan|\d\s*AH|62\d)\b/i.test(s), nums: s => /\b(313|1,?000|950)\b/.test(s),
-    ref: s => /\b\d{1,3}\s*[:.]\s*\d{1,3}\b|\b(surah?|sura|ayah?|verse|qur'?an says)\b/i.test(s), names: s => /\b(Abu Jahl|Hamza|Ali|Abu Sufyan|Ubayda|Utba|Shayba|Bilal|Abu Bakr|Umar|Jibril)\b/.test(s),
-    facts: s => s.split(/[.;\n]/).filter(x => x.trim().length > 20).length >= 6, order: s => /\b(then|after|later|as a result|finally|before|when)\b/i.test(s),
-    opinion: s => /\b(i (think|believe|agree|disagree)|in my (view|opinion)|yes,|no,|the most important)\b/i.test(s), because: s => /\b(because|since|therefore|this shows|this meant)\b/i.test(s),
-    example: s => /\b(for example|for instance|such as|e\.g\.)\b/i.test(s), other: s => /\b(however|on the other hand|whereas|although|but)\b/i.test(s),
-    short: s => { const w = words(s); return w >= 40 && w <= 220; },
-  };
-  function render() {
-    const q = Q[t]; if (!q) return;
-    $('#abQ').textContent = q.q; g.innerHTML = q.guide + `<ul class="checks" id="abChecks">${(q.checks || []).map(([k, l]) => `<li data-k="${k}">${esc(l)}</li>`).join('')}</ul>`; check();
-  }
-  function check() {
-    const s = a.value; $('#abWords').textContent = `${words(s)} words`;
-    const L = $$('#abChecks li'); let ok = 0;
-    L.forEach(li => { const f = tests[li.dataset.k], y = !!(f && f(s)); li.classList.toggle('ok', y); ok += y; });
-    $('#abMeter').style.setProperty('--v', L.length ? ok / L.length : 0); $('#abOk').textContent = `${ok} / ${L.length}`;
-  }
-  a.addEventListener('input', check);
-  seg($('#abType'), v => { t = v; render(); });
-  $('#abSend').addEventListener('click', async () => {
-    const txt = `${Q[t].q}\n\n${a.value}`;
-    try { await navigator.clipboard.writeText(txt); $('#abCopied').textContent = 'Copied. Paste it into the checker.'; } catch (e) { $('#abCopied').textContent = ''; }
-    window.open('/ai-checker', '_blank', 'noopener');
-  });
-  render();
-};
-INIT['p-quiz'] = () => {
-  let Qs = shuffle(D.QUIZ || []), i = 0, sc = 0, locked = false;
-  function draw() {
-    const [q, opts, x] = Qs[i % Qs.length]; locked = false;
-    $('#gqN').textContent = `${(i % Qs.length) + 1} / ${Qs.length}`; $('#gqQ').textContent = q; $('#gqX').textContent = '';
-    $('#gqO').innerHTML = shuffle(opts.map((o, k) => [o, k === 0])).map(([o, r]) => `<button type="button" data-r="${r ? 1 : 0}">${esc(o)}</button>`).join('');
-    $('#gqO')._x = x;
-  }
-  $('#gqO').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || locked) return; locked = true;
-    $$('#gqO button').forEach(x => { if (x.dataset.r === '1') x.classList.add('right'); });
-    if (b.dataset.r === '1') { sc++; $('#gqX').textContent = 'Correct. ' + $('#gqO')._x; } else { b.classList.add('wrong'); $('#gqX').textContent = $('#gqO')._x; }
-    $('#gqS').textContent = sc;
-  });
-  $('#gqNext').onclick = () => { i++; if (i % Qs.length === 0) { Qs = shuffle(Qs); sc = 0; $('#gqS').textContent = 0; } draw(); };
-  draw();
-};
-INIT['p-cmd'] = () => {
-  const box = $('#cw');
-  box.innerHTML = (D.CW || []).map(([w, m, d, x], k) => `<button class="cw-i${k === 0 ? ' on' : ''}" type="button"><small>${esc(m)}</small><b>${esc(w)}</b><span>${esc(d.split(/[,:.]/)[0])}.</span><p>${esc(d)}<i>${esc(x)}</i></p></button>`).join('');
-  box.addEventListener('click', e => { const b = e.target.closest('.cw-i'); if (b) $$('.cw-i', box).forEach(x => x.classList.toggle('on', x === b)); });
-};
-inited['p-time'] = true;
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { INIT['p-time'](); o.disconnect(); } }, { rootMargin: '300px' }).observe($('#lab'));
 
 /* ---------- era track: scrolling down moves the eras sideways (laptops), native swipe on phones ---------- */
 (() => {

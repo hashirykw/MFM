@@ -178,6 +178,9 @@ const AO = [["AO1","Knowledge",68],["AO2","Understanding",32]];
 
 /* Notes catalogue. Prices are never shown on the site: his team quotes them on WhatsApp. */
 const PRODUCTS = [
+ {id:"pack-nt", code:"4 notes booklets · Papers 1 & 2", lvl:"Notes pack · Papers 1 & 2", t:"The MFM Notes Pack", d:"All four notes booklets: The Holy Qur'an, Life of the Prophet ﷺ & the First Community, Hadith, and Caliphate, Faith & Pillars.", cc:"var(--c-accent)", img:"/assets/img/books/covers/nt-1-12-front.webp"},
+ {id:"pack-wb", code:"8 workbooks · marking schemes", lvl:"Workbook pack · Papers 1 & 2", t:"The MFM Workbook Pack", d:"All eight section workbooks for Paper 1 and Paper 2, each with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-1-1-front.webp"},
+ {id:"pack-all", code:"Notes pack + workbook pack", lvl:"Both together · Papers 1 & 2", t:"The Complete MFM Study Pack", d:"Both packs together: the four notes booklets and the eight workbooks with marking schemes.", cc:"var(--c-eco)", img:"/photos/study-pack.webp"},
  {id:"nt-1-12", code:"Sections 1.1 & 1.2", lvl:"Notes booklet · Paper 1", t:"The Holy Qur'an", d:"Allah in Himself, the created world, Allah's Messengers, revelation, compilation, major themes and sources of Islamic law.", cc:"var(--c-accent)", img:"/assets/img/books/covers/nt-1-12-front.webp"},
  {id:"nt-1-34", code:"Sections 1.3 & 1.4", lvl:"Notes booklet · Paper 1", t:"Life of the Prophet ﷺ & the First Islamic Community", d:"The life of the Holy Prophet and the first Islamic community, written for the exam.", cc:"var(--c-accent)", img:"/assets/img/books/covers/nt-1-34-front.webp"},
  {id:"nt-2-12", code:"Sections 2.1 & 2.2", lvl:"Notes booklet · Paper 2", t:"Hadith", d:"The 20 Hadiths, compilation, types, authenticity, Hadith books, themes, and Hadith as a source of guidance and law.", cc:"var(--c-accent)", img:"/assets/img/books/covers/nt-2-12-front.webp"},

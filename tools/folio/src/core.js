@@ -178,6 +178,9 @@ const AO = [["AO1","Knowledge",68],["AO2","Understanding",32]];
 
 /* Notes catalogue. Prices are never shown on the site: his team quotes them on WhatsApp. */
 const PRODUCTS = [
+ {id:"pack-nt", code:"4 notes booklets · Papers 1 & 2", lvl:"Notes pack · Papers 1 & 2", t:"The MFM Notes Pack", d:"All four notes booklets: The Holy Qur'an, Life of the Prophet ﷺ & the First Community, Hadith, and Caliphate, Faith & Pillars.", cc:"var(--c-accent)", img:"/assets/img/books/covers/nt-1-12-front.webp"},
+ {id:"pack-wb", code:"8 workbooks · marking schemes", lvl:"Workbook pack · Papers 1 & 2", t:"The MFM Workbook Pack", d:"All eight section workbooks for Paper 1 and Paper 2, each with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-1-1-front.webp"},
+ {id:"pack-all", code:"Notes pack + workbook pack", lvl:"Both together · Papers 1 & 2", t:"The Complete MFM Study Pack", d:"Both packs together: the four notes booklets and the eight workbooks with marking schemes.", cc:"var(--c-eco)", img:"/photos/study-pack.webp"},
  {id:"p1-notes", code:"2058", lvl:"O Level · IGCSE", t:"Paper 1 Notes", d:"The history of the Qur'an, the life of the Prophet and the first Islamic community, written as 10-mark answers.", cc:"var(--c-accent)"},
  {id:"p2-notes", code:"2058", lvl:"O Level · IGCSE", t:"Paper 2 Notes", d:"The history of the Hadiths, the Rightly Guided Caliphs, and the Articles of Faith and Pillars of Islam.", cc:"var(--c-cool)"},
  {id:"passages", code:"2058", lvl:"O Level · IGCSE", t:"The 15 Qur'anic Passages", d:"Every set passage with its themes, importance today and linked verses for evidence.", cc:"var(--c-eco)"},
