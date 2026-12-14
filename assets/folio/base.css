@@ -1058,18 +1058,17 @@ ol.lx-pop-dates b{font:900 .9rem/1.3 var(--f-display);color:var(--saffron)}
 .link,.more-link,.fc-alt{border:0!important}
 .link::before,.link::after,.more-link::before,.more-link::after,.fc-alt::before,.fc-alt::after{content:none!important;display:none!important}
 
-/* ---- Online · "Get direct with Sir Fazil Maniya": logo, title, small exclusive line; two card widths (every page with the wall) ---- */
-.trust .trust-g .trust-row .tile.tile-direct{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:auto;
-  flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 2 + var(--gap))!important;padding:18px 16px 16px!important;text-align:center;text-decoration:none;color:#fff;
-  border:1px solid transparent;border-radius:14px;
-  background:radial-gradient(90% 80% at 50% 0%,oklch(52% .1 158),transparent 70%) padding-box,linear-gradient(170deg,oklch(40% .085 158),oklch(29% .065 158)) padding-box,
-    linear-gradient(160deg,oklch(84% .12 84),oklch(64% .12 76)) border-box!important;
-  box-shadow:0 20px 36px -22px oklch(29% .065 158 / .95)!important;transition:transform var(--dur-2) var(--ease-out),box-shadow var(--dur-2) var(--ease-out)}
-.trust .trust-g .trust-row .tile.tile-direct img{width:clamp(76px,7vw,104px)!important;height:auto!important;max-width:none;max-height:none;flex:none;border-radius:50%;background:#fff;
-  box-shadow:0 0 0 3px oklch(84% .12 84),0 14px 24px -12px oklch(0% 0 0 / .7)}
-.tile-direct b{font:900 .78rem/1.2 var(--f-display);letter-spacing:.03em;text-transform:uppercase;color:#fff;text-wrap:balance}
-.tile-direct em{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font:800 .5rem/1 var(--f-display);font-style:normal;letter-spacing:.12em;text-transform:uppercase;
-  color:oklch(19% .03 158);background:var(--saffron)}
-.tile-direct em .arr{width:11px;height:11px;flex:none}
-.trust .trust-g .trust-row .tile.tile-direct:hover{transform:translateY(-4px);box-shadow:0 26px 40px -22px oklch(29% .065 158 / 1)!important}
-@media (max-width:860px){.trust .trust-g .trust-row .tile.tile-direct{flex:0 0 100%!important;padding:18px 14px 16px!important}.trust .trust-g .trust-row .tile.tile-direct img{width:84px!important}}
+/* ---- Online · "Get direct with Sir Fazil Maniya": a white card like the others, same height, two widths; logo left, words right ---- */
+.trust .trust-g .trust-row .tile.tile-direct{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(12px,1.4vw,18px);
+  aspect-ratio:auto!important;align-self:stretch;height:auto;overflow:hidden;padding:12px clamp(14px,1.6vw,20px)!important;text-align:left;text-decoration:none;
+  flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 2 + var(--gap))!important;color:var(--text)}
+.trust .trust-g .trust-row .tile.tile-direct img{width:clamp(56px,5.2vw,86px)!important;height:auto!important;max-width:none;max-height:none;flex:none;border-radius:50%;
+  box-shadow:0 0 0 1px var(--rule),0 10px 18px -10px oklch(19% .03 158 / .45)}
+.tile-direct .td-t{display:grid;gap:6px;min-width:0;padding-left:clamp(12px,1.4vw,18px);border-left:1px solid var(--rule)}
+.tile-direct small{font:800 .5rem/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.tile-direct b{font:900 .8rem/1.2 var(--f-display);letter-spacing:.02em;text-transform:uppercase;color:oklch(30% .065 158);text-wrap:balance}
+.tile-direct em{display:inline-flex;align-items:center;gap:6px;font:600 .74rem/1.2 var(--f-body);font-style:normal;color:var(--text-2)}
+.tile-direct em .arr{width:12px;height:12px;flex:none;transition:transform var(--dur-2) var(--ease-out)}
+.trust .trust-g .trust-row .tile.tile-direct:hover em{color:oklch(42% .095 158)}
+.trust .trust-g .trust-row .tile.tile-direct:hover em .arr{transform:translate(2px,-2px)}
+@media (max-width:860px){.trust .trust-g .trust-row .tile.tile-direct{flex:0 0 100%!important;min-height:96px}}

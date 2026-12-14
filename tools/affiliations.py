@@ -65,8 +65,8 @@ def segment(items):
 # Online, first card: study directly with Sir Fazil (a wide card, logo + words), opens WhatsApp
 DIRECT = ('<a class="tile tile-direct" href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%20Sir%2C%20I%27d%20like%20to%20join%20your%20online%20Islamiyat%20class%20directly%20as%20an%20exclusive%20student." target="_blank" rel="noopener" title="Online directly with Sir Fazil Maniya">'
           '<img src="/mfm-logo.webp?v=3" alt="Sir Fazil Maniya" width="120" height="120" loading="lazy" decoding="async">'
-          '<b>Get direct with Sir Fazil Maniya</b>'
-          '<em>Join as an exclusive student <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a>')
+          '<span class="td-t"><small>Online · direct</small><b>Get direct with Sir Fazil Maniya</b>'
+          '<em>Join as an exclusive student <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a>')
 
 blocks = []
 for key, name, sub in GROUPS:
