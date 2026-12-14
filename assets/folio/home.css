@@ -1623,3 +1623,19 @@ html.hc-lock{overflow:hidden}
 .sx-note b{color:var(--text)}
 @media (max-width:520px){.sx{grid-template-columns:52px minmax(0,1fr) auto;min-height:0}.sx-act{grid-column:auto!important;display:flex!important}:root body .sx-act .btn{padding:0 12px!important;font-size:.54rem!important}.sx-b p{display:none}}
 
+
+/* 14 Dec: notes store = the full Study Pack (wide) + four per-paper packs */
+#shopGrid.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pd-fan img{left:calc(27% - ((var(--n,4) - 1) / 2 - var(--k)) * 17%);transform:rotate(calc((var(--k) - (var(--n,4) - 1) / 2) * 7deg))}
+.pd:hover .pd-fan img{transform:rotate(calc((var(--k) - (var(--n,4) - 1) / 2) * 9deg)) translateY(-4%)}
+.pd--full{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.pd--full .pd-img{min-height:0;height:100%;padding:16px;background:radial-gradient(80% 70% at 50% 60%,oklch(42% .095 158 / .12),transparent 70%),var(--paper-2)}
+.pd--full .pd-fan{display:none}
+.pd--full .pd-photo{display:block;width:100%;max-width:300px;height:auto;margin:auto;border-radius:10px;box-shadow:0 24px 40px -22px oklch(0% 0 0 / .55)}
+.pd--full .pd-b{padding:clamp(18px,2.4vw,28px)}
+.pd--full h3{font-size:clamp(1.05rem,1.6vw,1.3rem)}
+.pd-inc{list-style:none;margin:12px 0 4px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.pd-inc li{position:relative;padding-left:20px;font:600 .8rem/1.35 var(--f-body);color:var(--text-2)}
+.pd-inc li::before{content:"";position:absolute;left:0;top:.2em;width:12px;height:12px;border-radius:50%;background:var(--royal);box-shadow:inset 0 0 0 3px color-mix(in oklch,var(--royal) 30%,white)}
+@media (max-width:860px){.pd--full{grid-template-columns:1fr}.pd--full .pd-photo{max-width:220px}}
+@media (max-width:640px){#shopGrid.shop-grid{grid-template-columns:1fr!important}.pd--full .pd-b p{display:block}}

@@ -1072,3 +1072,7 @@ ol.lx-pop-dates b{font:900 .9rem/1.3 var(--f-display);color:var(--saffron)}
 .trust .trust-g .trust-row .tile.tile-direct:hover em{color:oklch(42% .095 158)}
 .trust .trust-g .trust-row .tile.tile-direct:hover em .arr{transform:translate(2px,-2px)}
 @media (max-width:860px){.trust .trust-g .trust-row .tile.tile-direct{flex:0 0 100%!important;min-height:96px}}
+/* notes cart: total row (14 Dec) */
+.ci-tot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--paper-2);box-shadow:0 0 0 1px var(--rule)}
+.ci-tot span{font:800 .64rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
+.ci-tot b{font:900 1.05rem/1 var(--f-display);color:var(--text)}

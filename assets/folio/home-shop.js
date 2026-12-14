@@ -1,7 +1,7 @@
 /* Sir Fazil Maniya · home page (Dec 2026 redesign)
    - the syllabus breakdown: 4 sections per paper, each opening a pop-up (what it covers, the syllabus map,
      the MFM method, the exam, its lectures)
-   - the notes store: two packs (notes, workbooks) or both together; cart shared with /notes ("ilm-cart")
+   - the notes store: four per-paper packs (notes, workbooks) or the full Study Pack; cart shared with /notes ("ilm-cart")
    - recorded lectures sold one section at a time (access until the June 2027 exams, 2 devices)
    - the free answer check: question photo → answer pages → details → send; once per student on this device
    - the leaderboard card (sample rows until the real board is switched on) and the FAQ (one open at a time) */
@@ -85,11 +85,15 @@ const SECTIONS = [
 const TOPIC = Object.fromEntries(((window.MFM || {}).TOPICS || []).map(t => [t[0], t]));
 const IMG = n => `/assets/folio/img/topics/${n}.webp`;
 
-/* ---------- products: two packs + section lectures (old single workbooks kept only so older carts still read) ---------- */
+/* ---------- products: the full Study Pack, four per-paper packs + section lectures (old single workbooks kept only so older carts still read) ---------- */
 const P = [
-  { id: 'pack-nt', k: 'pack', price: 4000, code: '4 notes booklets · Papers 1 & 2', lvl: 'Notes pack', t: 'The MFM Notes Pack', d: 'All four notes booklets: The Holy Qur’an, Life of the Prophet ﷺ & the First Community, Hadith, and Caliphate, Faith & Pillars.', img: COVER('nt-1-12'), covers: ['nt-1-12', 'nt-1-34', 'nt-2-12', 'nt-2-34'] },
-  { id: 'pack-wb', k: 'pack', price: 4000, code: '8 workbooks · marking schemes', lvl: 'Workbook pack', t: 'The MFM Workbook Pack', d: 'All eight section workbooks for Paper 1 and Paper 2, each with marking schemes, for practice the way Cambridge marks.', img: COVER('wb-1-1'), covers: ['wb-1-1', 'wb-1-3', 'wb-2-1', 'wb-2-3'] },
-  { id: 'pack-all', k: 'pack', price: 8000, code: 'Notes pack + workbook pack', lvl: 'Both together', t: 'The Complete MFM Study Pack', d: 'Both packs together: the four notes booklets and the eight workbooks with marking schemes, 2026–27 edition.', img: '/photos/study-pack.webp', covers: ['nt-1-34', 'wb-1-2', 'nt-2-34', 'wb-2-4'], hot: 1 },
+  { id: 'pack-all', k: 'full', price: 8000, code: 'Notes + workbooks · Papers 1 & 2', lvl: 'Full Study Pack', t: 'The full MFM Study Pack', d: 'Workbooks and notes included: Paper 1 and Paper 2 notes, and Paper 1 and Paper 2 workbooks with marking schemes. All 12 books, 2026–27 edition.', img: '/photos/study-pack.webp', covers: ['nt-1-12', 'wb-1-1', 'nt-2-12', 'wb-2-1'], hot: 1 },
+  { id: 'p1-nt', k: 'pack', price: 2000, code: '2 notes booklets · sections 1.1 to 1.4', lvl: 'Paper 1', t: 'Paper 1 Notes', d: 'The Holy Qur’an, and the Life of the Prophet ﷺ & the First Islamic Community.', img: COVER('nt-1-12'), covers: ['nt-1-12', 'nt-1-34'] },
+  { id: 'p2-nt', k: 'pack', price: 2000, code: '2 notes booklets · sections 2.1 to 2.4', lvl: 'Paper 2', t: 'Paper 2 Notes', d: 'Hadith, and Caliphate, Faith & Pillars.', img: COVER('nt-2-12'), covers: ['nt-2-12', 'nt-2-34'] },
+  { id: 'p1-wb', k: 'pack', price: 2000, code: '4 workbooks · marking schemes', lvl: 'Paper 1', t: 'Paper 1 Workbooks', d: 'Workbooks 1.1 to 1.4, one for every Paper 1 section, each with its marking scheme.', img: COVER('wb-1-1'), covers: ['wb-1-1', 'wb-1-2', 'wb-1-3', 'wb-1-4'] },
+  { id: 'p2-wb', k: 'pack', price: 2000, code: '4 workbooks · marking schemes', lvl: 'Paper 2', t: 'Paper 2 Workbooks', d: 'Workbooks 2.1 to 2.4, one for every Paper 2 section, each with its marking scheme.', img: COVER('wb-2-1'), covers: ['wb-2-1', 'wb-2-2', 'wb-2-3', 'wb-2-4'] },
+  { id: 'pack-nt', k: 'old', price: 4000, code: '4 notes booklets · Papers 1 & 2', lvl: 'Notes pack', t: 'The MFM Notes Pack', d: '', img: COVER('nt-1-12') },
+  { id: 'pack-wb', k: 'old', price: 4000, code: '8 workbooks · marking schemes', lvl: 'Workbook pack', t: 'The MFM Workbook Pack', d: '', img: COVER('wb-1-1') },
   ...SECTIONS.map(s => ({ id: 'lec-' + s[0], k: 'lec', code: `Paper ${s[1]} · Section ${s[2]}`, lvl: 'Recorded lectures', t: s[3], d: s[6], img: COVER('wb-' + s[0]) })),
   ...['1-1', '1-2', '1-3', '1-4', '2-1', '2-2', '2-3', '2-4'].map(x => ({ id: 'wb-' + x, k: 'old', code: `Paper ${x[0]} · Section ${x[2]}`, lvl: 'Workbook', t: 'Section workbook ' + x.replace('-', '.'), d: '', img: COVER('wb-' + x) }))
 ];
@@ -208,12 +212,12 @@ const Cart = (() => {
     h += `<h4>In the exam</h4><p>${esc(exam)}</p>`;
     if (eras.length) h += `<h4>On the syllabus map</h4><div class="sm-eras">${eras.map(i => { const e2 = ERAS[i]; return `<div class="sm-era"><span class="sm-n">${String(i + 1).padStart(2, '0')}</span><span class="sm-y">${esc(e2[0])}</span><b>${esc(e2[1])}</b><p>${esc(e2[2])}</p><div class="sm-d">${e2[3].map(d => `<i>${esc(d)}</i>`).join('')}</div></div>`; }).join('')}</div>`;
     h += `<h4>How Sir Fazil teaches it</h4><ol class="sm-method">${METHOD.map((m, i) => `<li class="${steps.includes(i) ? 'on' : ''}"><span>${String(i + 1).padStart(2, '0')}</span><div><b>${esc(m[0])}</b><p>${esc(m[1])}</p><code>${esc(m[2])}</code></div></li>`).join('')}</ol>`;
-    h += `<div class="sm-buy"><img src="${COVER('wb-' + id)}" alt="" width="70" height="99" loading="lazy"><div><small>Paper ${pp} · Section ${n} · recorded lectures</small><b>${esc(title)}</b><span>${ACCESS}. Its workbook is in the workbook pack (Rs 4,000).</span></div></div>`;
+    h += `<div class="sm-buy"><img src="${COVER('wb-' + id)}" alt="" width="70" height="99" loading="lazy"><div><small>Paper ${pp} · Section ${n} · recorded lectures</small><b>${esc(title)}</b><span>${ACCESS}. Its workbook is in the Paper ${pp} Workbooks pack (Rs 2,000).</span></div></div>`;
     const btn = (label, cls, fn) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn--sm ' + cls; x.innerHTML = label; x.onclick = fn; return x; };
     const link = (href, label, cls) => { const a = document.createElement('a'); a.href = href; a.className = 'btn btn--sm ' + cls; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = label; return a; };
     window.MFMPop.open(title, h, { kicker: `Paper ${pp} · Section ${n} · ${meta}`, from: b, wide: true, actions: [
       btn('Get this section’s lectures ' + ARR, 'btn--gold', () => { Cart.add('lec-' + id); window.MFMPop.close(); setTimeout(Cart.open, 380); }),
-      btn('Workbook pack', 'btn--line', () => { Cart.add('pack-wb', 'print'); window.MFMPop.close(); setTimeout(Cart.open, 380); }),
+      btn(`Paper ${pp} Workbooks`, 'btn--line', () => { Cart.add(`p${pp}-wb`, 'print'); window.MFMPop.close(); setTimeout(Cart.open, 380); }),
       link(waLink('Assalam o Alaikum Sir Fazil! A question about: ' + title), 'Ask Sir Fazil', 'btn--line')
     ] });
   });
@@ -224,14 +228,14 @@ const Cart = (() => {
   const grid = $('#shopGrid'); if (!grid) return;
   const fmt = {};
   const draw = flash => {
-    grid.innerHTML = P.filter(p => p.k === 'pack').map(p => {
+    grid.innerHTML = P.filter(p => p.k === 'full' || p.k === 'pack').map(p => {
       const f = fmt[p.id] || 'print';
-      return `<article class="pd${p.hot ? ' pd--hot' : ''}${flash ? ' pd--flash' : ''}" data-id="${p.id}">
-        <div class="pd-img pd-img--pack"><span class="pd-fan">${p.covers.map((c, k) => `<img src="${COVER(c)}" alt="" width="300" height="424" loading="lazy" decoding="async" style="--k:${k}">`).join('')}</span><span class="pd-tag${p.hot ? ' pd-tag--hot' : ''}">${esc(p.lvl)}</span></div>
-        <div class="pd-b"><small class="pd-code">${esc(p.code)}</small><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
+      return `<article class="pd${p.k === 'full' ? ' pd--full' : ''}${p.hot ? ' pd--hot' : ''}${flash ? ' pd--flash' : ''}" data-id="${p.id}">
+        <div class="pd-img pd-img--pack">${p.k === 'full' ? `<img class="pd-photo" src="${p.img}" alt="The MFM Study Pack: notes booklets and workbooks" width="800" height="1132" loading="lazy" decoding="async">` : ''}<span class="pd-fan" style="--n:${p.covers.length}">${p.covers.map((c, k) => `<img src="${COVER(c)}" alt="" width="300" height="424" loading="lazy" decoding="async" style="--k:${k}">`).join('')}</span><span class="pd-tag${p.hot ? ' pd-tag--hot' : ''}">${esc(p.lvl)}</span></div>
+        <div class="pd-b"><small class="pd-code">${esc(p.code)}</small><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.k === 'full' ? '<ul class="pd-inc"><li>Paper 1 Notes</li><li>Paper 2 Notes</li><li>Paper 1 Workbooks</li><li>Paper 2 Workbooks</li></ul>' : ''}
           <div class="pd-fmt" role="group" aria-label="Format"><button type="button" data-pf="print" aria-pressed="${f === 'print'}">Printed</button><button type="button" data-pf="pdf" aria-pressed="${f === 'pdf'}">Soft copy</button></div>
           <p class="pd-price pd-price--set">${rs(p.price)} <small>printed or soft copy</small></p>
-          <div class="pd-act"><button class="btn btn--sm" type="button" data-add="${p.id}" data-f="${f}">Add to cart</button><button class="btn btn--sm btn--gold" type="button" data-add="${p.id}" data-f="${f}" data-buy="1">Buy now</button></div>
+          <div class="pd-act"><button class="btn btn--sm" type="button" data-add="${p.id}" data-f="${f}">Add to cart</button><button class="btn btn--sm btn--gold" type="button" data-add="${p.id}" data-f="${f}" data-buy="1">${p.k === 'full' ? 'Buy full Study Pack' : 'Buy now'}</button></div>
         </div></article>`;
     }).join('');
   };
