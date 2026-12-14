@@ -1623,22 +1623,3 @@ html.hc-lock{overflow:hidden}
 .sx-note b{color:var(--text)}
 @media (max-width:520px){.sx{grid-template-columns:52px minmax(0,1fr) auto;min-height:0}.sx-act{grid-column:auto!important;display:flex!important}:root body .sx-act .btn{padding:0 12px!important;font-size:.54rem!important}.sx-b p{display:none}}
 
-/* ---- 14 Dec: Online · "Get direct with Sir Fazil Maniya" — a double-width card, logo + words ---- */
-.trust .trust-g .trust-row .tile-direct{grid-column:span 2;aspect-ratio:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;justify-items:start;gap:14px;
-  padding:14px 18px 14px 14px;text-align:left;text-decoration:none;color:#fff;border:0;
-  background:radial-gradient(90% 120% at 100% 0%,oklch(52% .1 158),transparent 60%),linear-gradient(160deg,oklch(40% .085 158),oklch(30% .065 158))!important;
-  box-shadow:inset 0 0 0 1.5px oklch(80% .13 80 / .65),0 18px 34px -20px oklch(30% .065 158 / .9)!important}
-.tile-direct img{width:clamp(52px,5vw,68px)!important;height:auto;max-height:none!important;border-radius:50%;background:#fff;box-shadow:0 0 0 3px oklch(80% .13 80 / .7),0 8px 16px -8px oklch(0% 0 0 / .6)}
-.tile-direct span{display:grid;gap:5px;min-width:0}
-.tile-direct small{font:800 .5rem/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--saffron)}
-.tile-direct b{font:900 .8rem/1.2 var(--f-display);letter-spacing:.01em;text-transform:uppercase;color:#fff}
-.tile-direct em{font-style:normal;font-size:.74rem;line-height:1.3;color:oklch(95% .02 85 / .75)}
-.tile-direct .arr{width:30px;height:30px;padding:7px;border-radius:50%;flex:none;color:oklch(19% .03 158);background:var(--saffron);transition:transform var(--dur-2) var(--ease-out)}
-.tile-direct:hover{transform:translateY(-3px)}
-.tile-direct:hover .arr{transform:translate(2px,-2px)}
-@media (max-width:860px){.trust .trust-g .trust-row .tile-direct{grid-column:1/-1}}
-@media (max-width:420px){.tile-direct{padding:12px!important;gap:10px}.tile-direct b{font-size:.72rem}}
-/* the direct card takes two card widths in the flex row (full width on phones) */
-.trust .trust-g .trust-row .tile.tile-direct{display:grid!important;flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 2 + var(--gap))!important;padding:16px 18px 16px 16px!important;justify-content:stretch}
-.trust .trust-g .trust-row .tile.tile-direct img{width:clamp(56px,5.2vw,72px)!important;height:auto!important;flex:none}
-@media (max-width:860px){.trust .trust-g .trust-row .tile.tile-direct{flex:0 0 100%!important;aspect-ratio:auto;padding:14px 14px 14px 12px!important}}
