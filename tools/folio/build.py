@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Sir Fazil Maniya site in the folio (paper-and-ink) design.
+"""Builds the Mohammad Fazil Maniya site in the folio (paper-and-ink) design.
 
 Every page shares one shell (top bar, contents menu, bottom dock, footer, Nexlyr strip),
 served as separate files in /assets/folio so the browser caches them after the first page.
@@ -139,9 +139,9 @@ def header(slug, legacy):
     cta = '#register' if slug == 'index' else url('contact') + '#enrol'
     return f'''<header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Sir Fazil Maniya, home">
+    <a class="brand" href="/" aria-label="Mohammad Fazil Maniya, home">
       <img class="vmark" src="/mfm-logo.webp?v=3" alt="" width="38" height="38">
-      <span><b>Sir Fazil Maniya</b><small>Islamiyat · 2058 · 0493</small></span>
+      <span><b>Mohammad Fazil Maniya</b><small>Islamiyat · 2058 · 0493</small></span>
     </a>
     <div class="top-r">
       {tools}{tsw()}
@@ -205,7 +205,7 @@ def footer(torn):
   <div class="wrap">
     <p class="foot-big">When you learn, teach. When you get, <span>give.</span></p>
     <div class="foot-row">
-      <a class="brand" href="/"><img class="vmark" src="/mfm-logo.webp?v=3" alt="" width="38" height="38" loading="lazy"><span><b>Sir Fazil Maniya</b><small>Islamiyat · Karachi &amp; online · #IslamiyatWithMFM</small></span></a>
+      <a class="brand" href="/"><img class="vmark" src="/mfm-logo.webp?v=3" alt="" width="38" height="38" loading="lazy"><span><b>Mohammad Fazil Maniya</b><small>Islamiyat · Karachi &amp; online · #IslamiyatWithMFM</small></span></a>
       <div class="foot-soc">
         <a href="https://www.instagram.com/islamiyatwithmfm" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
         <a href="https://www.youtube.com/@mohammadfazilmaniya" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-ytb"/></svg></a>
@@ -214,7 +214,7 @@ def footer(torn):
     </div>
     <nav class="foot-links" aria-label="Footer">{links}</nav>
     <div class="foot-meta">
-      <p><small>© <span id="yr">2026</span> Sir Mohammad Fazil Maniya · Islamiyat 2058 &amp; 0493. Not affiliated with Cambridge.</small></p>
+      <p><small>© <span id="yr">2026</span> Mohammad Fazil Maniya · Islamiyat 2058 &amp; 0493. Not affiliated with Cambridge.</small></p>
     </div>
     {nexlyr_strip()}
   </div>
@@ -538,11 +538,11 @@ def hero_panel(hero):
             a = re.search(r'<span>(.*?)</span>', inner, re.S); b = re.search(r'(<b\b[^>]*>.*?</b>)', inner, re.S); c = re.search(r'<small>(.*?)</small>', inner, re.S)
             b = re.sub(r'\sstyle="[^"]*"', '', b.group(1)) if b else ''
             facts.append((a.group(1) if a else '', b, c.group(1) if c else ''))
-        return hero[:i] + panel(cap.group(1) if cap else 'At a glance', head.group(1) if head else 'Sir Fazil Maniya', facts) + hero[j:]
+        return hero[:i] + panel(cap.group(1) if cap else 'At a glance', head.group(1) if head else 'Mohammad Fazil Maniya', facts) + hero[j:]
     i = hero.find('<figure class="ab-fig"')
     if i != -1:
         j = balanced(hero, i, 'figure')
-        return hero[:i] + panel('The teacher', 'Sir Fazil Maniya', [(a, f'<b>{b}</b>', c) for a, b, c in ABOUT_FACTS]) + hero[j:]
+        return hero[:i] + panel('The teacher', 'Mohammad Fazil Maniya', [(a, f'<b>{b}</b>', c) for a, b, c in ABOUT_FACTS]) + hero[j:]
     return hero
 
 
@@ -665,9 +665,9 @@ def build_v1(slug, v):
 def build_home(v):
     s = R('index.html')
     s = s.replace('<meta name="robots" content="noindex, follow">\n', '')
-    og = ('<meta property="og:type" content="website"><meta property="og:site_name" content="Sir Fazil Maniya · Islamiyat">'
-          '<meta property="og:url" content="https://mohammadfazilmaniya.com/"><meta property="og:title" content="Sir Fazil Maniya · O Level & IGCSE Islamiyat, Karachi & online">'
-          '<meta property="og:description" content="Cambridge O Level Islamiyat 2058 and IGCSE 0493 with Sir Mohammad Fazil Maniya: 15+ years, 7,000+ students, an Islamiyat Lab, AI checker and student portal.">'
+    og = ('<meta property="og:type" content="website"><meta property="og:site_name" content="Mohammad Fazil Maniya · Islamiyat">'
+          '<meta property="og:url" content="https://mohammadfazilmaniya.com/"><meta property="og:title" content="Mohammad Fazil Maniya · O Level & IGCSE Islamiyat, Karachi & online">'
+          '<meta property="og:description" content="Cambridge O Level Islamiyat 2058 and IGCSE 0493 with Mohammad Fazil Maniya: 15+ years, 7,000+ students, an Islamiyat Lab, AI checker and student portal.">'
           '<meta property="og:image" content="https://mohammadfazilmaniya.com/og/index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
           '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mohammadfazilmaniya.com/og/index.jpg">'
           '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">'

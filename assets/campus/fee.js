@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya · fee due: the student (or their parent) stays signed in, sees that the fee is pending,
+/* Mohammad Fazil Maniya · fee due: the student (or their parent) stays signed in, sees that the fee is pending,
    and uploads a fee card or transfer slip (photo or PDF) right here. The campus team approves it in the admin
    panel and the portal unlocks by itself. Shared by /portal and /parent. Needs XA_DB and slip.js (XA_SLIP).
    XA_FEE.state(student?)          -> { due, sent:{at,month}|null, month, last } or null

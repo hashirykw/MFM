@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya · stepped forms
+/* Mohammad Fazil Maniya · stepped forms
    Any <form data-steps> whose fields are grouped in .fstep blocks becomes a short, one-step-at-a-time
    form: progress header, Next / Back, per-step checks, a tick on every finished field, and a
    celebration when it's sent. Self-contained: loads its own stylesheet (steps.css). */

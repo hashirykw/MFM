@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya · V5 · site behaviour (no libraries) */
+/* Mohammad Fazil Maniya · V5 · site behaviour (no libraries) */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);

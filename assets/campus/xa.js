@@ -1,5 +1,5 @@
 /* =====================================================================================
-   Sir Fazil Maniya · the student campus (portal, parent access, AI checker, sign-up, fee slips).
+   Mohammad Fazil Maniya · the student campus (portal, parent access, AI checker, sign-up, fee slips).
    The campus scripts in this folder are the same ones that run Sir Xahid Anwer's Digital Campus;
    they talk to a small helper called XA. This file is that helper, built on Sir Fazil's own site:
    his classical sounds (RA.Snd), his toasts (RA.toast), his campuses and his WhatsApp line.

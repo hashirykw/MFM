@@ -1,4 +1,4 @@
-# Sir Fazil Maniya · Islamiyat website
+# Mohammad Fazil Maniya · Islamiyat website
 
 ## 14 Dec 2026 (v2): home page, second pass
 
@@ -61,7 +61,7 @@ backend: the Supabase project **MFM** (`xgrqzlfmnkdosbaahkvn`), managed from the
   build would put the older versions back.
 - Student IDs are `MFM-1`, `MFM-2`…, parents `P-1`…; passwords look like `MFM-2058-K7M4-Q9P2`.
 
-A multi-page site for Sir Mohammad Fazil Maniya (MFM): Cambridge O Level Islamiyat 2058 and IGCSE Islamiyat 0493, Karachi and online. Settings live in `config.js`.
+A multi-page site for Mohammad Fazil Maniya (MFM): Cambridge O Level Islamiyat 2058 and IGCSE Islamiyat 0493, Karachi and online. Settings live in `config.js`.
 
 ## Nov 2026 finish: palette, sound, 3D
 

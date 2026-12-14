@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya app: offline copies of the pages a student has opened.
+/* Mohammad Fazil Maniya app: offline copies of the pages a student has opened.
    Bump VERSION to clear every installed copy's cache after a release. */
 const VERSION = 'mfm-v99';
 const CORE = ['/', '/portal', '/ai-checker', '/past-papers', '/syllabus', '/lab', '/config.js?v=2', '/favicon.png', '/mfm-logo.webp?v=3', '/mfm-arch.svg', '/icons/icon-192.png'];

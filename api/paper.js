@@ -7,7 +7,7 @@ module.exports = async (req, res) => {
   const f = String((req.query && req.query.f) || "");
   if (!OK.test(f)) { res.statusCode = 400; return res.end("Bad paper name"); }
   try {
-    const up = await fetch(SRC + f, { headers: { "User-Agent": "Mozilla/5.0 (compatible; Sir Fazil Maniya site paper viewer)", Accept: "application/pdf" }, redirect: "follow" });
+    const up = await fetch(SRC + f, { headers: { "User-Agent": "Mozilla/5.0 (compatible; Mohammad Fazil Maniya site paper viewer)", Accept: "application/pdf" }, redirect: "follow" });
     const type = up.headers.get("content-type") || "";
     if (!up.ok || !/pdf|octet-stream/i.test(type)) { res.statusCode = up.status === 404 ? 404 : 502; res.setHeader("Cache-Control", "public, s-maxage=3600"); return res.end("Paper not available"); }
     const buf = Buffer.from(await up.arrayBuffer());

@@ -584,7 +584,7 @@
     const real = e.target.closest("[data-lnote]"); if (real) return openLesson(real.dataset.lnote);
     const b = e.target.closest(".note[data-n]"); if (!b) return;
     const n = D.notes[+b.dataset.n], s = get() || { id: "MFM" };
-    const wm = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='140'><text x='10' y='80' transform='rotate(-24 110 70)' font-family='sans-serif' font-size='16' fill='#141A16'>${s.id} · Sir Fazil Maniya</text></svg>`)}")`;
+    const wm = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='140'><text x='10' y='80' transform='rotate(-24 110 70)' font-family='sans-serif' font-size='16' fill='#141A16'>${s.id} · Mohammad Fazil Maniya</text></svg>`)}")`;
     document.getElementById("readerBody").innerHTML = `<span class="wm" style="--wm:${wm.replace(/"/g, "'")}"></span><span class="card-k">${topicName(n[0])} notes</span><h2 id="rd-title">${n[1]}</h2><p class="muted">${n[2]}</p>${NOTE}`;
     XA.openModal("reader");
   });
@@ -654,7 +654,7 @@
     const notes = Array.isArray(r.notes) ? r.notes : [];
     LSNOTES = notes;
     const s = get() || { id: "MFM" };
-    const wm = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='140'><text x='10' y='80' transform='rotate(-24 110 70)' font-family='sans-serif' font-size='16' fill='#141A16'>${s.id} · Sir Fazil Maniya</text></svg>`)}")`;
+    const wm = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='140'><text x='10' y='80' transform='rotate(-24 110 70)' font-family='sans-serif' font-size='16' fill='#141A16'>${s.id} · Mohammad Fazil Maniya</text></svg>`)}")`;
     const pics = notes.filter(n => !/pdf/i.test(n.type || n.name)), pdfs = notes.filter(n => /pdf/i.test(n.type || n.name));
     body.innerHTML = `<span class="card-k">${r.kind === "assignment" ? "Assignment · " + esc(r.topic || "") : esc(r.topic || "Class notes")}</span><h2 id="ls-title">${esc(r.title)}</h2>
       ${notes.length ? `<p class="muted ls-sub">${notes.length} ${notes.length === 1 ? "file" : "files"} from Sir Fazil${r.kind === "assignment" ? "" : "'s class"}</p>` : ""}

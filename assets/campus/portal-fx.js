@@ -49,7 +49,7 @@
         </div>
         <p class="fx-kick">${part}${first ? ", " + esc(first) : ""}</p>
         <h2 class="fx-word" aria-hidden="true">${word}</h2>
-        <p class="fx-meta">${meta ? esc(meta) + " · " : ""}Sir Fazil Maniya · Islamiyat</p>
+        <p class="fx-meta">${meta ? esc(meta) + " · " : ""}Mohammad Fazil Maniya · Islamiyat</p>
         <span class="fx-skip">Tap to skip</span>
       </div>`;
     body.appendChild(el);

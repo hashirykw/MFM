@@ -1,5 +1,5 @@
 /* =========================================================================
-   Sir Fazil Maniya · Islamiyat · study data
+   Mohammad Fazil Maniya · Islamiyat · study data
    Cambridge O Level Islamiyat 2058 and IGCSE Islamiyat 0493 (same two papers,
    same content). Short study summaries in our own words, not Cambridge wording
    and not a translation of the Qur'an or Hadith.
@@ -205,7 +205,7 @@ const PRODUCTS = [
  {id:"wb-2-2", code:"Paper 2 · Section 2", lvl:"Workbook · marking scheme", t:"History & Importance of Hadith", d:"Compilation, types, authenticity, the Hadith books, themes, and Hadith as a source of guidance and law.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-2-2-front.webp"},
  {id:"wb-2-3", code:"Paper 2 · Section 3", lvl:"Workbook · marking scheme", t:"The 4 Rightly Guided Caliphs", d:"Hazrat Abu Bakr, Hazrat Umar, Hazrat Usman and Hazrat Ali (R), with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-2-3-front.webp"},
  {id:"wb-2-4", code:"Paper 2 · Section 4", lvl:"Workbook · marking scheme", t:"Articles of Faith & Pillars of Islam", d:"The Articles of Faith, Jihad and the Pillars of Islam, with marking schemes.", cc:"var(--c-accent)", img:"/assets/img/books/covers/wb-2-4-front.webp"},
- {id:"mfm-book", code:"2058 · 0493", lvl:"New edition 2026–27", t:"O Level & IGCSE Islamiyat — the MFM book", d:"Sir Mohammad Fazil Maniya's own Islamiyat book, new edition for the 2026 and 2027 exams.", cc:"var(--c-eco)", img:"/mfm-book.webp"}
+ {id:"mfm-book", code:"2058 · 0493", lvl:"New edition 2026–27", t:"O Level & IGCSE Islamiyat — the MFM book", d:"Mohammad Fazil Maniya's own Islamiyat book, new edition for the 2026 and 2027 exams.", cc:"var(--c-eco)", img:"/mfm-book.webp"}
 ];
 
 /* Key terms. [term, meaning, topic] */
@@ -884,7 +884,7 @@ function loader() {
 const PAGES = { 'index.html': ['Home', 'f.01'], '': ['Home', 'f.01'], 'ai-checker.html': ['Paper Checking', 'f.02'], 'portal.html': ['Portal', 'f.03'], 'parent.html': ['Parents', 'f.04'], 'past-papers.html': ['Past papers', 'f.05'], 'notes.html': ['Notes', 'f.06'], 'crash-course.html': ['Crash course', 'f.07'], 'courses.html': ['Courses', 'f.08'], 'syllabus.html': ['Syllabus', 'f.09'], 'lab.html': ['The Lab', 'f.10'], 'reviews.html': ['Reviews', 'f.11'], 'about.html': ['About', 'f.12'], 'contact.html': ['Contact', 'f.13'], '404.html': ['Not found', 'f.00'] };
 function ptWord(label, folio) {
   const pt = $('.pt'); if (!pt) return;
-  $('.pt-f', pt).textContent = (folio || '') + ' — Sir Fazil Maniya';
+  $('.pt-f', pt).textContent = (folio || '') + ' — Mohammad Fazil Maniya';
   const w = $('.pt-w', pt); w.textContent = label; delete w.dataset.splitDone; splitWords(w);
 }
 function curtain() {
@@ -1108,7 +1108,7 @@ document.addEventListener('click', e => {
     { k: ['command word', 'command words', 'describe', 'outline', 'write an account', 'give an account', 'narrate', 'explain', 'discuss'], a: () => '<b>Read the command word first.</b><ul><li><b>Outline / Describe / Write an account</b> (part a): the events or teachings in order, with names, dates and numbers.</li><li><b>Explain the importance / significance</b> (part b): why it matters to Muslims, with a reason.</li><li><b>What lessons can Muslims learn</b> (part b): a lesson for today, with an example from life now.</li><li><b>Discuss</b>: more than one point of view or more than one reason, developed.</li></ul>' + acts([['See the mark ladder', 'index.html#ladder']]) },
     { k: ['part b', 'b part', '4 mark', 'four mark', 'significance', 'lessons', 'evaluation', 'a*', 'a star', 'high marks', 'technique', 'tips'], a: () => 'Part (a) is 10 marks for <b>knowledge</b>: a full, accurate, ordered account with names, dates and Qur\'an or Hadith references. Part (b) is 4 marks for <b>understanding</b>: don\'t repeat history, explain what it means for a Muslim today and give a real example from life now.' + acts([['See it step by step', 'index.html#ladder']]) },
     { k: ['zakat', 'nisab', 'zakaat'], a: () => '<b>Zakat</b> is 2.5% of savings at or above the <b>nisab</b> (the value of 87.48 g of gold or 612.36 g of silver) once they have been held for a lunar year. Give me numbers: <code>zakat 500000 nisab 150000</code>, or try the Zakat studio.' + acts([['Zakat studio', 'lab.html#zakat']]) },
-    { k: ['sir fazil', 'fazil maniya', 'maniya', 'mfm', 'who is', 'about', 'teacher', 'experience', 'years'], a: () => 'Sir Mohammad Fazil Maniya is a Cambridge-certified O Level Islamiyat teacher with ' + esc(String(C.yearsTeaching || 15)) + '+ years of teaching and 7,000+ students mentored. He started with Teach For Pakistan at a government school in Gizri, is a gold medalist in BSCS from IBA Karachi with Master’s degrees in Computer Science and Islamic Studies, and became National Tenpin Bowling Champion of Pakistan in 2023.' + acts([['About Sir Fazil', 'about.html']]) },
+    { k: ['sir fazil', 'fazil maniya', 'maniya', 'mfm', 'who is', 'about', 'teacher', 'experience', 'years'], a: () => 'Mohammad Fazil Maniya is a Cambridge-certified O Level Islamiyat teacher with ' + esc(String(C.yearsTeaching || 15)) + '+ years of teaching and 7,000+ students mentored. He started with Teach For Pakistan at a government school in Gizri, is a gold medalist in BSCS from IBA Karachi with Master’s degrees in Computer Science and Islamic Studies, and became National Tenpin Bowling Champion of Pakistan in 2023.' + acts([['About Sir Fazil', 'about.html']]) },
     { k: ['contact', 'number', 'phone', 'call', 'whatsapp', 'dm'], a: () => (C.whatsapp ? 'WhatsApp <b>' + esc(C.phoneDisplay) + '</b>' + (IG ? ', or DM him on Instagram.' : '.') : 'DM Sir Fazil on Instagram or use the enrolment form.') + acts([C.whatsapp ? ['WhatsApp', wa("Assalam o Alaikum Sir, I'd like to ask about your Islamiyat classes."), 1] : null, IG ? ['Instagram', IG, 1] : null, ['Enrol form', 'contact.html#enrol']].filter(Boolean)) },
     { k: ['enrol', 'enroll', 'admission', 'join', 'register', 'seat', 'admit'], a: () => 'Seats fill fast. Fill the enrol form and your message opens ready to send.' + acts([['Enrol now', 'contact.html#enrol']]) },
     { k: ['grade', 'grades', 'result', 'threshold'], a: q => { const l = lvlFrom(q) || L(); return l ? PMETA[PCODE[l]].name + ' is graded <b>' + PMETA[PCODE[l]].grades + '</b>. Grade thresholds for each session sit next to its papers.' : 'O Level Islamiyat 2058 is graded A*–E. IGCSE Islamiyat 0493 is graded A*–G.'; } },

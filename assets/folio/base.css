@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya · V5 · paper and ink folio
+/* Mohammad Fazil Maniya · V5 · paper and ink folio
  * macrostructure: Folio · nav: bottom dock · footer: statement
  * paper oklch(95.5% .018 85) · accent emerald oklch(47% 0.12 158) · saffron gold · terracotta sandstone
  * Archivo Wide 900 + Archivo + hand
@@ -984,7 +984,7 @@ ol.lx-pop-dates b{font:900 .9rem/1.3 var(--f-display);color:var(--saffron)}
   :root:root:root:root:root:root:root:root body .top .wrap{gap:12px}
   :root:root:root:root:root:root:root:root body .top .brand{gap:9px;flex:none}
   :root:root:root:root:root:root:root:root body .top .brand>span{display:block!important}
-  :root:root:root:root:root:root:root:root body .top .brand b{white-space:normal;max-width:84px;font-size:.7rem;line-height:1.08;letter-spacing:.03em}
+  :root:root:root:root:root:root:root:root body .top .brand b{white-space:normal;max-width:132px;font-size:.66rem;line-height:1.1;letter-spacing:.02em}
   :root:root:root:root:root:root:root:root body .top .brand small{display:none!important}
   :root:root:root:root:root:root:root:root body .top .brand .vmark{width:38px!important;height:38px!important}
   :root:root:root:root:root:root:root:root body .top .top-r{gap:8px!important}
@@ -1018,7 +1018,7 @@ ol.lx-pop-dates b{font:900 .9rem/1.3 var(--f-display);color:var(--saffron)}
   :root:root:root:root:root:root:root:root body .dock .dk-cta:not([aria-current="true"]):active{background:var(--saffron);color:oklch(19% .03 158)}
 }
 @media (max-width:360px){
-  :root:root:root:root:root:root:root:root body .top .brand b{max-width:72px;font-size:.64rem}
+  :root:root:root:root:root:root:root:root body .top .brand b{max-width:110px;font-size:.58rem}
   :root:root:root:root:root:root:root:root body .top .tsw{width:72px!important}
   :root:root:root:root:root:root:root:root[data-theme="dark"] body .top .tsw-knob{left:35px}
 }
@@ -1058,7 +1058,7 @@ ol.lx-pop-dates b{font:900 .9rem/1.3 var(--f-display);color:var(--saffron)}
 .link,.more-link,.fc-alt{border:0!important}
 .link::before,.link::after,.more-link::before,.more-link::after,.fc-alt::before,.fc-alt::after{content:none!important;display:none!important}
 
-/* ---- Online · "Get direct with Sir Fazil Maniya": a white card like the others, same height, two widths; logo left, words right ---- */
+/* ---- Online · "Get direct with Mohammad Fazil Maniya": a white card like the others, same height, two widths; logo left, words right ---- */
 .trust .trust-g .trust-row .tile.tile-direct{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(12px,1.4vw,18px);
   aspect-ratio:auto!important;align-self:stretch;height:auto;overflow:hidden;padding:12px clamp(14px,1.6vw,20px)!important;text-align:left;text-decoration:none;
   flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 2 + var(--gap))!important;color:var(--text)}
@@ -1077,3 +1077,25 @@ ol.lx-pop-dates b{font:900 .9rem/1.3 var(--f-display);color:var(--saffron)}
 .ci-tot span{font:800 .64rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
 .ci-tot b{font:900 1.05rem/1 var(--f-display);color:var(--text)}
 .phero .cc-hero-next{margin-top:clamp(28px,4vw,52px)}.phero .cc-hero-next .cc-list{display:grid;gap:12px}
+/* Enrol page (14 Dec): enquiries go to the admin panel */
+#enrol .ct-live{display:inline-flex;align-items:center;gap:8px;color:var(--text-2)}
+#enrol .ct-live i{width:8px;height:8px;border-radius:50%;background:oklch(62% .16 150);box-shadow:0 0 0 4px oklch(62% .16 150 / .18)}
+#enrol .ct-next,#enrol .ct-reg{display:grid;gap:12px;padding:20px 22px}
+#enrol .ct-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#enrol .ct-steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+#enrol .ct-steps li>b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--royal);color:var(--paper);font:900 .8rem/1 var(--f-display)}
+#enrol .ct-steps strong{display:block;font:800 .9rem/1.3 var(--f-body);color:var(--text)}
+#enrol .ct-steps span{display:block;margin-top:2px;font:400 .84rem/1.45 var(--f-body);color:var(--text-2)}
+#enrol .ct-reg>b{font:900 1.05rem/1.15 var(--f-display);text-transform:uppercase;color:var(--text)}
+#enrol .ct-reg p{margin:0;font:400 .88rem/1.5 var(--f-body);color:var(--text-2)}
+#enrol .ct-reg .btn{justify-self:start;margin:4px 0 0!important}
+#enrol .ct-done{display:grid;gap:12px;align-content:start;justify-items:start;padding:clamp(24px,3.4vw,40px)}
+#enrol .ct-done[hidden]{display:none}
+#enrol .ct-done h3{margin:0;font:900 clamp(1.3rem,2.4vw,1.8rem)/1.1 var(--f-display);text-transform:uppercase;color:var(--text)}
+#enrol .ct-done p{margin:0;max-width:52ch;font:400 1rem/1.55 var(--f-body);color:var(--text-2)}
+#enrol .ct-ref b{font-family:var(--f-display);color:var(--text)}
+#enrol .ct-tick{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--royal);color:var(--paper);font:900 1.4rem/1 var(--f-display)}
+#enrol .ct-tick--warn{background:var(--saffron);color:var(--text)}
+#enrol .ct-done-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#enrol .ct-done-acts .btn{margin:0!important}
+#enrol .ct-main{display:grid;align-content:start;min-width:0}

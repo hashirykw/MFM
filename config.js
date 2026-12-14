@@ -1,5 +1,5 @@
 /* ============================================================================
-   SIR FAZIL MANIYA · Islamiyat · website settings
+   MOHAMMAD FAZIL MANIYA · Islamiyat · website settings
    THE ONLY FILE YOU EDIT. Every page reads it, so keep one copy beside them.
    Built by Nexlyr Solutions.
 
@@ -10,7 +10,7 @@
 window.RA_CONFIG = {
 
   /* 1. WHO HE IS ------------------------------------------------------------ */
-  name:      'Sir Fazil Maniya',
+  name:      'Mohammad Fazil Maniya',
   fullName:  'Mohammad Fazil Maniya',
   shortName: 'Fazil Maniya',
   subject:   'Islamiyat',

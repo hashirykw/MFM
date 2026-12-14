@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya · the prayer corner: today's salah times, the Hijri date and the
+/* Mohammad Fazil Maniya · the prayer corner: today's salah times, the Hijri date and the
    countdown to Ramadan, from the AlAdhan API (free, no key). Cached per day on the device.
    To use another API, set window.MFM_PRAYER_API before this file loads and keep the same shape. */
 (() => {

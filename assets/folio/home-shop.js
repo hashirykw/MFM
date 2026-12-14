@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya · home page (Dec 2026 redesign)
+/* Mohammad Fazil Maniya · home page (Dec 2026 redesign)
    - the syllabus breakdown: 4 sections per paper, each opening a pop-up (what it covers, the syllabus map,
      the MFM method, the exam, its lectures)
    - the notes store: four per-paper packs (notes, workbooks) or the full Study Pack; cart shared with /notes ("ilm-cart")

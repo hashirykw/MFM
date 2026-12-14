@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya · home page behaviour (the shell lives in shell.js) */
+/* Mohammad Fazil Maniya · home page behaviour (the shell lives in shell.js) */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);

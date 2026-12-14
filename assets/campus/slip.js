@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya · fee card / transfer slip upload
+/* Mohammad Fazil Maniya · fee card / transfer slip upload
    Shared by the home registration form and the portal page. Self-contained: loads slip.css.
    Every .drop box gets a live preview, type and size checks, and drag-and-drop.
    XA_SLIP.send(formData, onProgress) shrinks a photo to a clear ~200 KB JPEG (so Sir's free storage

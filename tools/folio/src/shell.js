@@ -1,4 +1,4 @@
-/* Sir Fazil Maniya · the folio shell, shared by every page:
+/* Mohammad Fazil Maniya · the folio shell, shared by every page:
    theme switch (paper / ink), contents menu, top bar, reveals and counters. No libraries. */
 (() => {
 'use strict';
