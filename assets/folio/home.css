@@ -1597,8 +1597,8 @@ html.hc-lock{overflow:hidden}
 #topics .tp::before{display:none}
 #topics .tp-bg{position:relative;inset:auto;z-index:0;width:84px;height:64px;border-radius:12px;overflow:hidden;align-self:center;
   background:radial-gradient(90% 110% at 50% 70%,color-mix(in oklch,var(--royal) 16%,transparent),transparent 75%)}
-#topics .tp-bg img{position:absolute;left:50%;top:50%;right:auto;height:118%;width:auto;max-width:none;transform:translate(-50%,-46%);opacity:1}
-#topics .tp:hover .tp-bg img,#topics .tp:focus-visible .tp-bg img{transform:translate(-50%,-50%) scale(1.08)}
+#topics .tp-bg img{position:absolute;inset:6%;left:6%;top:6%;right:auto;width:88%;height:88%;max-width:none;object-fit:contain;object-position:center;transform:none;opacity:1;transition:transform .5s var(--ease-out)}
+#topics .tp:hover .tp-bg img,#topics .tp:focus-visible .tp-bg img{transform:scale(1.06)}
 #topics .tp-t{padding-right:0!important}
 #topics .tp-t b{font-size:.78rem;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #topics .tp-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
