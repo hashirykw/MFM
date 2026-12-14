@@ -13,10 +13,10 @@ PAGES = {
  'portal': ('Your course,', 'in one place.', 'Notes · lectures · results · rank · fees', 'nabawi'),
  'parent': ('Your child’s progress,', 'without asking twice.', 'Marks · position · attendance · fees', 'mihrab'),
  'past-papers': ('Sit it like', 'the real thing.', '2058 & 0493 papers 2020–2026 · timed', 'badr'),
- 'notes': ('Notes written the way', 'answers get marked.', 'His book · workbooks · notes booklets', 'quran'),
+ 'notes': ('Notes written the way', 'answers get marked.', 'Paper 1 & 2 notes · workbooks · Study Pack', 'quran'),
  'crash-course': ('Islamiyat', 'crash course.', 'The weeks before the exam · Karachi & online', 'badr'),
  'reviews': ('In his students’', 'own words.', '7,000+ students since 2012', 'mihrab'),
- 'about': ('Sir Fazil', 'Maniya.', 'IBA gold medalist · 15+ years · Cambridge-trained', 'hira'),
+ 'about': ('Mohammad Fazil', 'Maniya.', 'IBA gold medalist · 15+ years · Cambridge-trained', 'hira'),
  'contact': ('Seats go fast.', 'One message gets you one.', 'WhatsApp 0333 2488819 · @islamiyatwithmfm', 'nabawi'),
 }
 TPL = '''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/folio/base.css"><style>
