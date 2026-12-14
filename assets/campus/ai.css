@@ -548,3 +548,19 @@ section#workspace .section-head h2,section#workspace .section-head .lede{margin:
   .aq-go__t b{font-size:.8rem;white-space:nowrap}.aq-go__t small{font-size:.68rem}
   .aq-both{padding:9px 10px;gap:8px;border-radius:11px}.aq-both span{font-size:.8rem}.aq-both small{font-size:.68rem}
 }
+
+/* free practice: Quick (AI, about 1–2 hours) or Reviewed (AI + an assistant, within 24 hours) — 15 Dec */
+.speed[hidden]{display:none}
+.speed-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.speed-o{position:relative;display:block;cursor:pointer}
+.speed-o input{position:absolute;opacity:0;pointer-events:none}
+.speed-o>span{display:grid;gap:4px;height:100%;padding:14px 16px 14px 44px;border-radius:14px;border:1.5px solid color-mix(in oklch,currentColor 16%,transparent);background:color-mix(in oklch,currentColor 3%,transparent);transition:border-color .2s,background-color .2s,box-shadow .2s}
+.speed-o>span::before{content:"";position:absolute;left:16px;top:17px;width:16px;height:16px;border-radius:50%;border:2px solid color-mix(in oklch,currentColor 40%,transparent);background:transparent;transition:border-color .2s,box-shadow .2s}
+.speed-o b{font-weight:800;font-size:.98rem}
+.speed-o em{font-style:normal;font-weight:700;font-size:.82rem;color:var(--c-accent,oklch(42% .095 158))}
+.speed-o small{font-size:.8rem;line-height:1.4;opacity:.75}
+.speed-o:hover>span{border-color:color-mix(in oklch,currentColor 30%,transparent)}
+.speed-o input:checked+span{border-color:var(--c-accent,oklch(42% .095 158));background:color-mix(in oklch,var(--c-accent,oklch(42% .095 158)) 8%,transparent);box-shadow:0 0 0 3px color-mix(in oklch,var(--c-accent,oklch(42% .095 158)) 14%,transparent)}
+.speed-o input:checked+span::before{border-color:var(--c-accent,oklch(42% .095 158));box-shadow:inset 0 0 0 3px var(--paper,#fff),inset 0 0 0 8px var(--c-accent,oklch(42% .095 158))}
+.speed-o input:focus-visible+span{outline:2px solid var(--c-accent,oklch(42% .095 158));outline-offset:2px}
+@media (max-width:560px){.speed-g{grid-template-columns:1fr}}
