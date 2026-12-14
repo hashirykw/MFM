@@ -38,7 +38,8 @@ def logo_width(src):
 def tile(c):
     n = html.escape(c['n'])
     if c.get('logo'):
-        return (f'<div class="tile" title="{n}"><img src="{html.escape(c["logo"])}" alt="{n}" '
+        src = c["logo"].split('?')[0] + '?v=4'   # bump when the logo files change
+        return (f'<div class="tile" title="{n}"><img src="{html.escape(src)}" alt="{n}" '
                 f'style="--w:{logo_width(c["logo"])}" loading="lazy" decoding="async"></div>')
     return f'<div class="tile tile-t" title="{n}"><b>{n}</b></div>'
 
@@ -61,6 +62,12 @@ def segment(items):
             out.append(f'<i class="brk {" ".join("brk-" + k for k in cls)}" aria-hidden="true"></i>')
     return out
 
+# Online, first card: study directly with Sir Fazil (a wide card, logo + words), opens WhatsApp
+DIRECT = ('<a class="tile tile-direct" href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%20Sir%2C%20I%27d%20like%20to%20join%20your%20online%20Islamiyat%20class%20directly." target="_blank" rel="noopener" title="Online directly with Sir Fazil Maniya">'
+          '<img src="/mfm-logo.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async">'
+          '<span><small>Online · direct</small><b>Get direct with Sir Fazil Maniya</b><em>Live classes, straight from Sir</em></span>'
+          '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>')
+
 blocks = []
 for key, name, sub in GROUPS:
     items = [c for c in cfg.get(key, []) if 'mfm-logo' not in (c.get('logo') or '')]
@@ -70,16 +77,19 @@ for key, name, sub in GROUPS:
     rows = []
     for label, part, cls in (('Currently', now, ' trust-now'), ('Previously', was, '')):
         if not part: continue
+        tiles = segment(part)
+        if key == 'online' and label == 'Currently':
+            tiles = [DIRECT] + tiles
         rows.append(f'''      <p class="trust-sub"><span>{label}</span></p>
       <div class="trust-row{cls}">
-        {(chr(10) + '        ').join(segment(part))}
+        {(chr(10) + '        ').join(tiles)}
       </div>''')
     blocks.append(f'''    <div class="trust-g" id="aff-{key}">
       <p class="trust-gh"><b>{name}</b><span>{sub}</span></p>
 {chr(10).join(rows)}
     </div>''')
 
-section = f'''<section class="trust s-paper" aria-labelledby="trust-h">
+section = f'''<section class="trust s-paper" id="affiliations" aria-labelledby="trust-h">
   <div class="wrap">
     <h2 class="lbl" id="trust-h">Teaches at · mornings, evenings and online</h2>
 {chr(10).join(blocks)}

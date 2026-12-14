@@ -189,9 +189,9 @@ const Cart = (() => {
   const box = $('#topics'); if (!box) return;
   [1, 2].forEach(pp => {
     $(`.tp-col[data-p="${pp}"] .tp-list`, box).innerHTML = SECTIONS.filter(s => s[1] === pp).map(s =>
-      `<button class="tp" type="button" data-sec="${s[0]}"><span class="tp-bg" aria-hidden="true"><img src="${IMG(s[5])}" alt="" loading="lazy" decoding="async"></span>`
-      + `<span class="tp-n">${pp}.${s[2]}</span><span class="tp-t"><b>${esc(s[3])}</b><small>${esc(s[4])}</small></span>`
-      + `<span class="tp-go"><span>See how it works</span>${ARR}</span></button>`).join('');
+      `<button class="tp" type="button" data-sec="${s[0]}">`
+      + `<span class="tp-n">${pp}.${s[2]}</span><span class="tp-t"><b>${esc(s[3])}</b><small>${esc(s[4])}</small></span><span class="tp-bg" aria-hidden="true"><img src="${IMG(s[5])}" alt="" loading="lazy" decoding="async"></span>`
+      + `<span class="tp-go"><span>Open</span>${ARR}</span></button>`).join('');
   });
   const tabs = $('.tp-tabs', box);
   tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', tabs).forEach(x => x.setAttribute('aria-pressed', String(x === b))); box.dataset.p = b.dataset.v; });
@@ -244,7 +244,7 @@ const Cart = (() => {
 (() => {
   const g = $('#sxGrid'); if (!g) return;
   g.innerHTML = [1, 2].map(pp => `<div class="sx-col"><p class="sx-h"><b>Paper ${pp}</b><span>${pp === 1 ? 'The Qur’an, the Prophet, the first community' : 'The Hadiths, the Caliphs, faith and the Pillars'}</span></p>`
-    + SECTIONS.filter(s => s[1] === pp).map(s => `<article class="sx"><img src="${COVER('wb-' + s[0])}" alt="" width="84" height="119" loading="lazy" decoding="async"><div class="sx-b"><small>Section ${pp}.${s[2]}</small><h3>${esc(s[3])}</h3><p>${esc(s[4])}</p></div><div class="sx-act"><span class="sx-p">Price on request</span><span class="sx-btns"><button class="btn btn--sm" type="button" data-add="lec-${s[0]}" data-f="access">Add to cart</button><button class="btn btn--sm btn--gold" type="button" data-add="lec-${s[0]}" data-f="access" data-buy="1">Buy now</button></span></div></article>`).join('') + '</div>').join('');
+    + SECTIONS.filter(s => s[1] === pp).map(s => `<article class="sx"><img src="${COVER('wb-' + s[0])}" alt="" width="84" height="119" loading="lazy" decoding="async"><div class="sx-b"><small>Section ${pp}.${s[2]}</small><h3>${esc(s[3])}</h3><p>${esc(s[4])}</p></div><div class="sx-act"><button class="btn btn--sm btn--gold" type="button" data-add="lec-${s[0]}" data-f="access" data-buy="1">Buy now ${ARR}</button></div></article>`).join('') + '</div>').join('');
 })();
 
 /* ---------- free answer check: once per student ---------- */
