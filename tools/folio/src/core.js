@@ -853,7 +853,7 @@ function loader() {
 }
 
 /* ---------------------------------------------------------------- page curtain: the next page's name rises and fills, then lifts */
-const PAGES = { 'index.html': ['Home', 'f.01'], '': ['Home', 'f.01'], 'ai-checker.html': ['AI Checker', 'f.02'], 'portal.html': ['Portal', 'f.03'], 'parent.html': ['Parents', 'f.04'], 'past-papers.html': ['Past papers', 'f.05'], 'notes.html': ['Notes', 'f.06'], 'crash-course.html': ['Crash course', 'f.07'], 'courses.html': ['Courses', 'f.08'], 'syllabus.html': ['Syllabus', 'f.09'], 'lab.html': ['The Lab', 'f.10'], 'reviews.html': ['Reviews', 'f.11'], 'about.html': ['About', 'f.12'], 'contact.html': ['Contact', 'f.13'], '404.html': ['Not found', 'f.00'] };
+const PAGES = { 'index.html': ['Home', 'f.01'], '': ['Home', 'f.01'], 'ai-checker.html': ['Paper Checking', 'f.02'], 'portal.html': ['Portal', 'f.03'], 'parent.html': ['Parents', 'f.04'], 'past-papers.html': ['Past papers', 'f.05'], 'notes.html': ['Notes', 'f.06'], 'crash-course.html': ['Crash course', 'f.07'], 'courses.html': ['Courses', 'f.08'], 'syllabus.html': ['Syllabus', 'f.09'], 'lab.html': ['The Lab', 'f.10'], 'reviews.html': ['Reviews', 'f.11'], 'about.html': ['About', 'f.12'], 'contact.html': ['Contact', 'f.13'], '404.html': ['Not found', 'f.00'] };
 function ptWord(label, folio) {
   const pt = $('.pt'); if (!pt) return;
   $('.pt-f', pt).textContent = (folio || '') + ' — Sir Fazil Maniya';

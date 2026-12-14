@@ -244,7 +244,7 @@ const Cart = (() => {
 (() => {
   const g = $('#sxGrid'); if (!g) return;
   g.innerHTML = [1, 2].map(pp => `<div class="sx-col"><p class="sx-h"><b>Paper ${pp}</b><span>${pp === 1 ? 'The Qur’an, the Prophet, the first community' : 'The Hadiths, the Caliphs, faith and the Pillars'}</span></p>`
-    + SECTIONS.filter(s => s[1] === pp).map(s => `<article class="sx"><img src="${COVER('wb-' + s[0])}" alt="" width="84" height="119" loading="lazy" decoding="async"><div class="sx-b"><small>Section ${pp}.${s[2]}</small><h3>${esc(s[3])}</h3><p>${esc(s[4])}</p></div><div class="sx-act"><span class="sx-p">Price on request</span><button class="btn btn--sm btn--gold" type="button" data-add="lec-${s[0]}" data-f="access" data-buy="1">Buy this section</button><button class="sx-add" type="button" data-add="lec-${s[0]}" data-f="access">Add to cart</button></div></article>`).join('') + '</div>').join('');
+    + SECTIONS.filter(s => s[1] === pp).map(s => `<article class="sx"><img src="${COVER('wb-' + s[0])}" alt="" width="84" height="119" loading="lazy" decoding="async"><div class="sx-b"><small>Section ${pp}.${s[2]}</small><h3>${esc(s[3])}</h3><p>${esc(s[4])}</p></div><div class="sx-act"><span class="sx-p">Price on request</span><span class="sx-btns"><button class="btn btn--sm" type="button" data-add="lec-${s[0]}" data-f="access">Add to cart</button><button class="btn btn--sm btn--gold" type="button" data-add="lec-${s[0]}" data-f="access" data-buy="1">Buy now</button></span></div></article>`).join('') + '</div>').join('');
 })();
 
 /* ---------- free answer check: once per student ---------- */
@@ -334,7 +334,7 @@ const Cart = (() => {
     const d = $('#fcDone'); d.hidden = false;
     const canShare = files.length && navigator.canShare && navigator.canShare({ files });
     d.innerHTML = `<span class="fc-tick">✓</span><h3 class="h3">${ok ? 'Request received' : 'Almost there'}${ref ? ` <small>${ref}</small>` : ''}</h3>
-      <p>${ok ? `Thank you, ${esc(F.name.value.trim().split(' ')[0])}. ` : ''}<b>One last tap:</b> send ${files.length ? 'your photos' : 'your answer'} to the MFM team on WhatsApp so they can mark it. Your marks come back within 24–48 hours.</p>
+      <p>${ok ? `Thank you, ${esc(F.name.value.trim().split(' ')[0])}. ` : ''}<b>One last tap:</b> send ${files.length ? 'your photos' : 'your answer'} to the MFM team on WhatsApp so they can mark it. Sir Fazil's team sends your marks within 24 hours.</p>
       <div class="hero-cta" style="margin-top:18px">${canShare ? `<button class="btn btn--gold" type="button" id="fcShare">Send on WhatsApp ${ARR}</button>` : `<a class="btn btn--gold" href="${waLink(text)}" target="_blank" rel="noopener">Open WhatsApp ${ARR}</a>`}<a class="btn btn--line" href="#register">Join the class</a></div>
       ${files.length && !canShare ? `<p class="fine" style="margin-top:12px">WhatsApp opens with your details written out. Attach your photos in the chat, then send.</p>` : ''}
       ${files.length ? `<div class="fc-pages">${[...UP.q, ...UP.a].map((p, k) => `<a href="${p.url}" download="${files[k].name}" title="Save"><img src="${p.url}" alt=""></a>`).join('')}</div>` : ''}`;
@@ -345,35 +345,39 @@ const Cart = (() => {
 
 /* ---------- leaderboard card ----------
    Sample rows until the real board is switched on: set RA_CONFIG.leaderboardLive = true once the
-   public_leaderboard RPC exists; real rows replace the sample as soon as 50 papers have been checked. */
+   public_leaderboard RPC exists; real rows (with a profile photo when the student has added one)
+   replace the sample as soon as 50 papers have been checked. */
 (() => {
   const el = $('#lbCard'); if (!el) return;
-  const STG = [['Starter', 0, '#8A7F76'], ['Bronze', 50, '#B0703A'], ['Silver', 60, '#8E9AA6'], ['Gold', 70, '#D69A12'], ['Platinum', 80, '#4C7FA8'], ['Diamond', 90, '#6E4FD8']];
+  const STG = [['Starter', 0, '#8A7F76'], ['Bronze', 50, '#C07A3E'], ['Silver', 60, '#A3AEB9'], ['Gold', 70, '#D9A520'], ['Platinum', 80, '#5C93BF'], ['Diamond', 90, '#8A6CF0']];
   const stage = v => STG.reduce((a, s) => v >= s[1] ? s : a, STG[0]);
+  /* [name, campus, score, places moved since the last test, photo URL or ''] */
   const SAMPLE = [
-    ['Ayesha K.', 'TP Core · Gulshan', 96.4, 2], ['Hamza R.', 'Burraq · Defence', 95.1, 0], ['Zainab M.', "Maniya's · Bahadurabad", 93.8, 1],
-    ['Abdullah S.', 'Online', 91.2, -1], ['Fatima N.', 'TCR · North Nazimabad', 89.7, 3], ['Usman A.', 'TP Core · Jauhar', 88.3, 0],
-    ['Maryam T.', 'Burraq · Defence', 86.9, -2], ['Ibrahim H.', "Maniya's · Bahadurabad", 84.5, 1], ['Hira B.', 'Burraq · Defence', 82.2, 2]
+    ['Ayesha K.', 'TP Core · Gulshan', 96.4, 2, ''], ['Hamza R.', 'Burraq · Defence', 95.1, 0, ''], ['Zainab M.', "Maniya's · Bahadurabad", 93.8, 1, ''],
+    ['Abdullah S.', 'Online', 91.2, -1, ''], ['Fatima N.', 'TCR · North Nazimabad', 89.7, 3, ''], ['Usman A.', 'TP Core · Jauhar', 88.3, 0, ''],
+    ['Maryam T.', 'Burraq · Defence', 86.9, -2, ''], ['Ibrahim H.', "Maniya's · Bahadurabad", 84.5, 1, ''], ['Hira B.', 'Burraq · Defence', 82.2, 2, '']
   ];
   let rows = SAMPLE, sample = true, scope = 'all';
   const ini = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-  const tr = t => t > 0 ? `<i class="lb-tr up">▲${t}</i>` : t < 0 ? `<i class="lb-tr dn">▼${-t}</i>` : '<i class="lb-tr eq">–</i>';
+  const MEDAL = ['#E2B33C', '#C9D1D9', '#C98B52'];
+  const medal = k => `<svg class="lv-medal" viewBox="0 0 32 40" aria-label="Rank ${k + 1}"><path d="M9 0h6l3 12h-6zM17 0h6l-3 12h-6z" fill="${k === 0 ? '#195739' : k === 1 ? '#3D5A73' : '#7A4A2A'}"/><circle cx="16" cy="25" r="12" fill="${MEDAL[k]}"/><circle cx="16" cy="25" r="9" fill="none" stroke="rgba(0,0,0,.18)"/><text x="16" y="29.5" text-anchor="middle" font-size="12" font-weight="900" fill="#1b1b14" font-family="Archivo Wide,sans-serif">${k + 1}</text></svg>`;
+  const av = (r, big) => { const s = stage(r[2]); return `<span class="lv-av${big ? ' lv-av--big' : ''}" style="--c:${s[2]}">${r[4] ? `<img src="${esc(r[4])}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<em>${esc(ini(r[0]))}</em></span>`; };
+  const tr = t => t > 0 ? `<span class="lv-tr up" title="Up ${t} since the last test">▲ ${t}</span>` : t < 0 ? `<span class="lv-tr dn" title="Down ${-t} since the last test">▼ ${-t}</span>` : `<span class="lv-tr eq" title="Same place">=</span>`;
   function draw() {
     const mine = 'Burraq · Defence', list = (scope === 'all' ? rows : rows.filter(r => r[1] === mine)).slice(0, 8);
-    const [a, b, c] = list, rest = list.slice(3);
-    const pod = (r, pos) => { if (!r) return '<div class="lp-col"></div>'; const s = stage(r[2]); return `<div class="lp-col lp-${pos}"><span class="lp-av" style="--c:${s[2]}">${pos === 1 ? '<svg class="lp-crown" viewBox="0 0 24 16"><path d="M2 14 4 4l5 5 3-7 3 7 5-5 2 10z" fill="currentColor"/></svg>' : ''}${esc(ini(r[0]))}</span><b>${esc(r[0])}</b><small>${esc(r[1])}</small><span class="lp-sc">${r[2].toFixed(1)}</span><span class="lp-st" style="--c:${s[2]}">${s[0]}</span><span class="lp-blk"><i>${pos}</i></span></div>`; };
-    el.innerHTML = `<div class="lb2-h"><div><b>Leaderboard</b><small>${sample ? 'Sample · the real board appears once 50 papers are checked' : 'Updated after every approved test'}</small></div>
-        <div class="lb2-seg" role="group" aria-label="Board"><button type="button" data-sc="all" aria-pressed="${scope === 'all'}">All students</button><button type="button" data-sc="campus" aria-pressed="${scope === 'campus'}">My campus</button></div></div>
-      <div class="lb2-pod">${pod(b, 2)}${pod(a, 1)}${pod(c, 3)}</div>
-      <ol class="lb2-list">${rest.map((r, k) => { const s = stage(r[2]); return `<li><span class="lr-pos">${k + 4}</span><span class="lr-av" style="--c:${s[2]}">${esc(ini(r[0]))}</span><span class="lr-who"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></span><span class="lr-bar"><i style="--v:${r[2]}%;--c:${s[2]}"></i></span><span class="lr-sc">${r[2].toFixed(1)}</span>${tr(r[3])}</li>`; }).join('')}
-        <li class="lr-me"><span class="lr-pos">?</span><span class="lr-av lr-av--me">You</span><span class="lr-who"><b>Your name here</b><small>After your first approved test</small></span><span class="lr-bar"><i style="--v:0%"></i></span><span class="lr-sc">—</span><i class="lb-tr up">▲</i></li></ol>
-      <div class="lb2-st">${STG.map(s => `<span style="--c:${s[2]}"><i></i>${s[0]}<small>${s[1]}+</small></span>`).join('')}</div>`;
+    const top = list[0];
+    el.innerHTML = `<div class="lv-h"><div class="lv-ttl"><span class="lv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg></span><div><b>Leaderboard</b><small>${sample ? 'Sample board · live once 50 papers are checked' : 'Updated after every approved test'}</small></div></div>
+        <div class="lv-seg" role="group" aria-label="Board"><button type="button" data-sc="all" aria-pressed="${scope === 'all'}">All students</button><button type="button" data-sc="campus" aria-pressed="${scope === 'campus'}">My campus</button></div></div>
+      ${top ? `<div class="lv-lead">${av(top, true)}<div class="lv-lead-t"><small>Top of the class</small><b>${esc(top[0])}</b><span>${esc(top[1])}</span></div><div class="lv-lead-s"><b>${top[2].toFixed(1)}</b><span class="lv-chip" style="--c:${stage(top[2])[2]}">${stage(top[2])[0]}</span></div></div>` : ''}
+      <ol class="lv-list">${list.map((r, k) => { const s = stage(r[2]); return `<li class="${k < 3 ? 'lv-top' : ''}${k === 0 ? ' lv-first' : ''}"><span class="lv-rk">${k < 3 ? medal(k) : `<i>${k + 1}</i>`}</span>${av(r)}<span class="lv-who"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></span><span class="lv-chip" style="--c:${s[2]}">${s[0]}</span><span class="lv-sc"><b>${r[2].toFixed(1)}</b><i style="--v:${r[2]}%;--c:${s[2]}"></i></span>${tr(r[3])}</li>`; }).join('')}
+        <li class="lv-me"><span class="lv-rk"><i>?</i></span><span class="lv-av lv-av--me"><em>You</em></span><span class="lv-who"><b>Your name here</b><small>With your photo, after your first approved test</small></span><span class="lv-chip lv-chip--ghost">Starter</span><span class="lv-sc"><b>—</b><i style="--v:0%"></i></span><span class="lv-tr up">▲</span></li></ol>
+      <div class="lv-scale" aria-label="Stages by score"><div class="lv-rail">${STG.map((s, k) => `<i style="--c:${s[2]};--x:${k / (STG.length - 1) * 100}%"></i>`).join('')}</div><div class="lv-lbl">${STG.map((s, k) => `<span style="--x:${k / (STG.length - 1) * 100}%;--c:${s[2]}"><b>${s[0]}</b>${s[1]}+</span>`).join('')}</div></div>`;
   }
   el.addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (!b) return; scope = b.dataset.sc; draw(); });
   draw();
   const live = () => (window.RA_CONFIG || {}).leaderboardLive && rpc('public_leaderboard', {}).then(r => {
     if (!r || !(r.papers_checked >= 50) || !Array.isArray(r.rows) || !r.rows.length) return;
-    rows = r.rows.map(x => [x.name, x.campus || 'Online', +x.score, +x.trend || 0]); sample = false; draw();
+    rows = r.rows.map(x => [x.name, x.campus || 'Online', +x.score, +x.trend || 0, x.photo || '']); sample = false; draw();
   });
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', live, { once: true }) : live();
 })();
