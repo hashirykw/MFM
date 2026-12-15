@@ -71,10 +71,10 @@
 .ct-c b.num{font:500 1.5rem/1 var(--f-mono);letter-spacing:-.02em;color:var(--brass)}
 .ct-c>span:not(.folio){font-size:14px;color:var(--ink-2)}
 .ct-soc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ct-soc a{display:grid;gap:6px;padding:16px 18px;transition:transform .4s var(--e-out),border-color .3s}
+.ct-soc a{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:14px;padding:16px 18px;transition:transform .4s var(--e-out),border-color .3s}.soc-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;transition:transform .3s var(--e-out)}.soc-ic svg{width:22px;height:22px}.soc-ig .soc-ic{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.soc-yt .soc-ic{background:#e62117}.soc-fb .soc-ic{background:#1877f2}.soc-tt .soc-ic{background:#111;box-shadow:inset -2px -2px 0 #25f4ee,inset 2px 2px 0 #fe2c55}.soc-t{display:grid;gap:6px;min-width:0}.soc-t b{font-size:13.5px;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal;line-height:1.3}.ct-soc a:hover .soc-ic{transform:scale(1.06) rotate(-4deg)}
 .ct-soc a:hover{transform:translateY(-3px);border-color:var(--rule-3)}
 .ct-soc b{font-weight:700;font-size:14px;overflow-wrap:anywhere}
-@media (max-width:420px){.ct-soc b{font-size:12.5px}}
+@media (max-width:420px){.ct-soc .soc-t b{font-size:12px;letter-spacing:-.02em}.ct-soc a{grid-template-columns:1fr;align-content:start;gap:10px;padding:14px}.soc-ic{width:36px;height:36px;border-radius:11px}.soc-ic svg{width:18px;height:18px}}
 .faq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
 .faq-g .sec-head{position:sticky;top:110px}
 .faq details{border-bottom:1px solid var(--rule)}
@@ -253,10 +253,10 @@
       <div class="ct-c card" data-rv style="--d:.06s" data-need="whatsapp"><span class="folio">WhatsApp</span><b class="num" id="waNum" data-cfg="phoneDisplay"></b><div class="ct-acts"><a class="btn btn-sm btn-pri" data-wa="Assalam o Alaikum Sir Fazil" href="#enrol">Message</a><button class="btn btn-sm btn-ghost" type="button" id="waCopy">Copy</button></div></div>
       <div class="ct-c card" data-rv style="--d:.1s" data-need="phone2"><span class="folio">Phone &middot; second number</span><b class="num" data-cfg="phone2"></b><div class="ct-acts"><a class="btn btn-sm btn-ghost" id="telLink" href="#">Call</a></div></div>
       <div class="ct-soc" data-rv style="--d:.14s">
-        <a class="card" data-href="instagram" href="https://www.instagram.com/islamiyatwithmfm" target="_blank" rel="noopener"><span class="folio">Instagram DM</span><b>@islamiyatwithmfm</b></a>
-        <a class="card" data-href="youtube" href="https://www.youtube.com/@mohammadfazilmaniya" target="_blank" rel="noopener"><span class="folio">YouTube</span><b>Free lessons</b></a>
-        <a class="card" href="https://www.facebook.com/share/1A18qs2DM8/" target="_blank" rel="noopener"><span class="folio">Facebook</span><b>Islamiyat with MFM</b></a>
-        <a class="card" href="https://www.tiktok.com/@mohammad.fazil.maniya" target="_blank" rel="noopener"><span class="folio">TikTok</span><b>@mohammad.fazil.maniya</b></a>
+        <a class="card soc-ig" data-href="instagram" href="https://www.instagram.com/islamiyatwithmfm" target="_blank" rel="noopener"><span class="soc-ic" aria-hidden="true"><svg><use href="#i-ig"/></svg></span><span class="soc-t"><span class="folio">Instagram DM</span><b>@islamiyatwithmfm</b></span></a>
+        <a class="card soc-yt" data-href="youtube" href="https://www.youtube.com/@mohammadfazilmaniya" target="_blank" rel="noopener"><span class="soc-ic" aria-hidden="true"><svg><use href="#i-ytb"/></svg></span><span class="soc-t"><span class="folio">YouTube</span><b>Free lessons</b></span></a>
+        <a class="card soc-fb" href="https://www.facebook.com/share/1A18qs2DM8/" target="_blank" rel="noopener"><span class="soc-ic" aria-hidden="true"><svg><use href="#i-fb"/></svg></span><span class="soc-t"><span class="folio">Facebook</span><b>Islamiyat with MFM</b></span></a>
+        <a class="card soc-tt" href="https://www.tiktok.com/@mohammad.fazil.maniya" target="_blank" rel="noopener"><span class="soc-ic" aria-hidden="true"><svg><use href="#i-tt"/></svg></span><span class="soc-t"><span class="folio">TikTok</span><b>@mohammad.<wbr>fazil.<wbr>maniya</b></span></a>
       </div>
     </div>
   </div>
