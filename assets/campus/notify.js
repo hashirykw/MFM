@@ -85,17 +85,21 @@
 .xn-empty{font-family:"Archivo",ui-sans-serif,system-ui,sans-serif}.xn-empty i{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:#fff;border:1px solid rgba(20,26,22,.12);color:#195739;margin-bottom:6px}
 .xn-empty i svg{width:26px;height:26px}.xn-empty b{font:900 13px/1.2 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#141A16}
 @media (max-width:640px){
+  .xn-f{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;align-items:center;min-height:44px;padding-top:6px!important;padding-bottom:12px!important;box-sizing:border-box;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:30px}
+  .xn-f::-webkit-scrollbar{display:none}
+  .xn-toast{grid-template-columns:40px 1fr auto;align-items:start}.xn-toast .xn-ic{width:40px;height:40px}.xn-toast .xn-go{align-self:center}
+  .xn-list li[data-id]{grid-template-columns:40px 1fr auto;gap:10px}.xn-ic{width:40px;height:40px}
   .xn-panel{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:82vh;border-radius:26px 26px 0 0;padding-bottom:env(safe-area-inset-bottom,0);animation:xnUp .45s cubic-bezier(.16,1,.3,1)}
   .xn-grab{display:block;width:44px;height:5px;margin:10px auto 0;border-radius:3px;background:rgba(20,26,22,.18)}
   .xn-h{padding-top:12px}
 }
 @keyframes xnUp{from{transform:translateY(100%)}to{transform:none}}
-.xn-toast{font-family:"Archivo",ui-sans-serif,system-ui,sans-serif;position:fixed;top:88px;right:24px;z-index:300;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:min(390px,calc(100vw - 24px));box-sizing:border-box;padding:12px 12px 14px;border-radius:20px;overflow:hidden;
+.xn-toast{font-family:"Archivo",ui-sans-serif,system-ui,sans-serif;position:fixed;top:88px;right:24px;z-index:300;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:min(390px,calc(100vw - 24px));box-sizing:border-box;padding:14px 14px 18px;border-radius:20px;overflow:hidden;
   background-color:#FBFAF6;background-image:linear-gradient(rgba(20,26,22,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,26,22,.045) 1px,transparent 1px);background-size:22px 22px;color:#141A16;border:1px solid rgba(20,26,22,.14);box-shadow:0 30px 60px -26px rgba(5,31,32,.5);transform:translateY(-220%);transition:transform .55s cubic-bezier(.16,1,.3,1);cursor:pointer}
 .xn-toast.on{transform:none}
 .xn-toast .xn-ic{width:44px;height:44px;border-radius:14px}
 .xn-toast .xn-go{border:0;border-radius:11px;height:38px;padding:0 14px;background:#195739;color:#fff;font:900 9.5px/1 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-.xn-toast i.xn-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#195739;transform-origin:left;animation:xnBar 6s linear forwards}
+.xn-toast i.xn-bar{position:absolute;left:18px;right:18px;bottom:6px;height:3px;border-radius:3px;background:#195739;transform-origin:left;animation:xnBar 6s linear forwards}
 @keyframes xnBar{to{transform:scaleX(0)}}
 @media (max-width:560px){.xn-toast{left:12px;right:12px;width:auto;top:74px}.xn-panel{position:fixed;left:10px;right:10px;top:70px;width:auto}}
 [data-theme="dark"] .xn-panel,[data-theme="dark"] .xn-toast{background:#18221C;color:#EEF1EC;border-color:rgba(255,255,255,.1)}
@@ -124,7 +128,7 @@
           <button class="xn-all" type="button" data-plain title="Mark all read" aria-label="Mark all read">${SV('<path d="M2 12.5 6.5 17 15 8"/><path d="m11 16 1 1 9.5-9.5"/>')}</button>
           <button class="xn-clr" type="button" data-plain title="Clear all" aria-label="Clear all">${SV('<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>')}</button></span></div>
         <div class="xn-f" role="group" aria-label="Show">${[["all", "All"], ["marks", "Marks"], ["class", "Classes"], ["lecture", "Lectures"], ["sir", "News"]].map((f, i) => `<button type="button" data-plain data-f="${f[0]}" aria-pressed="${i === 0}">${f[1]}</button>`).join("")}</div>
-        <div class="xn-push" hidden><span class="xn-pi">${SV('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>')}</span><div><b>Get these on your lock screen</b><small>Marks, attendance and class news, the moment they arrive.</small></div><button class="xn-on" type="button" data-plain>Turn on</button></div>
+        <div class="xn-push" hidden><span class="xn-pi">${SV('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>')}</span><div><b>Lock-screen alerts</b><small>Marks, attendance and class news, the moment they arrive.</small></div><button class="xn-on" type="button" data-plain>Turn on</button></div>
         <ul class="xn-list"></ul>
       </div>`;
     host.insertBefore(wrap, [...host.children].find(c => c.matches(".nav-cta")) || host.firstChild);
