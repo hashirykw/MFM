@@ -69,7 +69,7 @@
 
   /* ---------------------------------------------------------------- styles (loaded once) */
   if (!document.querySelector('link[href^="/assets/campus/join.css"]')) {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/campus/join.css?v=2"; document.head.appendChild(l);
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/campus/join.css?v=e5b89bcf"; document.head.appendChild(l);
   }
 
   /* ---------------------------------------------------------------- top bar: Sign in · Register */
@@ -165,38 +165,51 @@
   const tile = (v, on, small, big) => `<button type="button" class="jn-chip jn-tile${on ? " on" : ""}" data-v="${esc(v)}" role="radio" aria-checked="${on}"><small>${esc(small)}</small><b>${esc(big)}</b><i class="jn-tile__ok" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></i></button>`;
   const head = (k, t, sub) => `<span class="jn-k">${k}</span><h3 class="jn-t">${t}</h3>${sub ? `<p class="jn-sub">${sub}</p>` : ""}`;
   const bar = (n, of) => `<div class="jn-prog" aria-label="Step ${n} of ${of}">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? "on" : ""}${i === n - 1 ? " now" : ""}"></i>`).join("")}</div>`;
+  /* the numbered steps along the top: done ones tick, the current one is filled, the line between them fills as you go */
+  const STEPS = ["You", "Parent", "Campus", "Fee slip", "Selfie"];
+  const NEW_STEPS = ["You", "Parent", "Campus", "Selfie"];
+  const stepper = (n, L = STEPS) => `<ol class="jn-steps" aria-label="Step ${n + 1} of ${L.length}" style="--n:${L.length};--at:${n}">${L.map((l, i) =>
+    `<li class="${i < n ? "is-done" : i === n ? "is-now" : ""}"${i === n ? ' aria-current="step"' : ""}><span class="jn-steps__d">${i < n ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.3 2.3 4.6-5"/></svg>' : i + 1}</span><small>${l}</small></li>`).join("")}</ol>`;
 
   function chooser() {
     return `${head("Mohammad Fazil Maniya", "Join the portal", "Notes, recorded lectures, timed papers and paper checking by the MFM team.")}
-      <button class="jn-door jn-door--main" type="button" data-door="new"><span class="jn-door__ic">✦</span><span><b>I'm a new student</b><small>Takes 30 seconds · we'll call you</small></span><span class="jn-door__go">→</span></button>
-      <button class="jn-door" type="button" data-door="existing"><span class="jn-door__ic">🎓</span><span><b>I'm already a student of Sir Fazil</b><small>Get your portal login · 3 quick steps</small></span><span class="jn-door__go">→</span></button>
+      <button class="jn-door jn-door--main" type="button" data-door="new"><span class="jn-door__ic">✦</span><span><b>I'm a new student</b><small>4 short steps · we'll call you</small></span><span class="jn-door__go">→</span></button>
+      <button class="jn-door" type="button" data-door="existing"><span class="jn-door__ic">🎓</span><span><b>I'm already a student of Sir Fazil</b><small>Get your portal login · 5 short steps</small></span><span class="jn-door__go">→</span></button>
       <div class="jn-links"><button class="jn-link" type="button" data-door="renew">Renew a month</button><a class="jn-link" href="/portal">Have a login? Sign in</a></div>`;
   }
   function newForm() {
-    return `<button class="jn-back" type="button" data-to="choose">← Back</button>${head("New student", "Tell us about you", "Sir Fazil's team will contact you on WhatsApp for the rest.")}
-      <form class="jn-form" novalidate data-form="new">
-        ${field("name", "Your full name", 'autocomplete="name" required maxlength="80"')}
+    const n = Math.min(view.step || 0, 3);
+    const steps = [
+      () => `${head("Step 1 of 4", "About you", "Sir Fazil's team will contact you on WhatsApp.")}
+        ${field("name", "Your full name", 'autocomplete="name" required maxlength="80" placeholder="e.g. Ayesha Khan"')}
         ${field("phone", "Your WhatsApp number", 'type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required')}
-        ${field("parentPhone", "Parent's WhatsApp number", 'type="tel" inputmode="tel" placeholder="A different number" required')}
-        ${field("email", "Email", 'type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required', '<button class="jn-hint" type="button" hidden></button>')}
-        ${field("area", "Your area", 'maxlength="60" placeholder="e.g. Gulshan, North Nazimabad, Defence" data-opt')}
+        ${field("email", "Email", 'type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required', '<button class="jn-hint" type="button" hidden></button>')}`,
+      () => `${head("Step 2 of 4", "Your parent", "A second number, so the team can always reach your family.")}
+        ${field("parentPhone", "Parent's WhatsApp number", 'type="tel" inputmode="tel" placeholder="A different number" required')}`,
+      () => `${head("Step 3 of 4", "Where you'd like to study", "Tell us your area and we'll suggest the nearest campus.")}
+        ${field("area", "Your area <em>Optional</em>", 'maxlength="60" placeholder="e.g. Gulshan, North Nazimabad, Defence" data-opt')}
         <label class="jn-f"><span class="jn-l">Campus you'd like to join</span><select name="wantCampus" class="jn-sel"><option value="">Suggest one near me</option></select><small class="jn-near" hidden></small></label>
-        <label class="jn-check"><input type="checkbox" name="wantOnline"${data.wantOnline ? " checked" : ""}> I'd also like Sir Fazil's online recorded course</label>
-        ${selfieBox()}
-        <button class="jn-go" type="submit"><span>Send</span></button>
+        <label class="jn-check"><input type="checkbox" name="wantOnline"${data.wantOnline ? " checked" : ""}> I'd also like Sir Fazil's recorded lectures</label>`,
+      () => `${head("Step 4 of 4", "A quick selfie", "So the team knows who they're talking to. It stays private.")}
+        ${selfieBox()}`
+    ];
+    return `<button class="jn-back" type="button" data-to="${n ? "prev" : "choose"}">← Back</button>${stepper(n, NEW_STEPS)}
+      <form class="jn-form" novalidate data-form="new">${steps[n]()}
+        <div class="jn-foot2"><button class="jn-go" type="submit"><span>${n < 3 ? "Next: " + NEW_STEPS[n + 1] : "Send"}</span></button></div>
       </form>`;
   }
   function existingForm() {
     const s = view.step;
     const steps = [
-      () => `${head("Step 1 of 3 · You", "Your details", "Your login comes to your email.")}
-        ${field("name", "Student's full name", 'autocomplete="name" required maxlength="80"')}
+      () => `${head("Step 1 of 5", "About you", "Your portal login comes to this email.")}
+        ${field("name", "Student's full name", 'autocomplete="name" required maxlength="80" placeholder="e.g. Ayesha Khan"')}
         ${field("phone", "Student's WhatsApp", 'type="tel" inputmode="tel" placeholder="03xx xxxxxxx" required')}
+        ${field("email", "Student's email", 'type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required', '<button class="jn-hint" type="button" hidden></button>')}`,
+      () => `${head("Step 2 of 5", "Your parent", "They get their own login to follow your marks.")}
         ${field("parentPhone", "Parent's WhatsApp", 'type="tel" inputmode="tel" placeholder="A different number" required')}
-        ${field("parentName", "Parent's name (optional)", 'maxlength="80" data-opt')}
-        ${field("email", "Student's email", 'type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required', '<button class="jn-hint" type="button" hidden></button>')}
-        ${field("parentEmail", "Parent's email (optional)", 'type="email" inputmode="email" data-opt')}`,
-      () => `${head("Step 2 of 3 · Campus", "Where you study", "Pick school, coaching or online, then your campus.")}
+        ${field("parentName", "Parent's name <em>Optional</em>", 'maxlength="80" placeholder="e.g. Imran Khan" data-opt')}
+        ${field("parentEmail", "Parent's email <em>Optional</em>", 'type="email" inputmode="email" placeholder="parent@gmail.com" data-opt')}`,
+      () => `${head("Step 3 of 5", "Where you study", "Pick school, coaching or online, then your campus.")}
         <div class="jn-segw"><span class="jn-l">Where do you study with Sir?</span>
           <div class="jn-seg" role="radiogroup" aria-label="School, coaching or online">${CTYPES.map(([k, l, ic]) => `<button type="button" class="jn-seg__b${data.ctype === k ? " on" : ""}" data-ct="${k}" role="radio" aria-checked="${data.ctype === k}"><span class="jn-seg__ic" aria-hidden="true">${ic}</span><span class="jn-seg__t"><b>${l}</b><small data-ctn="${k}"></small></span></button>`).join("")}</div></div>
         <label class="jn-f jn-f--camp"${data.ctype || data.campus ? "" : " hidden"}><span class="jn-l" data-ctl>${esc(CT_LABEL[data.ctype] || "Campus")}</span><input name="campus" value="${esc(data.campus || "")}" placeholder="${esc(CT_PH[data.ctype] || "Type to search…")}" autocomplete="off" required role="combobox" aria-expanded="false" aria-autocomplete="list"><span class="jn-ok" aria-hidden="true"></span><span class="jn-err" role="alert"></span><div class="jn-pick" role="listbox" hidden></div></label>
@@ -207,15 +220,16 @@
         <div class="jn-grwarn" hidden><p>This number is already registered at this campus.</p><label><input type="checkbox" name="grAck"${data.grAck ? " checked" : ""}> It's mine, send it anyway</label></div>
         <div class="jn-chips" data-name="syllabus" role="radiogroup" aria-label="Syllabus"><span class="jn-l">Syllabus</span><div class="jn-tiles jn-tiles--4">${["2058", "0493"].map(x => tile(x, data.syllabus === x, x === "2058" ? "O Level" : "IGCSE", x)).join("")}</div><span class="jn-err" role="alert"></span></div>
         <div class="jn-chips" data-name="session" role="radiogroup" aria-label="Exam session"><span class="jn-l">Exam session</span><div class="jn-tiles jn-tiles--3">${sessions().map(x => tile(x, data.session === x, x.split(" ")[0], x.split(" ")[1] || "")).join("")}</div><span class="jn-err" role="alert"></span></div>`,
-      () => `${head("Step 3 of 3 · Proof", "Fee slip and selfie", "")}
-        ${slipBox()}
+      () => `${head("Step 4 of 5", "This month's fee slip", "A photo of this month's payment: the bank or app screenshot, or the fee card page.")}
+        ${slipBox()}`,
+      () => `${head("Step 5 of 5", "A quick selfie", "A live photo so your portal is only ever yours. It stays private.")}
         ${selfieBox()}`
     ];
     /* opened from a "Finish your registration" email: a short reminder of what's still needed */
     const fin = data._finish ? `<p class="jn-note jn-fin">${s === 0 ? `Welcome back${data.name ? ", " + esc(String(data.name).split(" ")[0]) : ""}. We've filled in what you sent before. ` : ""}${esc(data._finish)}</p>` : "";
-    return `<button class="jn-back" type="button" data-to="${s ? "prev" : "choose"}">← Back</button>${bar(s + 1, 3)}
-      <form class="jn-form" novalidate data-form="existing">${steps[s]().replace(/(<\/h3>(?:<p class="jn-sub">[^<]*<\/p>)?)/, "$1" + fin)}
-        <button class="jn-go" type="submit"><span>${s < 2 ? "Next" : "Send"}</span></button></form>`;
+    return `<button class="jn-back" type="button" data-to="${s ? "prev" : "choose"}">← Back</button>${stepper(s)}
+      <form class="jn-form" novalidate data-form="existing">${steps[Math.min(s, 4)]().replace(/(<\/h3>(?:<p class="jn-sub">[^<]*<\/p>)?)/, "$1" + fin)}
+        <div class="jn-foot2"><button class="jn-go" type="submit"><span>${s < 4 ? "Next: " + STEPS[s + 1] : "Send"}</span></button></div></form>`;
   }
   function renewForm() {
     return `<button class="jn-back" type="button" data-to="choose">← Back</button>${head("Renew a month", "Renew your portal", "Same ID and password. Only this device stays signed in.")}
@@ -248,7 +262,8 @@
 
   /* ---------------------------------------------------------------- the slip: shrink, then a quick automatic look */
   function slipBox() {
-    return `<div class="jn-up" data-up="slip">${(window.RA_CONFIG && RA_CONFIG.payCard) ? RA_CONFIG.payCard('') : ''}
+    const paysSir = /direct/i.test(String(data.campus || ""));
+    return `<div class="jn-up" data-up="slip">${paysSir && window.RA_CONFIG && RA_CONFIG.payCard ? RA_CONFIG.payCard('') : ''}
       <p class="jn-guide"><b>Send this month's payment:</b> the bank or app screenshot, or the fee card page showing this month's entry. <u>Not the front cover.</u></p>
       <label class="jn-drop"><input type="file" accept="image/*,application/pdf" hidden><span class="jn-drop__ic">⇪</span><span class="jn-drop__t">Upload fee slip</span><small>Photo or PDF</small></label>
       <div class="jn-prev" hidden><img alt="Your fee slip"><span class="jn-prev__pdf" hidden>PDF</span><div class="jn-gate"></div><button type="button" class="jn-link jn-redo">Choose another</button></div>
@@ -493,9 +508,16 @@
     const btn = $(".jn-go", form); btn.classList.remove("busy"); btn.disabled = false; btn.style.removeProperty("--p"); $("span", btn).textContent = "Send"; sfx("error");
     const box = document.createElement("p"); box.className = "jn-fail"; box.textContent = WHY[reason] || "It didn't send. Check your internet and try again.";
     $$(".jn-fail", form).forEach(x => x.remove()); btn.before(box);
-    const back = s => setTimeout(() => { go("existing", s, "back"); toast(box.textContent); }, 900);
-    if (/join_code|gr_no|campus/.test(reason || "") && view.door === "existing" && view.step === 2) back(1);
-    if (/phone|email|name|same_phone|parent_phone/.test(reason || "") && view.door === "existing" && view.step === 2) back(0);
+    const back = s => setTimeout(() => { go(view.door, s, "back"); toast(box.textContent); }, 900);
+    if (view.door === "new" && view.step === 3) {
+      if (/parent_phone|same_phone/.test(reason || "")) back(1);
+      else if (/phone|email|name/.test(reason || "")) back(0);
+    }
+    if (view.door === "existing" && view.step === 4) {
+      if (/join_code|gr_no|campus/.test(reason || "")) back(2);
+      else if (/parent_phone|same_phone/.test(reason || "")) back(1);
+      else if (/phone|email|name/.test(reason || "")) back(0);
+    }
   }
   async function submit(form) {
     const kind = form.dataset.form;
@@ -509,7 +531,8 @@
     const warn = $(".jn-grwarn", form);
     if (warn && !warn.hidden && !$("[name=grAck]", form).checked) { ok = false; warn.classList.add("shake"); setTimeout(() => warn.classList.remove("shake"), 500); }
     if (!ok) { sfx("error"); form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake"); const b = $(".bad, .jn-err:not(:empty)", form); if (b) b.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); return; }
-    if (kind === "existing" && view.step < 2) { sfx("pop"); go("existing", view.step + 1); return; }
+    if (kind === "existing" && view.step < 4) { sfx("pop"); go("existing", view.step + 1); return; }
+    if (kind === "new" && view.step < 3) { sfx("pop"); go("new", view.step + 1); return; }
 
     const go_ = $(".jn-go", form); go_.classList.add("busy"); go_.disabled = true; $(".jn-go span", form).textContent = "Sending…";
     /* a quick automatic look still running: wait a moment for it (never more than a few seconds) */

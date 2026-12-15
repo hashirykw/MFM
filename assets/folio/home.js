@@ -140,25 +140,55 @@ const Lbx = (() => {
   });
 })();
 
-/* ---------- contact form → WhatsApp ---------- */
+/* ---------- admission form → Sir Fazil's team (admin panel → Queries), WhatsApp only as an extra ---------- */
 (() => {
   const f = $('#joinForm'), out = $('#fMsgOut');
-  const F = { name: $('#fName'), phone: $('#fPhone'), mode: $('#fMode'), course: $('#fCourse'), session: $('#fSession'), city: $('#fCity'), msg: $('#fMsg'), consent: $('#fConsent'), hp: $('#fWebsite') };
+  if (!f) return;
+  const DB = 'https://xgrqzlfmnkdosbaahkvn.supabase.co', KEY = 'sb_publishable_X8jX1yaiIyIcHNMoHUcZCg_FjWYwZCX';
+  const F = { name: $('#fName'), phone: $('#fPhone'), pphone: $('#fPPhone'), email: $('#fEmail'), mode: $('#fMode'), course: $('#fCourse'), session: $('#fSession'), city: $('#fCity'), msg: $('#fMsg'), consent: $('#fConsent'), hp: $('#fWebsite') };
   seg($('#fRole'));
-  $$('[data-course]').forEach(a => a.addEventListener('click', () => { F.course.value = a.dataset.course; }));
+  $$('[data-course]').forEach(a => a.addEventListener('click', () => { if ([...F.course.options].some(o => o.value === a.dataset.course)) F.course.value = a.dataset.course; }));
   const bad = (el, t) => { el.setAttribute('aria-invalid', 'true'); out.textContent = t; el.focus(); return false; };
-  Object.values(F).forEach(el => el.addEventListener('input', () => el.removeAttribute('aria-invalid')));
-  f.addEventListener('submit', e => {
-    e.preventDefault(); out.textContent = ''; if (F.hp.value) return;
+  Object.values(F).forEach(el => el && el.addEventListener('input', () => el.removeAttribute('aria-invalid')));
+  const phone = v => { const d = String(v || '').replace(/\D/g, ''); if (/^0?3\d{9}$/.test(d)) return '+92' + d.replace(/^0/, ''); if (/^923\d{9}$/.test(d)) return '+' + d; return d.length >= 10 && d.length <= 15 ? '+' + d : null; };
+  const device = () => { try { const d = localStorage.getItem('xa-device'); return /^d-[0-9a-f]{16,64}$/.test(d || '') ? d : null; } catch (e) { return null; } };
+  let busy = false;
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); out.textContent = ''; if (F.hp.value || busy) return;
     if (F.name.value.trim().length < 3) return bad(F.name, 'Add the student\'s full name.');
-    const ph = F.phone.value.replace(/[^\d+]/g, ''); if (!/^(\+?92|0)?3\d{9}$/.test(ph) && ph.replace(/\D/g, '').length < 10) return bad(F.phone, 'Add a WhatsApp number, e.g. 0333 2488819.');
+    const p1 = phone(F.phone.value), p2 = phone(F.pphone.value);
+    if (!p1) return bad(F.phone, 'Add the student\'s WhatsApp number, e.g. 0300 1234567.');
+    if (!p2) return bad(F.pphone, 'Add a parent\'s WhatsApp number.');
+    if (p1.slice(-10) === p2.slice(-10)) return bad(F.pphone, 'The parent\'s number must be different from the student\'s.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(F.email.value.trim())) return bad(F.email, 'Add a real email, like you@gmail.com.');
     if (!F.mode.value) return bad(F.mode, 'Choose how you want to study.');
     if (!F.course.value) return bad(F.course, 'Choose a course.');
     if (!F.session.value) return bad(F.session, 'Choose your exam session.');
     if (!F.consent.checked) { out.textContent = 'Tick the box so Sir Fazil\'s team can reply on WhatsApp.'; F.consent.focus(); return; }
-    const txt = `Assalam o Alaikum Sir Fazil! I'd like to join your Islamiyat classes.\n\nName: ${F.name.value.trim()}\nI am the: ${segVal($('#fRole'))}\nWhatsApp: ${F.phone.value.trim()}\nHow: ${F.mode.value}\nCourse: ${F.course.value}\nExam: ${F.session.value}${F.city.value.trim() ? `\nArea & school: ${F.city.value.trim()}` : ''}${F.msg.value.trim() ? `\nNote: ${F.msg.value.trim()}` : ''}`;
-    const url = waLink(txt); $('#fOpen').href = url; window.open(url, '_blank', 'noopener');
+    const role = segVal($('#fRole')), name = F.name.value.trim();
+    const txt = `Assalam o Alaikum Sir Fazil! I'd like to join your Islamiyat classes.\n\nName: ${name}\nI am the: ${role}\nWhatsApp: ${F.phone.value.trim()}\nHow: ${F.mode.value}\nCourse: ${F.course.value}\nExam: ${F.session.value}${F.city.value.trim() ? `\nArea & school: ${F.city.value.trim()}` : ''}${F.msg.value.trim() ? `\nNote: ${F.msg.value.trim()}` : ''}`;
+    const note = ['ADMISSION (website home page)', 'How: ' + F.mode.value, 'Course: ' + F.course.value, 'I am the: ' + role,
+      F.city.value.trim() ? 'Area & school: ' + F.city.value.trim() : '', F.msg.value.trim() ? 'Message: ' + F.msg.value.trim() : ''].filter(Boolean).join('\n').slice(0, 1000);
+    const btn = $('#fSend'); busy = true; btn.disabled = true; btn.dataset.state = 'loading';
+    let r = null;
+    try {
+      const res = await fetch(DB + '/rest/v1/rpc/submit_query', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p: { kind: 'other', name, phone: p1, parent_phone: p2, email: F.email.value.trim(), syllabus: /0493/.test(F.course.value) ? '0493' : '2058',
+          session: F.session.value, campus: /online/i.test(F.mode.value) ? 'Online' : '', note, device: device() } }) });
+      r = res.ok ? await res.json() : null;
+    } catch (x) { r = null; }
+    busy = false; btn.disabled = false; btn.removeAttribute('data-state');
+    if (r && !r.ok && /too_many|device_day|busy/.test(r.reason || '')) { out.textContent = 'Too many forms from this number just now. Please message the team on WhatsApp instead.'; return; }
+    const ok = !!(r && r.ok);
+    $('#fOpen').href = waLink(txt + (ok ? `\n\nForm ref: #${r.id}` : ''));
+    $('#fDoneH').textContent = ok ? 'Form received.' : 'Send it on WhatsApp.';
+    $('#fDoneP').innerHTML = ok
+      ? `Thank you, ${esc(name.split(' ')[0])}. Your form <b>#${esc(String(r.id))}</b> is with Sir Fazil's team. They will contact you on WhatsApp at <b>${esc(F.phone.value.trim())}</b> with your batch, timings and fee.`
+      : 'We couldn\'t reach the team just now. Your details are written out: tap below and send them on WhatsApp.';
+    $('#fOpen').textContent = ok ? 'Also message on WhatsApp' : 'Open WhatsApp';
+    if (/recorded/i.test(F.mode.value) && ok) $('#fDoneP').innerHTML += ' Recorded lectures can also be bought right now, section by section, <a href="#sections">here</a>.';
     f.hidden = true; $('#fDone').hidden = false;
+    $('#fDone').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
   });
   $('#fAgain').onclick = () => { f.reset(); f.hidden = false; $('#fDone').hidden = true; };
 })();

@@ -385,3 +385,55 @@ html.jn-lock{overflow:hidden}
 .jn-near[hidden]{display:none}
 .jn-check{display:flex;gap:.6rem;align-items:flex-start;margin:0 0 .9rem;font-size:.92rem;color:var(--text);cursor:pointer}
 .jn-check input{width:18px;height:18px;margin:.1rem 0 0;accent-color:var(--ember);flex:none}
+
+/* ===== Dec 2026 refresh: site look (grid paper, ink, green), numbered steps, one field style, tidy scrollbar ===== */
+.jn-sheet{background-color:#FBFAF6;background-image:linear-gradient(rgba(20,26,22,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,26,22,.045) 1px,transparent 1px);background-size:22px 22px;border:1.5px solid #141A16;box-shadow:8px 8px 0 #141A16;padding:1.4rem 1.35rem 0;
+  scrollbar-width:thin;scrollbar-color:rgba(25,87,57,.55) transparent;scrollbar-gutter:stable}
+.jn-sheet::-webkit-scrollbar{width:10px}
+.jn-sheet::-webkit-scrollbar-track{background:transparent;margin:22px 0}
+.jn-sheet::-webkit-scrollbar-thumb{background:rgba(25,87,57,.45);border-radius:10px;border:3px solid #FBFAF6}
+.jn-sheet::-webkit-scrollbar-thumb:hover{background:#195739}
+@media (max-width:560px){.jn-sheet{box-shadow:none;border-bottom:0;padding:1.2rem 1.1rem 0}}
+.jn-x{width:38px;height:38px;border-radius:50%;border:1.5px solid #141A16;background:#fff;color:#141A16;font:700 1.15rem/1 system-ui;display:grid;place-items:center;transition:transform .2s,background .2s}
+.jn-x:hover{transform:rotate(90deg);background:#EEF3EF}
+.jn-back{font:700 .78rem/1 "Archivo",system-ui,sans-serif;letter-spacing:.04em;color:#195739}
+.jn-k{font:700 .68rem/1 "Archivo",system-ui,sans-serif;letter-spacing:.16em;color:#195739}
+.jn-t{font:800 1.5rem/1.08 "Archivo Wide","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#141A16}
+.jn-sub{color:#4C5650}
+
+/* numbered steps */
+.jn-steps{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);margin:.9rem 0 1.25rem;padding:0;list-style:none;counter-reset:none}
+.jn-steps::before,.jn-steps::after{content:"";position:absolute;top:15px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:rgba(20,26,22,.14)}
+.jn-steps::after{right:auto;width:calc((100% - 100% / var(--n)) * var(--at) / (var(--n) - 1));background:#195739;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.jn-steps li{position:relative;z-index:1;display:grid;justify-items:center;gap:.4rem}
+.jn-steps__d{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid rgba(20,26,22,.22);font:800 .8rem/1 "Archivo",system-ui,sans-serif;color:#7A837D;transition:all .3s}
+.jn-steps__d svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.jn-steps small{font:700 .66rem/1 "Archivo",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7A837D}
+.jn-steps li.is-done .jn-steps__d{background:#195739;border-color:#195739}
+.jn-steps li.is-now .jn-steps__d{background:#141A16;border-color:#141A16;color:#fff;box-shadow:0 0 0 5px rgba(25,87,57,.16);animation:jnPop .35s both}
+.jn-steps li.is-now small,.jn-steps li.is-done small{color:#141A16}
+
+/* one field style for everything, optional ones marked with a small tag */
+.jn-l{font:700 .8rem/1.2 "Archivo",system-ui,sans-serif;color:#2B332E;margin-bottom:.4rem}
+.jn-l em{font-style:normal;margin-left:.35rem;padding:.12rem .45rem;border-radius:99px;background:rgba(20,26,22,.07);color:#5C655F;font:600 .66rem/1.3 "Archivo",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+.jn-f input,.jn-f--opt input,.jn-sel{width:100%;box-sizing:border-box;min-height:3.05rem;padding:.8rem .95rem;font:500 1rem "Archivo",system-ui,sans-serif;color:#141A16;background:#fff;border:1.5px solid rgba(20,26,22,.18);border-radius:12px;box-shadow:none;outline:none;transition:border-color .2s,box-shadow .2s}
+.jn-f input::placeholder{color:#9AA19C}
+.jn-f input:hover,.jn-f--opt input:hover{border-color:rgba(20,26,22,.34)}
+.jn-f input:focus,.jn-f--opt input:focus{border-color:#195739;box-shadow:0 0 0 4px rgba(25,87,57,.14)}
+.jn-f--opt .jn-l{font-weight:700}
+.jn-f--opt .jn-ok{top:auto}
+.jn-f.good input{border-color:rgba(25,87,57,.6)}
+.jn-f{margin-bottom:.9rem}
+
+/* the Next / Send button stays in view at the bottom of the sheet */
+.jn-foot2{position:sticky;bottom:0;z-index:5;margin:1rem -1.35rem 0;padding:.85rem 1.35rem calc(1rem + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(251,250,246,0),#FBFAF6 26%)}
+@media (max-width:560px){.jn-foot2{margin:1rem -1.1rem 0;padding-left:1.1rem;padding-right:1.1rem}}
+.jn-foot2 .jn-go{margin-top:0}
+.jn-go{background:#195739;border-radius:14px;font:800 .95rem/1 "Archivo",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:4px 4px 0 #141A16;border:1.5px solid #141A16}
+.jn-go:hover{background:#13462E;transform:translate(-1px,-1px);box-shadow:5px 5px 0 #141A16}
+.jn-go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #141A16}
+.jn-done .jn-go,.jn-form[data-form="new"] .jn-go,.jn-form[data-form="renew"] .jn-go{margin-bottom:1.2rem}
+.jn-steps li{align-content:start}
+.jn-steps__d svg{display:block}
+.jn-steps li.is-now .jn-steps__d{animation:none}
+.jn-sheet::before{display:none!important}
