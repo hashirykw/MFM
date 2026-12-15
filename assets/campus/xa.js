@@ -78,17 +78,36 @@
 
   /* ---------------- phone back button closes the layer on top ---------------- */
   var back = (function () {
-    var stack = [], skip = 0, after = [];
+    var stack = [], skip = 0, after = [], leaving = false;
     var flush = function () { var f = after; after = []; f.forEach(function (fn) { try { fn(); } catch (x) {} }); };
     addEventListener("popstate", function (e) {
       if (skip) { skip--; e.stopImmediatePropagation(); if (!skip) setTimeout(flush, 0); return; }
       if (stack.length) { var it = stack.pop(); e.stopImmediatePropagation(); it.close(true); }
     });
+    /* A link to another page, tapped while a pop-up (the menu, search, cart…) is open: the pop-up's
+       history step is undone first and the new page opens after it. Before this, closing the pop-up
+       ran history.back(), which cancelled the page that was opening, so menu links did nothing. */
+    addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest && e.target.closest("a[href]"); if (!a) return;
+      if ((a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      var u; try { u = new window.URL(a.href, location.href); } catch (x) { return; }
+      if (!/^https?:$/.test(u.protocol)) return;
+      if (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search) return;   // same page
+      if (!(history.state && history.state.xaLayer)) return;
+      var n = Math.max(1, stack.length);
+      e.preventDefault(); leaving = true; stack.length = 0; skip++;
+      after.push(function () { location.href = u.href; });
+      history.go(-n);
+      setTimeout(function () { if (after.length) { skip = 0; flush(); } }, 700);
+    });
+    addEventListener("pageshow", function (e) { if (e.persisted) { leaving = false; skip = 0; after = []; } });
     return {
-      push: function (key, close) { if (stack.some(function (x) { return x.key === key; })) return; stack.push({ key: key, close: close }); try { history.pushState({ xaLayer: key }, ""); } catch (e) {} },
+      push: function (key, close) { if (leaving || stack.some(function (x) { return x.key === key; })) return; stack.push({ key: key, close: close }); try { history.pushState({ xaLayer: key }, ""); } catch (e) {} },
       pop: function (key) {
         var i = stack.findIndex(function (x) { return x.key === key; }); if (i < 0) return;
         var top = i === stack.length - 1; stack.splice(i, 1);
+        if (leaving) return;
         if (top && history.state && history.state.xaLayer === key) { skip++; history.back(); }
       },
       after: function (fn) { if (!skip) return void setTimeout(fn, 0); after.push(fn); setTimeout(function () { if (after.length) { skip = 0; flush(); } }, 700); }
