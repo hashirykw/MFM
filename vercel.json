@@ -120,6 +120,16 @@
       "source": "/ai-checker.html",
       "destination": "/paper-checker",
       "permanent": true
+    },
+    {
+      "source": "/lab",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/lab.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [

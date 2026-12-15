@@ -109,3 +109,6 @@ body.fp .pl-logos span{overflow:hidden}body.fp .pl-logos img{width:100%;height:1
 body.fp .aff-col--past .aff-list{display:flex;flex-wrap:wrap;gap:8px}
 body.fp .aff-c{padding:7px 12px;border-radius:99px;border:1px solid var(--rule-2);background:var(--paper);font:600 13px/1.2 var(--f-body);color:var(--text-2)}
 body.fp .aff-g{align-items:start}
+/* cards in a row: the action buttons sit on the same line at the bottom of every card */
+body.fp .ev{display:flex;flex-direction:column}
+body.fp .ev>.ev-acts{margin-top:auto}

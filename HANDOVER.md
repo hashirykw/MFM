@@ -20,13 +20,13 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
 1. Edit files. Inner pages get styles from `assets/folio/*.css`; the newest shared additions are in `assets/folio/pages.css`.
 2. Bump the cache-busting `?v=` of any changed CSS/JS in every page. Use the md5 of the file's contents, first 8 characters.
    A short Python loop over `*.html` replacing `(/assets/...\.(css|js))\?v=\w+` does it. `config.js` uses a counter (now `?v=24`).
-3. Bump `VERSION` in `sw.js` (now `mfm-v112`) so installed copies refresh.
+3. Bump `VERSION` in `sw.js` (now `mfm-v113`) so installed copies refresh.
 4. `node tools/check-wording.mjs`, then commit and push to `main`.
 
 ## Map of the site
 
-- Pages: `index.html` (home), `contact.html` (enrol & contact), `about.html`, `crash-course.html` (crash courses & workshops),
-  `reviews.html`, `notes.html`, `syllabus.html`, `paper-checker.html`, `portal.html` (student), `parent.html`, `past-papers.html`, `lab.html`, `courses.html`.
+- Pages: `index.html` (home), `contact.html` (enrol & contact), `about.html`, `crash-course.html` (crash courses & workshops; the Islamiyat Lab page was removed in Dec 2026 and `/lab` redirects home),
+  `reviews.html`, `notes.html`, `syllabus.html`, `paper-checker.html`, `portal.html` (student), `parent.html`, `past-papers.html`, `courses.html`.
 - `config.js`: site config (`RA_CONFIG` / `C`): socials, WhatsApp, affiliations, `fees` + `C.payCard(amount)`. The bank
   card reads the live account from the `pay_details()` RPC, so Sir can change it in his admin panel.
 - `assets/folio/`: public site.
