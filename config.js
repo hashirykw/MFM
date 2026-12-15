@@ -164,10 +164,21 @@ window.RA_CONFIG = {
         if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
       });
     }
-    return '<div class="pay"><p class="pay-h"><span>Pay by bank transfer</span>' + (amount ? '<small>' + e(amount) + '</small>' : '') + '</p><dl>'
+    return '<div class="pay" data-pay-amt="' + e(amount || '') + '"><p class="pay-h"><span>Pay by bank transfer</span>' + (amount ? '<small>' + e(amount) + '</small>' : '') + '</p><dl>'
       + '<div><dt>Account title</dt><dd>' + e(f.title) + '</dd><button type="button" data-pay-copy="' + e(f.title) + '">Copy</button></div>'
       + '<div><dt>IBAN</dt><dd class="ib">' + e(ib) + '</dd><button type="button" data-pay-copy="' + e(f.iban) + '">Copy</button></div>'
       + '<div><dt>Bank</dt><dd>' + e(f.bank + (f.branch ? ' · ' + f.branch : '')) + '</dd><span></span></div>'
+      + (f.number ? '<div><dt>Account no.</dt><dd class="ib">' + e(f.number) + '</dd><button type="button" data-pay-copy="' + e(f.number) + '">Copy</button></div>' : '')
       + '</dl><p class="pay-n">Works from any bank app, JazzCash or Easypaisa (choose "Bank transfer" and paste the IBAN). Keep the screenshot.</p></div>';
   };
+  /* Sir can change the account in his admin panel: the live one replaces the one above, and any card already on screen is redrawn */
+  try {
+    fetch('https://xgrqzlfmnkdosbaahkvn.supabase.co/rest/v1/rpc/pay_details', { method: 'POST', headers: { apikey: 'sb_publishable_X8jX1yaiIyIcHNMoHUcZCg_FjWYwZCX', 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d || !d.iban || !d.title) return;
+        C.fees = Object.assign({}, C.fees, { title: d.title, iban: d.iban, bank: d.bank || '', branch: '', number: d.number || '' });
+        var old = document.querySelectorAll('.pay[data-pay-amt]');
+        for (var i = 0; i < old.length; i++) { var t = document.createElement('div'); t.innerHTML = C.payCard(old[i].getAttribute('data-pay-amt')); old[i].replaceWith(t.firstChild); }
+      }).catch(function () {});
+  } catch (x) {}
 })();
