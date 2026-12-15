@@ -1,5 +1,8 @@
 # Mohammad Fazil Maniya · Islamiyat website
 
+> **Continuing this project? Read `HANDOVER.md` first.**
+
+
 ## 14 Dec 2026 (v2): home page, second pass
 
 Order now: hero (one slim "go straight to" bar + footer-style YouTube / Instagram / WhatsApp icons) → affiliations → meet
