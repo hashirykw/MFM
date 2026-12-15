@@ -112,6 +112,3 @@ body.fp .aff-g{align-items:start}
 /* cards in a row: the action buttons sit on the same line at the bottom of every card */
 body.fp .ev{display:flex;flex-direction:column}
 body.fp .ev>.ev-acts{margin-top:auto}
-/* past papers: QP, MS, QP + MS and Sit it are one even set of buttons */
-html[data-theme][data-theme][data-theme] .pp-paper .dl{align-items:center;flex-wrap:wrap}
-html[data-theme][data-theme][data-theme] .pp-paper .dl :is(a,button){display:inline-flex!important;align-items:center;justify-content:center;height:36px!important;min-width:52px;padding:0 13px!important;box-sizing:border-box;line-height:1!important;white-space:nowrap}

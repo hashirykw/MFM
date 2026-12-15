@@ -14,7 +14,11 @@
 <meta name="theme-color" content="#fafaf8"><meta name="color-scheme" content="light dark">
 <script>(function(){var d=document.documentElement,t="light";try{t=(localStorage.getItem("ra-theme")||"light").replace(/"/g,"");}catch(e){}d.dataset.theme=t==="dark"?"dark":"light";})();</script>
 <link rel="preload" href="/assets/folio/fonts/font-archivo-wide-900.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/folio/fonts/font-archivo-400.woff2" as="font" type="font/woff2" crossorigin>
-<style>@layer ckfix, fpbridge, base;</style>
+<style>@layer ckfix, fpbridge, base;/* QP, MS, QP + MS and Sit it: one even set */
+html[data-theme][data-theme][data-theme] .pp-paper .dl{align-items:center;flex-wrap:wrap}
+html[data-theme][data-theme][data-theme] .pp-paper .dl :is(a,button){display:inline-flex!important;align-items:center;justify-content:center;height:36px!important;min-width:52px;padding:0 13px!important;box-sizing:border-box;line-height:1!important;white-space:nowrap}
+@media (max-width:760px){html[data-theme][data-theme][data-theme] .pp-paper .dl{flex-wrap:nowrap}}
+</style>
 <link rel="stylesheet" href="/assets/folio/legacy-1.css?v=65434296">
 <style>@layer base{
 .pp-hero{align-items:end}
