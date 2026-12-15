@@ -14,7 +14,22 @@
 <meta name="theme-color" content="#fafaf8"><meta name="color-scheme" content="light dark">
 <script>(function(){var d=document.documentElement,t="light";try{t=(localStorage.getItem("ra-theme")||"light").replace(/"/g,"");}catch(e){}d.dataset.theme=t==="dark"?"dark":"light";})();</script>
 <link rel="preload" href="/assets/folio/fonts/font-archivo-wide-900.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/folio/fonts/font-archivo-400.woff2" as="font" type="font/woff2" crossorigin>
-<style>@layer ckfix, fpbridge, base;</style>
+<style>@layer ckfix, fpbridge, base;
+/* portal: "already a student" registration steps (Dec 2026) */
+.vr-g{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:start}
+.vr-lede{margin:14px 0 0;color:var(--text-2,#4a534d);line-height:1.6;max-width:52ch}.vr-small{font-size:.92rem}
+.vr-card{display:grid;gap:16px;padding:clamp(20px,3vw,30px);border-radius:22px;background:#fff;border:1.5px solid var(--text,#141a16);box-shadow:6px 6px 0 var(--text,#141a16)}
+.vr-k{font:700 10.5px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:#195739}
+.vr-steps{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.vr-steps li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:14px;padding:0 0 16px}
+.vr-steps li:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:2px;width:2px;background:rgba(20,26,22,.14)}
+.vr-n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#141a16;color:#fff;font:800 .82rem/1 var(--f-display)}
+.vr-steps li:nth-child(n+2) .vr-n{background:#fff;color:#141a16;border:1.5px solid #141a16}
+.vr-steps b{display:block;font:700 .98rem/1.25 var(--f-display);letter-spacing:-.005em;margin-top:6px;color:#141a16}
+.vr-steps p{margin:4px 0 0;font-size:.9rem;line-height:1.5;color:#4a534d}
+.vr-new{justify-self:center;background:none;border:0;padding:4px;cursor:pointer;font:600 .9rem/1 var(--f-body,inherit);color:#195739;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.vr-g{grid-template-columns:1fr}}
+</style>
 <link rel="stylesheet" href="/assets/folio/legacy-1.css?v=65434296">
 <style>@layer base{
 .lab-hero{display:grid;gap:0;max-width:1000px}
@@ -383,7 +398,7 @@ table.cf.iv{min-width:520px}
       <div class="mf-plate"><img src="/assets/folio/img/folio/nabawi.webp" alt="" width="1170" height="832" loading="lazy"></div>
       <div class="mf-body">
         <span class="lbl">Batches fill every session</span>
-        <b class="mf-h">Register once. Get your login on WhatsApp.</b>
+        <b class="mf-h">Register once. Your login arrives by email.</b>
         <p>Evening classes across Karachi, live online, or the recorded course.</p>
         <div class="mf-act"><a class="btn btn--gold btn--sm" data-plain href="/contact#enrol">Join the class <svg class="arr"><use href="#i-arr"/></svg></a><a class="btn btn--line btn--sm" data-plain href="https://wa.me/923332488819" target="_blank" rel="noopener">WhatsApp</a></div>
         <p class="mf-tel">0333 2488819 · @islamiyatwithmfm</p>
@@ -425,60 +440,19 @@ table.cf.iv{min-width:520px}
 </section>
 
 <section class="section verify" id="verify" aria-labelledby="verify-title">
-  <div class="wrap verify-grid">
+  <div class="wrap verify-grid vr-g">
     <div class="verify-copy">
       <span class="verify-tag">For students already at a campus</span>
-      <h2 id="verify-title">Already at a campus? Get your login with your fee slip</h2>
-      <p class="lede">If you already attend one of Sir Fazil's campuses or online batches, you don't need to register again. Send a photo of your fee card or your online transfer slip and Sir Fazil's team will set up your portal.</p>
-      <ol class="v-steps">
-        <li><b>Upload your proof</b><span>A clear photo of your fee card, or a screenshot of the bank or wallet transfer.</span></li>
-        <li><b>Sir Fazil's team checks it</b><span>They match it with your campus and batch.</span></li>
-        <li><b>Your login arrives on WhatsApp</b><span>Student ID, password and the portal link, sent to the number you give.</span></li>
-      </ol>
+      <h2 id="verify-title">Already Sir Fazil&rsquo;s student? Get your login in 5 short steps</h2>
+      <p class="vr-lede">If you already study at one of Sir Fazil&rsquo;s campuses or online batches, register once with this month&rsquo;s fee slip and a selfie. Once it&rsquo;s checked, usually within about an hour, your portal login arrives by email and your parent gets their own login too.</p>
+      <p class="vr-lede vr-small">New to Sir Fazil? Choose &ldquo;I&rsquo;m a new student&rdquo; instead: 4 short steps, and his team calls you on WhatsApp.</p>
     </div>
-    <form class="verify-form glass glass-form on-ember" id="verifyForm" novalidate data-steps>
-      <div class="fs-steps">
-        <div class="fstep form-grid" data-title="You">
-          <div class="field"><label for="v-name">Student name</label><input id="v-name" name="name" autocomplete="name" required><span class="err">Enter the student's name.</span></div>
-          <div class="field"><label for="v-phone">WhatsApp number</label><input id="v-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" required><span class="err">Enter the number the login should go to.</span></div>
-        </div>
-        <div class="fstep form-grid" data-title="Campus">
-          <div class="field"><label for="v-campus">Campus</label><select id="v-campus" name="campus" required><option value="">Choose your campus</option></select><span class="err">Choose your campus, or "Online".</span></div>
-          <div class="field"><label for="v-syl">Syllabus</label><select id="v-syl" name="syllabus" required><option value="">Choose a syllabus</option><option>O Level 2058</option><option>IGCSE 0493</option></select><span class="err">Choose a syllabus.</span></div>
-        </div>
-        <div class="fstep form-grid" data-title="Slip">
-          <div class="field full"><span class="label">What are you uploading?</span>
-          <div class="seg" id="vType"><label><input type="radio" name="type" value="Fee card" checked><span>Fee card</span></label><label><input type="radio" name="type" value="Online transfer slip"><span>Online transfer slip</span></label></div></div>
-          <div class="field full" id="dropBox">
-          <span class="label" id="drop-lb">Photo or screenshot</span>
-          <label class="drop" for="v-file" id="drop" aria-describedby="drop-lb">
-            <input id="v-file" name="proof" type="file" accept="image/*,application/pdf" required>
-            <span class="drop-empty">
-              <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
-              <b>Tap to upload or take a photo</b>
-              <small>Photo, screenshot or PDF</small>
-            </span>
-            <span class="drop-file" hidden>
-              <span class="drop-thumb" id="dropThumb"></span>
-              <span class="drop-meta"><b id="dropName"></b><small id="dropSize"></small></span>
-              <span class="drop-x" aria-hidden="true">Change</span>
-            </span>
-          </label>
-          <span class="err" id="dropErr">Add a photo of your fee card or transfer slip.</span>
-        </div>
-          <div class="field full"><label for="v-ref">Transaction ID or roll number <small>(optional)</small></label><input id="v-ref" name="ref" placeholder="Helps Sir Fazil's team find your payment faster"></div>
-          <div class="field full"><button class="btn btn-ember" type="submit">Send for verification</button></div>
-        </div>
-      </div>
-      <p class="v-note">Your slip is only used to confirm your fee. You can cover card or account numbers before you upload.</p>
-      <div class="v-progress" aria-hidden="true"><i></i></div>
-      <div class="v-done" role="status">
-        <i class="mascot" aria-hidden="true"></i>
-        <h3>Got it, thank you</h3>
-        <p>Sir Fazil's team will check your slip and send your student ID and password on WhatsApp to <b id="vDoneNum"></b>.</p>
-        <button class="link-btn" type="button" id="verifyAgain">Send for another student</button>
-      </div>
-    </form>
+    <div class="vr-card">
+      <span class="vr-k">Register for the portal</span>
+      <ol class="vr-steps"><li><span class="vr-n">1</span><div><b>About you</b><p>Name, WhatsApp and the email your login goes to.</p></div></li><li><span class="vr-n">2</span><div><b>Your parent</b><p>A parent's name and a different WhatsApp. They get their own login.</p></div></li><li><span class="vr-n">3</span><div><b>Where you study</b><p>School, coaching or online, your campus, and your campus code or GR number.</p></div></li><li><span class="vr-n">4</span><div><b>This month's fee slip</b><p>A photo or screenshot of this month's payment, or the fee card page.</p></div></li><li><span class="vr-n">5</span><div><b>A quick selfie</b><p>A live photo, so your portal is only ever yours. It stays private.</p></div></li></ol>
+      <button class="btn btn-pri btn-lg btn-block" type="button" data-join data-door="existing">Start: 5 short steps</button>
+      <button class="link-btn vr-new" type="button" data-join data-door="new">I&rsquo;m a new student</button>
+    </div>
   </div>
 </section>
 
@@ -791,7 +765,7 @@ table.cf.iv{min-width:520px}
 <script src="/config.js?v=24"></script>
 <script src="/assets/folio/luxe.js?v=fbb40891"></script>
 <script src="/assets/folio/mfm.js?v=4ce80491"></script>
-<script src="/assets/folio/core.js?v=670ed760"></script>
+<script src="/assets/folio/core.js?v=c933a707"></script>
 <script src="/assets/folio/shell.js?v=bcc2133f"></script>
 
 
