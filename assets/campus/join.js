@@ -202,7 +202,9 @@
         <label class="jn-f jn-f--camp"${data.ctype || data.campus ? "" : " hidden"}><span class="jn-l" data-ctl>${esc(CT_LABEL[data.ctype] || "Campus")}</span><input name="campus" value="${esc(data.campus || "")}" placeholder="${esc(CT_PH[data.ctype] || "Type to search…")}" autocomplete="off" required role="combobox" aria-expanded="false" aria-autocomplete="list"><span class="jn-ok" aria-hidden="true"></span><span class="jn-err" role="alert"></span><div class="jn-pick" role="listbox" hidden></div></label>
         <div class="jn-row">
           ${field("joinCode", "Campus code", 'autocapitalize="characters" maxlength="8" placeholder="From your class"' + (data._finish && data.joinCode ? " readonly" : ""))}
+          ${field("grNo", "GR / roll number", 'required maxlength="30" placeholder="e.g. 536"')}
         </div>
+        <div class="jn-grwarn" hidden><p>This number is already registered at this campus.</p><label><input type="checkbox" name="grAck"${data.grAck ? " checked" : ""}> It's mine, send it anyway</label></div>
         <div class="jn-chips" data-name="syllabus" role="radiogroup" aria-label="Syllabus"><span class="jn-l">Syllabus</span><div class="jn-tiles jn-tiles--4">${["2058", "0493"].map(x => tile(x, data.syllabus === x, x === "2058" ? "O Level" : "IGCSE", x)).join("")}</div><span class="jn-err" role="alert"></span></div>
         <div class="jn-chips" data-name="session" role="radiogroup" aria-label="Exam session"><span class="jn-l">Exam session</span><div class="jn-tiles jn-tiles--3">${sessions().map(x => tile(x, data.session === x, x.split(" ")[0], x.split(" ")[1] || "")).join("")}</div><span class="jn-err" role="alert"></span></div>`,
       () => `${head("Step 3 of 3 · Proof", "Fee slip and selfie", "")}
@@ -525,7 +527,7 @@
     const fd = new FormData();
     if (kind === "existing") {
       Object.entries({ name: data.name, phone: data.phone, parentPhone: data.parentPhone, email: data.email.trim(), parentEmail: (data.parentEmail || "").trim(),
-        centre: data.campus, joinCode: (data.joinCode || "").trim().toUpperCase(), parentName: (data.parentName || "").trim(),
+        centre: data.campus, joinCode: (data.joinCode || "").trim().toUpperCase(), grNo: data.grNo, grKind: "gr", grAck: data.grAck ? "true" : "", parentName: (data.parentName || "").trim(),
         syllabus: data.syllabus, session: data.session, selfie: SELFIE, purpose: "reregister" }).forEach(([k, v]) => fd.append(k, v || ""));
     } else {
       Object.entries({ studentId: data.studentId.trim().toUpperCase().replace(/^(MFM-?)?/, "MFM-"), phone: data.phone, selfie: SELFIE, purpose: "renew", renewDevice: DEVICE }).forEach(([k, v]) => fd.append(k, v || ""));
@@ -600,10 +602,11 @@
     const need = [];
     if (!own) need.push(d.pick ? "your TPC branch" : "your campus");
     if (!data.parentPhone) need.push("a parent's WhatsApp");
+    if (!data.grNo) need.push("your GR number");
     need.push("a selfie", "this month's fee slip");
     data._finish = "Just add " + need.slice(0, -1).join(", ") + " and " + need[need.length - 1] + ".";
     const ok = k => RULE[k] ? RULE[k](String(data[k] || "")) === true : !!data[k];
-    const step = !["name", "phone", "parentPhone", "email"].every(ok) ? 0 : !(["campus", "joinCode"].every(ok) && data.syllabus && data.session) ? 1 : 2;
+    const step = !["name", "phone", "parentPhone", "email"].every(ok) ? 0 : !(["campus", "grNo", "joinCode"].every(ok) && data.syllabus && data.session) ? 1 : 2;
     view = { door: "existing", step }; saveDraft();
     return true;
   }
