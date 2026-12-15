@@ -674,7 +674,11 @@ const Cart = (() => {
   function banner(fresh) {
     let b = $('#fcBan');
     if (!b) { b = document.createElement('div'); b.id = 'fcBan'; b.className = 'fcb'; document.body.appendChild(b); }
-    b.innerHTML = `<span class="fcb-i">✓</span><div><b>Your paper is checked</b><small>${esc(fresh[0].ref)}${fresh[0].marks != null ? ` · ${esc(String(fresh[0].marks))}/${esc(String(fresh[0].max || ''))}` : ''}</small></div><button class="btn btn--sm btn--gold" type="button" data-fc-look>See it</button><button class="fcb-x" type="button" aria-label="Hide">×</button>`;
+    const c = fresh[0], pct = c.marks != null && c.max ? Math.max(0, Math.min(100, Math.round(c.marks / c.max * 100))) : 100;
+    b.setAttribute('role', 'status');
+    b.innerHTML = `<span class="fcb-ring" style="--p:${pct}"><span>${c.marks != null ? `<b>${esc(String(c.marks))}</b><i>/${esc(String(c.max || ''))}</i>` : '<b>✓</b>'}</span></span>
+      <div class="fcb-t"><small><i class="fcb-dot"></i>Your paper is checked</small><b>${c.band ? esc(c.band) + ' · ' : ''}${c.mode === 'team' ? 'Checked by the team' : 'Instant check'}</b><span>${esc(c.ref)}${fresh.length > 1 ? ` and ${fresh.length - 1} more` : ''} · marks, comments and a model answer</span></div>
+      <button class="fcb-go" type="button" data-fc-look>See result</button><button class="fcb-x" type="button" aria-label="Hide">×</button>`;
     b.classList.add('on');
     $('.fcb-x', b).addEventListener('click', () => b.classList.remove('on'));
     b.addEventListener('click', e => { if (e.target.closest('[data-fc-look]')) b.classList.remove('on'); });
