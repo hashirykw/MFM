@@ -14,7 +14,45 @@
 <meta name="theme-color" content="#fafaf8"><meta name="color-scheme" content="light dark">
 <script>(function(){var d=document.documentElement,t="light";try{t=(localStorage.getItem("ra-theme")||"light").replace(/"/g,"");}catch(e){}d.dataset.theme=t==="dark"?"dark":"light";})();</script>
 <link rel="preload" href="/assets/folio/fonts/font-archivo-wide-900.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/folio/fonts/font-archivo-400.woff2" as="font" type="font/woff2" crossorigin>
-<style>@layer ckfix, fpbridge, base;</style>
+<style>@layer ckfix, fpbridge, base;
+/* enrolment form in four steps (Dec 2026) */
+.ef-steps{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);margin:2px 0 4px;padding:0;list-style:none}
+.ef-steps::before,.ef-steps::after{content:"";position:absolute;top:17px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:var(--rule-2,rgba(20,26,22,.14))}
+.ef-steps::after{right:auto;width:calc((100% - 100% / var(--n)) * var(--at) / (var(--n) - 1));background:var(--em,#195739);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.ef-steps li{position:relative;z-index:1;display:grid;justify-items:center}
+.ef-steps button{all:unset;display:grid;justify-items:center;gap:7px;cursor:default;-webkit-tap-highlight-color:transparent}
+.ef-steps li.is-done button{cursor:pointer}
+.ef-steps button:focus-visible .ef-d{outline:2px solid var(--em,#195739);outline-offset:3px}
+.ef-d{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--paper,#fff);border:1.5px solid var(--rule-3,rgba(20,26,22,.25));font:800 .85rem/1 var(--f-mono,ui-monospace,monospace);color:var(--ink-3,#7A837D);transition:background .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s}
+.ef-steps small{font:700 10.5px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3,#7A837D);transition:color .3s}
+.ef-steps li.is-now .ef-d{background:var(--ink,#141A16);border-color:var(--ink,#141A16);color:var(--paper,#fff);box-shadow:0 0 0 5px color-mix(in oklab,var(--em,#195739) 18%,transparent);transform:scale(1.06)}
+.ef-steps li.is-now small{color:var(--ink,#141A16)}
+.ef-steps li.is-done .ef-d{background:var(--em,#195739);border-color:var(--em,#195739);color:transparent;position:relative}
+.ef-steps li.is-done .ef-d::after{content:"";position:absolute;width:11px;height:6px;border:2.2px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.ef-steps li.is-done small{color:var(--em,#195739)}
+.ef-steps li.is-done button:hover .ef-d{transform:scale(1.08)}
+.ef-step{display:grid;gap:16px}
+.ef-step[hidden]{display:none}
+.ef-t{display:grid;gap:4px;padding:14px 16px;border:1px dashed var(--rule-3,rgba(20,26,22,.25));border-radius:14px;background:color-mix(in oklab,var(--em,#195739) 4%,transparent)}
+.ef-k{font:700 10.5px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--em,#195739)}
+.ef-t h3{margin:2px 0 0;font:600 clamp(1.15rem,1.8vw,1.4rem)/1.15 var(--f-display);letter-spacing:-.01em}
+.ef-t p{margin:0;font-size:14px;color:var(--ink-2)}
+.ef-foot{display:flex;gap:10px;align-items:stretch}
+.ef-foot[hidden]{display:none}
+.ef-foot .ef-back{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px}
+.ef-foot .ef-back svg{width:16px;height:16px;order:-1;margin:0}
+.ct-h{gap:10px 16px;flex-wrap:wrap}
+@media (max-width:560px){.ct-h .ct-live{font-size:12.5px}}
+.ef-foot .ef-next{flex:1}
+.ef-in{animation:efIn .45s cubic-bezier(.2,.8,.2,1)}
+.ef-back-in{animation:efBack .45s cubic-bezier(.2,.8,.2,1)}
+.ef-shake{animation:efShake .4s}
+@keyframes efIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes efBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes efShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media (max-width:560px){.ef-d{width:32px;height:32px}.ef-steps::before,.ef-steps::after{top:15px}.ef-steps small{font-size:9.5px;letter-spacing:.08em}}
+@media (prefers-reduced-motion:reduce){.ef-in,.ef-back-in,.ef-shake{animation:none}.ef-steps::after{transition:none}}
+</style>
 <link rel="stylesheet" href="/assets/folio/legacy-1.css?v=65434296">
 <style>@layer base{
 .ct{position:relative;padding-bottom:clamp(40px,6vw,80px)}
@@ -159,23 +197,50 @@
     <div class="ct-main">
     <form class="ct-form card" id="eForm" novalidate data-rv>
       <div class="ct-h"><span class="folio">Enrolment form</span><span class="small ct-live"><i></i>Goes straight to Sir Fazil&rsquo;s team</span></div>
-      <div class="fgrid2">
-        <div class="field full"><span class="lbl">I want to join</span><div class="seg seg--3" id="sMode"><button type="button" aria-pressed="true" data-v="campus">Campus class</button><button type="button" aria-pressed="false" data-v="online">Live online</button><button type="button" aria-pressed="false" data-v="recorded">Recorded lectures</button></div></div>
-        <div class="field full ct-rec" id="recBox" hidden><p>Recorded lectures are bought section by section on the home page: Rs 3,000 a section, Rs 11,000 a paper, Rs 20,000 for all 8, paid to Sir Fazil&rsquo;s account. Your login arrives by email.</p><a class="btn btn-pri" href="/#sections">Choose your sections <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <div class="field"><label for="fName">Student&rsquo;s name</label><input id="fName" autocomplete="name" placeholder="e.g. Ayesha Khan" maxlength="80" required></div>
-        <div class="field"><label for="fPName">Parent&rsquo;s name <small>(optional)</small></label><input id="fPName" maxlength="80" placeholder="e.g. Imran Khan"></div>
-        <div class="field"><label for="fPhone">Student&rsquo;s WhatsApp</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" maxlength="20" required></div>
-        <div class="field"><label for="fPPhone">Parent&rsquo;s WhatsApp</label><input id="fPPhone" type="tel" inputmode="tel" placeholder="A different number" maxlength="20" required></div>
-        <div class="field full"><label for="fEmail">Email</label><input id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" maxlength="120" required><small class="ct-hint">Use a real email: your portal login is sent there once you join.</small></div>
-        <div class="field full"><span class="lbl">Course</span><div class="seg" id="sCourse"><button type="button" aria-pressed="true" data-v="2058">O Level Islamiyat 2058</button><button type="button" aria-pressed="false" data-v="0493">IGCSE Islamic Studies 0493</button></div></div>
-        <div class="field" id="areaF"><label for="fArea">Your area</label><input id="fArea" maxlength="60" placeholder="e.g. Gulshan, North Nazimabad"></div>
-        <div class="field" id="campF"><label for="fCamp">Campus near you</label><select id="fCamp"><option value="">Suggest one near me</option></select><small class="ct-hint ct-near" id="fNear" hidden></small></div>
-        <div class="field"><label for="fSess">Exam session</label><select id="fSess"><option>May/June 2027</option><option>Oct/Nov 2027</option><option>May/June 2028</option><option>Not sure yet</option></select></div>
-        <div class="field"><label for="fWho">I am the</label><select id="fWho"><option>Student</option><option>Parent</option></select></div>
-        <div class="field full"><label for="fMsg">Anything else? <small>(optional)</small></label><textarea id="fMsg" rows="3" maxlength="600" placeholder="Your school, the topics you find hardest, or a question for Sir Fazil"></textarea></div>
+      <ol class="ef-steps" id="efSteps" style="--n:4;--at:0" aria-label="Form steps">
+        <li class="is-now" data-s="1"><button type="button" tabindex="-1"><span class="ef-d">1</span><small>Class</small></button></li>
+        <li data-s="2"><button type="button" tabindex="-1"><span class="ef-d">2</span><small>Student</small></button></li>
+        <li data-s="3"><button type="button" tabindex="-1"><span class="ef-d">3</span><small>Parent</small></button></li>
+        <li data-s="4"><button type="button" tabindex="-1"><span class="ef-d">4</span><small id="efL4">Campus</small></button></li>
+      </ol>
+      <div class="ef-step" data-s="1">
+        <div class="ef-t"><span class="ef-k">Step 1 of 4</span><h3>What you&rsquo;re joining</h3><p>Pick how you&rsquo;ll study, your syllabus and your exam.</p></div>
+        <div class="fgrid2">
+          <div class="field full"><span class="lbl">I want to join</span><div class="seg seg--3" id="sMode"><button type="button" aria-pressed="true" data-v="campus">Campus class</button><button type="button" aria-pressed="false" data-v="online">Live online</button><button type="button" aria-pressed="false" data-v="recorded">Recorded lectures</button></div></div>
+          <div class="field full ct-rec" id="recBox" hidden><p>Recorded lectures are bought section by section on the home page: Rs 3,000 a section, Rs 11,000 a paper, Rs 20,000 for all 8, paid to Sir Fazil&rsquo;s account. Your login arrives by email.</p><a class="btn btn-pri" href="/#sections">Choose your sections <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div class="field full"><span class="lbl">Course</span><div class="seg" id="sCourse"><button type="button" aria-pressed="true" data-v="2058">O Level Islamiyat 2058</button><button type="button" aria-pressed="false" data-v="0493">IGCSE Islamic Studies 0493</button></div></div>
+          <div class="field full"><label for="fSess">Exam session</label><select id="fSess"><option>May/June 2027</option><option>Oct/Nov 2027</option><option>May/June 2028</option><option>Not sure yet</option></select></div>
+        </div>
+      </div>
+      <div class="ef-step" data-s="2" hidden>
+        <div class="ef-t"><span class="ef-k">Step 2 of 4</span><h3>About the student</h3><p>Sir Fazil&rsquo;s team contacts you on this WhatsApp.</p></div>
+        <div class="fgrid2">
+          <div class="field"><label for="fName">Student&rsquo;s name</label><input id="fName" autocomplete="name" placeholder="e.g. Ayesha Khan" maxlength="80" required></div>
+          <div class="field"><label for="fPhone">Student&rsquo;s WhatsApp</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" maxlength="20" required></div>
+          <div class="field full"><label for="fEmail">Email</label><input id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" maxlength="120" required><small class="ct-hint">Use a real email: your portal login is sent there once you join.</small></div>
+          <div class="field full"><label for="fWho">I am the</label><select id="fWho"><option>Student</option><option>Parent</option></select></div>
+        </div>
+      </div>
+      <div class="ef-step" data-s="3" hidden>
+        <div class="ef-t"><span class="ef-k">Step 3 of 4</span><h3>A parent&rsquo;s details</h3><p>Parents get attendance, marks and fee updates.</p></div>
+        <div class="fgrid2">
+          <div class="field"><label for="fPName">Parent&rsquo;s name <small>(optional)</small></label><input id="fPName" maxlength="80" placeholder="e.g. Imran Khan"></div>
+          <div class="field"><label for="fPPhone">Parent&rsquo;s WhatsApp</label><input id="fPPhone" type="tel" inputmode="tel" placeholder="A different number" maxlength="20" required></div>
+        </div>
+      </div>
+      <div class="ef-step" data-s="4" hidden>
+        <div class="ef-t"><span class="ef-k">Step 4 of 4</span><h3><span id="efT4">Your campus</span></h3><p><span id="efS4">Tell us where you live and we&rsquo;ll suggest the nearest campus.</span></p></div>
+        <div class="fgrid2">
+          <div class="field" id="areaF"><label for="fArea">Your area</label><input id="fArea" maxlength="60" placeholder="e.g. Gulshan, North Nazimabad"></div>
+          <div class="field" id="campF"><label for="fCamp">Campus near you</label><select id="fCamp"><option value="">Suggest one near me</option></select><small class="ct-hint ct-near" id="fNear" hidden></small></div>
+          <div class="field full"><label for="fMsg">Anything else? <small>(optional)</small></label><textarea id="fMsg" rows="3" maxlength="600" placeholder="Your school, the topics you find hardest, or a question for Sir Fazil"></textarea></div>
+        </div>
       </div>
       <p class="err" id="fErr" role="alert"></p>
-      <button class="btn btn-pri btn-lg btn-block" type="submit" id="fSend">Send my form</button>
+      <div class="ef-foot" id="efFoot">
+        <button class="btn btn-ghost ef-back" type="button" id="efBack" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+        <button class="btn btn-pri btn-lg ef-next" type="submit" id="fSend">Next: Student</button>
+      </div>
       <p class="small muted" style="text-align:center" id="fNote">Sir Fazil&rsquo;s team replies on WhatsApp, usually the same day, with timings and fees for your campus.</p>
     </form>
     <div class="ct-done card" id="eDone" hidden aria-live="polite"></div>
@@ -262,9 +327,27 @@ $$("#eForm .seg").forEach(s=>s.addEventListener("click",e=>{ const b=e.target.cl
 /* the form follows the choice: recorded lectures are bought on the home page; campus shows the area and nearest campus */
 const MODE=()=>((sel("sMode")||{}).dataset||{}).v||"campus";
 const fields=["fName","fPName","fPhone","fPPhone","fEmail","sCourse","fSess","fWho","fMsg"];
-function mode(){ const m=MODE(); $("#recBox").hidden=m!=="recorded";
-  $$("#eForm .fgrid2 > .field").forEach(f=>{ if(f.id==="recBox"||f.contains($("#sMode"))) return; f.hidden=m==="recorded" || ((f.id==="areaF"||f.id==="campF")&&m!=="campus"); });
-  $("#fSend").hidden=m==="recorded"; $("#fNote").hidden=m==="recorded"; }
+/* the form is four short steps: class, student, parent, campus. Next checks only the step on screen. */
+const LAST=4, NAMES=["Class","Student","Parent","Campus"]; let STEP=1;
+const stepOf=el=>{ const p=el&&el.closest(".ef-step"); return p?+p.dataset.s:1; };
+function go(n,quiet){ n=Math.max(1,Math.min(LAST,n)); const from=STEP; STEP=n;
+  $$("#eForm .ef-step").forEach(p=>{ const on=+p.dataset.s===n; p.hidden=!on; if(on&&from!==n){ p.classList.remove("ef-in","ef-back-in"); void p.offsetWidth; p.classList.add(n>from?"ef-in":"ef-back-in"); } });
+  $$("#efSteps li").forEach(li=>{ const k=+li.dataset.s; li.classList.toggle("is-done",k<n); li.classList.toggle("is-now",k===n); const b=$("button",li); b.disabled=k>n; b.tabIndex=k<n?0:-1; if(k===n) li.setAttribute("aria-current","step"); else li.removeAttribute("aria-current"); });
+  $("#efSteps").style.setProperty("--at",n-1);
+  $("#efBack").hidden=n===1; const nx=$("#fSend"); nx.textContent=n<LAST?"Next: "+(n===3&&MODE()!=="campus"?"Last step":NAMES[n]):"Send my form"; nx.classList.toggle("is-send",n===LAST);
+  $("#fErr").textContent=""; $("#fNote").hidden=n<LAST||MODE()==="recorded";
+  if(!quiet){ Snd.soft&&Snd.soft(); const f=$("#eForm"), top=f.getBoundingClientRect().top; if(top<70||top>innerHeight*.5) scrollTo({top:scrollY+top-96,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    setTimeout(()=>{ const first=$('.ef-step[data-s="'+n+'"] input:not([type=hidden]),.ef-step[data-s="'+n+'"] select',f); if(first&&n>1&&matchMedia("(pointer:fine)").matches) first.focus({preventScroll:true}); },260); }
+}
+$$("#efSteps button").forEach(b=>b.addEventListener("click",()=>{ const k=+b.closest("li").dataset.s; if(k<STEP) go(k); }));
+$("#efBack").addEventListener("click",()=>go(STEP-1));
+function mode(){ const m=MODE(), camp=m==="campus"; $("#recBox").hidden=m!=="recorded";
+  $$('#eForm .ef-step[data-s="1"] .field').forEach(f=>{ if(f.id==="recBox"||f.contains($("#sMode"))) return; f.hidden=m==="recorded"; });
+  $("#areaF").hidden=!camp; $("#campF").hidden=!camp;
+  $("#efL4").textContent=camp?"Campus":"Finish"; NAMES[3]=camp?"Campus":"Finish";
+  $("#efT4").textContent=camp?"Your campus":"Last step"; $("#efS4").innerHTML=camp?"Tell us where you live and we&rsquo;ll suggest the nearest campus.":"Anything Sir Fazil&rsquo;s team should know before they message you?";
+  $("#efFoot").hidden=m==="recorded"; $("#efSteps").hidden=m==="recorded";
+  go(STEP,true); if(m==="recorded") $("#fNote").hidden=true; }
 $("#sMode").addEventListener("click",()=>setTimeout(mode,0));
 $$(".way[data-way]").forEach(a=>a.addEventListener("click",()=>{ const b=$('#sMode button[data-v="'+(a.dataset.way==="Live online"?"online":"campus")+'"]'); if(b) b.click(); }));
 let CAMPS=[]; const norm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -281,13 +364,19 @@ function msg(ref){ const n=$("#fName").value.trim(), p=$("#fPhone").value.trim()
 const wa=t=>C.whatsapp?"https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent(t):(C.instagram||"#");
 $("#eForm").addEventListener("submit",async e=>{ e.preventDefault(); if(MODE()==="recorded") return;
   const err=$("#fErr"), n=$("#fName"), p=$("#fPhone"), pp=$("#fPPhone"), em=$("#fEmail"), btn=$("#fSend"); const ph=phone(p.value), pph=phone(pp.value);
-  const bad=(el,t)=>{ el.setAttribute("aria-invalid","true"); err.textContent=t; Snd.err(); el.focus(); };
+  const bad=(el,t)=>{ if(stepOf(el)!==STEP) go(stepOf(el),true); el.setAttribute("aria-invalid","true"); err.textContent=t; Snd.err(); el.focus(); const pane=el.closest(".ef-step"); if(pane){ pane.classList.remove("ef-shake"); void pane.offsetWidth; pane.classList.add("ef-shake"); } };
   [n,p,pp,em].forEach(x=>x.removeAttribute("aria-invalid"));
-  if(n.value.trim().length<2) return bad(n,"Add the student's name so Sir Fazil's team knows who's joining.");
-  if(!ph) return bad(p,"Add the student's WhatsApp number, like 0300 1234567.");
-  if(!pph) return bad(pp,"Add a parent's WhatsApp number.");
-  if(ph.e164.slice(-10)===pph.e164.slice(-10)) return bad(pp,"The parent's number must be different from the student's.");
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) return bad(em,"Add a real email, like you@gmail.com.");
+  const upto=STEP;
+  if(upto>=2){
+    if(n.value.trim().length<2) return bad(n,"Add the student's name so Sir Fazil's team knows who's joining.");
+    if(!ph) return bad(p,"Add the student's WhatsApp number, like 0300 1234567.");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) return bad(em,"Add a real email, like you@gmail.com.");
+  }
+  if(upto>=3){
+    if(!pph) return bad(pp,"Add a parent's WhatsApp number.");
+    if(ph.e164.slice(-10)===pph.e164.slice(-10)) return bad(pp,"The parent's number must be different from the student's.");
+  }
+  if(STEP<LAST) return go(STEP+1);
   err.textContent=""; btn.disabled=true; btn.dataset.state="loading"; const label=btn.textContent; btn.textContent="Sending…";
   const camp=MODE()==="campus"?($("#fCamp").value||SUGGEST):"Online";
   const note=("ENROLMENT (website /contact)\nWants: "+seg("sMode")+"\nCourse: "+seg("sCourse")+(MODE()==="campus"?"\nArea: "+($("#fArea").value.trim()||"-")+"\nCampus: "+(camp||"not chosen")+($("#fCamp").value?"":" (suggested)"):"")+($("#fPName").value.trim()?"\nParent: "+$("#fPName").value.trim():"")+"\nI am the: "+$("#fWho").value+($("#fMsg").value.trim()?"\nMessage: "+$("#fMsg").value.trim():"")).slice(0,1000);
@@ -300,7 +389,7 @@ $("#eForm").addEventListener("submit",async e=>{ e.preventDefault(); if(MODE()==
     ? '<span class="ct-tick">✓</span><h3>Form received</h3><p class="ct-ref">Reference <b>#'+esc(String(ref))+'</b></p><p>Thank you, '+first+'. Sir Fazil&rsquo;s team will contact you on WhatsApp at <b>'+esc(ph.show)+'</b> with the timings and fee'+(camp&&camp!=="Online"?' for <b>'+esc(camp)+'</b>':'')+'.</p><div class="ct-done-acts"><a class="btn btn-pri" href="'+wa(msg(ref))+'" target="_blank" rel="noopener">Also message on WhatsApp</a><a class="btn btn-ghost" href="/#free-check">Try a free answer check</a></div>'
     : '<span class="ct-tick ct-tick--warn">!</span><h3>Send it on WhatsApp</h3><p>We couldn&rsquo;t reach the team just now. Your message is written out: tap below and send it.</p><div class="ct-done-acts"><a class="btn btn-pri" href="'+wa(msg())+'" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn btn-ghost" type="button" id="eAgain">Back to the form</button></div>';
   Snd.chime(); d.scrollIntoView({behavior:"smooth",block:"center"});
-  const ag=$("#eAgain"); if(ag) ag.addEventListener("click",()=>{ d.hidden=true; $("#eForm").hidden=false; });
+  const ag=$("#eAgain"); if(ag) ag.addEventListener("click",()=>{ d.hidden=true; $("#eForm").hidden=false; go(LAST,true); });
 });
 const FAQ=[["Which syllabuses does Sir Fazil teach?","Cambridge O Level Islamiyat 2058 and IGCSE Islamic Studies 0493. They have the same two papers and the same content, so the same classes prepare you for either."],
  ["Where are the classes?","Evenings at TP Core (Jauhar, Gulshan), TP Core × TCR (North Nazimabad), TP Core × Burraq (Defence) and Maniya's (Bahadurabad); mornings at Head Start, Froebel's, Credo School and The Academy; and live online, directly with Sir or through Forte, Gives and Max Academy."],
