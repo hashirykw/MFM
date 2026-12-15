@@ -95,6 +95,40 @@
     };
   })();
 
+  /* ---------------- every other pop-up on the site ----------------
+     Folio pop-ups, the photo viewer, both carts, search, the chat helper and the menu: the phone's back
+     gesture (or the browser's back button) closes the one that is open, and the page stays exactly where it was. */
+  (function () {
+    var LAYERS = [
+      ["pop", function () { return document.documentElement.classList.contains("lx-pop-lock"); }],
+      ["lbx", function () { var e = document.getElementById("lbx"); return !!(e && e.classList.contains("open")); }],
+      ["hc", function () { var e = document.getElementById("hc"); return !!(e && e.classList.contains("open")); }],
+      ["lxBuy", function () { var e = document.getElementById("lxBuy"); return !!(e && e.classList.contains("open")); }],
+      ["fcLook", function () { var e = document.getElementById("fcLook"); return !!(e && e.classList.contains("open")); }],
+      ["frd", function () { var e = document.getElementById("frd"); return !!(e && !e.hidden && e.classList.contains("open")); }],
+      ["cart", function () { var e = document.getElementById("cart"); return !!(e && e.classList.contains("open")); }],
+      ["modal", function () { var e = document.getElementById("modal"); return !!(e && e.classList.contains("open")); }],
+      ["cmdk", function () { var e = document.getElementById("cmdk"); return !!(e && e.classList.contains("open")); }],
+      ["bot", function () { var e = document.getElementById("bot"); return !!(e && e.classList.contains("open")); }],
+      ["menu", function () { return document.documentElement.classList.contains("menu-open") || document.body.classList.contains("menu-open"); }]
+    ];
+    var on = {};
+    var esc = function () {
+      var t = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.body;
+      t.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", keyCode: 27, bubbles: true, cancelable: true }));
+    };
+    var check = function () {
+      LAYERS.forEach(function (L) {
+        var k = L[0], open = false; try { open = L[1](); } catch (e) {}
+        if (open && !on[k]) { on[k] = 1; back.push("layer:" + k, function () { on[k] = 0; esc(); }); }
+        else if (!open && on[k]) { on[k] = 0; back.pop("layer:" + k); }
+      });
+    };
+    var raf = 0, kick = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; check(); }); };
+    var start = function () { new MutationObserver(kick).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] }); };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+  })();
+
   /* ---------------- pop-ups (.modal elements in the page) ---------------- */
   function openModal(id) {
     var m = document.getElementById(id); if (!m || m.classList.contains("open")) return;

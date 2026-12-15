@@ -378,3 +378,10 @@ html.jn-lock{overflow:hidden}
 .jn-pick .jn-opt b{color:#141A16}
 .jn-pick .jn-opt small,.jn-pick .jn-small{color:#5C655F}
 .jn-pick .jn-opt:hover,.jn-pick .jn-opt.on{background:#EEF3EF}
+/* new-student form: nearest campus + online course (Dec 2026) */
+.jn-sel{width:100%;box-sizing:border-box;font:500 1rem var(--body);color:var(--text);background:#fff;border:1.5px solid rgba(20,26,22,.14);border-radius:var(--r-ctl);padding:.8rem .9rem;appearance:auto}
+.jn-sel:focus{outline:0;border-color:var(--ember);box-shadow:0 0 0 4px rgba(168,132,58,.22)}
+.jn-near{display:block;margin-top:.35rem;font-size:.82rem;color:var(--ember);font-weight:600}
+.jn-near[hidden]{display:none}
+.jn-check{display:flex;gap:.6rem;align-items:flex-start;margin:0 0 .9rem;font-size:.92rem;color:var(--text);cursor:pointer}
+.jn-check input{width:18px;height:18px;margin:.1rem 0 0;accent-color:var(--ember);flex:none}

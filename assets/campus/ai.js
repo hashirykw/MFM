@@ -294,7 +294,7 @@
       const q = qText.value.trim(), no = qno.value.trim();
       const row = { student_id: u.user.id, mode: test ? "test" : "practice",
         paper: (label + (no ? " · " + no : "")).slice(0, 160), task: task.value, question_no: no || null, max_marks: Number(maxIn.value),
-        question: q || null, question_in_pages: photo && qPages.checked, answer_text: photo ? null : text.value.trim().slice(0, 20000), image_paths: paths, mock_id: MOCK && !AS ? MOCK.id : null, to_sir: TO_SIR && test && !MOCK && !AS, speed: !test && !MOCK && !AS ? "reviewed" : null, lecture_id: AS ? AS.id : null };
+        question: q || null, question_in_pages: photo && qPages.checked, answer_text: photo ? null : text.value.trim().slice(0, 20000), image_paths: paths, mock_id: MOCK && !AS ? MOCK.id : null, to_sir: TO_SIR && test && !MOCK && !AS, speed: !test && !MOCK && !AS ? ((document.querySelector("input[name=speed]:checked") || {}).value === "quick" ? "quick" : "reviewed") : null, lecture_id: AS ? AS.id : null };
       // both parts in one upload: the same pages go in as one row per part, each marked on its own
       const { error } = await DB.from("submissions").insert(AS && AS.both ? AS.both.map(x => ({ ...row, lecture_id: x.id, both_parts: true })) : row);
       if (error) throw error;
@@ -374,13 +374,23 @@
     const tl = AIQ.test_limit ?? 0, tu = Math.min(AIQ.tests_used ?? 0, tl), tleft = Math.max(0, tl - tu);
     q.hidden = false; q.className = "quota" + (AIQ.on && left === 0 ? " out" : "");
     /* "5 + 1": one circle per practice check, a plus, then one square per test; filled = used */
-    const dots = `<span class="q-dots" role="img" aria-label="${used} of ${AIQ.limit} practice checks${tl ? ` and ${tu} of ${tl} tests` : ""} used this month">${Array.from({ length: AIQ.limit }, (_, i) => `<i class="${i < used ? "on" : ""}" style="--i:${i}"></i>`).join("")}${tl ? `<span class="q-plus" aria-hidden="true">+</span>${Array.from({ length: tl }, (_, i) => `<i class="q-test${i < tu ? " on" : ""}" style="--i:${AIQ.limit + i}"></i>`).join("")}` : ""}</span>`;
+    const course = AIQ.period === "course", big = AIQ.limit > 24;
+    const per = course ? `until your exam${AIQ.until ? " (" + new Date(AIQ.until).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) + ")" : ""}` : "this month";
+    /* a section buyer: what a little more opens */
+    const owned = Array.isArray(AIQ.sections) ? AIQ.sections : [], price = set => { const a = set.filter(x => x[0] === "1").length, b = set.filter(x => x[0] === "2").length; const v = (a === 4 ? 11000 : a * 3000) + (b === 4 ? 11000 : b * 3000); return a + b === 8 ? Math.min(v, 20000) : v; };
+    const rs = n => "Rs " + n.toLocaleString("en-PK");
+    const up = course && owned.length && owned.length < 8 ? (() => {
+      const all = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "2.4"], mine = price(owned), p1 = owned.some(x => x[0] === "1"), paper = p1 ? "1" : "2";
+      const withPaper = [...new Set(owned.concat(all.filter(x => x[0] === paper)))], toPaper = price(withPaper) - mine, toAll = 20000 - mine;
+      return `<span class="q-up">${toPaper > 0 && withPaper.length < 8 ? `Pay <b>${rs(toPaper)}</b> more for the whole of Paper ${paper} · ` : ""}<b>${rs(toAll)}</b> more for the full course (100 checks). <a href="/#sections">Add sections</a></span>`;
+    })() : "";
+    const dots = big ? `<span class="q-bar" role="img" aria-label="${used} of ${AIQ.limit} checks used"><i style="width:${Math.round(used / Math.max(1, AIQ.limit) * 100)}%"></i></span>` : `<span class="q-dots" role="img" aria-label="${used} of ${AIQ.limit} practice checks${tl ? ` and ${tu} of ${tl} tests` : ""} used this month">${Array.from({ length: AIQ.limit }, (_, i) => `<i class="${i < used ? "on" : ""}" style="--i:${i}"></i>`).join("")}${tl ? `<span class="q-plus" aria-hidden="true">+</span>${Array.from({ length: tl }, (_, i) => `<i class="q-test${i < tu ? " on" : ""}" style="--i:${AIQ.limit + i}"></i>`).join("")}` : ""}</span>`;
     loadAsk(); loadMocks();
     q.innerHTML = !AIQ.on ? "Answers go to Sir Fazil's team to mark."
-      : `<span class="q-top"><b>${left === 0 ? "No practice checks left" : `${left} of ${AIQ.limit} practice checks left`}${tl ? ` + ${tleft} ${tleft === 1 ? "test" : "tests"}` : ""}</b><small>this month</small></span>${dots}
-         <span class="q-note">${left === 0 ? "Your checks come back on the 1st. Need more before then? Ask Sir Fazil below."
+      : `<span class="q-top"><b>${left === 0 ? "No practice checks left" : `${left} of ${AIQ.limit} practice checks left`}${tl ? ` + ${tleft} ${tleft === 1 ? "test" : "tests"}` : ""}</b><small>${per}</small></span>${dots}
+         <span class="q-note">${left === 0 ? (course ? "You've used your checks. Add more sections for more checks, or ask Sir Fazil below." : "Your checks come back on the 1st. Need more before then? Ask Sir Fazil below.")
            : AIQ.room === false ? "Your answers this month go to Sir Fazil's team to mark."
-           : "Circles are practice checks, squares are tests. Answers sent back for a missing question don't use one."}</span>`;
+           : big ? "Answers sent back for a missing question don't use one." : "Circles are practice checks, squares are tests. Answers sent back for a missing question don't use one."}</span>${up}`;
     hint();
   }
 
@@ -615,7 +625,8 @@
     const test = document.querySelector("input[name=mode]:checked").value === "test", ai = !AIQ || AIQ.on;
     $("wHint").textContent = PAUSED ? "The checker is paused for an upgrade." : MOCK ? "Your mock is checked by the MFM team, then Sir Fazil approves the marks before you see them."
       : test ? "Tests are checked by the MFM team, then Sir Fazil approves the marks before you see them."
-      : ai ? "Checked by an experienced MFM examiner, usually within 24 hours. You'll get a notification." : "Practice answers come back once Sir Fazil's team marks them.";
+      : ai ? ((document.querySelector("input[name=speed]:checked") || {}).value === "quick" ? "Instant check through our trained AI, usually back in about 30 minutes. You'll get a notification." : "Checked by an experienced team within 24 hours. You'll get a notification.") : "Practice answers come back once Sir Fazil's team marks them.";
+    const sb = $("speedBox"); if (sb) sb.hidden = test || !!MOCK || !ai;
     if (MOCK && AIQ && AIQ.on && !PAUSED) { $("wSubmit").disabled = false; return; }
     if (AIQ && AIQ.on && !PAUSED) $("wSubmit").disabled = test ? (AIQ.test_limit != null && (AIQ.tests_used ?? 0) >= AIQ.test_limit) : AIQ.used >= AIQ.limit;
     const over = test && !MOCK && AIQ && AIQ.on && !PAUSED && AIQ.test_limit != null && (AIQ.tests_used ?? 0) >= AIQ.test_limit;
@@ -623,7 +634,7 @@
     let ov = $("wOver"); if (!ov) { ov = document.createElement("div"); ov.id = "wOver"; $("wSubmit").closest(".ws-foot").insertAdjacentElement("afterend", ov); }
     ov.innerHTML = over ? overHtml() : "";
   }
-  document.querySelectorAll("input[name=mode]").forEach(r => r.addEventListener("change", hint));
+  document.querySelectorAll("input[name=mode],input[name=speed]").forEach(r => r.addEventListener("change", hint));
   const STATE = { awaiting_ta: ["Pending", "wait"], queued: ["Being checked", "wait"], marking: ["Being checked", "wait"], pending_review: ["With Sir Fazil", "wait"], ai_done: ["Waiting for Sir Fazil", "wait"],
     approved: ["Checked", "ok"], returned: ["Returned with comments", "ok"], incomplete: ["Needs one more thing", "wait"] };
   /* a test goes through the campus teacher: Pending → Approved → Checked → Released */

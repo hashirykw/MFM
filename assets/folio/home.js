@@ -24,10 +24,11 @@ function seg(el, cb) {
 }
 const segVal = el => { const b = $('button[aria-pressed="true"]', el); return b ? b.dataset.v : ''; };
 
-/* ---------- Seerah date marquee (scroll-linked speed) ---------- */
+/* ---------- syllabus sections ribbon (scroll-linked speed) ---------- */
 (() => {
   const m = $('#marquee'); if (!m) return;
-  const items = [['570', 'The Year of the Elephant'], ['610', 'Revelation at Hira'], ['622', 'The Hijra'], ['624', 'Badr'], ['625', 'Uhud'], ['627', 'The Trench'], ['628', 'Hudaybiyya'], ['630', 'Makka opened'], ['632', 'The Farewell Sermon'], ['644', 'Uthman'], ['661', 'The four caliphs']];
+  /* the syllabus sections, Paper 1 then Paper 2 */
+  const items = [['1.1', 'Major themes of the Qur’an'], ['1.2', 'History and importance of the Qur’an'], ['1.3', 'The life and importance of the Prophet ﷺ'], ['1.4', 'The first Islamic community'], ['2.1', 'Major teachings in the Hadiths'], ['2.2', 'History and importance of the Hadiths'], ['2.3', 'The first four caliphs'], ['2.4', 'Articles of faith and pillars of Islam']];
   const one = items.map(([y, t]) => `<span><em>${y}</em>${esc(t)}<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>`).join('');
   m.innerHTML = one + one;
   if (reduced) return;

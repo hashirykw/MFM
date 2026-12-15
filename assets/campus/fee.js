@@ -51,6 +51,7 @@
       <p id="feeLede">A photo or PDF of the fee card or transfer slip. Sir Fazil's team checks it and your portal unlocks.</p>
       <form class="bp-form" id="feeForm" novalidate>
         <div class="field full"><label for="fee-month">Fee for</label><select id="fee-month"></select></div>
+        ${(window.RA_CONFIG && RA_CONFIG.payCard) ? RA_CONFIG.payCard('') : ''}
         <p class="jn-guide fee-guide"><b>Send this month's payment:</b> the bank or app screenshot, or the fee card page showing this month's entry. <u>Not the front cover.</u></p>
         <div class="field full">
           <span class="label" id="fee-drop-lb">Photo, screenshot or PDF</span>

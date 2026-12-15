@@ -33,7 +33,8 @@ window.RA_CONFIG = {
   email:        '',                // blank = hidden
 
   instagram: 'https://www.instagram.com/islamiyatwithmfm',
-  facebook:  '',                   // blank = hidden
+  facebook:  'https://www.facebook.com/share/1A18qs2DM8/',                   // blank = hidden (the home page shows a 'coming soon' button)
+  tiktok:    'https://www.tiktok.com/@mohammad.fazil.maniya',                   // blank = the home page shows a 'coming soon' button
   youtube:   'https://www.youtube.com/@mohammadfazilmaniya',
   whatsappChannel: 'https://whatsapp.com/channel/0029VbC5v7R5EjxrJij3JH2V',
   recordedCourse: 'https://www.learnedguys.com/home/course/islamiyat-2058-o-level-0493-igcse-topical-recorded-course-by-m-fazil-maniya/45',
@@ -102,8 +103,9 @@ window.RA_CONFIG = {
 
   CRASH: [],
 
-  /* Fees, shown in the portal's Fees tab. Blank = "your centre will confirm". */
-  fees: { monthly: '', bank: '', account: '', title: '' },
+  /* Where every payment goes: notes, recorded lectures, checks and monthly fees.
+     Shown in the cart, after an order, in the fee upload and on the join form. */
+  fees: { monthly: '', title: 'MOHAMMAD FAZIL MANIYA', iban: 'PK88FAYS3001301000005148', bank: 'Faysal Bank', branch: 'IBB Sharfabad, Karachi' },
 
   /* 3. REAL MATERIAL ONLY — empty lists hide their sections ---------------- */
   /* { value: 'A*', label: '2058 Islamiyat', note: 'May/June 2027', name: 'Student name' } */
@@ -140,4 +142,32 @@ window.RA_CONFIG = {
     return 'contact.html';
   };
   C.waLabel = C.whatsapp ? 'WhatsApp' : (C.instagram ? 'Instagram' : 'Facebook');
+
+  /* The bank card: C.payCard('Rs 3,000') gives the HTML, with copy buttons for the title and IBAN. */
+  C.payCard = function (amount) {
+    var f = C.fees || {}; if (!f.iban) return '';
+    var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var ib = f.iban.replace(/(.{4})/g, '$1 ').trim();
+    if (!document.getElementById('pay-css')) {
+      var st = document.createElement('style'); st.id = 'pay-css';
+      st.textContent = '.pay{margin:12px 0;padding:14px 16px;border:1px solid rgba(201,162,74,.45);border-radius:14px;background:rgba(201,162,74,.08);text-align:left;font-size:14px;line-height:1.45}'
+        + '.pay-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 8px;font-weight:700}.pay-h small{font-weight:600;opacity:.75}'
+        + '.pay dl{margin:0;display:grid;gap:6px}.pay dl div{display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:center}'
+        + '.pay dt{opacity:.7;font-size:12.5px}.pay dd{margin:0;font-weight:600;overflow-wrap:break-word;min-width:0}.pay dd.ib{font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em}'
+        + '.pay button{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;opacity:.85}'
+        + '.pay-n{margin:8px 0 0;font-size:12.5px;opacity:.8}@media(max-width:420px){.pay dl div{grid-template-columns:78px 1fr auto}}';
+      document.head.appendChild(st);
+      document.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-pay-copy]'); if (!b) return;
+        ev.preventDefault(); var t = b.getAttribute('data-pay-copy');
+        var done = function () { var o = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = o; }, 1400); };
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
+      });
+    }
+    return '<div class="pay"><p class="pay-h"><span>Pay by bank transfer</span>' + (amount ? '<small>' + e(amount) + '</small>' : '') + '</p><dl>'
+      + '<div><dt>Account title</dt><dd>' + e(f.title) + '</dd><button type="button" data-pay-copy="' + e(f.title) + '">Copy</button></div>'
+      + '<div><dt>IBAN</dt><dd class="ib">' + e(ib) + '</dd><button type="button" data-pay-copy="' + e(f.iban) + '">Copy</button></div>'
+      + '<div><dt>Bank</dt><dd>' + e(f.bank + (f.branch ? ' · ' + f.branch : '')) + '</dd><span></span></div>'
+      + '</dl><p class="pay-n">Works from any bank app, JazzCash or Easypaisa (choose "Bank transfer" and paste the IBAN). Keep the screenshot.</p></div>';
+  };
 })();

@@ -69,7 +69,7 @@
 
   /* ---------------------------------------------------------------- styles (loaded once) */
   if (!document.querySelector('link[href^="/assets/campus/join.css"]')) {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/campus/join.css?v=1"; document.head.appendChild(l);
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/campus/join.css?v=2"; document.head.appendChild(l);
   }
 
   /* ---------------------------------------------------------------- top bar: Sign in · Register */
@@ -176,8 +176,12 @@
     return `<button class="jn-back" type="button" data-to="choose">← Back</button>${head("New student", "Tell us about you", "Sir Fazil's team will contact you on WhatsApp for the rest.")}
       <form class="jn-form" novalidate data-form="new">
         ${field("name", "Your full name", 'autocomplete="name" required maxlength="80"')}
-        ${field("phone", "WhatsApp number", 'type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required')}
+        ${field("phone", "Your WhatsApp number", 'type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required')}
+        ${field("parentPhone", "Parent's WhatsApp number", 'type="tel" inputmode="tel" placeholder="A different number" required')}
         ${field("email", "Email", 'type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required', '<button class="jn-hint" type="button" hidden></button>')}
+        ${field("area", "Your area", 'maxlength="60" placeholder="e.g. Gulshan, North Nazimabad, Defence" data-opt')}
+        <label class="jn-f"><span class="jn-l">Campus you'd like to join</span><select name="wantCampus" class="jn-sel"><option value="">Suggest one near me</option></select><small class="jn-near" hidden></small></label>
+        <label class="jn-check"><input type="checkbox" name="wantOnline"${data.wantOnline ? " checked" : ""}> I'd also like Sir Fazil's online recorded course</label>
         ${selfieBox()}
         <button class="jn-go" type="submit"><span>Send</span></button>
       </form>`;
@@ -189,6 +193,7 @@
         ${field("name", "Student's full name", 'autocomplete="name" required maxlength="80"')}
         ${field("phone", "Student's WhatsApp", 'type="tel" inputmode="tel" placeholder="03xx xxxxxxx" required')}
         ${field("parentPhone", "Parent's WhatsApp", 'type="tel" inputmode="tel" placeholder="A different number" required')}
+        ${field("parentName", "Parent's name (optional)", 'maxlength="80" data-opt')}
         ${field("email", "Student's email", 'type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required', '<button class="jn-hint" type="button" hidden></button>')}
         ${field("parentEmail", "Parent's email (optional)", 'type="email" inputmode="email" data-opt')}`,
       () => `${head("Step 2 of 3 · Campus", "Where you study", "Pick school, coaching or online, then your campus.")}
@@ -197,9 +202,7 @@
         <label class="jn-f jn-f--camp"${data.ctype || data.campus ? "" : " hidden"}><span class="jn-l" data-ctl>${esc(CT_LABEL[data.ctype] || "Campus")}</span><input name="campus" value="${esc(data.campus || "")}" placeholder="${esc(CT_PH[data.ctype] || "Type to search…")}" autocomplete="off" required role="combobox" aria-expanded="false" aria-autocomplete="list"><span class="jn-ok" aria-hidden="true"></span><span class="jn-err" role="alert"></span><div class="jn-pick" role="listbox" hidden></div></label>
         <div class="jn-row">
           ${field("joinCode", "Campus code", 'autocapitalize="characters" maxlength="8" placeholder="From your class"' + (data._finish && data.joinCode ? " readonly" : ""))}
-          ${field("grNo", "GR / roll number", 'required maxlength="30" placeholder="e.g. 536"')}
         </div>
-        <div class="jn-grwarn" hidden><p>This number is already registered at this campus.</p><label><input type="checkbox" name="grAck"${data.grAck ? " checked" : ""}> It's mine, send it anyway</label></div>
         <div class="jn-chips" data-name="syllabus" role="radiogroup" aria-label="Syllabus"><span class="jn-l">Syllabus</span><div class="jn-tiles jn-tiles--4">${["2058", "0493"].map(x => tile(x, data.syllabus === x, x === "2058" ? "O Level" : "IGCSE", x)).join("")}</div><span class="jn-err" role="alert"></span></div>
         <div class="jn-chips" data-name="session" role="radiogroup" aria-label="Exam session"><span class="jn-l">Exam session</span><div class="jn-tiles jn-tiles--3">${sessions().map(x => tile(x, data.session === x, x.split(" ")[0], x.split(" ")[1] || "")).join("")}</div><span class="jn-err" role="alert"></span></div>`,
       () => `${head("Step 3 of 3 · Proof", "Fee slip and selfie", "")}
@@ -243,7 +246,7 @@
 
   /* ---------------------------------------------------------------- the slip: shrink, then a quick automatic look */
   function slipBox() {
-    return `<div class="jn-up" data-up="slip">
+    return `<div class="jn-up" data-up="slip">${(window.RA_CONFIG && RA_CONFIG.payCard) ? RA_CONFIG.payCard('') : ''}
       <p class="jn-guide"><b>Send this month's payment:</b> the bank or app screenshot, or the fee card page showing this month's entry. <u>Not the front cover.</u></p>
       <label class="jn-drop"><input type="file" accept="image/*,application/pdf" hidden><span class="jn-drop__ic">⇪</span><span class="jn-drop__t">Upload fee slip</span><small>Photo or PDF</small></label>
       <div class="jn-prev" hidden><img alt="Your fee slip"><span class="jn-prev__pdf" hidden>PDF</span><div class="jn-gate"></div><button type="button" class="jn-link jn-redo">Choose another</button></div>
@@ -448,6 +451,21 @@
       $$(".jn-chip", g).forEach(x => { x.classList.toggle("on", x === c); x.setAttribute("aria-checked", x === c); }); data[g.dataset.name] = c.dataset.v; $(".jn-err", g).textContent = ""; saveDraft(); sfx("pop");
     }));
     const cin = $("input[name=campus]", host); if (cin) wirePicker(cin);
+    const want = $("select[name=wantCampus]", host);
+    if (want) campuses().then(all => {
+      const list = (all || []).filter(c => c && c.name && c.kind !== "crash");
+      want.insertAdjacentHTML("beforeend", list.map(c => `<option${data.wantCampus === c.name ? " selected" : ""}>${esc(c.name)}</option>`).join(""));
+      const area = $("input[name=area]", host), near = $(".jn-near", host);
+      const suggest = () => {
+        const a = norm(area.value || ""); data._suggest = "";
+        if (a.length < 3) { near.hidden = true; return; }
+        const hit = list.find(c => c.area && (norm(c.area).includes(a) || a.includes(norm(c.area)))) || list.find(c => norm(c.name).includes(a));
+        data._suggest = hit ? hit.name : "";
+        near.hidden = !hit || !!want.value; if (hit) near.textContent = "Nearest to you: " + hit.name;
+      };
+      area.addEventListener("input", suggest); want.addEventListener("change", () => { data.wantCampus = want.value; saveDraft(); suggest(); }); suggest();
+    });
+    const wo = $("input[name=wantOnline]", host); if (wo) wo.addEventListener("change", () => { data.wantOnline = wo.checked; saveDraft(); });
     const gr = $("input[name=grNo]", host);
     if (gr) gr.addEventListener("blur", async () => {
       const w = $(".jn-grwarn", host); if (!gr.value.trim() || !campusOf(data.campus)) return;
@@ -497,7 +515,9 @@
     if (wantSlip && GATE && GATE.verdict && GATE.verdict !== "payment") { $(".jn-go span", form).textContent = "Send"; return fail(form, "gate"); }
 
     if (kind === "new") {
-      const r = await rpc("submit_query", { p: { kind: "lead", name: data.name, phone: data.phone, email: data.email.trim(), selfie: SELFIE, device: DEVICE } });
+      const near = data.wantCampus || data._suggest || "";
+    const r = await rpc("submit_query", { p: { kind: "lead", name: data.name, phone: data.phone, parent_phone: data.parentPhone, email: data.email.trim(), selfie: SELFIE, device: DEVICE,
+      campus: near, note: [data.area ? "Area: " + data.area : "", near ? "Wants to join: " + near + (data.wantCampus ? "" : " (suggested)") : "", data.wantOnline ? "Also wants the online recorded course" : ""].filter(Boolean).join(" · ") } });
       if (!r || !r.ok) { $(".jn-go span", form).textContent = "Send"; return fail(form, r && r.reason); }
       data._done = "new"; store.set(DRAFT, null); SELFIE = ""; finish(); return;
     }
@@ -505,7 +525,7 @@
     const fd = new FormData();
     if (kind === "existing") {
       Object.entries({ name: data.name, phone: data.phone, parentPhone: data.parentPhone, email: data.email.trim(), parentEmail: (data.parentEmail || "").trim(),
-        centre: data.campus, joinCode: (data.joinCode || "").trim().toUpperCase(), grNo: data.grNo, grKind: "gr", grAck: data.grAck ? "true" : "",
+        centre: data.campus, joinCode: (data.joinCode || "").trim().toUpperCase(), parentName: (data.parentName || "").trim(),
         syllabus: data.syllabus, session: data.session, selfie: SELFIE, purpose: "reregister" }).forEach(([k, v]) => fd.append(k, v || ""));
     } else {
       Object.entries({ studentId: data.studentId.trim().toUpperCase().replace(/^(MFM-?)?/, "MFM-"), phone: data.phone, selfie: SELFIE, purpose: "renew", renewDevice: DEVICE }).forEach(([k, v]) => fd.append(k, v || ""));
@@ -580,11 +600,10 @@
     const need = [];
     if (!own) need.push(d.pick ? "your TPC branch" : "your campus");
     if (!data.parentPhone) need.push("a parent's WhatsApp");
-    if (!data.grNo) need.push("your GR number");
     need.push("a selfie", "this month's fee slip");
     data._finish = "Just add " + need.slice(0, -1).join(", ") + " and " + need[need.length - 1] + ".";
     const ok = k => RULE[k] ? RULE[k](String(data[k] || "")) === true : !!data[k];
-    const step = !["name", "phone", "parentPhone", "email"].every(ok) ? 0 : !(["campus", "grNo", "joinCode"].every(ok) && data.syllabus && data.session) ? 1 : 2;
+    const step = !["name", "phone", "parentPhone", "email"].every(ok) ? 0 : !(["campus", "joinCode"].every(ok) && data.syllabus && data.session) ? 1 : 2;
     view = { door: "existing", step }; saveDraft();
     return true;
   }

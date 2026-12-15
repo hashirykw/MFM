@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /* Wording guard: students never see the word "AI", and the checker is never called an "AI checker".
  *
+ * One phrase is allowed, by the owner's choice: the instant option of the answer check, "our trained AI".
+ *
  * Scans what visitors can see: page text and attributes in every .html page, the strings in the site's own
  * scripts (comments and code names like ai_done don't count), the app manifest and the sitemap.
  *
@@ -69,7 +71,8 @@ for (const file of walk(ROOT)) {
   const src = readFileSync(file, 'utf8');
   const ext = extname(file);
   const parts = ext === '.html' ? htmlParts(src) : (ext === '.js' || ext === '.mjs') ? jsStrings(src) : [src];
-  for (const text of parts) {
+  for (const raw of parts) {
+    const text = raw.replace(/\b(?:our )?trained AI\b/g, 'trained helper');
     for (const [re, what] of BAD) {
       const m = text.match(re);
       if (m) {
