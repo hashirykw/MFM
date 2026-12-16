@@ -101,8 +101,18 @@ const UNITS_OL = {1:"Major themes of the Qur'an", 2:"History and importance of t
   5:"Major teachings in the Hadiths", 6:"History and importance of the Hadiths", 7:"The Rightly Guided Caliphs", 8:"Articles of Faith and Pillars of Islam"};
 const PAPER_OF = u => u <= 4 ? 1 : 2;
 
+/* Dec 2026: the passage and Hadith headings are written exactly as they are in Sir Fazil's notes
+   (Notes 1.1 & 1.2 "The Holy Qur'an" and Notes 2.1 & 2.2 "Hadith"), with only spelling slips fixed. */
+const NOTE_PASSAGE = {1:"Passage # 1: Surah Baqarah (2:255) – Ayat Al-Kursi", 2:"Passage # 2: Surah Anam (6:101-103)", 3:"Passage # 3: Surah Fussilat (41:37)", 4:"Passage # 4: Surah Shura (42:4-5)", 5:"Passage # 5: Surah Ikhlas (112:1-4)",
+  6:"Passage # 6: Surah Fatiha (1:1-7)", 7:"Passage # 7: Surah Baqarah (2:21-22)", 8:"Passage # 8: Surah Alaq (96:1-5)", 9:"Passage # 9: Surah Zalzalah (99:1-8)", 10:"Passage # 10: Surah Nas (114:1-6)",
+  11:"Passage # 11: Surah Al-Baqarah (2:30-37)", 12:"Passage # 12: Surah Anaam (6:75-79)", 13:"Passage # 13: Surah Maidah (5:110)", 14:"Passage # 14: Surah Duha (93:1-11)", 15:"Passage # 15: Surah Kawthar (108)"};
+const NOTE_PGROUP = n => n <= 5 ? "Allah in Himself" : n <= 10 ? "Allah’s relationship with the created world" : "Allah’s Messengers";
+const NOTE_HADITH = {1:"Sincerity", 2:"Importance of love and care", 3:"Usage of tongue, neighbour and guests", 4:"Pillars of Islam and differentiating lawful and unlawful", 5:"Non-financial forms of charity",
+  6:"Stopping evil as per ability and authority", 7:"Importance of Jihad", 8:"Non-war martyrs", 9:"Respect of hard work and lawful earning", 10:"Taking care of widows and the poor",
+  11:"Taking care of the orphan", 12:"Responsibilities of a Muslim ruler", 13:"Attachment with the Qur’an", 14:"Merciful business transactions", 15:"Mercy",
+  16:"Unity and one Ummah", 17:"Modesty, decency", 18:"Importance of faith and rejection of pride", 19:"This life is a test", 20:"Sincerity"};
 const OL_TOPICS = [].concat(
- PASSAGES.map(p => ({n:"1."+p.n, u:1, t:"Passage "+p.n+": Sura "+p.ref+" · "+p.t, k:p.th.concat(["Importance today: "+p.imp]), ref:p.ref, ar:p.ar, grp:p.g})),
+ PASSAGES.map(p => ({n:"1."+p.n, u:1, t:NOTE_PASSAGE[p.n] || ("Passage "+p.n+": Sura "+p.ref), k:[p.t].concat(p.th, ["Importance today: "+p.imp]), ref:p.ref, ar:p.ar, grp:NOTE_PGROUP(p.n)})),
  [
  {n:"2.1",u:2,t:"Revelation of the Qur'an, 610–632",k:["First revelation in the cave of Hira, Ramadan 610, through the angel Jibril (Sura 96.1–5)","Khadija's support and Waraqa ibn Nawfal's confirmation","Revealed gradually over about 23 years, in Makka and Madina","Modes of revelation: through Jibril, like the ringing of a bell, and in true dreams"]},
  {n:"2.2",u:2,t:"Preservation in the Prophet's lifetime",k:["Memorised by the Prophet and many Companions (huffaz)","Written by his scribes, led by Zayd ibn Thabit, on parchment, bones, leaves and stones","The order of verses and suras set by the Prophet as Jibril taught him","Jibril reviewed the Qur'an with him every Ramadan, twice in the final year"]},
@@ -129,7 +139,7 @@ const OL_TOPICS = [].concat(
  {n:"4.6",u:4,t:"Major figures around the Prophet",k:["Abu Talib and Hamza, his uncles and protectors","Bilal, the first mu'adhdhin; Zayd ibn Haritha","Mus'ab ibn Umayr, the first teacher sent to Madina; Salman al-Farsi","Opponents such as Abu Jahl and Abu Lahab"]},
  {n:"4.7",u:4,t:"The four Caliphs in the Prophet's lifetime",k:["Abu Bakr: first adult male convert, al-Siddiq, companion in the Hijra","Umar: his conversion strengthened the Muslims; al-Faruq","Uthman: married two of the Prophet's daughters, Dhun-Nurayn; generous gifts","Ali: first child to accept Islam; slept in the Prophet's bed on the night of the Hijra"]}
  ],
- HADITHS.map(h => ({n:"5."+h.n, u:5, t:"Hadith "+h.n+": "+h.t, k:[h.s, "Lesson: "+h.les], grp:h.g})),
+ HADITHS.map(h => ({n:"5."+h.n, u:5, t:"Hadith No. "+h.n+" ("+(NOTE_HADITH[h.n] || h.t)+")", k:[h.t + ": " + h.s, "Lesson: "+h.les], grp:h.g})),
  [
  {n:"6.1",u:6,t:"Compilation in the Prophet's time and after",k:["Companions memorised and acted on his words; some wrote them down, such as Abdullah ibn Amr's al-Sahifa al-Sadiqa","Abu Hurayra, Aisha and Ibn Umar narrated large numbers","Umar ibn Abd al-Aziz ordered official collection; al-Zuhri among the first collectors","Scholars travelled widely to hear Hadiths at first hand"]},
  {n:"6.2",u:6,t:"Early collections: musnad and musannaf",k:["Early written collections, such as the Sahifa of Hammam ibn Munabbih","Imam Malik's Muwatta, an early collection arranged by subject","Musnad: arranged by the Companion who narrated, e.g. the Musnad of Ahmad ibn Hanbal","Musannaf: arranged by subject, e.g. the Musannaf of Abd al-Razzaq"]},
@@ -159,8 +169,8 @@ const OL_TOPICS = [].concat(
 );
 
 const SYL = {
- ol:{label:"O Level Islamiyat 2058", short:"2058", word:"Topic", units:UNITS_OL, note:"Paper 1 is units 1–4 and Paper 2 is units 5–8. The same content is examined in IGCSE 0493.", topics:OL_TOPICS},
- ig:{label:"IGCSE Islamiyat 0493", short:"0493", word:"Topic", units:UNITS_OL, note:"The same two papers and the same content as O Level 2058. IGCSE is graded A* to G.", topics:OL_TOPICS}
+ ol:{label:"O Level Islamiyat 2058", short:"2058", word:"Topic", units:UNITS_OL, note:"O Level 2058 · Paper 1 (1 hr 30 min, 50 marks): units 1–4, the Qur’an, the Prophet ﷺ and the first community. Paper 2 (1 hr 30 min, 50 marks): units 5–8, the Hadiths, the Caliphs, faith and pillars. Graded A* to E.", topics:OL_TOPICS},
+ ig:{label:"IGCSE Islamiyat 0493", short:"0493", word:"Topic", units:UNITS_OL, note:"IGCSE 0493 · Paper 1 (1 hr 30 min, 50 marks): units 1–4, the Qur’an, the Prophet ﷺ and the first community. Paper 2 (1 hr 30 min, 50 marks): units 5–8, the Hadiths, the Caliphs, faith and pillars. Graded A* to G.", topics:OL_TOPICS}
 };
 /* each unit's colour group. The keys are the theme's colour classes, renamed for Islamiyat in DNAME */
 const DEPT = {1:"hq", 2:"hq", 3:"people", 4:"mkt", 5:"ops", 6:"ops", 7:"fin", 8:"ext"};

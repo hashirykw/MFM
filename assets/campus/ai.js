@@ -153,7 +153,9 @@
     $("typeBox").hidden = photo; $("photoBox").hidden = !photo; qPages.closest(".tick").hidden = !photo;
     qPages.checked = photo;   /* practice: the question is written at the top of the first page, the answer below it */
   }));
-  qPages.closest(".tick").hidden = true;
+  /* Dec 2026: answers are handwritten only (photos or a PDF), so the pages picker is always open */
+  qPages.closest(".tick").hidden = via() !== "photo"; if (via() === "photo") qPages.checked = true;
+  $("typeBox").hidden = via() === "photo"; $("photoBox").hidden = via() !== "photo";
 
   /* ---- pages: camera one at a time, or several from the gallery / files, PDFs too. Up to 10. ---- */
   const MAX_PAGES = 5, PAGES = [];   /* Sir's rule: one answer is at most 5 photos (or a PDF of up to 5 pages) */   // { file, url, pdf, n }

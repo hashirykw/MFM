@@ -1803,3 +1803,9 @@ html.hc-lock{overflow:hidden}
 .pd-read:hover{color:var(--text)}
 .shop-perks .link{padding:0;border:0;background:none;color:var(--royal);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .pd-read--in{margin:0 0 0 2px;font:700 .85rem/1.3 inherit;font-family:inherit;letter-spacing:0;text-transform:none}
+/* free check: a PDF in the picker / review (Dec 2026) */
+.fq-th--pdf{display:grid;place-content:center;justify-items:center;gap:3px;background:#fff;border-color:#141A16}
+.fq-th--pdf b{font:900 .72rem/1 var(--f-display);letter-spacing:.06em;color:#195739}
+.fq-th--pdf small{font-size:.62rem;color:var(--text-3)}
+.fr-pdf{display:grid;place-content:center;justify-items:center;width:46px;height:60px;border-radius:6px;border:1px solid #141A16;background:#fff;font:900 .62rem/1 var(--f-display);color:#195739}
+.fr-pdf small{font:600 .56rem/1 var(--f-body);color:var(--text-3);margin-top:3px}

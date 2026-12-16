@@ -1,4 +1,4 @@
-# HANDOVER: read this first (state on 16 Dec 2026)
+# HANDOVER: read this first (state on 17 Dec 2026)
 
 Website for **Sir Mohammad Fazil Maniya** (O Level Islamiyat 2058 / IGCSE 0493, Karachi): mohammadfazilmaniya.com.
 Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main`), Supabase project **MFM**
@@ -20,7 +20,7 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
 1. Edit files. Inner pages get styles from `assets/folio/*.css`; the newest shared additions are in `assets/folio/pages.css`.
 2. Bump the cache-busting `?v=` of any changed CSS/JS in every page. Use the md5 of the file's contents, first 8 characters.
    A short Python loop over `*.html` replacing `(/assets/...\.(css|js))\?v=\w+` does it. `config.js` uses a counter (now `?v=24`).
-3. Bump `VERSION` in `sw.js` (now `mfm-v118`) so installed copies refresh.
+3. Bump `VERSION` in `sw.js` (now `mfm-v119`) so installed copies refresh.
 4. `node tools/check-wording.mjs`, then commit and push to `main`.
 
 ## Map of the site
@@ -71,3 +71,18 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
 
 `python3 -m http.server 8765` in this folder, then Playwright (Chromium) against `http://localhost:8765/<page>.html`.
 Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_campuses`, `pay_details`) so nothing real is written.
+
+## 17 Dec 2026 changes
+
+- **Answers are handwritten only.** The typed-answer option is gone from the paid checker (`paper-checker.html` + `assets/campus/ai.js`: the
+  photo picker is always open) and from the free check. Photos or a PDF (up to 5 pages). Migration 0097 lets the free check upload `.pdf`.
+- **Free check, shared:** the free check code moved out of `home-shop.js` into `assets/folio/free-check.js`, loaded on the home page and on
+  `/paper-checker` (new `#free-check` section at the top; styles in `assets/folio/free-check.css`, built from `home.css` and scoped to
+  `#free-check`). After the free checks are used it points to the MFM portal. Signed-in students (`xa-student` in storage) don't see it there.
+  Fixed on the way: `check3()` called an undefined `usedPhones()`, so the home free check failed at the details step.
+- **About logo wall:** `.trust-about` rows are a 6-column grid (4 on phones), left-aligned headings (`trust.css`, end of file).
+- **Crash courses & workshops:** an event can be at campuses, online or both (`mode`), with its own dates per place (`sessions`), a campus fee
+  (`campus_fee_rs`) and an online fee (`fee_rs`), and "announcing soon" (`soon`). Migration 0098; Sir edits it in the admin panel. Cards and
+  the sign-up drawer ("How will you attend?") are in the page script of `crash-course.html`; styles at the end of `pages.css`.
+- **Syllabus:** passage and Hadith headings now use the exact names from Sir's notes (`NOTE_PASSAGE`, `NOTE_HADITH` in `core.js`); both
+  syllabus notes use one structure. The other units still have the site's own topic names (waiting on Sharjeel).
