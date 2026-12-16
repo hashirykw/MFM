@@ -1809,3 +1809,8 @@ html.hc-lock{overflow:hidden}
 .fq-th--pdf small{font-size:.62rem;color:var(--text-3)}
 .fr-pdf{display:grid;place-content:center;justify-items:center;width:46px;height:60px;border-radius:6px;border:1px solid #141A16;background:#fff;font:900 .62rem/1 var(--f-display);color:#195739}
 .fr-pdf small{font:600 .56rem/1 var(--f-body);color:var(--text-3);margin-top:3px}
+/* section pop-up: the topics exactly as in Sir Fazil's notes (Dec 2026) */
+.nt-k{margin:4px 0 8px;font:800 11px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#195739}
+.nt-list{margin:0 0 6px;padding:0;list-style:none;counter-reset:nt;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px}
+.nt-list li{counter-increment:nt;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:.9rem;line-height:1.4}
+.nt-list li::before{content:counter(nt,decimal-leading-zero);font:800 11px/1 var(--f-display);color:var(--text-3)}

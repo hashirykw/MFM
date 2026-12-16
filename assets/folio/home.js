@@ -28,7 +28,7 @@ const segVal = el => { const b = $('button[aria-pressed="true"]', el); return b 
 (() => {
   const m = $('#marquee'); if (!m) return;
   /* the syllabus sections, Paper 1 then Paper 2 */
-  const items = [['1.1', 'Major themes of the Qur’an'], ['1.2', 'History and importance of the Qur’an'], ['1.3', 'The life and importance of the Prophet ﷺ'], ['1.4', 'The first Islamic community'], ['2.1', 'Major teachings in the Hadiths'], ['2.2', 'History and importance of the Hadiths'], ['2.3', 'The first four caliphs'], ['2.4', 'Articles of faith and pillars of Islam']];
+  const items = [['1.1', '15 Passages of the Holy Qur’an'], ['1.2', 'History & Importance of the Qur’an'], ['1.3', 'The Life of the Holy Prophet ﷺ'], ['1.4', 'The First Islamic Community'], ['2.1', '20 Hadiths of the Holy Prophet ﷺ'], ['2.2', 'History & Importance of Hadith'], ['2.3', 'The 4 Rightly Guided Caliphs'], ['2.4', 'Articles of Faith, Jihad & Pillars of Islam']];
   const one = items.map(([y, t]) => `<span><em>${y}</em>${esc(t)}<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>`).join('');
   m.innerHTML = one + one;
   if (reduced) return;

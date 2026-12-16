@@ -20,7 +20,7 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
 1. Edit files. Inner pages get styles from `assets/folio/*.css`; the newest shared additions are in `assets/folio/pages.css`.
 2. Bump the cache-busting `?v=` of any changed CSS/JS in every page. Use the md5 of the file's contents, first 8 characters.
    A short Python loop over `*.html` replacing `(/assets/...\.(css|js))\?v=\w+` does it. `config.js` uses a counter (now `?v=24`).
-3. Bump `VERSION` in `sw.js` (now `mfm-v119`) so installed copies refresh.
+3. Bump `VERSION` in `sw.js` (now `mfm-v120`) so installed copies refresh.
 4. `node tools/check-wording.mjs`, then commit and push to `main`.
 
 ## Map of the site
@@ -84,5 +84,9 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 - **Crash courses & workshops:** an event can be at campuses, online or both (`mode`), with its own dates per place (`sessions`), a campus fee
   (`campus_fee_rs`) and an online fee (`fee_rs`), and "announcing soon" (`soon`). Migration 0098; Sir edits it in the admin panel. Cards and
   the sign-up drawer ("How will you attend?") are in the page script of `crash-course.html`; styles at the end of `pages.css`.
-- **Syllabus:** passage and Hadith headings now use the exact names from Sir's notes (`NOTE_PASSAGE`, `NOTE_HADITH` in `core.js`); both
-  syllabus notes use one structure. The other units still have the site's own topic names (waiting on Sharjeel).
+- **Topics = Sir's notes, everywhere.** The tracker (`/syllabus`), `/courses` topic map, home section pop-ups, portal sections and the admin
+  lecture form all use the sections and topics exactly as named and counted on the contents pages of Sir's four notes booklets: 8 sections,
+  206 topics (1.1: 19, 1.2: 20, 1.3: 35, 1.4: 18, 2.1: 20, 2.2: 23, 2.3: 32, 2.4: 39). Data: `NOTES` in `core.js` and
+  `assets/folio/notes-topics.js` (also copied to the admin repo). Key points are the notes' own paragraph headings, past paper question and
+  codes. Regenerate with `tools/notes/parse.py` + `gen.py` from the notes PDFs (not in the repo). Topic ids changed, so old ticks in
+  `ilm-done` no longer line up. `DEFS`/`DATES` were re-pointed to the new topic numbers.

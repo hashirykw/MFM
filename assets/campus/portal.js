@@ -13,14 +13,14 @@
     wait: [], skills: [], ann: [],
     /* Topics in syllabus order. Notes and lectures are grouped and sorted by these, in this order */
     topics: [
-      ["passages", "Paper 1", "Qur'anic passages"],
-      ["quran", "Paper 1", "History and importance of the Qur'an"],
-      ["seerah", "Paper 1", "Life of the Prophet"],
-      ["community", "Paper 1", "The first Islamic community"],
-      ["hadiths", "Paper 2", "The Hadiths"],
-      ["hadith-hist", "Paper 2", "History and importance of the Hadith"],
-      ["caliphs", "Paper 2", "The Rightly Guided Caliphs"],
-      ["faith", "Paper 2", "Articles of Faith and Pillars of Islam"]
+      ["passages", "Paper 1", "15 Passages of the Holy Qur’an", "Qur'anic passages"],
+      ["quran", "Paper 1", "History & Importance of the Qur’an", "History and importance of the Qur'an"],
+      ["seerah", "Paper 1", "The Life of the Holy Prophet ﷺ", "Life of the Prophet"],
+      ["community", "Paper 1", "The First Islamic Community", "The first Islamic community"],
+      ["hadiths", "Paper 2", "20 Hadiths of the Holy Prophet ﷺ", "The Hadiths"],
+      ["hadith-hist", "Paper 2", "History & Importance of Hadith", "History and importance of the Hadith"],
+      ["caliphs", "Paper 2", "The 4 Rightly Guided Caliphs", "The Rightly Guided Caliphs"],
+      ["faith", "Paper 2", "Articles of Faith, Jihad & Pillars of Islam", "Articles of Faith and Pillars of Islam"]
     ],
     /* sample notes are not shown: every note comes from Sir Fazil's own uploads (lectures / notes) */
     notes: [],
@@ -1105,7 +1105,7 @@
     let { data, error } = await DB.rpc("my_lessons");
     if (error || !Array.isArray(data)) ({ data, error } = await DB.rpc("my_lectures"));
     if (error || !data) return;
-    const topics = BASE_TOPICS.slice(), find = name => topics.find(t => t[2].toLowerCase() === String(name).trim().toLowerCase());
+    const topics = BASE_TOPICS.slice(), low = x => String(x || "").trim().toLowerCase(), find = name => topics.find(t => low(t[2]) === low(name) || low(t[3]) === low(name));  /* t[3]: the older name, for lectures saved before Dec 2026 */
     D.lectures = data.map(l => {
       let t = find(l.topic); if (!t) { t = ["t" + topics.length, "Other", String(l.topic).trim()]; topics.push(t); }
       return [t[0], l.title, l.minutes ? l.minutes + " min" : "", l.watched ? 100 : 0, l.id, l.kind || "video", l.notes || 0, !!l.classwork, l.sort ?? 0, l.at || "", l.stars || 0, l.remark || "",
