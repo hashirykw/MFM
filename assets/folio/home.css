@@ -935,7 +935,7 @@ html[data-theme="dark"] .about-photo .award{--rib:oklch(40% .085 158)}
 .trust .trust-g .trust-row .tile{flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));min-width:0}
 @media (max-width:860px){.trust .trust-g .trust-row{--cols:4;--gap:8px}}
 /* logos always show; only the name cards wait behind Show all */
-.trust-g:not(.open) .trust-row .tile:nth-child(n+9){display:grid}
+.trust-g:not(.open) .trust-row .tile:nth-child(n+9){display:flex}
 .trust-g:not(.open) .trust-row .tile.more{display:none}
 .trust-g.open .trust-row .tile:nth-child(n+9){animation:none}
 .trust-g.open .trust-row .tile.more{animation:trustIn .45s cubic-bezier(.16,1,.3,1) both}
@@ -1814,3 +1814,6 @@ html.hc-lock{overflow:hidden}
 .nt-list{margin:0 0 6px;padding:0;list-style:none;counter-reset:nt;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px}
 .nt-list li{counter-increment:nt;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:.9rem;line-height:1.4}
 .nt-list li::before{content:counter(nt,decimal-leading-zero);font:800 11px/1 var(--f-display);color:var(--text-3)}
+/* every logo sits dead-centre in its box (Dec 2026) */
+.trust .trust-g .trust-row .tile:not(.tile-direct){display:flex;align-items:center;justify-content:center}
+.trust .trust-g .trust-row .tile:not(.tile-direct) img{margin:auto;object-fit:contain;object-position:center}

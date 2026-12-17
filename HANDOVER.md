@@ -20,7 +20,7 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
 1. Edit files. Inner pages get styles from `assets/folio/*.css`; the newest shared additions are in `assets/folio/pages.css`.
 2. Bump the cache-busting `?v=` of any changed CSS/JS in every page. Use the md5 of the file's contents, first 8 characters.
    A short Python loop over `*.html` replacing `(/assets/...\.(css|js))\?v=\w+` does it. `config.js` uses a counter (now `?v=24`).
-3. Bump `VERSION` in `sw.js` (now `mfm-v121`) so installed copies refresh.
+3. Bump `VERSION` in `sw.js` (now `mfm-v122`) so installed copies refresh.
 4. `node tools/check-wording.mjs`, then commit and push to `main`.
 
 ## Map of the site
@@ -80,7 +80,7 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
   `/paper-checker` (new `#free-check` section at the top; styles in `assets/folio/free-check.css`, built from `home.css` and scoped to
   `#free-check`). After the free checks are used it points to the MFM portal. Signed-in students (`xa-student` in storage) don't see it there.
   Fixed on the way: `check3()` called an undefined `usedPhones()`, so the home free check failed at the details step.
-- **About logo wall:** `.trust-about` rows are a 6-column grid (4 on phones), left-aligned headings (`trust.css`, end of file).
+- **Logo walls (About + home):** every logo is centred in its box. Tiles from the 9th on had `display:grid` with no horizontal centring, so their logos sat to the left; now flex-centred (`trust.css`, `home.css`, end of file).
 - **Crash courses & workshops:** an event can be at campuses, online or both (`mode`), with its own dates per place (`sessions`), a campus fee
   (`campus_fee_rs`) and an online fee (`fee_rs`), and "announcing soon" (`soon`). Migration 0098; Sir edits it in the admin panel. Cards and
   the sign-up drawer ("How will you attend?") are in the page script of `crash-course.html`; styles at the end of `pages.css`.

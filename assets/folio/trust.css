@@ -32,7 +32,7 @@
 .trust .trust-g .trust-row { --cols: 8; --gap: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
 .trust .trust-g .trust-row .tile { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0px; }
 @media (max-width: 860px) {.trust .trust-g .trust-row { --cols: 4; --gap: 8px; }}
-.trust-g:not(.open) .trust-row .tile:nth-child(n+9) { display: grid; }
+.trust-g:not(.open) .trust-row .tile:nth-child(n+9) { display: flex; }
 .trust-g:not(.open) .trust-row .tile.more { display: none; }
 .trust-g.open .trust-row .tile:nth-child(n+9) { animation: auto ease 0s 1 normal none running none; }
 .trust-g.open .trust-row .tile.more { animation: 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0s 1 normal both running trustIn; }
@@ -66,13 +66,6 @@
 /* on About the wall sits inside the "Schools & centres" section, so it has no section padding of its own */
 .trust.trust-about{padding:0!important;background:none!important;margin-top:clamp(20px,3vw,32px)}
 .trust.trust-about::before,.trust.trust-about::after{content:none!important}
-/* About wall (Dec 2026): every row sits on one shared grid, so tile edges line up from group to group */
-.trust.trust-about .trust-g .trust-row{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;justify-content:stretch}
-.trust.trust-about .trust-g .trust-row .tile{flex:none!important;width:auto!important;min-width:0;max-width:none}
-.trust.trust-about .trust-g .trust-row .tile.tile-direct{grid-column:span 2;aspect-ratio:auto;min-height:0}
-.trust.trust-about .trust-g .trust-row .brk{display:none!important}
-.trust.trust-about .trust-gh{justify-content:flex-start}
-.trust.trust-about .trust-sub{justify-content:flex-start;max-width:none;margin-left:0;margin-right:0}
-.trust.trust-about .trust-sub::before{content:none}
-.trust.trust-about .trust-sub::after{background:linear-gradient(90deg,var(--rule-2),transparent 85%)}
-@media (max-width:860px){.trust.trust-about .trust-g .trust-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.trust.trust-about .trust-g .trust-row .tile.tile-direct{grid-column:1/-1}}
+/* every logo sits dead-centre in its box (Dec 2026: tiles from the 9th on had lost their centring) */
+.trust .trust-g .trust-row .tile:not(.tile-direct){display:flex;align-items:center;justify-content:center}
+.trust .trust-g .trust-row .tile:not(.tile-direct) img{margin:auto;object-fit:contain;object-position:center}
