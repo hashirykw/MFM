@@ -134,9 +134,22 @@ const Lbx = (() => {
   const pattern = 'pppplpppppapppplppppppplpppp';
   att.innerHTML = [...pattern].map(c => `<i class="${c === 'a' ? 'a' : c === 'l' ? 'l' : ''}" title="${c === 'a' ? 'Absent' : c === 'l' ? 'Late' : 'Present'}"></i>`).join('');
   $('#ptDate').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-  seg($('#ptRole'), v => {
+  const role = v => {
     $$('#portal [data-role]').forEach(el => { el.hidden = el.dataset.role !== v; });
-    $('#ptName').textContent = v === 'parent' ? 'Parent view' : 'Student dashboard';
+    const par = v === 'parent';
+    $('#ptName').textContent = par ? 'Parent view · Ayesha Khan' : 'Student dashboard';
+    $('#ptSub').textContent = par ? 'Read-only · marks, position, attendance, fees' : 'O Level 2058 · batch preview';
+    $('#ptAv').textContent = par ? 'AK' : 'SA';
+    $('#portal .app').classList.toggle('app--parent', par);
+    $$('#ptRole button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
+  };
+  seg($('#ptRole'), role);
+  /* "Parent view" next to the portal button: show the parent version of the preview here, instead of leaving the page */
+  const pb = $('[data-pt-parent]');
+  if (pb) pb.addEventListener('click', e => {
+    e.preventDefault(); role('parent');
+    const app = $('#portal .app'); app.classList.remove('app--flash'); void app.offsetWidth; app.classList.add('app--flash');
+    if (app.getBoundingClientRect().top < 80 || app.getBoundingClientRect().bottom > innerHeight) app.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 })();
 

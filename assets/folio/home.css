@@ -1817,3 +1817,12 @@ html.hc-lock{overflow:hidden}
 /* every logo sits dead-centre in its box (Dec 2026) */
 .trust .trust-g .trust-row .tile:not(.tile-direct){display:flex;align-items:center;justify-content:center}
 .trust .trust-g .trust-row .tile:not(.tile-direct) img{margin:auto;object-fit:contain;object-position:center}
+/* 17 Dec: score bar shows the full words; portal preview parent view */
+.lbs-bar span{min-width:max-content}
+.lbs-bar small{overflow:visible;text-overflow:clip;letter-spacing:.06em}
+@media (max-width:900px) and (min-width:521px){.lbs-bar span{padding:0 8px}.lbs-bar small{font-size:.46rem;letter-spacing:.04em}}
+.app .big.pt-ok{color:var(--emerald)}
+.app--parent .app-top{background:var(--emerald-soft,#e7f0ea)}
+.app--parent .app-top .av{background:var(--emerald)}
+@keyframes ptFlash{0%{box-shadow:0 0 0 0 rgba(25,87,57,.45)}100%{box-shadow:0 0 0 18px rgba(25,87,57,0)}}
+.app--flash{animation:ptFlash .9s ease-out}
