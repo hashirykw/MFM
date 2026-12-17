@@ -58,6 +58,15 @@
 .xn-push b{display:block;font:900 11.5px/1.25 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em}.xn-push small{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:#5A635C}
 .xn-panel .xn-on{border:0;border-radius:11px;height:38px;padding:0 14px!important;background:#195739;color:#fff;font:900 10px/1 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;min-height:0!important;cursor:pointer;white-space:nowrap}
 .xn-list{list-style:none;margin:0;padding:2px 10px 14px;overflow:auto;overscroll-behavior:contain;display:block}
+/* a small thin scrollbar for the list: no arrow buttons, no track. scrollbar-color is inherited from html, and in Chrome any
+   scrollbar-color switches off the ::-webkit-scrollbar styles below, so reset it here (Firefox gets its own thin rule) */
+.xn-list{scrollbar-color:auto!important;scrollbar-width:auto!important}
+.xn-list::-webkit-scrollbar{width:4px!important;height:4px!important;background:transparent!important}
+.xn-list::-webkit-scrollbar-track{background:transparent!important;border:0!important;box-shadow:none!important}
+.xn-list::-webkit-scrollbar-thumb{background:rgba(25,87,57,.35)!important;border:0!important;border-radius:4px!important;box-shadow:none!important}
+.xn-list::-webkit-scrollbar-thumb:hover{background:rgba(25,87,57,.6)!important}
+.xn-list::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important}
+@supports (-moz-appearance:none){.xn-list{scrollbar-width:thin!important;scrollbar-color:rgba(25,87,57,.4) transparent!important}}
 .xn-sec{margin:12px 8px 8px;font:900 10px/1 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#7B847E;list-style:none}
 .xn-list li[data-id]{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:start;margin:0 0 6px;padding:12px 10px 12px 12px;border-radius:18px;background:#fff;border:1px solid rgba(20,26,22,.06);cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .25s}
 .xn-list li[data-id]:hover{transform:translateY(-1px);box-shadow:0 12px 24px -16px rgba(5,31,32,.35)}
