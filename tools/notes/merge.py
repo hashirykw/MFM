@@ -32,3 +32,16 @@ REN={'Q1 · Stage 1 and 2':'Q1 · Stage 1 and 2 compilation','Q2 · Stage 2 and 
 for t in next(b for b in n if b['s']=='1.2')['topics']: t['t']=REN.get(t['t'],t['t'])
 json.dump(n,open('notes-gen.json','w'),ensure_ascii=False,indent=1)
 print(len(sec['topics']))
+
+# Section 1.1 is the 15 passages; the handout line and the three themes are not questions. The themes become the
+# heading (g) of the passages under them, so 1.1 has 15 topics and topic n is passage n (17 Dec 2026)
+s11=next(b for b in n if b['s']=='1.1')
+if any(not t['t'].startswith('Passage #') for t in s11['topics']):
+    out=[]; g=None
+    for t in s11['topics']:
+        if t['t'].startswith('Handout'): continue
+        if not t['t'].startswith('Passage #'): g=t['t'].replace('Allah in himself','Allah in Himself'); continue
+        t['g']=g; out.append(t)
+    s11['topics']=out
+json.dump(n,open('notes-gen.json','w'),ensure_ascii=False,indent=1)
+print('1.1', len(s11['topics']), sorted(set(t['g'] for t in s11['topics'])))

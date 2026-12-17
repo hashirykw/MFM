@@ -1830,3 +1830,4 @@ html.hc-lock{overflow:hidden}
 .app--student .app-top .av{background:var(--saffron,#c8a35a)}
 .app .big .pt-up{font:800 .72rem/1 var(--f-display);font-style:normal;color:var(--emerald);vertical-align:middle;margin-left:4px}
 .app .pt-axis{display:flex;justify-content:space-between;margin-top:6px}
+.nt-list li.nt-h{counter-increment:none;grid-column:1/-1;display:block;border:0;padding:12px 0 2px;font:800 11px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--emerald)}.nt-list li.nt-h::before{content:none}

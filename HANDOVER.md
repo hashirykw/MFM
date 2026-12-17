@@ -86,7 +86,7 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
   the sign-up drawer ("How will you attend?") are in the page script of `crash-course.html`; styles at the end of `pages.css`.
 - **Topics = Sir's notes, everywhere.** The tracker (`/syllabus`), `/courses` topic map, home section pop-ups, portal sections and the admin
   lecture form all use the sections and topics exactly as named and counted on the contents pages of Sir's four notes booklets: 8 sections,
-  207 topics (1.1: 19, 1.2: 21, 1.3: 36, 1.4: 22, 2.1: 20, 2.2: 16, 2.3: 32, 2.4: 41). Data: `NOTES` in `core.js` and
+  203 topics (1.1: 15, 1.2: 21, 1.3: 36, 1.4: 22, 2.1: 20, 2.2: 16, 2.3: 32, 2.4: 41). Data: `NOTES` in `core.js` and
   `assets/folio/notes-topics.js` (also copied to the admin repo). Key points are the notes' own paragraph headings, past paper question and
   codes. Regenerate with `tools/notes/parse.py` + `gen.py` from the notes PDFs (not in the repo). Topic ids changed, so old ticks in
   `ilm-done` no longer line up. `DEFS`/`DATES` were re-pointed to the new topic numbers. Timelines (`DATES` in `core.js`,
@@ -104,3 +104,5 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 - The notes PDFs' contents pages skip 8 questions that the notes do answer: 1.2 Q7, 1.3 Q5, 1.4 Q8/Q11/Q16/Q18, 2.4 Q8/Q30. `tools/notes/missing.py` lists them; parse.py injects an anchor before each so it gets its own block (this also took their key points out of the topic before them). Every Q number now runs without gaps, and in 1.2–1.4 and 2.4 the topic number equals the Q number.
 - 2.2 Q16 to Q23 ("Sources of Islamic Law" repeated) are one topic, `Q16–Q23 · Sources of Islamic Law`, built by `tools/notes/merge.py` (run after gen.py).
 - Pipeline: parse.py → notes.json → gen.py → notes-gen.json → merge.py → NOTES in core.js + notes-topics.js (both repos). DEFS/DATES topic numbers were remapped; syllabus.html moves students' ticks once (flag `ilm-done-207`).
+- 1.1 is the 15 passages only (topic n = passage n). The handout line and the three themes (Allah in Himself, Allah’s relationship with the created world, Allah’s Messengers) are headings: the third field of each NOTES entry, shown as `.u-sub` rows on /syllabus and `.nt-h` rows in the home pop-up (`groups` in notes-topics.js). Total 203 topics. Done in merge.py; the tick move flag is now `ilm-done-203`.
+- 1.2 Q1 to Q3 are named "Stage … compilation" (merge.py).

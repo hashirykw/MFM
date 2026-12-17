@@ -274,8 +274,8 @@ const Cart = (() => {
     const [id, pp, n, title, meta, img, intro, topics, extra, eras, steps, exam] = s;
     const parts = topics.map(t => TOPIC[t]).filter(Boolean);
     let h = `<figure class="tp-pop-img"><img src="${IMG(img)}" alt=""></figure><p class="lx-pop-lead">${esc(intro)}</p><h4>What it covers</h4>`;
-    const NT = ((window.MFM_NOTES || {})[pp + '.' + n] || {}).topics || [];
-    if (NT.length) h += `<p class="nt-k">In Sir Fazil&rsquo;s notes ${pp}.${n} &middot; ${NT.length} topics</p><ol class="nt-list">${NT.map(t => `<li>${esc(t)}</li>`).join('')}</ol><h4>Background</h4>`;
+    const NS = (window.MFM_NOTES || {})[pp + '.' + n] || {}, NT = NS.topics || [], NG = NS.groups || [];
+    if (NT.length) h += `<p class="nt-k">In Sir Fazil&rsquo;s notes ${pp}.${n} &middot; ${NT.length} topics</p><ol class="nt-list">${NT.map((t, i) => (NG[i] && NG[i] !== NG[i - 1] ? `<li class="nt-h" aria-hidden="true">${esc(NG[i])}</li>` : '') + `<li>${esc(t)}</li>`).join('')}</ol><h4>Background</h4>`;
     if (parts.length > 1) h += `<div class="sm-parts">${parts.map((t, k) => `<details${k === 0 ? ' open' : ''}><summary>${esc(t[2])}<small>${esc(t[3])}</small></summary><ol class="tp-steps">${t[6].map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>`).join('')}</div>`;
     else if (parts.length === 1) h += `<ol class="tp-steps">${parts[0][6].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
     if (extra.length) h += `<ol class="tp-steps">${extra.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
