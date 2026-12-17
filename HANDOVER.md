@@ -96,3 +96,6 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 ### 17 Dec: the workshop is at one venue in Karachi
 - The exam workshop is held at ONE venue for students from every campus (plus online). Its in-person seat is the session place `Venue in Karachi` (`VENUE1` in crash-course.html). The venue name, area and map link come from the event's own `venue`, `area`, `map` fields, which Sir fills in the admin panel ("In person at: One venue in Karachi"). While they are empty the card says the venue is being finalised and the confirmation promises the venue and map on WhatsApp.
 - The crash course still runs per campus. Copy, FAQ and meta now say crash course at campuses, workshop at one venue. `.ev-where ul` uses auto-fit so two places fill the card.
+
+### 17 Dec: tighter section gaps
+- Sections now sit about 3 grid lines (84px) apart instead of ~224px. The override is at the end of base.css AND inside `@layer fpbridge` at the end of bridge.css: the folio pages' own `.sec` padding is an `!important` rule inside that layer, and a layered `!important` beats an unlayered one, so the copy in the layer is what applies on those pages. The hero sections (`.hero`, `#home`) keep their padding; `.fp-hero` keeps its top padding, and only its bottom padding was reduced.

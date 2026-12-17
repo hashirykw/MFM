@@ -1690,3 +1690,11 @@ html[data-theme][data-theme] .ai-steps .ai-top{padding-right:44px!important;alig
 :root:root:root:root:root:root[data-theme="dark"] body.fp.fp .ci .qty button:hover{background:oklch(34% .04 158)!important}
 :root:root:root:root:root:root[data-theme="dark"] body.fp.fp .cart-f{border-top-color:oklch(48% .03 158 / .45)!important}
 }
+/* 17 Dec: tighter gaps between sections (inside the fpbridge layer so it outranks the layer's own !important rules) */
+@layer fpbridge{
+:root:root:root:root:root:root body .sec.sec:not(.hero):not(#home){padding-block:clamp(28px,3vw,42px)!important}
+:root:root:root:root:root:root body .sec.sec.tear-t:not(.hero):not(#home){padding-top:calc(var(--tear-h) + clamp(18px,2.2vw,32px))!important}
+:root:root:root:root:root:root body .sec.sec.tear-b:not(.hero):not(#home){padding-bottom:calc(var(--tear-h) + clamp(18px,2.2vw,32px))!important}
+:root:root:root:root:root:root body .sec.sec.tear-tb:not(.hero):not(#home){padding-block:calc(var(--tear-h) + clamp(18px,2.2vw,32px))!important}
+:root:root:root:root:root:root body.fp.fp .fp-hero{padding-bottom:clamp(28px,3vw,42px)!important}
+}
