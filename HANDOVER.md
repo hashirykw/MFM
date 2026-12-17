@@ -92,3 +92,7 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
   `ilm-done` no longer line up. `DEFS`/`DATES` were re-pointed to the new topic numbers. Timelines (`DATES` in `core.js`,
   `EVENTS`/`TOPICS` in `home-data.js`, `ERAS` in `home-shop.js`) name each event as its notes topic ("2 AH Battle of Badr", "6 AH Treaty of Hudaibiya").
 - **About · where he teaches:** the four card photos are pre-cropped 16:10 files (`photos/place-*.webp`, 960×600) shown whole and centred (no parallax overscan); CSS at the end of `pages.css`.
+
+### 17 Dec: the workshop is at one venue in Karachi
+- The exam workshop is held at ONE venue for students from every campus (plus online). Its in-person seat is the session place `Venue in Karachi` (`VENUE1` in crash-course.html). The venue name, area and map link come from the event's own `venue`, `area`, `map` fields, which Sir fills in the admin panel ("In person at: One venue in Karachi"). While they are empty the card says the venue is being finalised and the confirmation promises the venue and map on WhatsApp.
+- The crash course still runs per campus. Copy, FAQ and meta now say crash course at campuses, workshop at one venue. `.ev-where ul` uses auto-fit so two places fill the card.

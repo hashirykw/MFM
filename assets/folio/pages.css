@@ -182,7 +182,7 @@ body.fp .cv-b i svg{width:19px;height:19px}
 body.fp .cv-b b{display:block;font:800 13px/1.2 "Archivo Wide","Arial Black",sans-serif;text-transform:uppercase;color:inherit}
 body.fp .cv-b span{display:block;margin-top:4px;font:500 13.5px/1.5 "Archivo",system-ui,sans-serif;opacity:.82}
 body.fp .ev-grid{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
-body.fp .ev-where ul{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+body.fp .ev-where ul{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 body.fp .ev2 .ev-top>div:not(.ev-date){padding-right:120px}body.fp .ev2 .ev-date{width:64px;flex:none}
 @media (max-width:520px){body.fp .ev2 .ev-top>div:not(.ev-date){padding-right:0}body.fp .ev2 .ev-full{position:static;align-self:flex-start;width:max-content;order:-1}}
 body.fp .s-ink .cv h3,body.fp .s-ink .cv .cv-l b{color:#141A16!important}
