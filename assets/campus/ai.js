@@ -34,9 +34,9 @@
   }
 
   /* tabs */
-  const tabs = document.querySelectorAll(".tabs [role=tab]");
+  const tabs = document.querySelectorAll(".tabs [role=tab], .ai-tabs [role=tab]");   /* .ai-tabs: the sample result on /paper-checker */
   tabs.forEach(t => t.addEventListener("click", () => {
-    tabs.forEach(x => x.setAttribute("aria-selected", x === t));
+    tabs.forEach(x => { x.setAttribute("aria-selected", x === t); x.setAttribute("aria-pressed", x === t); });
     document.querySelectorAll(".tab-panel").forEach(p => p.hidden = p.dataset.p !== t.dataset.t);
   }));
 

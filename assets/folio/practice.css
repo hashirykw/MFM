@@ -1,0 +1,83 @@
+/* Paper checker · "Practice or test" (#modes), redesigned 17 Dec 2026.
+   Own class names (pt-*), so the older .mode/.card rules (2-line clamps, expand buttons) do not reach it. */
+#modes .pt-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,4vw,64px);align-items:end}
+#modes .pt-head .sec-head{margin:0}
+#modes .pt-lede{margin:0 0 6px;font-size:1.02rem;line-height:1.6;color:var(--text-3);max-width:44ch}
+@media (max-width:900px){#modes .pt-head{grid-template-columns:1fr;gap:14px}}
+
+/* the two ways */
+#modes .pt-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(28px,3.4vw,44px)}
+@media (max-width:860px){#modes .pt-ways{grid-template-columns:1fr}}
+#modes .pt-way{position:relative;display:flex;flex-direction:column;gap:18px;padding:clamp(22px,2.4vw,32px);border-radius:22px;
+  background:#fffdf8;border:1.5px solid var(--text);box-shadow:0 7px 0 -2px oklch(19% .03 158 / .1),0 26px 50px -34px oklch(19% .03 158 / .45);overflow:hidden}
+#modes .pt-way--test{background:#164f35;color:var(--on-dark);border-color:#0e3a26;
+  background-image:linear-gradient(oklch(95% .02 85 / .05) 1px,transparent 1px),linear-gradient(90deg,oklch(95% .02 85 / .05) 1px,transparent 1px);background-size:28px 28px}
+
+#modes .pt-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:start}
+#modes .pt-num{font:900 clamp(3rem,2.2rem + 2.4vw,4.4rem)/.82 var(--f-display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.6px var(--emerald)}
+#modes .pt-way--test .pt-num{-webkit-text-stroke-color:var(--saffron)}
+#modes .pt-id{display:grid;gap:8px;padding-top:2px;min-width:0}
+#modes .pt-kind{justify-self:start;font:800 11px/1 var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--emerald);padding-bottom:5px;border-bottom:2px solid currentColor}
+#modes .pt-way--test .pt-kind{color:var(--saffron)}
+#modes .pt-id h3{margin:0;font:900 clamp(1.12rem,.95rem + .7vw,1.45rem)/1.08 var(--f-display);letter-spacing:-.01em;text-transform:uppercase;color:inherit}
+#modes .pt-fact{display:grid;justify-items:end;gap:6px;padding-left:16px;border-left:1.5px dashed oklch(19% .03 158 / .25);text-align:right}
+#modes .pt-way--test .pt-fact{border-left-color:var(--on-dark-rule)}
+#modes .pt-fact b{font:900 clamp(1.5rem,1.2rem + 1vw,2.1rem)/.9 var(--f-display);letter-spacing:-.03em;color:var(--emerald);white-space:nowrap}
+#modes .pt-way--test .pt-fact b{color:var(--saffron)}
+#modes .pt-fact b small{font-size:.5em;margin-left:3px;letter-spacing:0}
+#modes .pt-fact span{font:700 10px/1.2 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);max-width:12ch}
+#modes .pt-way--test .pt-fact span{color:var(--on-dark-2)}
+@media (max-width:520px){#modes .pt-top{grid-template-columns:auto minmax(0,1fr)}#modes .pt-fact{grid-column:1/-1;justify-items:start;text-align:left;border-left:0;padding:12px 0 0;border-top:1.5px dashed oklch(19% .03 158 / .2);grid-auto-flow:column;align-items:baseline;justify-content:start;gap:10px}#modes .pt-fact span{max-width:none}}
+
+#modes .pt-txt{margin:0;font-size:.95rem;line-height:1.62;color:var(--text-3)}
+#modes .pt-way--test .pt-txt{color:var(--on-dark-2)}
+
+/* steps: a vertical route with numbered stops */
+#modes .pt-steps{list-style:none;margin:0;padding:16px 18px;display:grid;gap:0;border-radius:16px;background:oklch(46% .1 158 / .06);border:1px solid oklch(46% .1 158 / .14)}
+#modes .pt-way--test .pt-steps{background:oklch(95% .02 85 / .06);border-color:var(--on-dark-rule)}
+#modes .pt-steps li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start;padding:9px 0}
+#modes .pt-steps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:38px;bottom:-8px;border-left:2px dashed oklch(46% .1 158 / .35)}
+#modes .pt-way--test .pt-steps li:not(:last-child)::before{border-left-color:oklch(95% .02 85 / .3)}
+#modes .pt-steps i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font:800 12px/1 var(--f-display);font-style:normal;background:#fff;color:var(--emerald);border:1.5px solid var(--emerald)}
+#modes .pt-way--test .pt-steps i{background:transparent;color:var(--on-dark);border-color:oklch(95% .02 85 / .5)}
+#modes .pt-steps li.sir i{background:var(--saffron);border-color:var(--saffron);color:#1d1606}
+#modes .pt-steps li.end i{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 0 0 4px oklch(46% .1 158 / .16)}
+#modes .pt-way--test .pt-steps li.end i{background:var(--on-dark);border-color:var(--on-dark);color:#164f35;box-shadow:0 0 0 4px oklch(95% .02 85 / .14)}
+#modes .pt-steps b{display:block;font:800 .8rem/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:inherit}
+#modes .pt-steps span{display:block;margin-top:3px;font-size:.88rem;line-height:1.45;color:var(--text-3)}
+#modes .pt-way--test .pt-steps span{color:var(--on-dark-2)}
+
+#modes .pt-best{margin:auto 0 0;padding-top:14px;border-top:1.5px dashed oklch(19% .03 158 / .18);font-size:.9rem;color:var(--text-3)}
+#modes .pt-way--test .pt-best{border-top-color:var(--on-dark-rule);color:var(--on-dark-2)}
+#modes .pt-best b{font:800 10.5px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--emerald);margin-right:8px}
+#modes .pt-way--test .pt-best b{color:var(--saffron)}
+
+/* what it can check */
+#modes .pt-scope{margin-top:18px;padding:clamp(22px,2.4vw,32px);border-radius:22px;background:#fffdf8;border:1.5px solid var(--text);box-shadow:0 7px 0 -2px oklch(19% .03 158 / .1)}
+#modes .pt-scope-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:16px;border-bottom:1.5px solid var(--text)}
+#modes .pt-scope-h h3{margin:0;font:900 clamp(1.12rem,.95rem + .7vw,1.45rem)/1 var(--f-display);text-transform:uppercase}
+#modes .pt-scope-h span{font:800 11px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+#modes .pt-scope-h span b{font-size:1.9rem;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.3px var(--emerald);vertical-align:-.28em;margin-right:6px}
+#modes .pt-scope-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#modes .pt-col{padding:18px 22px 4px 0}
+#modes .pt-col+.pt-col{padding-left:22px;border-left:1.5px dashed oklch(19% .03 158 / .18)}
+#modes .pt-col-k{font:800 10.5px/1 var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--emerald)}
+#modes .pt-col--whole .pt-col-k{color:var(--sand)}
+#modes .pt-col-t{display:block;margin:8px 0 12px;font:800 .95rem/1.25 var(--f-display);color:var(--text)}
+#modes .pt-col ul{list-style:none;margin:0;padding:0;display:grid}
+#modes .pt-col li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:baseline;padding:9px 0;border-top:1px dashed oklch(19% .03 158 / .14);font-size:.9rem;line-height:1.4;color:var(--text-3)}
+#modes .pt-col li em{font:800 10.5px/1 var(--f-display);font-style:normal;letter-spacing:.04em;color:var(--emerald);padding:5px 0;text-align:center;border:1.2px solid oklch(46% .1 158 / .4);border-radius:6px}
+#modes .pt-col--whole li em{color:var(--sand);border-color:oklch(56% .13 78 / .45)}
+@media (max-width:900px){#modes .pt-scope-g{grid-template-columns:1fr}#modes .pt-col,#modes .pt-col+.pt-col{padding:16px 0 4px;border-left:0}#modes .pt-col+.pt-col{border-top:1.5px dashed oklch(19% .03 158 / .18)}}
+
+/* dark theme */
+html[data-theme="dark"] #modes .pt-way--practice,html[data-theme="dark"] #modes .pt-scope{background:oklch(22% .02 158);border-color:oklch(95% .02 85 / .22)}
+html[data-theme="dark"] #modes .pt-steps i{background:transparent}
+html[data-theme="dark"] #modes .pt-scope-h{border-bottom-color:oklch(95% .02 85 / .22)}
+
+/* sample result (#sample): Sir Fazil's line under the feedback */
+.fb-sir{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--saffron);border-radius:0 10px 10px 0;background:oklch(80% .145 80 / .12);font-size:.92rem;line-height:1.55}
+.fb-sir b{display:block;margin-top:6px;font:800 10.5px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+/* the older card rule cuts every <p> in a card to two lines; the sample answer and Sir's line must show in full */
+:root:root body #sample .tab-panel p.model,:root:root body #sample .tab-panel p.fb-sir{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;max-height:none!important}
+#sample .tab-panel p.model+p.model{margin-top:10px}

@@ -106,3 +106,8 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 - Pipeline: parse.py → notes.json → gen.py → notes-gen.json → merge.py → NOTES in core.js + notes-topics.js (both repos). DEFS/DATES topic numbers were remapped; syllabus.html moves students' ticks once (flag `ilm-done-207`).
 - 1.1 is the 15 passages only (topic n = passage n). The handout line and the three themes (Allah in Himself, Allah’s relationship with the created world, Allah’s Messengers) are headings: the third field of each NOTES entry, shown as `.u-sub` rows on /syllabus and `.nt-h` rows in the home pop-up (`groups` in notes-topics.js). Total 203 topics. Done in merge.py; the tick move flag is now `ilm-done-203`.
 - 1.2 Q1 to Q3 are named "Stage … compilation" (merge.py).
+
+### 17 Dec: paper checker "Practice or test" redesigned, sample tabs, section gaps
+- #modes on /paper-checker is rebuilt with its own `pt-*` classes in `assets/folio/practice.css` (loaded only there), so the older `.mode`/`.card` rules (2-line clamps) no longer touch it: two route cards (practice on paper, test on emerald) with hollow numbers, a key fact, numbered steps and a "best for" line, then "What it can check" with section codes.
+- The sample result (#sample) has two tabs: Feedback (with Sir Fazil's line under it) and "Model answer from Sir Fazil's notes" (parts a and b). ai.js tabs now also bind `.ai-tabs`, which they never did before.
+- Section gaps raised a little after review: plain sections clamp(40px,4.2vw,60px), torn edges the tear height + clamp(34px,3.6vw,54px) (base.css and the fpbridge layer in bridge.css).
