@@ -1,0 +1,30 @@
+import json, re
+# Section 2.2: the notes ask "Sources of Islamic Law" as Q16 to Q23; Sir wants it as one topic (17 Dec 2026)
+n=json.load(open('notes-gen.json'))
+sec=next(b for b in n if b['s']=='2.2'); ts=sec['topics']
+i=next(k for k,t in enumerate(ts) if t['t'].startswith('Q16 ·')); j=next(k for k,t in enumerate(ts) if t['t'].startswith('Q23 ·'))
+grp=ts[i:j+1]
+pp=[]; pages=[]
+for t in grp:
+    for k in t['k']:
+        m=re.match(r'Came in \d+ past papers?: (.+?)( and more)?$',k)
+        if m: pp+= [x.strip() for x in m.group(1).split(',')]
+        m=re.search(r'page (\d+)$',k)
+        if m: pages.append(int(m.group(1)))
+# the past papers printed on those pages (the parser misses Q17's list)
+txt=open('d8c012ca-DOC-20261207-WA0029.txt').read()
+for p in txt.split('\f'):
+    pg=re.search(r'PAG\s?E\s+(\d+)',p)
+    if pg and min(pages)<=int(pg.group(1))<=max(pages) and 'Section 2.2' in p: pp+=[x.replace(' ','') for x in re.findall(r'[JNSW] ?\d{4}/P\d+/Q\d+',p)]
+pp=list(dict.fromkeys(pp))
+merged={'t':'Q16–Q23 · Sources of Islamic Law','k':[
+  'Hadith Qudsi and Hadith Nabawi: the difference',
+  'How the Qur’an and Hadith are used together in law-making',
+  'Ijma and Qiyas, and how they are used',
+  'How the four sources of Islamic law are used together in law-making',
+  'Came in %d past papers: %s%s'%(len(pp),', '.join(pp[:6]),' and more' if len(pp)>6 else ''),
+  'Sir Fazil’s notes 2.2, pages %d to %d'%(min(pages),max(pages))],'g':None}
+if not ts[i]['t'].startswith('Q16–Q23'):
+    sec['topics']=ts[:i]+[merged]+ts[j+1:]
+json.dump(n,open('notes-gen.json','w'),ensure_ascii=False,indent=1)
+print(len(sec['topics']), merged['k'][-2:])

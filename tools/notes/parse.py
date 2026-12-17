@@ -1,9 +1,10 @@
 import re, json, sys
+from missing import MISSING, inject, locate
 BOOKS=[('4ccfb21f-DOC-20261207-WA0027',['1.1','1.2']),('71ba6cb9-DOC-20261207-WA0028',['1.3','1.4']),('d8c012ca-DOC-20261207-WA0029',['2.1','2.2']),('7e5b4ae3-DOC-20261207-WA0030',['2.3','2.4'])]
 def clean(s): return re.sub(r'\s+',' ',s.replace('\u200f','').replace('\ufb01','fi').replace('\ufb02','fl')).strip()
 out={}
 for b,secs in BOOKS:
-    txt=open(b+'.txt').read()
+    txt0=open(b+'.txt').read(); txt=inject(txt0,b)
     pages=txt.split('\f')
     # contents entries
     entries=[]; cur=None; heads={}
@@ -24,8 +25,15 @@ for b,secs in BOOKS:
                 cur=m.group(1)+'.'+m.group(2); heads[cur]=(clean(m.group(3)), int(m.group(4))); continue
             m=re.match(r'^\s*(\d\d)\s+(.+?)\s+(\d{1,3})\s*$',l)
             if m and cur: entries.append((cur,int(m.group(1)),clean(m.group(2)),int(m.group(3))))
+    # topics the contents pages leave out: slot each in before the first entry of its section with a higher question number
+    for bb,sec,n,title in MISSING:
+        if bb!=b: continue
+        _,pg=locate(txt0,sec,n)
+        qn=lambda e: int(re.match(r'Q(\d+)',e[2]).group(1)) if re.match(r'Q\d+',e[2]) else 0
+        at=next((k for k,e in enumerate(entries) if e[0]==sec and qn(e)>n), max(k for k,e in enumerate(entries) if e[0]==sec)+1)
+        entries.insert(at,(sec,0,'Q%d · %s'%(n,title),pg))
     # anchors
-    idx=[(m.start(),int(m.group(1))) for m in re.finditer(r'§E(\d+)§',txt)]
+    idx=[(m.start(),k) for k,m in enumerate(re.finditer(r'§E(\d+)§',txt))]   # numbered by position, so the injected anchors fall in place
     blocks={}
     for i,(pos,n) in enumerate(idx):
         start=idx[i-1][0] if i else 0
@@ -64,8 +72,8 @@ json.dump(out,open('notes.json','w'),ensure_ascii=False,indent=1)
 
 # --- questions from the raw text, and group headings
 for b,secs in BOOKS:
-    raw=open(b+'.raw.txt').read()
-    idx=[(m.start(),int(m.group(1))) for m in re.finditer(r'§E(\d+)§',raw)]
+    raw=inject(open(b+'.raw.txt').read(),b)
+    idx=[(m.start(),k) for k,m in enumerate(re.finditer(r'§E(\d+)§',raw))]
     qs={}; gs={}
     for i,(pos,n) in enumerate(idx):
         end=idx[i+1][0] if i+1<len(idx) else len(raw)
