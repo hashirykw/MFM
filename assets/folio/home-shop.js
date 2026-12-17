@@ -285,6 +285,8 @@ const Cart = (() => {
     const link = (href, label, cls) => { const a = document.createElement('a'); a.href = href; a.className = 'btn btn--sm ' + cls; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = label; return a; };
     window.MFMPop.open(title, h, { kicker: `Paper ${pp} · Section ${n} · ${meta}`, from: b, wide: true, actions: [
       btn('Get this section’s lectures ' + ARR, 'btn--gold', () => { Cart.add('lec-' + id); window.MFMPop.close(); setTimeout(Cart.open, 380); }),
+      btn(`Buy Paper ${pp} Notes`, 'btn--line', () => { Cart.add(`p${pp}-nt`, 'print'); window.MFMPop.close(); setTimeout(Cart.open, 380); }),
+      btn('Read the notes (soft copy)', 'btn--line', () => { const bk = `nt-${pp}-${n <= 2 ? '12' : '34'}`; window.MFMPop.close(); setTimeout(() => window.MFM_READ ? window.MFM_READ.open(bk) : (location.href = '/notes'), 380); }),
       btn(`Paper ${pp} Workbooks`, 'btn--line', () => { Cart.add(`p${pp}-wb`, 'print'); window.MFMPop.close(); setTimeout(Cart.open, 380); }),
       link(waLink('Assalam o Alaikum Sir Fazil! A question about: ' + title), 'Ask Sir Fazil', 'btn--line')
     ] });
