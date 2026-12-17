@@ -234,30 +234,30 @@ const DATES = [
  ["576","","Death of his mother Amina at Abwa","3.1"],
  ["595","","Marriage to Khadija","3.1"],
  ["605","","Rebuilding of the Ka'ba; he places the Black Stone","3.1"],
- ["610","","First revelation in the cave of Hira","2.5"],
- ["613","","Public preaching begins","3.2"],
- ["615","","First migration to Abyssinia","3.5"],
- ["616","","Boycott of Banu Hashim begins","3.6"],
- ["619","","Year of Sorrow: deaths of Khadija and Abu Talib","3.7"],
- ["620","","Isra and Mi'raj; five daily prayers","3.8"],
- ["621","","First Pledge of Aqaba","3.9"],
- ["622","1 AH","The Hijra to Madina; Second Pledge of Aqaba earlier that year","3.15"],
- ["624","2 AH","Battle of Badr; change of qibla","3.19"],
- ["625","3 AH","Battle of Uhud","3.20"],
- ["627","5 AH","Battle of the Trench","3.21"],
- ["628","6 AH","Treaty of Hudaybiyya","3.22"],
- ["630","8 AH","Conquest of Makka; Battle of Hunayn","3.25"],
- ["632","10–11 AH","Farewell Pilgrimage; death of the Prophet","3.27"],
- ["633","12 AH","Battle of Yamama; Qur'an collected under Abu Bakr","7.4"],
- ["634","13 AH","Death of Abu Bakr; Umar becomes caliph","7.11"],
- ["636","15 AH","Battles of Yarmuk and Qadisiyya","7.12"],
- ["638","17 AH","Umar introduces the Hijri calendar","7.17"],
- ["644","23 AH","Martyrdom of Umar; Uthman becomes caliph","7.20"],
- ["c. 650","c. 30 AH","Uthman's standard copies of the Qur'an","7.19"],
- ["656","35 AH","Martyrdom of Uthman; Ali becomes caliph","7.24"],
+ ["610","","Experience of the First Revelation, in the cave of Hira","2.5"],
+ ["613","","Stages of preaching: public preaching begins","3.2"],
+ ["615","","Migration to Abyssinia","3.5"],
+ ["616","","Boycott of Banu Hashim","3.6"],
+ ["619","","Year of Sorrow: deaths of Hazrat Khadija (R) and Abu Talib; Visit to Taif","3.7"],
+ ["620","","Isra wa Miraj; five daily prayers","3.8"],
+ ["621","","Pledges of Aqaba","3.9"],
+ ["622","1 AH","Migration to Madinah; the second Pledge of Aqaba earlier that year","3.15"],
+ ["624","2 AH","2 AH Battle of Badr; change of qibla","3.19"],
+ ["625","3 AH","3 AH Battle of Uhud","3.20"],
+ ["627","5 AH","5 AH Battle of the Trench and Banu Quraiza","3.21"],
+ ["628","6 AH","6 AH Treaty of Hudaibiya","3.22"],
+ ["630","8 AH","8 AH Conquest of Makkah; Hunain and the Siege of Taif","3.25"],
+ ["632","10–11 AH","Farewell Hajj and Sermon; demise of the Holy Prophet ﷺ","3.27"],
+ ["633","12 AH","Battle of Yamama and compilation of the Qur’an under Hazrat Abu Bakr (R)","7.4"],
+ ["634","13 AH","Death of Hazrat Abu Bakr (R); Hazrat Umar (R) becomes caliph","7.11"],
+ ["636","15 AH","Yarmouk; Battle of Qadisiyah","7.12"],
+ ["638","17 AH","Administrative reforms: Hazrat Umar (R) introduces the Hijri calendar","7.17"],
+ ["644","23 AH","Martyrdom of Hazrat Umar (R); election of Hazrat Uthman (R)","7.20"],
+ ["c. 650","c. 30 AH","Compilation of the Qur’an: Hazrat Uthman’s (R) standard copies","7.19"],
+ ["656","35 AH","Martyrdom of Hazrat Usman (R) and election of Hazrat Ali (R)","7.24"],
  ["656","36 AH","Battle of the Camel","7.25"],
  ["657","37 AH","Battle of Siffin","7.26"],
- ["661","40 AH","Martyrdom of Ali","7.29"]
+ ["661","40 AH","Martyrdom of Hazrat Ali (R)","7.29"]
 ];
 
 const INDEX = [];
@@ -1086,9 +1086,9 @@ document.addEventListener('click', e => {
   }
   function hadith(q) { const m = q.match(/hadith\s*(?:no\.?|number)?\s*(\d{1,2})\b/); if (!m) return null; const h = HADITHS.find(x => x.n === +m[1]); return h ? hadithCard(h) : null; }
   /* "when was Badr", "hijra date" */
-  const DATE_KEYS = [['badr', 'Badr'], ['uhud', 'Uhud'], ['trench', 'Trench'], ['khandaq', 'Trench'], ['hijra', 'Hijra'], ['hijrah', 'Hijra'], ['hudaybiyya', 'Hudaybiyya'], ['hudaibiya', 'Hudaybiyya'], ['conquest', 'Conquest'], ['makka', 'Conquest'], ['farewell', 'Farewell'], ['yamama', 'Yamama'], ['yarmuk', 'Yarmuk'], ['qadisiyya', 'Qadisiyya'], ['siffin', 'Siffin'], ['camel', 'Camel'], ['sorrow', 'Sorrow'], ['abyssinia', 'Abyssinia'], ['boycott', 'Boycott'], ['miraj', "Mi'raj"], ['isra', 'Isra'], ['aqaba', 'Aqaba'], ['first revelation', 'First revelation'], ['birth', 'Birth'], ['born', 'Birth'], ['hijri calendar', 'Hijri calendar'], ['khadija', 'Khadija'], ['death of the prophet', 'death of the Prophet']];
+  const DATE_KEYS = [['badr', 'Badr'], ['uhud', 'Uhud'], ['trench', 'Trench'], ['khandaq', 'Trench'], ['hijra', 'Migration to Madinah'], ['hijrah', 'Migration to Madinah'], ['madinah', 'Migration to Madinah'], ['hudaybiyya', 'Hudaibiya'], ['hudaibiya', 'Hudaibiya'], ['conquest', 'Conquest'], ['makka', 'Conquest'], ['farewell', 'Farewell'], ['yamama', 'Yamama'], ['yarmuk', 'Yarmouk'], ['yarmouk', 'Yarmouk'], ['qadisiyya', 'Qadisiyah'], ['qadisiyah', 'Qadisiyah'], ['siffin', 'Siffin'], ['camel', 'Camel'], ['sorrow', 'Sorrow'], ['abyssinia', 'Abyssinia'], ['boycott', 'Boycott'], ['miraj', 'Miraj'], ['isra', 'Isra'], ['aqaba', 'Aqaba'], ['first revelation', 'First Revelation'], ['birth', 'Birth'], ['born', 'Birth'], ['hijri calendar', 'Hijri calendar'], ['khadija', 'Khadija'], ['death of the prophet', 'demise of the Holy Prophet']];
   function when(q) { if (!/when|date|year|kab/.test(q) && !DATE_KEYS.some(([k]) => q.includes(' ' + k + ' '))) return null; const hit = DATE_KEYS.find(([k]) => q.includes(k)); if (!hit) return null; const rows = DATES.filter(d => d[2].toLowerCase().includes(hit[1].toLowerCase())); if (!rows.length) return null;
-    return rows.map(d => '<b>' + d[0] + (d[1] ? ' CE · ' + d[1] : '') + '</b>: ' + esc(d[2])).join('<br>') + '<br><span class="muted">Syllabus topic ' + rows[0][3] + '</span>' + acts([['Open the topic', 'syllabus.html#ol-' + rows[0][3]]]); }
+    return rows.map(d => '<b>' + d[0] + (d[1] ? ' CE · ' + d[1] : '') + '</b>: ' + esc(d[2])).join('<br>') + '<br><span class="muted">' + esc((OL_TOPICS.find(t => t.n === rows[0][3]) || {}).t || '') + '</span>' + acts([['Open the topic', 'syllabus.html#ol-' + rows[0][3]]]); }
   function define(q) { const m = q.match(/(?:define|definition of|what is an?|what is|what are|meaning of|whats|who are the)\s+([a-z\s'-]{3,40})/); const term = (m ? m[1] : q).trim().replace(/\?$/, '').replace(/\s+/g, ' ').replace(/'/g, '');
     let best = null, bs = 0; for (const d of DEFS) { const k = d[0].toLowerCase().replace(/'/g, ''); let s = 0; if (term === k) s = 100; else if (term.includes(k)) s = k.length + 10; else if (k.includes(term) && term.length > 4) s = term.length; else if (lev(term, k) <= 2 && k.length > 5) s = 6; if (s > bs) { bs = s; best = d; } }
     if (best && bs >= 6 && (m || bs >= 50)) return '<b>' + best[0] + '</b>: ' + best[1] + '.<br><span class="muted">Syllabus topic ' + best[2] + ' · now use it in an answer with an example</span>' + acts([]); return null; }

@@ -20,7 +20,7 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
 1. Edit files. Inner pages get styles from `assets/folio/*.css`; the newest shared additions are in `assets/folio/pages.css`.
 2. Bump the cache-busting `?v=` of any changed CSS/JS in every page. Use the md5 of the file's contents, first 8 characters.
    A short Python loop over `*.html` replacing `(/assets/...\.(css|js))\?v=\w+` does it. `config.js` uses a counter (now `?v=24`).
-3. Bump `VERSION` in `sw.js` (now `mfm-v120`) so installed copies refresh.
+3. Bump `VERSION` in `sw.js` (now `mfm-v121`) so installed copies refresh.
 4. `node tools/check-wording.mjs`, then commit and push to `main`.
 
 ## Map of the site
@@ -89,4 +89,5 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
   206 topics (1.1: 19, 1.2: 20, 1.3: 35, 1.4: 18, 2.1: 20, 2.2: 23, 2.3: 32, 2.4: 39). Data: `NOTES` in `core.js` and
   `assets/folio/notes-topics.js` (also copied to the admin repo). Key points are the notes' own paragraph headings, past paper question and
   codes. Regenerate with `tools/notes/parse.py` + `gen.py` from the notes PDFs (not in the repo). Topic ids changed, so old ticks in
-  `ilm-done` no longer line up. `DEFS`/`DATES` were re-pointed to the new topic numbers.
+  `ilm-done` no longer line up. `DEFS`/`DATES` were re-pointed to the new topic numbers. Timelines (`DATES` in `core.js`,
+  `EVENTS`/`TOPICS` in `home-data.js`, `ERAS` in `home-shop.js`) name each event as its notes topic ("2 AH Battle of Badr", "6 AH Treaty of Hudaibiya").

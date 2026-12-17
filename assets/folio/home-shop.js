@@ -56,13 +56,13 @@ const bad = (el, on) => { el.setAttribute('aria-invalid', String(!!on)); el.clos
 
 /* ---------- the syllabus: 4 sections per paper ---------- */
 const ERAS = [
-  ['570–610', 'Before the call', 'Born in Makka in the Year of the Elephant and orphaned young, raised by Abd al-Muttalib, then Abu Talib. Known as al-Amin; married Khadijah in 595 and settled the Black Stone dispute in 605.', ['570', '576', '595', '605']],
-  ['610–622', 'Makka: the message', "The first revelation in the Cave of Hira, then open preaching and persecution. The migration to Abyssinia, the boycott, the Year of Sorrow, Ta'if, and the Pledges of Aqaba.", ['610', '613', '615', '619']],
-  ['622–624', 'Madina: the first community', 'The Hijra and Masjid Quba, then Masjid an-Nabawi. Brotherhood between the Ansar and the Muhajirun, the Constitution of Madina, and the change of qibla.', ['1 AH', 'Quba', 'Ansar', 'Qibla']],
-  ['624–627', 'Badr, Uhud, the Trench', "Victory at Badr in 2 AH, the lesson of Uhud in 3 AH, and the trench dug on Salman's advice in 5 AH, when the confederates' siege of Madina failed.", ['624', '625', '627', '5 AH']],
-  ['628–632', 'Hudaybiyya to the Farewell', 'The Treaty of Hudaybiyya, letters to rulers, Khaybar, and Makka opened in 8 AH. The Farewell Pilgrimage and Sermon in 10 AH; the Prophet’s death in 632.', ['628', '630', '631', '632']],
-  ['632–644', 'Abu Bakr & Umar', "The Ridda wars and the Qur'an gathered into one volume. Then Umar: the Hijri calendar, the diwan, Jerusalem, and an administration built to last.", ['632', '634', '636', '644']],
-  ['644–661', 'Uthman & Ali', "Standard copies of the Qur'an sent to the provinces, then Uthman's martyrdom in 656. Ali's caliphate, the Battle of the Camel and Siffin, until Kufa in 661.", ['644', '650', '656', '661']]
+  ['570–610', 'Life before revelation', 'Born in Makka in the Year of the Elephant and orphaned young, raised by Abd al-Muttalib, then Abu Talib. Known as al-Amin; married Khadijah in 595 and settled the Black Stone dispute in 605.', ['570', '576', '595', '605']],
+  ['610–622', 'Stages of preaching', "The first revelation in the Cave of Hira, then open preaching and persecution. The migration to Abyssinia, the boycott, the Year of Sorrow, Ta'if, and the Pledges of Aqaba.", ['610', '613', '615', '619']],
+  ['622–624', 'Migration to Madinah', 'The Hijra and Masjid Quba, then Masjid an-Nabawi. Brotherhood between the Ansar and the Muhajirun, the Constitution of Madina, and the change of qibla.', ['1 AH', 'Quba', 'Ansar', 'Qibla']],
+  ['624–627', '2 AH Battle of Badr · 3 AH Battle of Uhud · 5 AH Battle of the Trench', "Victory at Badr in 2 AH, the lesson of Uhud in 3 AH, and the trench dug on Salman's advice in 5 AH, when the confederates' siege of Madina failed.", ['624', '625', '627', '5 AH']],
+  ['628–632', '6 AH Treaty of Hudaibiya to the Farewell Hajj', 'The Treaty of Hudaibiya, letters to rulers, Khaybar, and Makka opened in 8 AH. The Farewell Pilgrimage and Sermon in 10 AH; the Prophet’s death in 632.', ['628', '630', '631', '632']],
+  ['632–644', 'Hazrat Abu Bakr (R) & Hazrat Umar (R)', "The Ridda wars and the Qur'an gathered into one volume. Then Umar: the Hijri calendar, the diwan, Jerusalem, and an administration built to last.", ['632', '634', '636', '644']],
+  ['644–661', 'Hazrat Uthman (R) & Hazrat Ali (R)', "Standard copies of the Qur'an sent to the provinces, then Uthman's martyrdom in 656. Ali's caliphate, the Battle of the Camel and Siffin, until Kufa in 661.", ['644', '650', '656', '661']]
 ];
 const METHOD = [
   ['Know it in order', 'The passages by theme, the Seerah from Makka to Madina, the Caliphs and the Pillars, in sequence.', 'Hira → Hijra → Badr → Makka'],
