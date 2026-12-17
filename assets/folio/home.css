@@ -1826,3 +1826,7 @@ html.hc-lock{overflow:hidden}
 .app--parent .app-top .av{background:var(--emerald)}
 @keyframes ptFlash{0%{box-shadow:0 0 0 0 rgba(25,87,57,.45)}100%{box-shadow:0 0 0 18px rgba(25,87,57,0)}}
 .app--flash{animation:ptFlash .9s ease-out}
+.app--student .app-top{background:color-mix(in oklab,var(--saffron,#c8a35a) 16%,var(--paper-2,#fff))}
+.app--student .app-top .av{background:var(--saffron,#c8a35a)}
+.app .big .pt-up{font:800 .72rem/1 var(--f-display);font-style:normal;color:var(--emerald);vertical-align:middle;margin-left:4px}
+.app .pt-axis{display:flex;justify-content:space-between;margin-top:6px}

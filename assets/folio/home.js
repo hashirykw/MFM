@@ -137,17 +137,22 @@ const Lbx = (() => {
   const role = v => {
     $$('#portal [data-role]').forEach(el => { el.hidden = el.dataset.role !== v; });
     const par = v === 'parent';
-    $('#ptName').textContent = par ? 'Parent view · Ayesha Khan' : 'Student dashboard';
-    $('#ptSub').textContent = par ? 'Read-only · marks, position, attendance, fees' : 'O Level 2058 · batch preview';
-    $('#ptAv').textContent = par ? 'AK' : 'SA';
+    $('#ptName').textContent = par ? 'Parent view · Ayesha Khan' : 'Student view · Ayesha Khan';
+    $('#ptSub').textContent = par ? 'Read-only · marks, position, attendance, fees' : 'O Level 2058 · Gulshan campus · May/June 2027';
+    $('#ptAv').textContent = 'AK';
     $('#portal .app').classList.toggle('app--parent', par);
+    $('#portal .app').classList.toggle('app--student', !par);
+    /* the buttons beside the preview follow it: in parent mode they offer the student view and open the parent portal */
+    const sw = $('[data-pt-parent]'), op = $('#ptOpen');
+    if (sw) { sw.textContent = par ? 'Student view' : 'Parent view'; sw.href = par ? '/portal' : '/parent'; sw.dataset.to = par ? 'student' : 'parent'; }
+    if (op) { $('span', op).textContent = par ? 'Open the parent portal' : 'Open the portal'; op.href = par ? '/parent' : '/portal'; }
     $$('#ptRole button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
   };
-  seg($('#ptRole'), role);
+  seg($('#ptRole'), role); role('student');
   /* "Parent view" next to the portal button: show the parent version of the preview here, instead of leaving the page */
   const pb = $('[data-pt-parent]');
   if (pb) pb.addEventListener('click', e => {
-    e.preventDefault(); role('parent');
+    e.preventDefault(); role(pb.dataset.to === 'student' ? 'student' : 'parent');
     const app = $('#portal .app'); app.classList.remove('app--flash'); void app.offsetWidth; app.classList.add('app--flash');
     if (app.getBoundingClientRect().top < 80 || app.getBoundingClientRect().bottom > innerHeight) app.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });

@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/folio/fonts/font-archivo-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t="light";try{t=(localStorage.getItem("ra-theme")||"light").replace(/"/g,"");}catch(e){}d.dataset.theme=t==="dark"?"dark":"light";})();</script>
 <link rel="stylesheet" href="/assets/folio/base.css?v=75fb0f54">
-<link rel="stylesheet" href="/assets/folio/home.css?v=ab528cb9">
+<link rel="stylesheet" href="/assets/folio/home.css?v=cca115fe">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mohammadfazilmaniya.com/#website","url":"https://mohammadfazilmaniya.com/","name":"Mohammad Fazil Maniya · Islamiyat","alternateName":["MFM Islamiyat","Mohammad Fazil Maniya"],"inLanguage":"en-PK","publisher":{"@id":"https://mohammadfazilmaniya.com/#org"}},{"@type":"EducationalOrganization","@id":"https://mohammadfazilmaniya.com/#org","name":"Mohammad Fazil Maniya · Islamiyat","alternateName":"MFM","url":"https://mohammadfazilmaniya.com/","logo":{"@type":"ImageObject","url":"https://mohammadfazilmaniya.com/icons/icon-512.png","width":512,"height":512},"image":"https://mohammadfazilmaniya.com/og/index.jpg?v=6","description":"Cambridge O Level Islamiyat 2058 and IGCSE Islamiyat 0493 classes in Karachi and online with Mohammad Fazil Maniya.","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressRegion":"Sindh","addressCountry":"PK"},"telephone":"+92 333 2488819","sameAs":["https://www.instagram.com/islamiyatwithmfm","https://www.youtube.com/@mohammadfazilmaniya","https://www.tiktok.com/@mohammad.fazil.maniya","https://www.facebook.com/share/1A18qs2DM8/"],"founder":{"@id":"https://mohammadfazilmaniya.com/#person"},"areaServed":[{"@type":"City","name":"Karachi"},{"@type":"Country","name":"Pakistan"}]},{"@type":"Person","@id":"https://mohammadfazilmaniya.com/#person","name":"Mohammad Fazil Maniya","alternateName":["Mohammad Fazil Maniya","M. Fazil Maniya","MFM"],"honorificPrefix":"Sir","jobTitle":"O Level and IGCSE Islamiyat Teacher","url":"https://mohammadfazilmaniya.com/","image":"https://mohammadfazilmaniya.com/og/index.jpg?v=6","description":"Teaches Cambridge O Level Islamiyat 2058 and IGCSE Islamiyat 0493 in Karachi and online.","knowsAbout":["Islamiyat","Cambridge O Level Islamiyat 2058","Cambridge IGCSE Islamiyat 0493"],"alumniOf":"IBA Karachi","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressRegion":"Sindh","addressCountry":"PK"},"sameAs":["https://www.instagram.com/islamiyatwithmfm","https://www.youtube.com/@mohammadfazilmaniya","https://www.tiktok.com/@mohammad.fazil.maniya","https://www.facebook.com/share/1A18qs2DM8/"],"worksFor":{"@id":"https://mohammadfazilmaniya.com/#org"},"knowsLanguage":["en","ur"]}]}</script>
 <link rel="stylesheet" href="/assets/top.css?v=bcbbfc4a">
 <!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=3935128e"><!-- campus:head:end -->
@@ -443,25 +443,26 @@
         <li><svg><use href="#i-star"/></svg><div><b>Results and rank</b><span>Test marks Sir Fazil confirms, and where you stand.</span></div></li>
         <li><svg><use href="#i-check"/></svg><div><b>For parents</b><span>Attendance, position and fees, read-only.</span></div></li>
       </ul>
-      <div class="hero-cta" style="margin-top:28px"><a class="btn" href="/portal">Open the portal <svg class="arr"><use href="#i-arr"/></svg></a><a class="btn btn--line" href="/parent" data-pt-parent>Parent view</a></div>
+      <div class="hero-cta" style="margin-top:28px"><a class="btn" href="/portal" id="ptOpen"><span>Open the portal</span> <svg class="arr"><use href="#i-arr"/></svg></a><a class="btn btn--line" href="/parent" data-pt-parent>Parent view</a></div>
     </div>
     <div class="app" aria-label="Portal dashboard preview">
       <div class="app-top">
-        <div class="who"><span class="av" id="ptAv">SA</span><div><b id="ptName">Student dashboard</b><small id="ptSub">O Level 2058 · batch preview</small></div></div>
+        <div class="who"><span class="av" id="ptAv">AK</span><div><b id="ptName">Student view · Ayesha Khan</b><small id="ptSub">O Level 2058 · Gulshan campus · May/June 2027</small></div></div>
         <div class="seg" id="ptRole" role="group" aria-label="View as"><button type="button" data-v="student" aria-pressed="true">Student</button><button type="button" data-v="parent" aria-pressed="false">Parent</button></div>
       </div>
       <div class="app-body">
         <div class="w w6" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span class="sample-tag">Sample data · sign in for yours</span><span class="lbl" id="ptDate"></span></div>
-        <div class="w" data-role="student"><span class="lbl">Attendance</span><b class="big">94%</b><span class="sub">this term</span></div>
-        <div class="w" data-role="student"><span class="lbl">Paper checks</span><b class="big">18</b><span class="sub">practice + tests</span></div>
-        <div class="w" data-role="student"><span class="lbl">Next test</span><b class="big">P2</b><span class="sub">Uthman &amp; Ali</span></div>
+        <div class="w" data-role="student"><span class="lbl">My rank</span><b class="big">#12 <em class="pt-up">▲ 3</em></b><span class="sub">of 140 · up since last test</span></div>
+        <div class="w" data-role="student"><span class="lbl">Paper checks</span><b class="big">18</b><span class="sub">practice + tests · avg B+</span></div>
+        <div class="w" data-role="student"><span class="lbl">Next test</span><b class="big">Sat</b><span class="sub">The Caliphs · Paper 2</span></div>
         <div class="w" data-role="parent" hidden><span class="lbl">Position</span><b class="big">#12</b><span class="sub">of 140 students</span></div>
         <div class="w" data-role="parent" hidden><span class="lbl">Last test</span><b class="big">41/50</b><span class="sub">The Caliphs · A*</span></div>
         <div class="w" data-role="parent" hidden><span class="lbl">Fees</span><b class="big pt-ok">Paid</b><span class="sub">December · next due 5 Jan</span></div>
-        <div class="w w4" data-role="student"><span class="lbl">Marks overview</span>
-          <svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none"><path class="f" d="M0 56 L40 54 L80 46 L120 48 L160 34 L200 30 L240 22 L300 12 L300 70 L0 70Z"/><path class="l" d="M0 56 L40 54 L80 46 L120 48 L160 34 L200 30 L240 22 L300 12"/></svg></div>
+        <div class="w w4" data-role="student"><span class="lbl">My marks this term</span>
+          <svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none"><path class="f" d="M0 56 L40 54 L80 46 L120 48 L160 34 L200 30 L240 22 L300 12 L300 70 L0 70Z"/><path class="l" d="M0 56 L40 54 L80 46 L120 48 L160 34 L200 30 L240 22 L300 12"/></svg>
+          <span class="sub pt-axis"><span>Test 1 · 58%</span><span>Mock · 82%</span></span></div>
         <div class="w w4" data-role="parent" hidden><span class="lbl">Last 28 classes</span><div class="att" id="ptAtt"></div><span class="sub" style="display:block;margin-top:8px">Green present · gold late · red absent</span></div>
-        <div class="w" data-role="student"><span class="lbl">Class average</span><b class="big" id="ptAvg">68%</b><span class="sub">You’re 6% above it</span></div>
+        <div class="w" data-role="student"><span class="lbl">My average</span><b class="big" id="ptAvg">74%</b><span class="sub">Class average 68% · you&rsquo;re 6% above</span></div>
         <div class="w" data-role="parent" hidden><span class="lbl">Attendance</span><b class="big">94%</b><span class="sub">2 late · 1 absent this term</span></div>
         <div class="w w6"><span class="lbl" data-role="student">Due this week</span><span class="lbl" data-role="parent" hidden>Messages from Sir Fazil</span>
           <ul class="todo" data-role="student"><li>Passages 7 &amp; 8: themes and importance <small>Thu</small></li><li>Write about the Treaty of Hudaybiyya (10) <small>Sat</small></li><li>Flashcards: Hadiths 11–15 <small>Sun</small></li></ul>
@@ -647,7 +648,7 @@
 <script src="/assets/folio/home-data.js?v=243d5669"></script>
 <script src="/assets/folio/luxe.js?v=fbb40891"></script>
 <script src="/assets/folio/shell.js?v=bcc2133f"></script>
-<script src="/assets/folio/home.js?v=4731fb2b"></script>
+<script src="/assets/folio/home.js?v=6c4212e6"></script>
 <script src="/assets/folio/notes-topics.js?v=46811cac"></script><script src="/assets/folio/home-shop.js?v=b3b4d9f6"></script><script src="/assets/folio/free-check.js?v=c443656e"></script>
 <script src="/assets/folio/free-notes.js?v=e692c14c" defer></script>
 <script>/* the 3D (three.js, ~180 KB zipped) loads once the page itself has loaded, so text, photos and buttons come first */(function(){var L=["/assets/folio/3d/mosque3d.js?v=550719a1"],go=function(){L.forEach(function(u){var s=document.createElement("script");s.type="module";s.src=u;document.body.appendChild(s)})},w=function(){(window.requestIdleCallback||function(f){setTimeout(f,200)})(go,{timeout:900})};document.readyState==="complete"?w():addEventListener("load",w,{once:true})})()</script>
