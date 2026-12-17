@@ -280,8 +280,6 @@ const Cart = (() => {
     else if (parts.length === 1) h += `<ol class="tp-steps">${parts[0][6].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
     if (extra.length) h += `<ol class="tp-steps">${extra.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
     h += `<h4>In the exam</h4><p>${esc(exam)}</p>`;
-    if (eras.length) h += `<h4>On the syllabus map</h4><div class="sm-eras">${eras.map(i => { const e2 = ERAS[i]; return `<div class="sm-era"><span class="sm-n">${String(i + 1).padStart(2, '0')}</span><span class="sm-y">${esc(e2[0])}</span><b>${esc(e2[1])}</b><p>${esc(e2[2])}</p><div class="sm-d">${e2[3].map(d => `<i>${esc(d)}</i>`).join('')}</div></div>`; }).join('')}</div>`;
-    h += `<h4>How Sir Fazil teaches it</h4><ol class="sm-method">${METHOD.map((m, i) => `<li class="${steps.includes(i) ? 'on' : ''}"><span>${String(i + 1).padStart(2, '0')}</span><div><b>${esc(m[0])}</b><p>${esc(m[1])}</p><code>${esc(m[2])}</code></div></li>`).join('')}</ol>`;
     h += `<div class="sm-buy"><img src="${COVER('wb-' + id)}" alt="" width="70" height="99" loading="lazy"><div><small>Paper ${pp} · Section ${n} · recorded lectures</small><b>${esc(title)}</b><span>${ACCESS}. Its workbook is in the Paper ${pp} Workbooks pack (Rs 2,000).</span></div></div>`;
     const btn = (label, cls, fn) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn--sm ' + cls; x.innerHTML = label; x.onclick = fn; return x; };
     const link = (href, label, cls) => { const a = document.createElement('a'); a.href = href; a.className = 'btn btn--sm ' + cls; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = label; return a; };
