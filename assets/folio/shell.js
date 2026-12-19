@@ -163,3 +163,22 @@ $$('[data-count]').forEach(el => { if (!el.closest('[data-cnt-legacy]')) cntIO.o
   new MutationObserver(soon).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-hidden'] });
   check();
 })();
+
+/* phones: the bottom bar slides away while scrolling down and comes back on the way up, near the top or bottom, or when a field is left (19 Dec 2026) */
+(function () {
+  "use strict";
+  var dock = document.getElementById("dock"); if (!dock) return;
+  var mq = matchMedia("(max-width:720px)"), lastY = scrollY, acc = 0;
+  function set(away) { dock.classList.toggle("dk-away", !!away && mq.matches); }
+  addEventListener("scroll", function () {
+    var y = scrollY, d = y - lastY; lastY = y;
+    var nearEnd = innerHeight + y > document.documentElement.scrollHeight - 120;
+    if (y < 120 || nearEnd) { acc = 0; return set(false); }
+    acc = (acc > 0) === (d > 0) ? acc + d : d;
+    if (acc > 40) set(true); else if (acc < -24) set(false);
+  }, { passive: true });
+  /* typing in a form: keep the bar out of the way of the keyboard */
+  document.addEventListener("focusin", function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) set(true); });
+  document.addEventListener("focusout", function () { setTimeout(function () { var a = document.activeElement; if (!a || !/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) set(false); }, 120); });
+  mq.addEventListener && mq.addEventListener("change", function () { set(false); });
+})();

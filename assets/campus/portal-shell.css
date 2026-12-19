@@ -570,3 +570,19 @@ section#verify{padding-top:clamp(56px,7vw,104px)!important;padding-bottom:calc(c
 :root:root:root:root:root:root body.fp.fp .campus .dash-side .side-so.confirm{border-color:#A93A2C!important;background:#A93A2C!important;color:#FFF7F3!important}
 }}
 :root:root:root:root:root:root[data-theme="dark"] body.fp.fp .campus .dash-side .side-so{background:rgba(255,255,255,.035)!important;border-color:rgba(230,240,232,.12)!important;box-shadow:none!important}
+
+/* ---------------------------------------------------------------- phone bottom bar in the site's style (19 Dec 2026):
+   white card, ink border, hard offset shadow; the open section in green; labels fit ("Assignments" no longer cut) */
+@layer fpbridge{
+@media (max-width:999px){
+  :root:root:root:root:root:root:root body.fp.fp .campus .dash-nav{background:#fff!important;border:1.5px solid #141A16!important;box-shadow:4px 4px 0 #141A16!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .dash-nav :is(.dn,.dn-mo){color:rgba(20,26,22,.66)!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .dash-nav :is(.dn-t,.dn-l){font-size:.6rem!important;letter-spacing:-.01em!important;text-overflow:clip!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn[aria-current="page"]{background:#195739!important;color:#fff!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn[aria-current="page"] :is(.dn-t,.dn-l){color:#fff!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn-mo[aria-expanded="true"],:root:root:root:root:root:root:root body.fp.fp .dash-side:has(.dns[aria-current="page"]) .dn-mo{background:rgba(25,87,57,.1)!important;color:#195739!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn-n{border-color:#fff!important;background:#D23A2C!important;color:#fff!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .dash-nav .dn[aria-current="page"] .dn-n{background:#fff!important;color:#195739!important;border-color:#195739!important}
+  :root:root:root:root:root:root:root body.fp.fp .dn-sheet:not([hidden]){border:1.5px solid #141A16!important;box-shadow:4px 4px 0 #141A16!important}
+}
+}

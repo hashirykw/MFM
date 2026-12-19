@@ -1701,7 +1701,7 @@ html[data-theme][data-theme] .ai-steps .ai-top{padding-right:44px!important;alig
 @layer fpbridge{
 /* dropdowns inside forms open in the page, under their field: they push the next fields and buttons down instead of sliding under them (Dec 2026) */
 :root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list{position:static!important;display:none;margin:8px 0 0!important;max-height:min(264px,46vh)!important;overflow:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;
-  background:#fff!important;border:1.5px solid #141A16!important;border-radius:14px!important;box-shadow:4px 4px 0 #141A16!important;padding:6px!important;overscroll-behavior:contain}
+  background:#fff!important;border:1.5px solid #141A16!important;border-radius:14px!important;box-shadow:4px 4px 0 #141A16!important;padding:6px!important}
 :root:root:root:root:root body.fp.fp :is(form,.field) .xsel.open .xsel-list{display:block;animation:xselIn .18s ease-out}
 :root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list li{min-height:44px!important;color:#141A16!important;font-size:.92rem!important}
 :root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list li:hover,:root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list li.act{background:rgba(25,87,57,.08)!important}
@@ -1711,4 +1711,6 @@ html[data-theme][data-theme] .ai-steps .ai-top{padding-right:44px!important;alig
 @keyframes xselIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){:root:root:root:root:root body.fp.fp :is(form,.field) .xsel.open .xsel-list{animation:none}}
 :root:root:root:root:root body.fp.fp form .fgrid2{align-items:start}
+/* phones: no scroll box inside the page; the whole list shows and the page scrolls as one */
+@media (max-width:760px){:root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list{max-height:none!important;overflow:visible!important}}
 }

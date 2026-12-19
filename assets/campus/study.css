@@ -265,3 +265,5 @@ html body .top .signout.top-so.confirm{width:auto!important;padding:0 12px!impor
 html body #ppViewer .pv-panes{align-items:stretch!important}
 html body #ppViewer .pv-panes>.pv-pane{min-height:0!important;align-self:stretch!important;overflow:hidden!important}
 }
+/* phones: an opened topic list shows in full and the page scrolls as one (no small scroll box inside the card) */
+@media (max-width:760px){.sp-toc ol{max-height:none;overflow:visible}}
