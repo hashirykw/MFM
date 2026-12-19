@@ -246,7 +246,7 @@
   html[data-theme] body.fp .m-sheet .sample-grid{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin:0!important}
 
   /* ================= CRASH COURSE ================= */
-  html[data-theme] body.fp .phero aside.ways{display:none!important}
+  html[data-theme] body.fp .phero .ways{display:none!important}
   html[data-theme] body.fp #events .ev-where ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
   html[data-theme] body.fp #events .evs{display:block!important;padding:8px 9px!important;min-height:0!important;border-radius:10px!important}
   html[data-theme] body.fp #events .evs>i{display:none!important}
@@ -268,12 +268,12 @@
   html[data-theme] body.fp #covers .cv-l li b{font-size:.74rem!important}
   html[data-theme] body.fp #covers .cv-l li span{display:none!important}
   html[data-theme] body.fp #covers .cv-both{display:none!important}
-  html[data-theme] body.fp #reviews .mr-wall{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:84%!important;grid-template-columns:none!important;columns:auto!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;margin-inline:-18px!important;padding:4px 18px 12px!important;align-items:start!important}
-  html[data-theme] body.fp #reviews .mr-wall::-webkit-scrollbar{display:none}
-  html[data-theme] body.fp #reviews .mr-c{scroll-snap-align:center!important;margin:0!important;break-inside:auto!important;padding:16px!important}
-  html[data-theme] body.fp #reviews .mr-ct{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:5!important;overflow:hidden!important;font-size:.8rem!important;line-height:1.5!important}
-  html[data-theme] body.fp #reviews .mr-more[hidden]{display:inline-flex!important}
-  html[data-theme] body.fp #reviews .mr-ch{font-size:.85rem!important}
+  html[data-theme] body.fp :is(#reviews,#all) .mr-wall{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:84%!important;grid-template-columns:none!important;columns:auto!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;margin-inline:-18px!important;padding:4px 18px 12px!important;align-items:start!important}
+  html[data-theme] body.fp :is(#reviews,#all) .mr-wall::-webkit-scrollbar{display:none}
+  html[data-theme] body.fp :is(#reviews,#all) .mr-c{scroll-snap-align:center!important;margin:0!important;break-inside:auto!important;padding:16px!important}
+  html[data-theme] body.fp :is(#reviews,#all) .mr-ct{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:5!important;overflow:hidden!important;font-size:.8rem!important;line-height:1.5!important}
+  html[data-theme] body.fp :is(#reviews,#all) .mr-more[hidden]{display:inline-flex!important}
+  html[data-theme] body.fp :is(#reviews,#all) .mr-ch{font-size:.85rem!important}
 
   /* ================= ABOUT ================= */
   html[data-theme] body.fp .ab-hero .fp-panel{display:none!important}
@@ -287,6 +287,34 @@
   html[data-theme] body.fp #profile .pf-end small{font-size:.52rem!important}
   html[data-theme] body.fp #profile .pf dl>div{display:grid!important;grid-template-columns:86px minmax(0,1fr)!important;gap:10px!important;align-items:baseline!important}
   html[data-theme] body.fp #moments .mo{gap:8px!important}
+
+  /* ================= REVIEWS ================= */
+  html[data-theme] body.fp :is(#reviews,#all) .mr-wall{columns:auto!important;column-count:auto!important}
+  html[data-theme] body.fp:has(#results-day) .phero .fp-plate{display:none!important}
+  html[data-theme] body.fp .mr-stats-sec{padding-block:18px!important}
+  html[data-theme] body.fp #all .mr-fbar{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;margin-inline:-18px!important;padding:2px 18px 6px!important}
+  html[data-theme] body.fp #all .mr-fbar::-webkit-scrollbar{display:none}
+  html[data-theme] body.fp #all .mr-f{flex:0 0 auto!important;white-space:nowrap!important}
+  html[data-theme] body.fp .mr-roll ol.m-cut>li:nth-child(n+7){display:none!important}
+  html[data-theme] body.fp .mr-roll ol>li{padding:9px 14px!important;gap:2px 10px!important}
+  html[data-theme] body.fp .mr-roll .mr-rn b{font-size:.78rem!important}
+  html[data-theme] body.fp .mr-roll .mr-rn small{font-size:.62rem!important}
+  html[data-theme] body.fp .mr-roll .mr-rt{font-size:.74rem!important;line-height:1.4!important}
+  html[data-theme] body.fp .mr-roll .m-roll-all{display:block!important;width:calc(100% - 28px)!important;margin:10px 14px 14px!important;padding:11px!important;border:1.5px solid #141A16!important;border-radius:12px!important;background:#fff!important;color:#141A16!important;box-shadow:2px 2px 0 #141A16!important;font:800 .58rem/1 var(--f-display)!important;letter-spacing:.14em!important;text-transform:uppercase!important;cursor:pointer}
+  html[data-theme] body.fp .mr-note{font-size:.68rem!important}
+
+  /* ================= CONTACT ================= */
+  html[data-theme] body.fp .ct-steps{gap:0!important;row-gap:0!important}
+  html[data-theme] body.fp .ct-steps li{padding:5px 0!important;margin:0!important;min-height:0!important;gap:10px!important;align-items:center!important}
+  html[data-theme] body.fp .ct-steps li>div{gap:0!important}
+  html[data-theme] body.fp .ct-steps li span{display:none!important}
+  html[data-theme] body.fp .ct-steps li strong{font-size:.8rem!important}
+  html[data-theme] body.fp .ct-reg{display:none!important}
+  html[data-theme] body.fp .ct-soc{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+  html[data-theme] body.fp .ct-soc>a{display:grid!important;justify-items:center!important;text-align:center!important;gap:6px!important;padding:12px 4px!important;min-height:0!important}
+  html[data-theme] body.fp .ct-soc .soc-t b{display:none!important}
+  html[data-theme] body.fp .ct-soc .soc-t .folio{font-size:.46rem!important;letter-spacing:.1em!important}
+  html[data-theme] body.fp .ct-soc .soc-ic{margin:0!important}
 
 
   /* ================= COURSES ================= */

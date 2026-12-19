@@ -87,3 +87,30 @@
   PHONE.addEventListener ? PHONE.addEventListener('change', go) : PHONE.addListener(go);
 })();
 
+/* Phones: each results-day list shows its first 6 messages, with a button for the rest. */
+(() => {
+  const PHONE = matchMedia('(max-width:600px)');
+  const lists = [...document.querySelectorAll('.mr-roll ol')];
+  if (!lists.length) return;
+  function go() {
+    lists.forEach(ol => {
+      let b = ol.nextElementSibling && ol.nextElementSibling.classList.contains('m-roll-all') ? ol.nextElementSibling : null;
+      const n = ol.children.length;
+      if (PHONE.matches && n > 6) {
+        if (!b) {
+          b = document.createElement('button'); b.type = 'button'; b.className = 'm-roll-all';
+          b.addEventListener('click', () => {
+            const cut = ol.classList.toggle('m-cut');
+            b.textContent = cut ? 'Show all ' + n + ' messages' : 'Show fewer';
+            if (cut) ol.closest('.mr-roll').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          });
+          ol.after(b);
+        }
+        ol.classList.add('m-cut'); b.textContent = 'Show all ' + n + ' messages';
+      } else { ol.classList.remove('m-cut'); if (b) b.remove(); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  PHONE.addEventListener ? PHONE.addEventListener('change', go) : PHONE.addListener(go);
+})();
+
