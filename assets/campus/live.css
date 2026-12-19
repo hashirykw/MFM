@@ -61,3 +61,25 @@ html.lv-lock,html.lv-lock body{overflow:hidden}
   .lvo-ch small{display:none}
 }
 @media (prefers-reduced-motion:reduce){.lvb,.lvo{animation:none}.lv-badge::before{animation:none}}
+/* header buttons: hide/show the chat, full screen */
+.lvo-tb{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #141A16;background:#fff;color:#141A16;cursor:pointer;
+  font:900 .6rem/1 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.lvo-tb svg{width:17px;height:17px}
+.lvo-tb:hover{background:rgba(25,87,57,.08)}
+.lvo-tb:focus-visible{outline:2px solid #195739;outline-offset:3px}
+.lvo-tb[aria-pressed="false"]{background:#141A16;color:#fff}
+/* chat hidden: the video takes the whole width */
+.lvo.no-chat .lvo-b{grid-template-columns:minmax(0,1fr)}
+.lvo.no-chat .lvo-c{display:none}
+.lvo.no-chat .lvo-v{justify-self:center;width:min(100%,calc((100dvh - 110px) * 16 / 9))}
+/* full screen where the browser can't: the video fills the screen */
+.lvo.is-big{padding:0}
+.lvo.is-big .lvo-h{position:absolute;top:8px;right:8px;z-index:2;padding:0}
+.lvo.is-big .lvo-h>:not(#lvoFull):not(.lvo-x){display:none}
+.lvo.is-big .lvo-b{display:block;height:100%}
+.lvo.is-big .lvo-c{display:none}
+.lvo.is-big .lvo-v{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.lvo-v:fullscreen,.lvo-v:-webkit-full-screen{border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;width:100%;height:100%}
+/* chat beside the video on laptops, tablets and phones held sideways; under it only on upright phones */
+@media (max-width:860px) and (orientation:landscape){.lvo-b{grid-template-columns:minmax(0,1fr) minmax(240px,38%);grid-template-rows:none}.lvo-v{align-self:center;max-height:calc(100dvh - 80px)}}
+@media (max-width:600px){.lvo-tb span{display:none}.lvo-tb{width:44px;padding:0;justify-content:center}}
