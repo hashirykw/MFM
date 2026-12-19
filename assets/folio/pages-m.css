@@ -83,7 +83,9 @@
   html[data-theme] body.fp .fc-grid{gap:16px!important}
   html[data-theme] body.fp .fc-how li{padding:8px 10px!important;font-size:.78rem!important}
   html[data-theme] body.fp .fc-path{padding:14px!important}
-  html[data-theme] body.fp .fc-path li{padding:8px 0!important}
+  html[data-theme] body.fp .fc-path li{padding:8px 0 8px 34px!important}
+  html[data-theme] body.fp #free-check .fc-path li::before{top:8px!important;width:24px!important;height:24px!important;font-size:.62rem!important}
+  html[data-theme] body.fp #free-check .fc-path li:first-child::before{top:2px!important}
   html[data-theme] body.fp .fc-path li :is(b,h4,strong){font-size:.7rem!important}
   html[data-theme] body.fp .fc-path li :is(p,span:not(.n)){font-size:.76rem!important;line-height:1.4!important}
   html[data-theme] body.fp .fc-card{padding:16px!important}
@@ -117,8 +119,56 @@
   html[data-theme] body.fp .pt-col li{padding:6px 0!important;font-size:.76rem!important;line-height:1.35!important}
   html[data-theme] body.fp .pt-col h4,html[data-theme] body.fp .pt-col h3{font-size:.8rem!important}
 
+  /* phones: cut what repeats further down the page */
+  html[data-theme] body.fp .phero .fp-panel{display:none!important}
+  html[data-theme] body.fp .pt-steps{display:none!important}
+  html[data-theme] body.fp .ws-shell.locked{min-height:0!important;height:auto!important}
+  html[data-theme] body.fp .ws-shell.locked .ws{display:none!important}
+  html[data-theme] body.fp .ws-shell.locked .gate{position:static!important;inset:auto!important;margin:0!important;width:auto!important;max-width:none!important;padding:18px 16px!important}
+  html[data-theme] body.fp .ws-shell.locked .gate .mascot{display:none!important}
+  html[data-theme] body.fp .ws-shell.locked .gate p{font-size:.8rem!important;line-height:1.45!important}
+  html[data-theme] body.fp .ws-shell.locked .gate-btns{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important;gap:8px!important}
+  html[data-theme] body.fp .ws-shell.locked .gate-btns .btn{width:100%!important;justify-content:center!important;padding-inline:10px!important}
+  /* how it works: tight rows */
+  html[data-theme] body.fp .ai-steps li{display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;column-gap:12px!important;row-gap:2px!important;align-items:start!important}
+  html[data-theme] body.fp .ai-steps li .ai-top{grid-row:1/3!important;display:grid!important;justify-items:center!important;gap:2px!important;margin:0!important}
+  html[data-theme] body.fp .ai-steps li .ai-ic{width:34px!important;height:34px!important;border-radius:10px!important}
+  html[data-theme] body.fp .ai-steps li .ai-ic svg{width:17px!important;height:17px!important}
+  html[data-theme] body.fp .ai-steps li .ai-n{font-size:.7rem!important;position:static!important}
+  html[data-theme] body.fp .ai-steps li :is(h3,p){grid-column:2!important;margin:0!important}
+  html[data-theme] body.fp .ai-steps li::before,html[data-theme] body.fp .ai-steps li::after,html[data-theme] body.fp .ai-steps li .ai-x{display:none!important}
+  /* what it can check: topics as small chips */
+  html[data-theme] body.fp .pt-col ul{display:flex!important;flex-wrap:wrap!important;gap:5px!important;margin-top:8px!important}
+  html[data-theme] body.fp .pt-col li{padding:4px 8px!important;border:1px solid rgba(20,26,22,.18)!important;border-radius:99px!important;font-size:.66rem!important;line-height:1.25!important;display:inline-flex!important;gap:5px!important;align-items:center!important}
+  html[data-theme] body.fp .pt-col li em{border:0!important;padding:0!important;font-size:.62rem!important;min-width:0!important}
+  html[data-theme] body.fp .pt-col-t{font-size:.82rem!important}
+
+  /* long text: first lines, then "Read more" opens a small pop-up (pages-m.js) */
+  html[data-theme] body.fp .m-cl{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;line-clamp:3!important;overflow:hidden!important}
+  html[data-theme] body.fp .m-more{display:inline-flex!important;align-items:center!important;gap:6px!important;margin:8px 0 0!important;padding:6px 12px!important;border:1.5px solid #141A16!important;border-radius:99px!important;background:#fff!important;color:#141A16!important;box-shadow:2px 2px 0 #141A16!important;font:800 .56rem/1 var(--f-display)!important;letter-spacing:.12em!important;text-transform:uppercase!important;cursor:pointer;align-self:flex-start!important;justify-self:start!important;width:auto!important;max-width:max-content!important}
+  html[data-theme] body.fp .m-more svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.6;fill:none}
+  html[data-theme] body.fp :is(.s-ink,.s-lapis,.pt-way--test) .m-more{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.7)!important;box-shadow:none!important}
+  html[data-theme] body.fp .ai-steps li p{display:none!important}
+  html[data-theme] body.fp .ai-steps li{align-items:center!important;padding:8px 12px!important}
+  html[data-theme] body.fp .ai-steps li .ai-top{grid-row:auto!important;display:flex!important;align-items:center!important;gap:6px!important}
+  html[data-theme] body.fp .ai-steps li{grid-template-columns:auto minmax(0,1fr) 30px!important}
+  html[data-theme] body.fp .ai-steps li mfm-more{position:static!important;grid-column:3!important;grid-row:1!important;width:28px!important;height:28px!important}
+  html[data-theme] body.fp .ai-steps li .h3{grid-row:1!important}
+  html[data-theme] body.fp .c-switch{position:relative!important;top:0!important}
+  html[data-theme] body.fp #free-check .fc-path-cta{display:none!important}
+  html[data-theme] body.fp #sample .comment{margin-inline:0!important;padding:10px 12px!important}
+  html[data-theme] body.fp #sample .comment :is(b,span){font-size:.78rem!important}
+  html[data-theme] body.fp .sample-hint,html[data-theme] body.fp .tap-hint{padding:10px 12px!important;font-size:.76rem!important}
+
 
   /* ================= COURSES ================= */
+  html[data-theme] body.fp .c-switch .seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;gap:2px!important;padding:4px!important}
+  html[data-theme] body.fp .c-switch .seg::-webkit-scrollbar{display:none}
+  html[data-theme] body.fp .c-switch .seg a{flex:0 0 auto!important;white-space:nowrap!important;font-size:.56rem!important;padding:9px 11px!important}
+  html[data-theme] body.fp .ao>.small.muted{display:none!important}
+  html[data-theme] body.fp .changes .ch-list li:nth-child(-n+2){display:none!important}
+  html[data-theme] body.fp #ig .compare{display:none!important}
+
   html[data-theme] body.fp .tl-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
   html[data-theme] body.fp .tl-u{display:grid!important;grid-template-columns:1fr!important;gap:4px!important;padding:10px!important;min-height:0!important;position:relative!important;text-align:left!important}
   html[data-theme] body.fp .tl-u .tl-n{font-size:1.25rem!important;line-height:1!important}
@@ -211,3 +261,7 @@
   html[data-theme] body.fp .u-grid .topic h3{font-size:.6rem!important}
 }
 }
+
+/* the pop-up that "Read more" opens */
+.m-pop h2{font:900 clamp(1.1rem,5vw,1.5rem)/1.05 var(--f-display);text-transform:uppercase;margin:0 44px 12px 0}
+.m-pop p{font-size:.95rem;line-height:1.6;margin:0}
