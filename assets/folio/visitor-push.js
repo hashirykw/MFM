@@ -45,8 +45,17 @@
   }
   var BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
 
+  /* never over a form someone is filling in (enrolment, register, checkout): wait, and skip this visit once they've typed */
+  var typed = false;
+  document.addEventListener("input", function (e) { if (e.target && e.target.closest && e.target.closest("form,.jn-panel,.jn-wrap,#eForm")) typed = true; }, true);
+  var busy = function () {
+    var a = document.activeElement;
+    return typed || !!document.querySelector(".lx-cookie") || document.documentElement.classList.contains("jn-lock") || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) || !!document.querySelector(".xsel.open,.cart.on,.modal.on");
+  };
   function show(force) {
     if (card || signedIn() || !ok || Notification.permission !== "default") return;
+    if (!force && document.getElementById("eForm")) return;   /* the enrolment page is for the form only */
+    if (!force && busy()) { if (!typed) setTimeout(function () { show(false); }, 15000); return; }
     var later = get("mfm-alerts-later"); if (!force && later && Date.now() - later < 3 * 864e5) return;
     css();
     card = document.createElement("div"); card.className = "vp"; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "Crash course alerts");

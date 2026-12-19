@@ -69,7 +69,7 @@
 
   /* ---------------------------------------------------------------- styles (loaded once) */
   if (!document.querySelector('link[href^="/assets/campus/join.css"]')) {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/campus/join.css?v=e5b89bcf"; document.head.appendChild(l);
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/campus/join.css?v=d9174272"; document.head.appendChild(l);
   }
 
   /* ---------------------------------------------------------------- top bar: Sign in · Register */

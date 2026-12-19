@@ -1698,3 +1698,17 @@ html[data-theme][data-theme] .ai-steps .ai-top{padding-right:44px!important;alig
 :root:root:root:root:root:root body .sec.sec.tear-tb:not(.hero):not(#home){padding-block:calc(var(--tear-h) + clamp(34px,3.6vw,54px))!important}
 :root:root:root:root:root:root body.fp.fp .fp-hero{padding-bottom:clamp(40px,4.2vw,60px)!important}
 }
+@layer fpbridge{
+/* dropdowns inside forms open in the page, under their field: they push the next fields and buttons down instead of sliding under them (Dec 2026) */
+:root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list{position:static!important;display:none;margin:8px 0 0!important;max-height:min(264px,46vh)!important;overflow:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;
+  background:#fff!important;border:1.5px solid #141A16!important;border-radius:14px!important;box-shadow:4px 4px 0 #141A16!important;padding:6px!important;overscroll-behavior:contain}
+:root:root:root:root:root body.fp.fp :is(form,.field) .xsel.open .xsel-list{display:block;animation:xselIn .18s ease-out}
+:root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list li{min-height:44px!important;color:#141A16!important;font-size:.92rem!important}
+:root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list li:hover,:root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list li.act{background:rgba(25,87,57,.08)!important}
+:root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list li[aria-selected="true"]{background:#195739!important;color:#fff!important}
+:root:root:root:root:root body.fp.fp :is(form,.field) .xsel-list li[aria-selected="true"]::after{border-color:#fff!important}
+:root:root:root:root:root body.fp.fp :is(form,.field) .xsel.open .xsel-btn{border-color:#141A16!important;box-shadow:0 0 0 3px rgba(25,87,57,.18)!important}
+@keyframes xselIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){:root:root:root:root:root body.fp.fp :is(form,.field) .xsel.open .xsel-list{animation:none}}
+:root:root:root:root:root body.fp.fp form .fgrid2{align-items:start}
+}

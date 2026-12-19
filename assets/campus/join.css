@@ -437,3 +437,8 @@ html.jn-lock{overflow:hidden}
 .jn-steps__d svg{display:block}
 .jn-steps li.is-now .jn-steps__d{animation:none}
 .jn-sheet::before{display:none!important}
+/* the campus list opens under its field and pushes the code, GR and Next button down: nothing slides under it (Dec 2026) */
+.jn-f--camp .jn-pick{position:static;margin-top:8px;max-height:min(16.5rem,44vh);background:#fff;border:1.5px solid #141A16;border-radius:14px;box-shadow:4px 4px 0 #141A16;padding:6px;overscroll-behavior:contain}
+.jn-f--camp .jn-pick .jn-opt{border-radius:10px}
+.jn-f--camp .jn-pick .jn-opt:hover,.jn-f--camp .jn-pick .jn-opt.on{background:rgba(25,87,57,.08)}
+.jn-f--camp.open input{border-color:#141A16}
