@@ -64,6 +64,7 @@
   };
   const signedIn = () => {
     const s = store.get("mfm-auth"), st = store.get("xa-student");
+    if (/[?&]demo\b/.test(location.search) && location.pathname.startsWith("/portal") && st && st.id) return st;   /* PREVIEW ONLY: the demo student */
     return s && s.access_token && st && st.id ? st : null;
   };
 
