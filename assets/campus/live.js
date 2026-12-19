@@ -5,10 +5,13 @@
    The chat updates in real time. Sir's team can close it, remove messages or mute a student; the student sees why
    they can't write. When Sir ends the class, the card goes and the class is saved under Lectures.
    portal.js calls XA_LIVE.start(DB) once the student is signed in.
+   The Live classes section (#lvPage): what's on now, the classes Sir has planned (live_schedule) and past classes
+   with their recording. The parent portal draws the same section, read-only, with XA_LIVE.html().
    ===================================================================================== */
 (function () {
   "use strict";
   if (window.XA_LIVE) return;
+  let SCHED = null, PAST = [], schan = null, tick = null;
   let DB = null, UID = null, LIVE = null, MSGS = [], MUTED = "", chan = null, lchan = null, ov = null, sending = false;
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const tm = t => new Date(t).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit" });
@@ -20,8 +23,11 @@
     const { data } = await DB.auth.getUser(); UID = data && data.user && data.user.id; if (!UID) { DB = null; return; }
     await check();
     lchan = DB.channel("xl:" + UID).on("postgres_changes", { event: "*", schema: "public", table: "live_classes" }, () => check()).subscribe();
-    addEventListener("hashchange", () => { if (location.hash === "#live" && LIVE) open(); });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+    await loadPage();
+    if (SCHED) schan = DB.channel("xls:" + UID).on("postgres_changes", { event: "*", schema: "public", table: "live_schedule" }, () => loadPage()).subscribe();
+    clearInterval(tick); tick = setInterval(() => { if (!document.hidden) paintPage(); }, 60e3);   /* "in 2 hours" stays right */
+    addEventListener("hashchange", () => { if (location.hash !== "#live") return; if (LIVE) open(); else { const b = document.querySelector('.dn[data-v="live"]'); if (b) b.click(); } });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { check(); loadPage(); } });
   }
 
   async function check() {
@@ -29,7 +35,7 @@
     const now = (data && data[0]) || null;
     if (!now) {
       if (LIVE && ov) { LIVE = { ...LIVE, status: "ended" }; paintState(); }
-      LIVE = ov ? LIVE : null; banner(); return;
+      LIVE = ov ? LIVE : null; banner(); loadPage(); return;
     }
     const changed = !LIVE || LIVE.id !== now.id;
     LIVE = now; banner();
@@ -37,8 +43,57 @@
     if (location.hash === "#live" && !ov) open();
   }
 
+  /* ---------- the Live classes section ---------- */
+  async function loadPage() {
+    if (!DB || !document.getElementById("lvPage")) return;
+    const since = new Date(Date.now() - 3 * 3600e3).toISOString();
+    const [pl, pa] = await Promise.all([
+      DB.from("live_schedule").select("id,title,note,starts_at,minutes").is("live_id", null).gte("starts_at", since).order("starts_at").limit(20),
+      DB.from("live_classes").select("id,title,started_at,lecture_id").eq("status", "ended").order("started_at", { ascending: false }).limit(12)]);
+    SCHED = pl.error ? null : pl.data || [];
+    if (!pa.error) PAST = pa.data || [];
+    paintPage();
+  }
+  function paintPage() {
+    const on = !!(LIVE && LIVE.status === "live");
+    const n = document.getElementById("lvN"); if (n) n.hidden = !on;
+    document.body.classList.toggle("lv-on", on);
+    const box = document.getElementById("lvPage"); if (!box || !DB) return;
+    box.innerHTML = html({ now: on ? LIVE : null, next: SCHED, past: PAST.map(p => ({ ...p, saved: !!p.lecture_id })) });
+    const j = box.querySelector("[data-live-join]"); if (j) j.onclick = open;
+  }
+  const dayOf = t => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+  const dayName = t => { const n = Math.round((dayOf(t) - dayOf(Date.now())) / 864e5);
+    return n === 0 ? "Today" : n === 1 ? "Tomorrow" : new Date(t).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); };
+  const until = t => { const m = Math.round((new Date(t) - Date.now()) / 60e3); if (m <= 0) return "Starting soon";
+    const d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), p = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    return "Starts in " + (d ? p(d, "day") + (h && d < 3 ? " " + p(h, "hour") : "") : h ? p(h, "hour") + (m % 60 ? ` ${m % 60} min` : "") : `${m} min`); };
+  const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const dateBox = t => { const d = new Date(t); return `<span class="lvp-d" aria-hidden="true"><small>${d.toLocaleDateString("en-GB", { weekday: "short" })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-GB", { month: "short" })}</small></span>`; };
+  /* d: { now, next (null = planned classes can't be read), past }   child: the first name, on the parent portal */
+  function html(d, child) {
+    const next = (d.next || []).filter(x => new Date(x.starts_at).getTime() + (x.minutes || 60) * 60e3 > Date.now()), first = !d.now && next[0], rest = first ? next.slice(1) : next;
+    const who = child ? esc(child) : "";
+    const hero = d.now ? `<article class="card next lvp-hero"><span class="card-k"><span class="lv-badge">Live now</span></span><h3>${esc(d.now.title)}</h3>
+        <p>Sir Fazil started at ${tm(d.now.started_at)}.${child ? ` ${who} can join from the student portal, under Live classes.` : " The video and the class chat open together."}</p>
+        ${child ? "" : `<button class="btn btn-bone btn-sm" type="button" data-live-join>Join the class ${ARR}</button>`}</article>`
+      : first ? `<article class="card next lvp-hero"><span class="card-k">Next live class</span><h3>${esc(first.title)}</h3>
+        <p class="lvp-when">${dayName(first.starts_at)}, ${tm(first.starts_at)}${first.minutes ? ` · ${first.minutes} min` : ""}</p>
+        ${first.note ? `<p>${esc(first.note)}</p>` : ""}<span class="lvp-in">${until(first.starts_at)}</span>
+        <p class="lvp-how">${child ? `${who} joins from the student portal, under Live classes.` : "The Join button shows here when Sir Fazil starts."}</p></article>`
+      : `<article class="card next lvp-hero"><span class="card-k">Live classes</span><h3>No class is live right now</h3>
+        <p>${child ? `When Sir Fazil plans or starts a live class for ${who}, it shows here.` : "You'll get a notification when Sir Fazil starts, and the Join button shows here."}</p></article>`;
+    const up = d.next == null ? "" : `<article class="card lvp-list"><span class="card-k">Coming up</span>${rest.length ? `<ul>${rest.map(x => `<li>${dateBox(x.starts_at)}<span class="lvp-t"><b>${esc(x.title)}</b><small>${dayName(x.starts_at)}, ${tm(x.starts_at)}${x.minutes ? ` · ${x.minutes} min` : ""}</small>${x.note ? `<small>${esc(x.note)}</small>` : ""}</span></li>`).join("")}</ul>`
+      : `<p class="muted">${first ? "Nothing else is planned yet." : "No live classes are planned yet."}</p>`}</article>`;
+    const past = `<article class="card lvp-list"><span class="card-k">Past live classes</span>${(d.past || []).length ? `<ul>${d.past.map(x => `<li>${dateBox(x.started_at)}<span class="lvp-t"><b>${esc(x.title)}</b><small>${tm(x.started_at)}</small></span>${
+        x.saved ? (child ? `<span class="lvp-s">Recording in Lectures</span>` : `<button class="lvp-w" type="button" data-live-lec="${esc(x.lecture_id)}">Watch again ${ARR}</button>`) : `<span class="lvp-s is-off">No recording</span>`}</li>`).join("")}</ul>`
+      : `<p class="muted">Finished classes are listed here, with the recording when Sir Fazil saves it.</p>`}</article>`;
+    return `<div class="lvp${d.next == null ? " lvp--one" : ""}">${hero}${up}${past}</div>`;
+  }
+
   /* Home: a "Live now" card at the top */
   function banner() {
+    paintPage();
     const home = document.querySelector('.view[data-view="home"]'); if (!home) return;
     let b = document.getElementById("lvBanner");
     if (!LIVE || LIVE.status !== "live") { if (b) b.remove(); return; }
@@ -59,7 +114,7 @@
     if (!ov) return;
     ov.remove(); ov = null; unsub(); document.documentElement.classList.remove("lv-lock");
     if (location.hash === "#live") try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {}
-    if (LIVE && LIVE.status !== "live") { LIVE = null; banner(); }
+    if (LIVE && LIVE.status !== "live") { LIVE = null; banner(); loadPage(); }
   }
 
   function buildOverlay() {
@@ -155,5 +210,5 @@
   }
   function unsub() { if (chan) { DB.removeChannel(chan); chan = null; } }
 
-  window.XA_LIVE = { start, open, close, stop() { close(); if (lchan && DB) DB.removeChannel(lchan); lchan = null; DB = null; LIVE = null; banner(); } };
+  window.XA_LIVE = { start, open, close, html, when: t => `${dayName(t)}, ${tm(t)}`, stop() { close(); clearInterval(tick); if (DB) [lchan, schan].forEach(c => c && DB.removeChannel(c)); lchan = schan = null; LIVE = null; SCHED = null; PAST = []; banner(); DB = null; } };
 })();

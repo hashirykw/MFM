@@ -6,47 +6,14 @@
 .pa-where em{font-style:normal;font-weight:700;color:#fff}
 #pa-code,#pa-code2{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase}
 
-/* sidebar: the children */
-.pa-me{display:flex;gap:12px;align-items:center;min-width:0}
-.pa-av{background:rgba(255,255,255,.1);color:var(--marigold)}
-.pa-av svg{width:22px;height:22px}
-.pa-me b{display:block;font-family:var(--display);font-size:.95rem}
-.pa-me small{color:rgba(244,243,238,.6);font-size:.8rem}
-.pa-kids-h{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,243,238,.5);margin-bottom:-8px}
-.pa-kids{position:relative;display:grid;gap:4px}
-.pa-ind{position:absolute;left:0;top:0;z-index:0;border-radius:14px;background:var(--ember);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 24px -12px rgba(25,87,57,.8);pointer-events:none;opacity:0}
-.pa-ind.ready{transition:transform .5s cubic-bezier(.3,1.32,.45,1),width .5s cubic-bezier(.3,1.32,.45,1),height .3s,opacity .2s}
-.pa-kid{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;min-height:58px;padding:8px 12px 8px 8px;border:0;border-radius:14px;background:none;color:rgba(244,243,238,.82);font:inherit;text-align:left;cursor:pointer;transition:background .2s,color .3s,transform .25s var(--ease-o)}
-.pa-kid:hover:not(.on){background:rgba(255,255,255,.07);color:#fff}
-.pa-kid:active{transform:scale(.97)}
-.pa-kid.on{color:#fff}
-.pa-kid:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
-.pa-kav{width:40px;height:40px;font-size:1rem;color:#fff;background:var(--kc,var(--ember));box-shadow:0 0 0 2px rgba(255,255,255,.14)}
-.pa-kid.on .pa-kav{box-shadow:0 0 0 2px rgba(255,255,255,.75)}
-.pa-kt{display:grid;min-width:0;line-height:1.25}
-.pa-kt b{font-weight:700;font-size:.95rem}
-.pa-kt small{font-size:.74rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pa-kpos{display:grid;justify-items:end;line-height:1.1}
-.pa-kpos b{font-family:var(--display);font-size:.95rem}
-.pa-kpos small{font-size:.7rem;font-weight:700;opacity:.85}
-.pa-kpos small.up{color:#8FE0A9}.pa-kpos small.down{color:#D9BE7C}
-.pa-kid.on .pa-kpos small.up{color:#E4FFEC}.pa-kid.on .pa-kpos small.down{color:#FFE3D8}
-.pa-add{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:14px;border:1px dashed rgba(255,255,255,.22);background:none;color:rgba(244,243,238,.8);font:inherit;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.pa-add svg{width:18px;height:18px;color:var(--marigold)}
-.pa-add:hover{background:rgba(255,255,255,.06);border-color:rgba(168,132,58,.6);color:#fff}
-
 /* main */
-.pa-grid{align-items:start}
-.pa-grid>.pa-wide{grid-column:1/-1}
-@media (min-width:760px){.pa-rank{grid-column:1/-1}}
-@media (min-width:1200px){.pa-grid{grid-template-columns:repeat(3,1fr)}.pa-rank{grid-column:span 2}.pa-latest{grid-row:span 2}.pa-grid>.pa-next{grid-column:auto}}
 .pa-mark{display:flex;align-items:center;gap:14px;margin-top:8px}
 .pa-mark>b{font-family:var(--display);font-size:2.4rem;line-height:1;letter-spacing:-.03em;color:var(--ink)}
 .pa-mark>b small{font-size:1rem;color:var(--muted);font-weight:600}
 .pa-mark span{display:grid;gap:2px}
 .pa-mark strong{font-weight:700}
 .pa-mark span small{color:var(--muted);font-size:.82rem}
-.pa-fb{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,rgba(255,226,206,.75),rgba(255,206,178,.4));border:1px solid rgba(255,255,255,.8);font-size:.92rem;line-height:1.5;display:grid;gap:4px}
+.pa-fb{margin:14px 0 0;padding:12px 14px;border-radius:4px 12px 12px 4px;background:rgba(25,87,57,.07);border:0;border-left:3px solid #C9A85A;font-size:.92rem;line-height:1.5;display:grid;gap:4px}
 .pa-fb span{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ember-deep)}
 .pa-small{font-size:.84rem;margin:8px 0 0}
 .pa-next h3{margin:6px 0 2px}
@@ -62,31 +29,12 @@
 .pa-box .form-grid{margin-top:6px}
 .pa-box .btn{width:100%}
 
-/* phones and tablets: the children sit in a floating bar at the bottom, like the student portal's tab bar,
-   so switching child is one tap from anywhere on the page */
-@media (max-width:999px){
-  .pa-side{grid-template-columns:1fr auto;row-gap:12px}
-  .pa-kids-h{display:none}
-  .pa-me{grid-column:1;grid-row:1}
-  .pa-side .signout{grid-column:2;grid-row:1}
-  .pa-add{grid-column:1/-1;min-height:42px;justify-content:center}
-  .pa-kids{position:fixed;z-index:44;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:4px;padding:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;border-radius:22px;
-    background:linear-gradient(145deg,rgba(40,31,25,.92),rgba(20,26,22,.88));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 40px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)}
-  .pa-kids::-webkit-scrollbar{display:none}
-  .pa-kid{flex:1 0 auto;min-width:0;min-height:54px;grid-template-columns:auto auto;gap:8px;padding:6px 12px 6px 6px;scroll-snap-align:center}
-  .pa-kid .pa-kt small{display:none}
-  .pa-kid .pa-kpos{display:none}
-  .pa-kid .pa-kt b::after{content:attr(data-pos);display:block;font-size:.72rem;font-weight:600;opacity:.75}
-  .pa-kav{width:38px;height:38px;font-size:.92rem}
-  .pa-ind{border-radius:16px}
-}
-@media (max-width:560px){.pa-kt small{display:none}.pa-mark>b{font-size:2rem}.pa-help-a .btn{flex:1}}
+@media (max-width:560px){.pa-mark>b{font-size:2rem}.pa-help-a .btn{flex:1}}
 
 /* dark */
-:root[data-theme="dark"] .pa-mark>b{color:var(--bone-2)}
+:root[data-theme="dark"] .pa-mark>b{color:var(--text)}
 :root[data-theme="dark"] .pa-fb{background:rgba(168,132,58,.12);border-color:rgba(168,132,58,.22)}
 :root[data-theme="dark"] .pa-fb span{color:var(--marigold)}
-@media (prefers-reduced-motion:reduce){.pa-ind.ready{transition:none}}
 
 /* ---------- progress report ---------- */
 .pa-rep{gap:16px}
@@ -161,54 +109,82 @@
 .rp-t--bad b{color:#B8281A}
 .rp-t small b.down{color:#B8281A}
 
-/* ---------- 19 Dec: the child's page in tabs, like the student portal (site theme: ink, #195739, white cards) ---------- */
-.pa-main .pa-tabs{position:sticky;top:calc(var(--top-h, 64px) + 8px);z-index:6;display:flex;gap:8px;margin:4px 0 18px;padding:8px;overflow-x:auto;scrollbar-width:none;
-  background:#fff;border:1.5px solid #141A16;border-radius:16px;box-shadow:4px 4px 0 #141A16}
-.pa-main .pa-tabs::-webkit-scrollbar{display:none}
-.pa-main .pa-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:10px;
-  background:transparent;color:#141A16;cursor:pointer;white-space:nowrap;font:800 .64rem/1 var(--f-display,"Archivo Wide",sans-serif);letter-spacing:.1em;text-transform:uppercase;
-  transition:background-color .2s,color .2s}
-.pa-main .pa-tab i{font:700 .58rem/1 var(--f-display,"Archivo Wide",sans-serif);font-style:normal;letter-spacing:.06em;opacity:.45}
-.pa-main .pa-tab em{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:rgba(20,26,22,.08);font:700 .62rem/1 var(--f-body,"Archivo",sans-serif);font-style:normal;letter-spacing:0}
-.pa-main .pa-tab:hover{background:rgba(25,87,57,.08)}
-.pa-main .pa-tab[aria-selected="true"]{background:#195739;color:#fff}
-.pa-main .pa-tab[aria-selected="true"] i{opacity:.7}
-.pa-main .pa-tab[aria-selected="true"] em{background:rgba(255,255,255,.2)}
-.pa-main .pa-tab:focus-visible{outline:2px solid #195739;outline-offset:2px}
-.pa-main .pa-pane[hidden]{display:none}
-.pa-main .pa-pane>.pa-grid{margin-top:0}
-@media (max-width:760px){
-  .pa-main .pa-tabs{top:calc(var(--top-h, 58px) + 6px);margin:2px -2px 14px;padding:6px;border-radius:14px;box-shadow:3px 3px 0 #141A16}
-  .pa-main .pa-tab{flex:0 0 auto;min-height:40px;padding:0 12px}
-  .pa-main .pa-tab i{display:none}
+/* =========================================================================
+   Signed in: the same app shell as the student portal (portal-shell.css + study.css, 19 Dec 2026):
+   grid paper, the numbered sidebar, the section bar, the greeting with the numbers, folio cards.
+   Only what a parent has and a student hasn't is styled here: the children switcher, Add a child,
+   the card spans, and the phone layout.
+   ========================================================================= */
+.pa-kids{display:grid;gap:8px}
+.campus .pa-side .pa-kid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;min-height:50px;padding:6px 12px 6px 7px;border-radius:14px;cursor:pointer;text-align:left;font:inherit;
+  background:var(--ps-card);border:1px solid var(--ps-edge);box-shadow:0 4px 0 -1px var(--ps-shelf);color:var(--text);transition:transform .2s,box-shadow .2s}
+.campus .pa-side .pa-kid:hover{transform:translateY(-1px);box-shadow:0 6px 0 -1px var(--ps-shelf)}
+.campus .pa-side .pa-kid:focus-visible,.campus .pa-side .pa-add:focus-visible{outline:2px solid var(--g-700,#195739);outline-offset:2px}
+.campus .pa-side .pa-kav{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--kc,#195739);color:#F7F6EF!important;-webkit-text-fill-color:#F7F6EF;font:900 .84rem/1 var(--display)}
+.campus .pa-side .pa-kt{display:grid;gap:2px;min-width:0}
+.campus .pa-side .pa-kt b{font:900 .76rem/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase;color:inherit;overflow-wrap:anywhere}
+.campus .pa-side .pa-kt small{font-size:.72rem;line-height:1.25;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.campus .pa-side .pa-kpos{display:grid;justify-items:end;gap:2px;line-height:1}
+.campus .pa-side .pa-kpos b{font:900 .84rem/1 var(--display);color:inherit}
+.campus .pa-side .pa-kpos small{font-size:.68rem;font-weight:700;color:#1E7A47}.campus .pa-side .pa-kpos small.down{color:#A93A2C}
+.campus .pa-side .pa-kid.on{border-color:var(--g-700,#195739);box-shadow:0 4px 0 -1px var(--ps-shelf),inset 0 0 0 1px var(--g-700,#195739);background:color-mix(in oklab,var(--g-700,#195739) 8%,var(--ps-card))}
+[data-theme="dark"] .campus .pa-side .pa-kid.on{border-color:#7FC79C;box-shadow:inset 0 0 0 1px #7FC79C}
+[data-theme="dark"] .campus .pa-side .pa-kpos small{color:#8FD3A8}
+.campus .pa-side .pa-add{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border-radius:12px;border:1px dashed var(--rule-2,rgba(20,26,22,.28));background:none;color:var(--text);cursor:pointer;
+  font:800 .64rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;transition:border-color .2s,color .2s}
+.campus .pa-side .pa-add svg{width:15px;height:15px;color:var(--gold-ink)}
+.campus .pa-side .pa-add:hover{border-color:var(--g-700,#195739);color:var(--g-700,#195739)}
+[data-theme="dark"] .campus .pa-side .pa-add:hover{border-color:#7FC79C;color:#7FC79C}
+.campus .pa-side .pa-av svg{width:21px;height:21px}
+.pa-who{display:grid;gap:3px;justify-items:end;text-align:right}
+.pa-who b{font:900 .78rem/1 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.pa-who small{font-size:.76rem;line-height:1;color:var(--text-3)}
+.campus .pa-main .ps-av{cursor:default}
+.campus .pa-main .pa-pane[hidden]{display:none}
+.campus .pa-main .rank-hero{background-color:var(--ps-card);color:var(--text)}
+.campus .pa-main .rank-hero .rk-big{color:var(--text)}
+.campus .pa-main .rank-hero .rk-cell small{color:var(--text-3)}
+.campus .pa-main .pa-asg__bar i{background:linear-gradient(90deg,#195739,#2f8a5c)}
+[data-theme="dark"] .campus .pa-main .chart-card svg :is([fill="#141A16"],[fill="#5C655F"]),[data-theme="dark"] .campus .pa-main .pa-wide>svg :is([fill="#141A16"],[fill="#5C655F"]){fill:#E6EEE8}
+[data-theme="dark"] .campus .pa-main .pa-wide>svg [fill="#195739"]{fill:#5FB487}
+[data-theme="dark"] .campus .pa-main .pa-wide>svg [stroke="#195739"]{stroke:#7FC79C}
+
+.campus .pa-main .pa-gets li{align-content:start}
+.campus .pa-main .stg.on i{margin-bottom:5px}
+[data-theme="dark"] .campus .pa-main .stg.on{background:#F7F6EF}
+[data-theme="dark"] .campus .pa-main .stg.on :is(b,small){color:#141A16!important;-webkit-text-fill-color:#141A16}
+
+/* card spans: position wide beside the latest result, next class wide beside what's waiting */
+.campus .dash .pa-grid>.pa-wide,.campus .dash .pa-grid>.card.skills.pa-wide,.campus .dash .pa-grid>.card.news.pa-wide{grid-column:1/-1}
+@media (min-width:1180px){
+  .campus .dash .pa-grid>.pa-rank{grid-column:span 4}
+  .campus .dash .pa-grid>.pa-latest{grid-column:span 2}
 }
-/* white-card theme: the class-position numbers and the children list read in ink (they were white-on-white) */
-.pa-main .rank-hero .rk-big{color:#141A16}
-.pa-main .rank-hero .rk-cell small{color:rgba(20,26,22,.62)}
-.pa-main .rank-hero .card-k{color:#195739}
-.pa-side .pa-kids-h{color:rgba(20,26,22,.55)}
-.pa-side .pa-kid{color:#141A16}
-.pa-side .pa-kid:hover:not(.on){background:rgba(25,87,57,.07);color:#141A16}
-.pa-side .pa-kid.on,.pa-side .pa-kid.on *{color:#fff}
-/* all six tabs fit a laptop: they share the row, numbers only on wide screens */
-.pa-main .pa-tab{flex:1 1 auto;padding:0 10px;letter-spacing:.08em}
-@media (max-width:1440px){.pa-main .pa-tab i{display:none}}
-/* phones: all six tabs visible, two rows of three (nothing hidden off to the side) */
-@media (max-width:760px){
-  .pa-main .pa-tabs{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
-  .pa-main .pa-tab{min-width:0;padding:0 6px;font-size:.58rem;letter-spacing:.06em}
-  .pa-main .pa-tab span{overflow:hidden;text-overflow:ellipsis}
-  .pa-main .pa-tab em{min-width:18px;height:18px;padding:0 5px;font-size:.58rem}
+@media (min-width:760px) and (max-width:1179px){.campus .dash .pa-grid>.pa-rank{grid-column:1/-1}}
+
+@layer fpbridge{
+/* the parent's own card has nothing to open: no arrow, no hover lift */
+:root:root:root:root:root:root body.fp.fp .campus .pa-side .pa-me{grid-template-columns:auto minmax(0,1fr)!important;cursor:default!important;transform:none!important}
+:root:root:root:root:root:root body.fp.fp .campus .pa-side .pa-me::after{content:none!important;display:none!important}
+:root:root:root:root:root:root body.fp.fp .campus .pa-side .pa-me .avatar{grid-row:1/3!important;color:#F7F6EF!important}
+@media (max-width:999px){
+  :root:root:root:root:root:root:root body.fp.fp .campus-parent .dash-nav .dn.pa-inmore{display:none!important}
+  /* phones: parent card with a small sign-out beside it, the children in one row, Add a child under them */
+  :root:root:root:root:root:root:root body.fp.fp.portal-in .campus .pa-side{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .pa-side>:is(#paKidsH,.pa-kids,.pa-add){grid-column:1/-1}
+  :root:root:root:root:root:root:root body.fp.fp .campus .pa-side .pa-me{grid-column:1!important;grid-row:1!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .pa-side .side-out{display:grid!important;grid-column:2!important;grid-row:1!important;padding:0!important;border:0!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .pa-side .side-so{display:grid!important;place-items:center;gap:5px;min-width:74px;height:100%;padding:8px!important;border-radius:14px!important;border:1px solid var(--ps-edge)!important;background:var(--ps-card)!important;color:var(--text);cursor:pointer;box-shadow:0 4px 0 -1px var(--ps-shelf)!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .pa-side .side-so svg{width:18px;height:18px;color:#A93A2C}
+  :root:root:root:root:root:root:root body.fp.fp .campus .pa-side .side-so b{font:800 .56rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+  :root:root:root:root:root:root:root body.fp.fp .campus .pa-side .side-so small{display:none}
+  :root:root:root:root:root:root:root body.fp.fp .campus .pa-side .side-so.confirm{background:#A93A2C!important;border-color:#A93A2C!important;color:#fff!important}
+  :root:root:root:root:root:root:root body.fp.fp .campus .pa-side .side-so.confirm svg{color:#fff}
 }
-/* phones: the children switcher sits in the Parent access card (it was fixed at the bottom, under the site's bottom bar) */
-@media (max-width:1000px){
-  body .pa-side .pa-kids{position:static;left:auto;right:auto;bottom:auto;z-index:auto;display:flex;gap:6px;margin:4px 0 0;padding:4px;
-    border-radius:14px;background:rgba(20,26,22,.04);border:1px solid rgba(20,26,22,.1);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow-x:auto}
-  body .pa-side .pa-kids:empty,body .pa-side .pa-kids:has(> :only-child){display:none}
-  body .pa-side .pa-kid{flex:1 0 auto;min-height:48px}
-  body .pa-side .pa-kids-h{display:none}
-  .pa-main .pa-tab em{display:none}
 }
-@media (max-width:1000px){ body .pa-side .pa-kids{grid-column:1/-1;width:100%;flex:1 1 100%;order:5} body .pa-side .pa-kid{flex:1 1 0;min-width:0} }
-body .pa-side .pa-kid:not(.on),body .pa-side .pa-kid:not(.on) *{color:#141A16}
-body .pa-side .pa-kid:not(.on) small{color:rgba(20,26,22,.6)}
+@media (max-width:999px){
+  .pa-kids{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:5px}
+  .pa-kids::-webkit-scrollbar{display:none}
+  .campus .pa-side .pa-kid{flex:1 0 auto;width:auto;max-width:78vw}
+  .campus .pa-side .pa-kt small{display:none}
+}

@@ -12,7 +12,7 @@
    ========================================================================= */
 (function () {
   "use strict";
-  const doc = document, body = doc.body, dash = doc.getElementById("dash");
+  const doc = document, body = doc.body, dash = doc.getElementById("dash") || doc.getElementById("paDash");   /* the parent portal uses the same shell */
   if (!dash) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -109,7 +109,8 @@
   let rib = null;
   function ribbon() {
     if (!nav || innerWidth < 1000) { if (rib) rib.style.opacity = "0"; return; }
-    if (!rib) { rib = doc.createElement("span"); rib.className = "fx-ribbon"; rib.setAttribute("aria-hidden", "true"); nav.appendChild(rib); }
+    if (!rib) { rib = doc.createElement("span"); rib.className = "fx-ribbon"; rib.setAttribute("aria-hidden", "true"); }
+    if (!rib.isConnected) nav.appendChild(rib);
     const on = $('.dn[aria-current="page"]', nav);
     if (!on || on.offsetParent === null) { rib.style.opacity = "0"; return; }
     rib.style.opacity = "1";
@@ -117,7 +118,7 @@
     rib.style.height = Math.max(24, on.offsetHeight - 16) + "px";
   }
   addEventListener("resize", ribbon);
-  if (nav) new MutationObserver(ribbon).observe(nav, { attributes: true, subtree: true, attributeFilter: ["aria-current"] });
+  if (nav) new MutationObserver(ribbon).observe(nav, { attributes: true, childList: true, subtree: true, attributeFilter: ["aria-current"] });
 
   /* ---------------------------------------------------------------- 4. numbers count up; the name gets the gold underline */
   function count(delay) {

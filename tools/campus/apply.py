@@ -16,9 +16,9 @@ import hashlib, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC, CAMPUS = ROOT / "tools/campus/src", ROOT / "assets/campus"
 
-PAGE_CSS = {"portal": ["portal.css"], "parent": ["portal.css", "parent.css"], "paper-checker": ["ai.css"]}
-PAGE_JS = {"portal": ["slip.js", "notify.js", "fee.js", "portal.js", "books-data.js", "reader.js", "papers.js", "steps.js", "portal-fx.js"],
-           "parent": ["notify.js", "slip.js", "fee.js", "parent.js"], "paper-checker": ["notify.js", "ai.js"]}
+PAGE_CSS = {"portal": ["portal.css"], "parent": ["portal.css"], "paper-checker": ["ai.css"]}
+PAGE_JS = {"portal": ["slip.js", "notify.js", "fee.js", "live.js", "portal.js", "books-data.js", "reader.js", "papers.js", "steps.js", "portal-fx.js"],
+           "parent": ["notify.js", "slip.js", "fee.js", "live.js", "parent.js", "portal-fx.js"], "paper-checker": ["notify.js", "ai.js"]}
 PRE = {"parent": '<script>window.XA_DB_KEY = "mfm-auth-parent";</script>'}
 SKIP = {"404.html", "offline.html"}
 
@@ -67,7 +67,7 @@ def apply(path):
         s = re.sub(r"<script>\s*/\* AI checker · front end.*?</script>", "", s, flags=re.S)
         s = s.replace('<a class="btn btn-pri btn-lg" href="#workspace">', '<a class="btn btn-pri btn-lg" href="#workspace" id="heroOpen">', 1)
 
-    css = PAGE_CSS.get(slug, []) + ["campus-folio.css"] + (["portal-shell.css", "study.css"] if slug == "portal" else [])
+    css = PAGE_CSS.get(slug, []) + ["campus-folio.css"] + {"portal": ["portal-shell.css", "study.css", "live.css"], "parent": ["portal-shell.css", "study.css", "live.css", "parent.css"]}.get(slug, [])
     head = "".join(f'<link rel="stylesheet" href="/assets/campus/{n}?v={v(n)}">' for n in css)
     if slug == "paper-checker":  # inside the portal's Checker tab: only the checker and the student's own checks
         head = '<script>if(/[?&]embed=1(&|$)/.test(location.search)&&window.top!==window.self)document.documentElement.classList.add("embed");</script>' + head

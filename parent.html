@@ -348,7 +348,7 @@ table.cf.iv{min-width:520px}
 
 <link rel="stylesheet" href="/assets/cmdk.css?v=aaff9a4c">
 <link rel="stylesheet" href="/assets/top.css?v=bcbbfc4a">
-<!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/portal.css?v=4f6de767"><link rel="stylesheet" href="/assets/campus/parent.css?v=b5c06092"><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=3935128e"><!-- campus:head:end -->
+<!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/portal.css?v=4f6de767"><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=3935128e"><link rel="stylesheet" href="/assets/campus/portal-shell.css?v=86378b7b"><link rel="stylesheet" href="/assets/campus/study.css?v=666c6b9b"><link rel="stylesheet" href="/assets/campus/live.css?v=6d23d6fb"><link rel="stylesheet" href="/assets/campus/parent.css?v=e4cc7d0d"><!-- campus:head:end -->
 </head>
 <body data-page="parent" class="fp fp-parent">
 <a class="skip" href="#main">Skip to content</a>
@@ -445,17 +445,17 @@ table.cf.iv{min-width:520px}
   </div>
 </section>
 
-<section class="dash pa-dash" id="paDash" hidden aria-label="Parent dashboard">
+<section class="dash pa-dash" id="paDash" data-view="home" hidden aria-label="Parent dashboard">
   <div class="dash-wrap">
     <aside class="dash-side pa-side">
-      <div class="pa-me"><span class="avatar pa-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="me-tx"><b>Parent access</b><small id="paCount">1 child</small></span></div>
-      <div class="pa-kids-h" id="paKidsH">Your children</div>
-      <div class="pa-kids" id="paKids" role="tablist" aria-label="Choose a child"></div>
+      <div class="me pa-me"><span class="avatar pa-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="me-tx"><b>Parent access</b><small id="paCount">1 child</small></span></div>
+      <span class="dn-g" id="paKidsH">Your children</span>
+      <div class="pa-kids" id="paKids" role="group" aria-label="Choose a child"></div>
       <button class="pa-add" type="button" id="paAdd" data-plain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a child</span></button>
-      <button class="signout" type="button" id="paOut" data-plain aria-label="Sign out of parent access">
-        <span class="so-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg></span>
-        <span class="so-tx"><b>Sign out</b><small>On this phone</small></span>
-      </button>
+      <nav class="dash-nav" id="paNav" aria-label="Sections"></nav>
+      <div class="dn-sheet" id="paSheet" hidden role="dialog" aria-label="More sections"><div class="dn-sheet__h"><b>More</b><button class="dn-sheet__x" type="button" id="paSheetX" aria-label="Close">✕</button></div><div class="dn-sheet__g" id="paSheetG"></div></div>
+      <div class="dn-scrim" id="paScrim" hidden></div>
+      <div class="side-out"><button class="side-so" type="button" id="paOut" data-plain aria-label="Sign out of parent access"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span><b>Sign out</b><small>On this phone</small></span></button></div>
     </aside>
     <div class="dash-main pa-main" id="paMain" aria-live="polite"></div>
   </div>
@@ -519,6 +519,6 @@ table.cf.iv{min-width:520px}
 <script src="/assets/folio/shell.js?v=4fbe5d9c"></script>
 
 
-<!-- campus:tail:start --><script>window.XA_DB_KEY = "mfm-auth-parent";</script><script src="/assets/campus/supabase.js?v=bcb55476"></script><script src="/assets/campus/xa.js?v=d582a3fb"></script><script src="/assets/campus/notify.js?v=081bd2fa"></script><script src="/assets/campus/slip.js?v=2f740f31"></script><script src="/assets/campus/fee.js?v=5a4e9e1d"></script><script src="/assets/campus/parent.js?v=532df58e"></script><script src="/assets/campus/join.js?v=9fbad7ca"></script><!-- campus:tail:end -->
+<!-- campus:tail:start --><script>window.XA_DB_KEY = "mfm-auth-parent";</script><script src="/assets/campus/supabase.js?v=bcb55476"></script><script src="/assets/campus/xa.js?v=d582a3fb"></script><script src="/assets/campus/notify.js?v=081bd2fa"></script><script src="/assets/campus/slip.js?v=2f740f31"></script><script src="/assets/campus/fee.js?v=5a4e9e1d"></script><script src="/assets/campus/live.js?v=3e65c1b9"></script><script src="/assets/campus/parent.js?v=56767a95"></script><script src="/assets/campus/portal-fx.js?v=6ba50207"></script><script src="/assets/campus/join.js?v=9fbad7ca"></script><!-- campus:tail:end -->
 </body>
 </html>

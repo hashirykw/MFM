@@ -7,6 +7,9 @@
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const sfx = k => (XA.sfx && XA.sfx[k] ? XA.sfx[k]() : 0);
   const motion = !XA.reduce && !!Element.prototype.animate;
+  /* the site's top bar stays on screen while signed in: the sidebar and section bar sit just under it */
+  { const top = document.querySelector(".top"), set = () => top && document.documentElement.style.setProperty("--ptop", Math.round(top.getBoundingClientRect().height) + "px");
+    set(); if (top && window.ResizeObserver) new ResizeObserver(set).observe(top); addEventListener("resize", set); }
 
   /* the signed-in parent's children, keyed by student ID */
   const KIDS = {};
@@ -33,7 +36,7 @@
       results: appr.map(r => [r.paper, fmtD(r.at), +r.marks50, 1]).concat((p.waiting || []).filter(w => w.mode === "test").map(w => [w.paper, fmtD(w.at), null, 0])),
       raw: appr, positions: p.positions || [], campusPos: p.campus_position, avgPct: p.avg, skills: skillsOf(p.results || []), reports: p.reports || [], joined: p.joined,
       feedback: (appr.slice().reverse().find(r => r.comment) || {}).comment || "",
-      attendance: p.attendance || [], alerts: p.alerts || [], activity: p.activity || null, assignments: p.assignments || [], ann: (p.announcements || []).map(a => [a.title, a.body || ""]) };
+      attendance: p.attendance || [], alerts: p.alerts || [], activity: p.activity || null, assignments: p.assignments || [], live: p.live || null, ann: (p.announcements || []).map(a => [a.title, a.body || ""]) };
   }
 
   /* average % by kind of task over the last 5 marked answers of each kind (practice and tests) */
@@ -93,7 +96,7 @@
   }
   /* what the child gets in their student portal (shown at the foot of each child's page) */
   function portalGives(fn) {
-    const items = [["paper checking", "Typed or photographed answers marked against the Cambridge criteria, with comments and a model answer"],
+    const items = [["Paper checking", "Typed or photographed answers marked against the Cambridge criteria, with comments and a model answer"],
       ["Tests checked before Sir", "Every test is checked by the MFM team, then Sir Fazil approves the marks"], ["Recorded lectures", "Each class, to watch again"],
       ["Notes and handbooks", "Sir Fazil's notes by topic and his books, page for page"], ["Past papers", "With mark schemes and examiner reports"],
       ["Progress line", "Every marked answer, with the change since the start"], ["Top 3 mistakes", "Counted from their own answers, with how to fix each"],
@@ -126,27 +129,15 @@
     const n = state.codes.length;
     $("paCount").textContent = n + (n === 1 ? " child" : " children");
     kidsEl.innerHTML = state.codes.map(c => {
-      const k = KIDS[c], d = done(k), last = d[d.length - 1], on = c === state.cur, mv = moved(k);
-      return `<button type="button" role="tab" class="pa-kid${on ? " on" : ""}" data-c="${c}" aria-selected="${on}" style="--kc:${k.color}">
-        <span class="avatar pa-kav">${esc(k.name[0])}</span>
-        <span class="pa-kt"><b data-pos="${lastPos(k) ? posTxt(lastPos(k)) + " · " : ""}${k.code}">${esc(first(k))}</b><small>${k.fee && k.fee.due ? '<i class="pa-feedot">Fee due</i> · ' : ""}${k.code} · ${esc(k.short)}</small></span>
-        <span class="pa-kpos"><b>${lastPos(k) ? posTxt(lastPos(k)) : "–"}</b><small class="${mv > 0 ? "up" : mv < 0 ? "down" : ""}">${mv > 0 ? "▲" + mv : mv < 0 ? "▼" + -mv : "–"}</small></span>
+      const k = KIDS[c], on = c === state.cur, mv = moved(k), pos = lastPos(k);
+      return `<button type="button" class="pa-kid${on ? " on" : ""}" data-c="${c}" aria-pressed="${on}" style="--kc:${k.color}">
+        <span class="pa-kav" aria-hidden="true">${esc(k.name[0])}</span>
+        <span class="pa-kt"><b>${esc(first(k))}</b><small>${k.fee && k.fee.due ? '<i class="pa-feedot">Fee due</i> · ' : ""}${k.code} · ${esc(k.short)}</small></span>
+        ${pos ? `<span class="pa-kpos"><b>${posTxt(pos)}</b>${mv ? `<small class="${mv > 0 ? "up" : "down"}">${mv > 0 ? "▲" + mv : "▼" + -mv}</small>` : ""}</span>` : ""}
       </button>`;
     }).join("");
-    $("paKidsH").hidden = n < 2;
     $("paAdd").hidden = false;
-    moveInd();
   }
-  /* sliding highlight behind the selected child, like the timetable's day picker */
-  const ind = document.createElement("span"); ind.className = "pa-ind"; ind.setAttribute("aria-hidden", "true");
-  function moveInd() {
-    if (!ind.isConnected) kidsEl.prepend(ind);
-    const b = kidsEl.querySelector(".pa-kid.on"); if (!b || !b.offsetWidth) { ind.style.opacity = 0; return; }
-    ind.style.opacity = 1; ind.style.width = b.offsetWidth + "px"; ind.style.height = b.offsetHeight + "px";
-    ind.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`; requestAnimationFrame(() => ind.classList.add("ready"));
-    if (kidsEl.scrollWidth > kidsEl.clientWidth) { const l = b.offsetLeft - (kidsEl.clientWidth - b.offsetWidth) / 2; kidsEl.scrollTo({ left: l, behavior: motion ? "smooth" : "auto" }); }
-  }
-  if (window.ResizeObserver) new ResizeObserver(() => moveInd()).observe(kidsEl);
   kidsEl.addEventListener("click", e => { const b = e.target.closest(".pa-kid"); if (b) pick(b.dataset.c); });
   kidsEl.addEventListener("keydown", e => {
     if (!["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.key)) return; e.preventDefault();
@@ -157,13 +148,13 @@
   /* ---------- the selected child ---------- */
   function marksChart(k) {
     if (!k.results.some(r => r[2] != null)) return `<p class="muted">The marks chart starts with ${esc(first(k))}'s first approved test.</p>`;
-    const narrow = innerWidth < 600, d = k.results.filter(r => r[2] != null), W = narrow ? 340 : 640, H = narrow ? 220 : 230, P = narrow ? 28 : 34, bw = (W - P * 2) / d.length;
+    const narrow = innerWidth < 600, d = k.results.filter(r => r[2] != null), W = narrow ? 340 : 640, H = narrow ? 220 : 230, P = narrow ? 36 : 42, bw = (W - P * 2) / d.length;
     const bars = d.map((r, i) => {
       const h = (r[2] / 50) * (H - P * 2), x = P + i * bw + bw * .2, y = H - P - h, last = i === d.length - 1;
       return `<rect x="${x}" y="${y}" width="${bw * .6}" height="${h}" rx="8" fill="${last ? "#195739" : "#141A16"}"/><text x="${x + bw * .3}" y="${y - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="#141A16">${Math.round(r[2] * 2)}%</text><text x="${x + bw * .3}" y="${H - P + 16}" text-anchor="middle" font-size="10.5" fill="#5C655F">${r[1]}</text>`;
     }).join("");
     const grid = [0, 25, 50].map(v => { const y = H - P - (v / 50) * (H - P * 2); return `<line x1="${P}" x2="${W - P}" y1="${y}" y2="${y}" stroke="rgba(20,26,22,.1)"/><text x="${P - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5C655F">${v * 2}%</text>`; }).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(first(k))}'s test marks from ${d[0][2]} to ${d[d.length - 1][2]} %" font-family="Onest, sans-serif">${grid}${bars}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(first(k))}'s test marks from ${d[0][2]} to ${d[d.length - 1][2]} %" font-family="Archivo, sans-serif">${grid}${bars}</svg>`;
   }
   function posChart(k) {
     if (k.positions.length < 2) return `<p class="muted">The position line starts after ${esc(first(k))}'s second approved test.</p>`;
@@ -171,7 +162,7 @@
     const max = Math.max(...P) + 2, x = i => px + i * ((W - px * 2) / Math.max(1, P.length - 1)), y = v => py + (v - 1) / (max - 1) * (H - py * 2);
     const line = P.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
     const dots = P.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === P.length - 1 ? 7 : 5}" fill="${i === P.length - 1 ? "#195739" : "#141A16"}"/><text x="${x(i)}" y="${y(v) - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#141A16">${posTxt(v)}</text><text x="${x(i)}" y="${H - 4}" text-anchor="middle" font-size="10.5" fill="#5C655F">${d[i] ? d[i][1] : ""}</text>`).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Class position from ${posTxt(P[0])} to ${posTxt(P[P.length - 1])}" font-family="Onest, sans-serif"><text x="4" y="${py + 4}" font-size="10" fill="#5C655F">1st</text><path d="${line}" fill="none" stroke="#195739" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Class position from ${posTxt(P[0])} to ${posTxt(P[P.length - 1])}" font-family="Archivo, sans-serif"><text x="4" y="${py + 4}" font-size="10" fill="#5C655F">1st</text><path d="${line}" fill="none" stroke="#195739" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
   }
   function childHTML(c) {
     const k = KIDS[c], a = avg(k), si = stageOf(a), st = STAGES[si], nx = STAGES[si + 1], d = done(k), last = d[d.length - 1], mv = moved(k), fn = esc(first(k));
@@ -192,8 +183,7 @@
           <div class="pa-mark"><b>${k.real && k.raw.length ? k.raw[k.raw.length - 1].marks : last[2]}<small>/${k.real && k.raw.length ? k.raw[k.raw.length - 1].max : 50}</small></b><span><strong>${esc(last[0])}</strong><small>${last[1]} · approved by Sir Fazil</small></span></div>
           ${k.feedback ? `<blockquote class="pa-fb"><span>Sir Fazil's comment</span>${esc(k.feedback)}</blockquote>` : ""}
         </article>`,
-      `<article class="card next glass glass-ink pa-next"><span class="card-k">Next class</span><h3>${nextClass(k)}</h3><p>${esc(k.campus)} · ${esc(k.batch)}</p>
-          <a class="btn btn-bone btn-sm" href="/#timetable">Full timetable</a></article>`,
+      nextCard(k, fn, wa),
       `<article class="card wait"><span class="card-k">Waiting for Sir Fazil</span>${wait.length ? `<ul class="mini">${wait.map(w => `<li><span>${esc(w[0])}</span><span>${w[1]}</span></li>`).join("")}</ul><p class="muted pa-small">Marks appear here once Sir Fazil approves them.</p>` : `<p class="muted pa-small">Nothing waiting. Every test so far is approved.</p>`}</article>`,
       !marked ? "" : `<article class="card stage-card pa-wide"><span class="card-k">Stage</span>
           <div class="stages">${STAGES.map((x, i) => `<span class="stg${i === si ? " on" : i < si ? " done" : ""}" style="--sc:${x[2]}"><i></i><b>${x[0]}</b><small>${x[1]}%+</small></span>`).join("")}</div>
@@ -214,43 +204,83 @@
           ${k.real ? "" : `<button class="btn btn-line btn-sm" type="button" data-remove="${c}" data-plain>Remove ${fn} from this phone</button>`}</div>
         </article>
         ${portalGives(fn)}`;
-    const asg = asgCard(k);
-    const TABS = [["overview", "Overview", ov], ["marks", "Marks", marks, k.results.filter(r => r[3]).length],
-      ["reports", "Reports", reportHTML(k, k.repI || 0), k.reports.length], ["attendance", "Attendance", attCard(k) + actCard(k)],
-      ...(asg ? [["assignments", "Assignments", asg, (k.assignments || []).length]] : []), ["messages", "Messages", msgs, k.real ? k.ann.length : 0]];
-    if (!TABS.some(t => t[0] === tab)) tab = "overview";
+    const asg = asgCard(k), live = k.live && window.XA_LIVE && XA_LIVE.html ? XA_LIVE.html(k.live, first(k)) : "";
+    SECS = [["home", "Overview", `${first(k)}'s week at a glance`, ov], ["marks", "Marks", "Tests, skills and position", marks],
+      ["reports", "Reports", "Progress, period by period", reportHTML(k, k.repI || 0), k.reports.length], ["attendance", "Attendance", "Classes and time online", attCard(k) + actCard(k)],
+      ...(asg ? [["assignments", "Assignments", "Sent, missed and marked", asg, (k.assignments || []).length]] : []),
+      ...(live ? [["live", "Live classes", "What's on and what's next", live, k.live.now ? "Live" : 0]] : []),
+      ["messages", "Messages", "News and Sir Fazil's team", msgs, k.real ? k.ann.length : 0]];
+    if (!SECS.some(t => t[0] === tab)) tab = "home";
+    const at = k.attendance.filter(x => (Date.now() - new Date(x.d)) / 864e5 <= 30), here = at.filter(x => x.s !== "absent").length, lr = k.raw[k.raw.length - 1];
+    const stats = [["Average", marked ? Math.round(a) + "<small>%</small>" : "–", marked ? `across ${d.length} approved test${d.length > 1 ? "s" : ""}` : "after the first approved test"],
+      ["Position", pos ? "#" + pos : "–", pos ? "in Sir Fazil's class" : "after the first approved test"],
+      ["Latest test", lr ? Math.round(lr.marks / lr.max * 100) + "<small>%</small>" : "–", lr ? "approved by Sir Fazil" : "nothing marked yet"],
+      ["Attendance", at.length ? Math.round(here / at.length * 100) + "<small>%</small>" : "–", at.length ? "last 30 days" : "not marked yet"]];
+    dash.dataset.view = tab;
     return `
+      <div class="ps-bar"><div class="ps-bar-t"><b id="paTitle"></b><small id="paSub"></small></div>
+        <div class="ps-bar-r"><span class="pa-who"><b>${fn}</b><small>${esc(k.id)}</small></span><span class="ps-av" aria-hidden="true"><span class="me-av">${esc(k.name[0])}</span></span></div></div>
       <div class="dash-top">
-        <div><h1>${fn}'s progress</h1><p class="muted">${esc(k.syllabus)} · ${esc(k.campus)}</p></div>
+        <div class="ps-hi"><p class="ps-kick">${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
+          <h2 class="dash-hello"><em class="fx-name">${fn}'s</em> progress</h2><p class="ps-lede">${esc(k.syllabus)} · ${esc(k.campus)}</p></div>
+        <div class="ps-stats" aria-label="${fn}'s numbers">${stats.map(x => `<div class="ps-st"><span>${x[0]}</span><b>${x[1]}</b><small>${esc(x[2])}</small></div>`).join("")}</div>
       </div>
-      <nav class="pa-tabs" role="tablist" aria-label="${fn}'s sections">${TABS.map(([id, label, , n], i) => `<button class="pa-tab" type="button" role="tab" id="pt-${id}" data-pt="${id}" aria-controls="pp-${id}" aria-selected="${id === tab}" tabindex="${id === tab ? 0 : -1}"><i aria-hidden="true">${String(i + 1).padStart(2, "0")}</i><span>${label}</span>${n ? `<em>${n}</em>` : ""}</button>`).join("")}</nav>
-      ${TABS.map(([id, , html]) => `<section class="pa-pane" id="pp-${id}" role="tabpanel" aria-labelledby="pt-${id}" data-pp="${id}"${id === tab ? "" : " hidden"}><div class="home-grid pa-grid">${html}</div></section>`).join("")}`;
+      ${SECS.map(([id, label, , html]) => `<section class="view pa-pane" data-view="${id}" aria-label="${label}"${id === tab ? "" : " hidden"}>${id === "live" ? html : `<div class="home-grid pa-grid">${html}</div>`}</section>`).join("")}`;
+  }
+  /* the next live class when one is planned; otherwise where class times come from */
+  function nextCard(k, fn, wa) {
+    const n = k.live && !k.live.now && (k.live.next || []).find(x => new Date(x.starts_at).getTime() + (x.minutes || 60) * 60e3 > Date.now()), now = k.live && k.live.now, set = k.classes.length ? nextClass(k) : "";
+    if (now || n) return `<article class="card next pa-next"><span class="card-k">${now ? "Live now" : "Next live class"}</span><h3>${esc((now || n).title)}</h3><p>${now ? `${fn} can join from the student portal.` : esc(XA_LIVE.when(n.starts_at)) + (n.minutes ? ` · ${n.minutes} min` : "")}</p>
+          <button class="btn btn-bone btn-sm" type="button" data-go="live">See live classes</button></article>`;
+    return `<article class="card next pa-next"><span class="card-k">Classes</span><h3>${set ? esc(set) : esc(k.campus)}</h3><p>${k.batch ? esc(k.batch) + ". " : ""}Ask Sir Fazil's team for ${fn}'s class days and times.</p>
+          <a class="btn btn-bone btn-sm" href="${wa}" target="_blank" rel="noopener">Message the team</a></article>`;
   }
 
-  /* tabs: one section at a time, remembered for this visit */
-  let tab = (() => { try { return sessionStorage.getItem("pa-tab") || "overview"; } catch (e) { return "overview"; } })();
-  function setTab(id, focus) {
-    const btn = main.querySelector(`[data-pt="${id}"]`); if (!btn) return;
+  /* ---------- sections: the same numbered sidebar as the student portal (a bar with More on phones) ---------- */
+  const IC = p => `<span class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const ICON = { home: '<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', marks: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+    reports: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', attendance: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="m9 15 2 2 4-4"/>',
+    assignments: '<path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 13 2 2 4-4"/>', live: '<circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/>',
+    messages: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>' };
+  const MORE = '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>';
+  const navEl = $("paNav"), sheet = $("paSheet"), scrim = $("paScrim");
+  let SECS = [], navKey = "";
+  const setSheet = o => { sheet.hidden = !o; scrim.hidden = !o; const m = $("paMore"); if (m) m.setAttribute("aria-expanded", o ? "true" : "false"); };
+  function renderNav() {
+    const bar = ["home", "marks", "attendance", "live", "reports"].filter(i => SECS.some(s => s[0] === i)).slice(0, 4);   /* phones: these four, the rest under More */
+    const key = JSON.stringify(SECS.map(s => [s[0], s[4] || 0]));
+    if (key !== navKey) {
+      navKey = key;
+      const tag = (id, n) => n ? `<b class="dn-n${id === "live" ? " lv-n" : ""}">${n}</b>` : "";
+      navEl.innerHTML = `<span class="dn-g">Progress</span>` + SECS.map(([id, label, , , n], i) => `<button class="dn${bar.includes(id) ? "" : " pa-inmore"}" type="button" data-v="${id}"><i class="dn-no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</i>${IC(ICON[id])}<span class="dn-tx"><span class="dn-t">${label}</span></span>${tag(id, n)}</button>`).join("")
+        + `<button class="dn-mo" type="button" id="paMore" aria-expanded="false" aria-controls="paSheet">${IC(MORE)}<span class="dn-tx"><span class="dn-t">More</span></span></button>`;
+      $("paSheetG").innerHTML = SECS.filter(s => !bar.includes(s[0])).map(([id, label, subt]) => `<button class="dn dns" type="button" data-v="${id}">${IC(ICON[id])}<span class="dns-tx"><b>${label}</b><small>${esc(subt)}</small></span></button>`).join("");
+    }
+    const s = SECS.find(x => x[0] === tab);
+    dash.querySelectorAll(".dash-side .dn").forEach(b => { if (b.dataset.v === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    if (s && $("paTitle")) { $("paTitle").textContent = s[1]; $("paSub").textContent = s[2]; }
+  }
+  /* one section at a time, remembered for this visit */
+  let tab = (() => { try { return sessionStorage.getItem("pa-tab") || "home"; } catch (e) { return "home"; } })();
+  function setTab(id) {
+    if (!SECS.some(s => s[0] === id)) return;
     tab = id; try { sessionStorage.setItem("pa-tab", id); } catch (e) {}
-    main.querySelectorAll("[data-pt]").forEach(b => { const on = b === btn; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
-    main.querySelectorAll("[data-pp]").forEach(p => { p.hidden = p.dataset.pp !== id; });
-    if (focus) btn.focus();
-    btn.scrollIntoView({ block: "nearest", inline: "center", behavior: motion ? "smooth" : "auto" });
-    const bar = main.querySelector(".pa-tabs"); if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start", behavior: motion ? "smooth" : "auto" });
+    main.querySelectorAll(".pa-pane").forEach(p => { p.hidden = p.dataset.view !== id; });
+    dash.dataset.view = id; renderNav();
+    scrollTo({ top: 0, behavior: motion && innerWidth < 1000 ? "smooth" : "auto" });
     sfx("tap");
   }
-  main.addEventListener("click", e => { const b = e.target.closest("[data-pt]"); if (b) setTab(b.dataset.pt); });
-  main.addEventListener("keydown", e => {
-    const b = e.target.closest("[data-pt]"); if (!b || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
-    const all = [...main.querySelectorAll("[data-pt]")], i = all.indexOf(b);
-    const j = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length;
-    e.preventDefault(); setTab(all[j].dataset.pt, true);
+  dash.addEventListener("click", e => {
+    if (e.target.closest("#paMore")) return setSheet(sheet.hidden);
+    const b = e.target.closest(".dn[data-v], [data-go]"); if (b) { setSheet(false); setTab(b.dataset.v || b.dataset.go); }
   });
+  scrim.addEventListener("click", () => setSheet(false)); $("paSheetX").addEventListener("click", () => setSheet(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) { setSheet(false); $("paMore").focus(); } });
 
   /* attendance: only the classes the campus marked; a red note if the 3-in-a-row alert went out */
   /* time on the website: the last 7 days, live */
   const AREA = { lectures: "Watching lectures", books: "Reading notes and books", papers: "Past papers", practice: "Timed practice",
-    ai_checker: "paper checking", portal: "Portal", website: "Sir Fazil's website" };
+    ai_checker: "Paper checking", portal: "Portal", website: "Sir Fazil's website" };
   const mins = m => { m = Math.round(+m || 0); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`; };
   /* Sir Fazil's assignments: sent or not, marks, and the class average beside each */
   function asgCard(k) {
@@ -299,15 +329,15 @@
     state.cur = c; save(state); renderKids();
     if (same && !quiet) return;
     const html = childHTML(c);
-    if (quiet || !motion || !main.innerHTML) { main.innerHTML = html; return; }
+    if (quiet || !motion || !main.innerHTML) { main.innerHTML = html; renderNav(); return; }
     const dir = to >= from ? 1 : -1; sfx("swap");
     const token = main._t = (main._t || 0) + 1;
     main.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateY(${-dir * 10}px)` }], { duration: 150, easing: "cubic-bezier(.5,0,.9,.4)", fill: "forwards" }).finished.then(() => {
       if (token !== main._t) return;
-      main.innerHTML = html; main.getAnimations().forEach(x => x.cancel());
-      main.querySelectorAll(".dash-top, .pa-grid > *").forEach((el, i) => el.animate([{ opacity: 0, transform: `translateY(${dir * 18}px) scale(.99)` }, { opacity: 1, transform: "none" }], { duration: 440, delay: Math.min(i, 8) * 45, easing: "cubic-bezier(.18,.9,.25,1.1)", fill: "backwards" }));
+      main.innerHTML = html; renderNav(); main.getAnimations().forEach(x => x.cancel());
+      main.querySelectorAll(".dash-top, .pa-pane:not([hidden]) .pa-grid > *, .pa-pane:not([hidden]) .lvp > *").forEach((el, i) => el.animate([{ opacity: 0, transform: `translateY(${dir * 18}px) scale(.99)` }, { opacity: 1, transform: "none" }], { duration: 440, delay: Math.min(i, 8) * 45, easing: "cubic-bezier(.18,.9,.25,1.1)", fill: "backwards" }));
     });
-    if (innerWidth < 1000) { const y = dash.getBoundingClientRect().top + scrollY - 70; if (scrollY > y) scrollTo({ top: y, behavior: motion ? "smooth" : "auto" }); }
+    if (innerWidth < 1000 && !quiet) scrollTo({ top: 0, behavior: motion ? "smooth" : "auto" });
   }
 
   /* ---------- fee due: the parent can send the child's fee slip from here (fee.js) ---------- */
@@ -321,7 +351,7 @@
   function show() {
     const on = !!(state && state.codes.length && state.codes.every(c => KIDS[c]));
     auth.hidden = on; dash.hidden = !on; document.body.classList.toggle("portal-in", on);
-    if (on) { if (!state.codes.includes(state.cur)) state.cur = state.codes[0]; main.innerHTML = ""; pick(state.cur, true); requestAnimationFrame(moveInd); }
+    if (on) { if (!state.codes.includes(state.cur)) state.cur = state.codes[0]; main.innerHTML = ""; pick(state.cur, true); }
   }
   /* the signed-in parent's children, fresh from the database (cached on this phone for an instant open next time) */
   async function loadKids() {
@@ -329,11 +359,12 @@
     if (error) return false;
     const list = [];
     for (const k of kids || []) {
-      const [{ data: p }, { data: reps }, { data: act }, { data: asg }, { data: fee }] = await Promise.all([DB.rpc("student_progress", { p_student: k.student_id }), DB.rpc("student_reports", { p_student: k.student_id }),
+      const [{ data: p }, { data: reps }, { data: act }, { data: asg }, { data: fee }, { data: lv }] = await Promise.all([DB.rpc("student_progress", { p_student: k.student_id }), DB.rpc("student_reports", { p_student: k.student_id }),
         DB.rpc("student_activity_summary", { p_student: k.student_id }), DB.rpc("assignment_student", { p_student: k.student_id }),
-        DB.rpc("fee_state", { p_student: k.student_id }).then(r => r, () => ({ data: null }))]);
+        DB.rpc("fee_state", { p_student: k.student_id }).then(r => r, () => ({ data: null })),
+        DB.rpc("live_for_child", { p_student: k.student_id }).then(r => r, () => ({ data: null }))]);
       if (p && p.ok) { p.reports = Array.isArray(reps) ? reps : []; p.activity = act && act.ok ? act : null; p.assignments = asg && asg.ok ? asg.list : [];
-        p.sid = k.student_id; p.fee = fee && fee.ok ? fee : null; list.push(p); }
+        p.sid = k.student_id; p.fee = fee && fee.ok ? fee : null; p.live = lv && lv.ok ? { now: lv.now, next: lv.next || [], past: lv.past || [] } : null; list.push(p); }
     }
     Object.keys(KIDS).forEach(c => { if (KIDS[c].real) delete KIDS[c]; });
     list.forEach((p, i) => { KIDS[p.id] = kidFrom(p, i); });
@@ -427,7 +458,7 @@
     if (error) return;                                     /* offline: keep showing the saved copy */
     if (!me || !me.ok || me.role !== "parent" || me.status !== "active") { state = null; save(null); await DB.auth.signOut({ scope: "local" }); return show(); }
     if (await loadKids()) { const cur = state.cur; renderKids(); pick(cur, true); show();
-      const h = location.hash.slice(1), to = h === "report" ? "reports" : h === "attendance" || h === "activity" ? "attendance" : "";
+      const h = location.hash.slice(1), to = h === "report" ? "reports" : h === "attendance" || h === "activity" ? "attendance" : ["live", "assignments", "marks", "messages"].includes(h) ? h : "";
       if (to) requestAnimationFrame(() => { setTab(to); const r = $(h); if (r) r.scrollIntoView({ block: "start" }); }); }
     window.XA_NOTIFY && XA_NOTIFY.start(DB);
   })();

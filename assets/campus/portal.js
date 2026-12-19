@@ -745,6 +745,12 @@
       return /^[A-Za-z0-9_-]{6,20}$/.test(o) ? o : "";
     } catch (e) { return ""; }
   }
+  /* Live classes → "Watch again": the saved recording, in the lecture player */
+  document.addEventListener("click", e => { const b = e.target.closest("[data-live-lec]"); if (!b) return;
+    const l = D.lectures.find(x => x[4] === b.dataset.liveLec); XA.sfx.tap();
+    ["plExtra", "plRate"].forEach(i => { const n = document.getElementById(i); if (n) n.hidden = true; });
+    if (l) document.getElementById("pl-title").textContent = lecTitle(l);
+    openLecture(b.dataset.liveLec); });
   async function openLecture(lid) {
     if (FEE) return feeOpen();
     player.classList.remove("is-max"); vpEl && vpEl.classList.remove("is-fs");
@@ -970,7 +976,7 @@
         try { const c = JSON.parse(localStorage.getItem(cacheKey(s.id))); if (c && c.ok) useProgress(c); } catch (e) {}
       }
       attendanceCard();
-      render(s); curView = null; go(["#books", "#assignments", "#lectures"].includes(location.hash) ? location.hash.slice(1) : "home");
+      render(s); curView = null; go(["#books", "#assignments", "#lectures", "#live"].includes(location.hash) ? location.hash.slice(1) : "home");
       loadLectures(); feeRefresh();
       const want = lecInUrl(); if (want) openLecture(want);
     }

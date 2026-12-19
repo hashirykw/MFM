@@ -31,17 +31,17 @@
   </div>
 </section>
 
-<section class="dash pa-dash" id="paDash" hidden aria-label="Parent dashboard">
+<section class="dash pa-dash" id="paDash" data-view="home" hidden aria-label="Parent dashboard">
   <div class="dash-wrap">
     <aside class="dash-side pa-side">
-      <div class="pa-me"><span class="avatar pa-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="me-tx"><b>Parent access</b><small id="paCount">1 child</small></span></div>
-      <div class="pa-kids-h" id="paKidsH">Your children</div>
-      <div class="pa-kids" id="paKids" role="tablist" aria-label="Choose a child"></div>
+      <div class="me pa-me"><span class="avatar pa-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="me-tx"><b>Parent access</b><small id="paCount">1 child</small></span></div>
+      <span class="dn-g" id="paKidsH">Your children</span>
+      <div class="pa-kids" id="paKids" role="group" aria-label="Choose a child"></div>
       <button class="pa-add" type="button" id="paAdd" data-plain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a child</span></button>
-      <button class="signout" type="button" id="paOut" data-plain aria-label="Sign out of parent access">
-        <span class="so-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg></span>
-        <span class="so-tx"><b>Sign out</b><small>On this phone</small></span>
-      </button>
+      <nav class="dash-nav" id="paNav" aria-label="Sections"></nav>
+      <div class="dn-sheet" id="paSheet" hidden role="dialog" aria-label="More sections"><div class="dn-sheet__h"><b>More</b><button class="dn-sheet__x" type="button" id="paSheetX" aria-label="Close">✕</button></div><div class="dn-sheet__g" id="paSheetG"></div></div>
+      <div class="dn-scrim" id="paScrim" hidden></div>
+      <div class="side-out"><button class="side-so" type="button" id="paOut" data-plain aria-label="Sign out of parent access"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span><b>Sign out</b><small>On this phone</small></span></button></div>
     </aside>
     <div class="dash-main pa-main" id="paMain" aria-live="polite"></div>
   </div>

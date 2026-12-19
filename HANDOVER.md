@@ -20,7 +20,7 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
 1. Edit files. Inner pages get styles from `assets/folio/*.css`; the newest shared additions are in `assets/folio/pages.css`.
 2. Bump the cache-busting `?v=` of any changed CSS/JS in every page. Use the md5 of the file's contents, first 8 characters.
    A short Python loop over `*.html` replacing `(/assets/...\.(css|js))\?v=\w+` does it. `config.js` uses a counter (now `?v=24`).
-3. Bump `VERSION` in `sw.js` (now `mfm-v123`) so installed copies refresh.
+3. Bump `VERSION` in `sw.js` (now `mfm-v140`) so installed copies refresh.
 4. `node tools/check-wording.mjs`, then commit and push to `main`.
 
 ## Map of the site
@@ -40,6 +40,12 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
   - `join.js`: register: new student (two phones, nearest campus, online option) or existing student (campus code,
     GR, selfie, fee slip).
   - `notify.js`: the bell and notification sheet; `ai.js`: answer checking.
+  - **Parent portal (19 Dec)**: `/parent` uses the student portal's shell (`portal-shell.css`, `study.css`, `live.css`, then
+    `parent.css` last; `portal-fx.js` too). `parent.js` draws the numbered sidebar (`SECS` / `renderNav`); phones show four
+    sections and the rest under More. Change the shell once and both portals follow.
+  - **Live classes section (19 Dec)**: `live.js` draws it for students (`#lvPage`) and, read-only, for parents (`XA_LIVE.html`).
+    Planned classes come from the `live_schedule` table and the `live_for_child` RPC (ADMIN-MFM migration 0107). Until that
+    migration is applied, "Coming up" and the parents' Live section stay hidden by themselves; live now and past classes work.
 - `api/book.js` (Vercel function): serves encrypted notes pages. `BOOKS_KEY` is only in Vercel env. Free books `nt-*` open
   with a reader pass (`X-Reader` → `reader_ok`).
 - `sw.js`: offline cache + push notification display.
