@@ -157,8 +157,8 @@
   html[data-theme] body.fp .c-switch{position:relative!important;top:0!important}
   html[data-theme] body.fp .script-body p{display:block!important;-webkit-line-clamp:unset!important;line-clamp:none!important;overflow:visible!important;text-overflow:clip!important;max-height:none!important}
   html[data-theme] body.fp #free-check .fc-path-cta{display:none!important}
-  html[data-theme] body.fp #sample .comment{margin:0 12px 12px!important;width:auto!important;max-width:none!important;padding:10px 12px!important;box-sizing:border-box!important}
-  html[data-theme] body.fp #sample .comment :is(b,span){font-size:.78rem!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .comment{margin:0 12px 12px!important;width:auto!important;max-width:none!important;padding:10px 12px!important;box-sizing:border-box!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .comment :is(b,span){font-size:.78rem!important}
   html[data-theme] body.fp .sample-hint,html[data-theme] body.fp .tap-hint{padding:10px 12px!important;font-size:.76rem!important}
 
   /* step cards: one tidy row each */
@@ -190,39 +190,60 @@
   html[data-theme] body.fp .score-card .score-top p{font-size:.72rem!important;margin:4px 0 6px!important}
 
   /* marked answer: smaller, tighter green cards */
-  html[data-theme] body.fp #sample .sample-grid{gap:10px!important}
-  html[data-theme] body.fp #sample .script-head{padding:10px 12px!important;gap:4px!important}
-  html[data-theme] body.fp #sample .script-head span:first-child{font-size:.56rem!important;letter-spacing:.16em!important}
-  html[data-theme] body.fp #sample .script-head span:last-child{font-size:.72rem!important;line-height:1.4!important}
-  html[data-theme] body.fp #sample .script-body{padding:10px 12px!important;gap:8px!important;background:none!important}
-  html[data-theme] body.fp #sample .script-body p,html[data-theme] body.fp #sample .script-body :is(span,mark,b){font-size:.74rem!important;line-height:1.55!important}
-  html[data-theme] body.fp #sample .comment{margin:0 10px 10px!important;padding:8px 10px!important;border-radius:10px!important}
-  html[data-theme] body.fp #sample .comment :is(b,span){font-size:.7rem!important;line-height:1.4!important}
-  html[data-theme] body.fp #sample .score-card{padding:12px!important}
-  html[data-theme] body.fp #sample .score-card .score-top{grid-template-columns:68px minmax(0,1fr)!important;gap:10px!important}
-  html[data-theme] body.fp #sample .score-card .big-ring{width:68px!important;height:68px!important}
-  html[data-theme] body.fp #sample .score-card .big-ring span{font-size:1.35rem!important}
-  html[data-theme] body.fp #sample .score-card .score-top .h3{font-size:.78rem!important;line-height:1.15!important}
-  html[data-theme] body.fp #sample .score-card .score-top p{font-size:.66rem!important;margin:2px 0 4px!important}
-  html[data-theme] body.fp #sample .score-card .status-pill{font-size:.56rem!important;padding:3px 8px!important}
-  html[data-theme] body.fp #sample .score-card .bars{gap:6px!important;margin:10px 0!important}
-  html[data-theme] body.fp #sample .score-card .bar-lbl :is(span,b){font-size:.66rem!important}
-  html[data-theme] body.fp #sample .score-card .bar-track{height:5px!important;margin-top:3px!important}
-  html[data-theme] body.fp #sample .score-card .ai-tabs{margin-bottom:8px!important;padding:3px!important}
-  html[data-theme] body.fp #sample .score-card .ai-tabs button{font-size:.5rem!important;padding:7px 8px!important;min-height:0!important}
-  html[data-theme] body.fp #sample .score-card .fb{gap:4px!important;margin:0 0 8px!important}
-  html[data-theme] body.fp #sample .score-card .fb li{font-size:.7rem!important;line-height:1.4!important;padding:2px 0 2px 24px!important;min-height:0!important}
-  html[data-theme] body.fp #sample .score-card .fb li::before{width:16px!important;height:16px!important;font-size:.6rem!important;top:2px!important}
-  html[data-theme] body.fp #sample .score-card .fb-sir{font-size:.7rem!important;line-height:1.45!important;padding:8px 10px!important;margin:0!important}
-  html[data-theme] body.fp #sample .score-card .fb-sir b{font-size:.56rem!important}
-  html[data-theme] body.fp #sample .score-card{gap:10px!important;row-gap:10px!important}
-  html[data-theme] body.fp #sample .score-card .bars{margin:0!important;padding:0!important}
-  html[data-theme] body.fp #sample .score-card .ai-tabs{margin:0!important;min-height:0!important}
-  html[data-theme] body.fp #sample .score-card .ai-tabs button{height:auto!important}
-  html[data-theme] body.fp #sample .score-card .tab-panel{margin:0!important;padding:0!important}
-  html[data-theme] body.fp #sample .script{padding-bottom:0!important}
-  html[data-theme] body.fp #sample .script .comment{margin-bottom:10px!important}
-  html[data-theme] body.fp #sample .score-card .model{font-size:.72rem!important;line-height:1.5!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .sample-grid{gap:10px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .script-head{padding:10px 12px!important;gap:4px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .script-head span:first-child{font-size:.56rem!important;letter-spacing:.16em!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .script-head span:last-child{font-size:.72rem!important;line-height:1.4!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .script-body{padding:10px 12px!important;gap:8px!important;background:none!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .script-body p,html[data-theme] body.fp :is(#sample,.m-sheet) .script-body :is(span,mark,b){font-size:.74rem!important;line-height:1.55!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .comment{margin:0 10px 10px!important;padding:8px 10px!important;border-radius:10px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .comment :is(b,span){font-size:.7rem!important;line-height:1.4!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card{padding:12px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .score-top{grid-template-columns:68px minmax(0,1fr)!important;gap:10px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .big-ring{width:68px!important;height:68px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .big-ring span{font-size:1.35rem!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .score-top .h3{font-size:.78rem!important;line-height:1.15!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .score-top p{font-size:.66rem!important;margin:2px 0 4px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .status-pill{font-size:.56rem!important;padding:3px 8px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .bars{gap:6px!important;margin:10px 0!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .bar-lbl :is(span,b){font-size:.66rem!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .bar-track{height:5px!important;margin-top:3px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .ai-tabs{margin-bottom:8px!important;padding:3px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .ai-tabs button{font-size:.5rem!important;padding:7px 8px!important;min-height:0!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .fb{gap:4px!important;margin:0 0 8px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .fb li{font-size:.7rem!important;line-height:1.4!important;padding:2px 0 2px 24px!important;min-height:0!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .fb li::before{width:16px!important;height:16px!important;font-size:.6rem!important;top:2px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .fb-sir{font-size:.7rem!important;line-height:1.45!important;padding:8px 10px!important;margin:0!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .fb-sir b{font-size:.56rem!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card{gap:10px!important;row-gap:10px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .bars{margin:0!important;padding:0!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .ai-tabs{margin:0!important;min-height:0!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .ai-tabs button{height:auto!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .tab-panel{margin:0!important;padding:0!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .script{padding-bottom:0!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .script .comment{margin-bottom:10px!important}
+  html[data-theme] body.fp :is(#sample,.m-sheet) .score-card .model{font-size:.72rem!important;line-height:1.5!important}
+
+  /* the checked sample paper: a small card on the page, full screen when opened */
+  html[data-theme] body.fp #sample.m-folded .sample-grid{display:none!important}
+  html[data-theme] body.fp #sample .m-paper{background:#fff;color:#141A16;border:2px solid #141A16;border-radius:18px;box-shadow:5px 5px 0 #141A16;padding:14px;display:grid;gap:12px}
+  html[data-theme] body.fp .m-paper-top{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+  html[data-theme] body.fp .m-paper-score{width:64px;height:64px;border-radius:50%;border:5px solid #195739;display:flex;align-items:baseline;justify-content:center;padding-top:20px;box-sizing:border-box;font:900 1.3rem/1 var(--f-display);color:#141A16}
+  html[data-theme] body.fp .m-paper-score small{font-size:.55rem;opacity:.6}
+  html[data-theme] body.fp .m-paper-k{display:block;font:800 .5rem/1.2 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:#195739;margin-bottom:4px}
+  html[data-theme] body.fp .m-paper-top b{display:block;font:900 .85rem/1.15 var(--f-display);text-transform:uppercase}
+  html[data-theme] body.fp .m-paper-top small{display:block;font-size:.72rem;line-height:1.35;color:#3b443e;margin-top:3px}
+  html[data-theme] body.fp .m-paper-open{width:100%!important;justify-content:center!important;padding-inline:12px!important;letter-spacing:.1em!important}
+  html.m-sheet-on,html.m-sheet-on body{overflow:hidden!important}
+  html[data-theme] body.fp .m-sheet{position:fixed!important;inset:0!important;margin:0!important;width:auto!important;height:auto!important;z-index:2147483000!important;display:flex!important;flex-direction:column!important;background:#1d4a34!important;transform:none!important}
+  html[data-theme] body.fp .m-sheet[hidden]{display:none!important}
+  html[data-theme] body.fp .m-sheet-bar{flex:0 0 auto;display:flex;align-items:center;gap:12px;min-height:60px;box-sizing:border-box;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:#fff;border-bottom:2px solid #141A16;color:#141A16}
+  html[data-theme] body.fp .m-sheet-bar b{font:900 .78rem/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+  html[data-theme] body.fp .m-back{display:inline-flex!important;align-items:center!important;gap:6px!important;height:38px!important;margin:0!important;padding:0 14px 0 10px!important;border:1.5px solid #141A16!important;border-radius:99px!important;background:#fff!important;color:#141A16!important;box-shadow:2px 2px 0 #141A16!important;font:800 .6rem/1 var(--f-display)!important;letter-spacing:.12em!important;text-transform:uppercase!important;cursor:pointer;flex:0 0 auto!important}
+  html[data-theme] body.fp .m-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  html[data-theme] body.fp .m-sheet-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 28px}
+  html[data-theme] body.fp .m-sheet .model{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;max-height:none!important}
+  html[data-theme] body.fp .m-sheet .sample-grid{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin:0!important}
 
 
   /* ================= COURSES ================= */

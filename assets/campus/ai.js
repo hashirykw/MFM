@@ -2,16 +2,18 @@
 (function () {
   /* sample script comments */
   const comments = [
-    ["Strong image", "The simile turns the heat into something alive. This is the kind of line that lifts style marks."],
-    ["Repetition and a comma splice", "\"Very loud and very noisy\" says one thing twice, and the comma joins two sentences. Try: \"The street's generators coughed awake one by one.\""],
-    ["Character through voice", "One line of dialogue tells us exactly who Abbu is. Show, don't tell, done well."],
-    ["Good tension, end it sooner", "The repeated knock works. Cut \"then nothing\" and the rhythm gets sharper."]
+    ["Clear cause", "The Battle of Yamama is the right starting point, with the date. This is why Umar was worried, so the account opens well."],
+    ["Name the materials", "Say what Zayd collected from: parchment, bones, palm stalks and the memories of the Companions, with each verse checked by two witnesses. That detail moves part (a) up a level."],
+    ["Good detail", "Who kept the sheets, and in what order, is exactly the kind of accurate detail examiners reward."],
+    ["Who raised the alarm?", "Name Hudhayfa ibn al-Yaman, who noticed the differences during the campaigns in Armenia and Azerbaijan and told Uthman."],
+    ["Well explained", "Hafsa's copy, the Quraysh dialect, copies sent to the main cities and the others burned: the full sequence, in the right order."],
+    ["Develop part (b)", "This is a fair point, but it needs a reason and an example. Explain why one text matters (no disputes over the words of Allah) and give an example from Muslim life today."]
   ];
   const box = document.getElementById("comment");
   function show(b) {
     document.querySelectorAll(".hl.on").forEach(x => x.classList.remove("on"));
     b.classList.add("on");
-    const c = comments[+b.dataset.c];
+    const c = comments[+b.dataset.c]; if (!c) return;
     box.innerHTML = `<b>${c[0]}</b><span>${c[1]}</span>`;
     XA.sfx.pop();
   }
