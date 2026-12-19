@@ -245,3 +245,36 @@ const Lbx = (() => {
   $('#fAgain').onclick = () => { f.reset(); f.hidden = false; $('#fDone').hidden = true; go(1, true); };
 })();
 })();
+
+/* ---------- phones: the four notes perks show only their heading; a tap opens the details in a small pop-up ---------- */
+(() => {
+  const list = document.querySelector('.shop-perks'); if (!list) return;
+  const small = matchMedia('(max-width:600px)');
+  let box = null;
+  function close() { if (box) { box.remove(); box = null; } }
+  list.addEventListener('click', e => {
+    if (!small.matches || e.target.closest('a,button')) return;
+    const li = e.target.closest('li'); if (!li) return;
+    close();
+    const b = li.querySelector('b'), sp = li.querySelector('div>span'), ic = li.querySelector('svg');
+    box = document.createElement('div'); box.className = 'pk-pop'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', b ? b.textContent : 'Details');
+    box.innerHTML = '<div class="pk-scrim"></div><div class="pk-card"><button class="pk-x" type="button" aria-label="Close">×</button>' + (ic ? ic.outerHTML : '') + '<b></b><div class="pk-t"></div></div>';
+    box.querySelector('b').textContent = b ? b.textContent : '';
+    if (sp) box.querySelector('.pk-t').append(...[...sp.cloneNode(true).childNodes]);
+    box.addEventListener('click', ev => { if (ev.target.closest('.pk-x,.pk-scrim')) close(); else if (ev.target.closest('[data-read]')) { close(); const r = document.querySelector('.shop-perks [data-read]'); if (r) r.click(); } });
+    document.body.appendChild(box); box.querySelector('.pk-x').focus();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* ---------- Sir Fazil's Assistant on the home page: the same assistant as every other page, in a small panel ---------- */
+(() => {
+  const fab = document.getElementById('hbFab'), pan = document.getElementById('hbPanel'); if (!fab || !pan) return;
+  let loaded = false;
+  function open() { if (!loaded) { loaded = true; pan.innerHTML = '<iframe src="/assistant.html" title="Sir Fazil’s Assistant" loading="eager"></iframe>'; } pan.hidden = false; fab.setAttribute('aria-expanded', 'true'); }
+  function close() { pan.hidden = true; fab.setAttribute('aria-expanded', 'false'); }
+  fab.addEventListener('click', () => pan.hidden ? open() : close());
+  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'mfm-bot-close') close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) close(); });
+  document.addEventListener('click', e => { if (!pan.hidden && !pan.contains(e.target) && !fab.contains(e.target)) close(); });
+})();

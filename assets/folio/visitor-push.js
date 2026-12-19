@@ -50,7 +50,7 @@
   document.addEventListener("input", function (e) { if (e.target && e.target.closest && e.target.closest("form,.jn-panel,.jn-wrap,#eForm")) typed = true; }, true);
   var busy = function () {
     var a = document.activeElement;
-    return typed || !!document.querySelector(".lx-cookie") || document.documentElement.classList.contains("jn-lock") || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) || !!document.querySelector(".xsel.open,.cart.on,.modal.on");
+    return typed || !!document.querySelector(".lx-cookie") || document.documentElement.classList.contains("jn-lock") || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) || !!document.querySelector(".xsel.open,.cart.on,.modal.on,.pk-pop,.hb-panel:not([hidden]),body.menu-open");
   };
   function show(force) {
     if (card || signedIn() || !ok || Notification.permission !== "default") return;

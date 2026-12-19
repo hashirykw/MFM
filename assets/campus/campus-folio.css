@@ -259,3 +259,18 @@ html.embed .campus-checker .mine-sec .section-head h2{font-size:1.2rem}
   :root:root:root:root:root:root:root:root body .fc-tabs li i{font-size:.62rem!important}
 }
 @media (max-width:360px){:root:root:root:root:root:root:root:root body .more-link{font-size:.6rem!important;letter-spacing:.06em!important;max-width:100%!important}}
+/* phones: the menu button sits in the header too, and opens the small menu panel under it (not a full screen) */
+@media (max-width:640px){
+  :root:root:root:root:root:root:root:root:root body #top .top-r>.menu-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border-radius:12px!important;flex:none!important}
+  :root:root:root:root:root:root:root:root:root body #top .top-r>.menu-btn .mb-t{display:none!important}
+  :root:root:root:root:root:root:root:root:root body .menu{top:62px!important;right:10px!important;left:auto!important;width:min(360px,calc(100vw - 20px))!important}
+  :root:root:root:root:root:root:root:root:root body .menu-in{max-height:calc(100svh - 80px - var(--dock-h,0px))!important;padding-top:14px!important}
+}
+@media (max-width:430px){:root:root:root:root:root:root:root:root:root body #top .top-r>.snd-btn{display:none!important}}
+/* the assistant button, every page (19 Dec): green, ink border, hard shadow, a chat bubble with a live dot */
+:root:root:root:root:root:root:root:root:root body .fab.chat-fab{background:#195739!important;color:#fff!important;border:2px solid #141A16!important;box-shadow:3px 3px 0 #141A16!important;border-radius:50%!important;overflow:visible!important}
+:root:root:root:root:root:root:root:root:root body .fab.chat-fab:hover{transform:translate(-1px,-1px)!important;box-shadow:4px 4px 0 #141A16!important}
+:root:root:root:root:root:root:root:root:root body .fab.chat-fab:active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 #141A16!important}
+:root:root:root:root:root:root:root:root:root body .fab.chat-fab .fab-ic{width:24px!important;height:24px!important}
+:root:root:root:root:root:root:root:root:root body .fab.chat-fab .fab-dot{position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:#3ccf7a;border:2px solid #141A16}
+:root[data-theme="dark"]:root:root:root:root:root:root:root:root body .fab.chat-fab{border-color:#e9efe9!important;box-shadow:3px 3px 0 #e9efe9!important}
