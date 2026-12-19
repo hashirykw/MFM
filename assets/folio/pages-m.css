@@ -157,9 +157,37 @@
   html[data-theme] body.fp .c-switch{position:relative!important;top:0!important}
   html[data-theme] body.fp .script-body p{display:block!important;-webkit-line-clamp:unset!important;line-clamp:none!important;overflow:visible!important;text-overflow:clip!important;max-height:none!important}
   html[data-theme] body.fp #free-check .fc-path-cta{display:none!important}
-  html[data-theme] body.fp #sample .comment{margin-inline:0!important;padding:10px 12px!important}
+  html[data-theme] body.fp #sample .comment{margin:0 12px 12px!important;width:auto!important;max-width:none!important;padding:10px 12px!important;box-sizing:border-box!important}
   html[data-theme] body.fp #sample .comment :is(b,span){font-size:.78rem!important}
   html[data-theme] body.fp .sample-hint,html[data-theme] body.fp .tap-hint{padding:10px 12px!important;font-size:.76rem!important}
+
+  /* step cards: one tidy row each */
+  html[data-theme] body.fp .ai-steps li{grid-template-columns:34px minmax(0,1fr) 28px!important;min-height:0!important;padding:9px 10px 9px 12px!important;column-gap:12px!important}
+  html[data-theme] body.fp .ai-steps li .ai-top{position:relative!important}
+  html[data-theme] body.fp .ai-steps li .ai-n{display:none!important}
+  html[data-theme] body.fp .ai-steps li .ai-ic{width:34px!important;height:34px!important;box-shadow:none!important;outline:0!important}
+  html[data-theme] body.fp .ai-steps li.ai-sir .ai-ic{box-shadow:none!important;border:1.5px solid rgba(255,255,255,.35)!important}
+  html[data-theme] body.fp .ai-steps li .h3{font-size:.74rem!important;line-height:1.2!important;align-self:center!important}
+  html[data-theme] body.fp .ai-steps li mfm-more{width:26px!important;height:26px!important;align-self:center!important}
+  /* sign-in card: compact */
+  html[data-theme] body.fp .ws-shell.locked .gate{padding:16px 14px!important;border-radius:18px!important;text-align:left!important}
+  html[data-theme] body.fp .ws-shell.locked .gate :is(h3,.h3){font-size:.95rem!important;margin:0 0 6px!important;padding:0!important;text-align:left!important}
+  html[data-theme] body.fp .ws-shell.locked .gate p{text-align:left!important;margin:0 0 12px!important;font-size:.76rem!important}
+  html[data-theme] body.fp .ws-shell.locked .gate .gate-btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:100%!important;max-width:none!important;flex-direction:unset!important}
+  html[data-theme] body.fp .ws-shell.locked .gate .gate-btns .btn{min-height:42px!important;padding:10px 8px!important;font-size:.6rem!important;width:100%!important;max-width:none!important}
+  html[data-theme] body.fp #workspace .section-head{margin-bottom:12px!important}
+  html[data-theme] body.fp .ws-shell.locked .gate>*{margin-inline:0!important;padding-inline:0!important;max-width:none!important;justify-self:stretch!important}
+  html[data-theme] body.fp .ws-shell.locked .gate>h3{font-size:.82rem!important;letter-spacing:.02em!important}
+  html[data-theme] body.fp #workspace .section-head h2{font-size:1.3rem!important}
+  html[data-theme] body.fp #workspace .section-head .lede{font-size:.8rem!important}
+  /* sample score card: smaller ring */
+  html[data-theme] body.fp .score-card .score-top{display:grid!important;grid-template-columns:88px minmax(0,1fr)!important;align-items:center!important}
+  html[data-theme] body.fp .score-card .big-ring{width:88px!important;height:88px!important;min-width:0!important}
+  html[data-theme] body.fp .score-card .big-ring span{font-size:1.7rem!important}
+  html[data-theme] body.fp .score-card .big-ring small{font-size:.6rem!important}
+  html[data-theme] body.fp .score-card .status-pill{font-size:.62rem!important;padding:4px 10px!important}
+  html[data-theme] body.fp .score-card .score-top :is(h3,.h3,h4){font-size:.9rem!important}
+  html[data-theme] body.fp .score-card .score-top p{font-size:.72rem!important;margin:4px 0 6px!important}
 
 
   /* ================= COURSES ================= */
