@@ -72,7 +72,7 @@
 <link rel="stylesheet" href="/assets/cmdk.css?v=aaff9a4c">
 <link rel="stylesheet" href="/assets/top.css?v=bcbbfc4a">
 <!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=3bdc7541">
-<link rel="stylesheet" href="/assets/folio/pages-m.css?v=4960483a"><!-- campus:head:end -->
+<link rel="stylesheet" href="/assets/folio/pages-m.css?v=9852a650"><!-- campus:head:end -->
 </head>
 <body data-page="syllabus" class="fp fp-syllabus">
 <a class="skip" href="#main">Skip to content</a>
@@ -230,14 +230,17 @@ const PCODE={ol:"2058",ig:"0493"};
 const C2=2*Math.PI*60;
 function paintRing(){ const d=SYL[key], n=d.topics.filter(t=>done[did(key,t.n)]).length, pct=Math.round(n/d.topics.length*100);
   $("#pRing").style.strokeDasharray=C2.toFixed(2); $("#pRing").style.strokeDashoffset=(C2*(1-n/d.topics.length)).toFixed(1); $("#pPct").textContent=pct+"%"; $("#pTxt").textContent=n+" of "+d.topics.length+" done"; }
+const PHONE=matchMedia('(max-width:600px)'), OPENU=new Set();
 const tnum=t=>String(+t.n.split('.')[1]).padStart(2,'0');
 function render(){ const d=SYL[key]; const depts=[...new Set(d.topics.map(t=>deptOf(key,t)))];
   $("#sylNote").textContent=d.note;
   $("#sylFilter").innerHTML=['<button type="button" aria-pressed="'+(filt==="all")+'" data-f="all">All</button>'].concat(depts.map(g=>'<button type="button" aria-pressed="'+(filt===g)+'" data-f="'+g+'">'+esc(DNAME[g])+"</button>")).join("");
   const list=d.topics.filter(t=>(filt==="all"||deptOf(key,t)===filt)&&(!q||(t.n+" "+t.t+" "+t.k.join(" ")+" "+d.units[t.u]+" "+(t.ref?"sura "+t.ref:"")).toLowerCase().includes(q)));
   const units=[...new Set(list.map(t=>t.u))];
-  $("#tgrid").innerHTML=units.map(u=>{ const ts=list.filter(t=>t.u===u), g=deptOf(key,ts[0]), dn=ts.filter(t=>done[did(key,t.n)]).length;
-    return '<section class="unit g-'+g+'"><header class="u-h"><span class="u-n">'+(ts[0].sec||u)+'</span><div><span class="u-k mono">Paper '+DPAPER[g]+" · "+esc(DNAME[g])+'</span><h2>'+esc(d.units[u])+'</h2></div><span class="u-c mono">'+dn+" / "+ts.length+'</span></header><div class="u-grid">'
+  /* phones: every section is a heading you tap to open its topics (a search opens them all) */
+  const SHUT=u=>PHONE.matches&&!q&&!OPENU.has(key+u);
+  $("#tgrid").innerHTML=units.map(u=>{ const ts=list.filter(t=>t.u===u), g=deptOf(key,ts[0]), dn=ts.filter(t=>done[did(key,t.n)]).length, sh=SHUT(u);
+    return '<section class="unit g-'+g+(sh?" shut":"")+'" data-u="'+u+'"><header class="u-h" role="button" tabindex="0" aria-expanded="'+!sh+'"><span class="u-n">'+(ts[0].sec||u)+'</span><div><span class="u-k mono">Paper '+DPAPER[g]+" · "+esc(DNAME[g])+'</span><h2>'+esc(d.units[u])+'</h2></div><span class="u-c mono">'+dn+" / "+ts.length+'</span><span class="u-chev" aria-hidden="true"></span><span class="u-bar" aria-hidden="true" style="--p:'+(dn/ts.length)+'"></span></header><div class="u-grid">'
       +ts.map((t,i)=>{ const id=did(key,t.n), gh=t.u===1&&t.grp&&(i===0||ts[i-1].grp!==t.grp)?'<p class="u-sub">'+esc(t.grp)+'</p>':''; return gh+'<button type="button" class="topic g-'+g+(done[id]?" done":"")+'" data-n="'+t.n+'"><span class="tk" aria-hidden="true">✓</span><span class="tn">'+tnum(t)+"</span><h3>"+esc(t.t)+'</h3><span class="tm"><span>'+(t.u===1?"Themes · importance":t.u===5?"Teaching · lesson":t.k.length+" key points")+"</span><span class=\"tp\">"+(done[id]?"Done":"Open")+'</span></span><span class="sbar"></span></button>'; }).join("")+"</div></section>"; }).join("");
   $("#sylEmpty").hidden=list.length>0; paintRing();
   if(window.gsap&&!BIZ.RM) gsap.from("#tgrid .topic",{y:20,opacity:0,duration:.55,ease:"expo.out",stagger:.012,clearProps:"transform,opacity"});
@@ -256,7 +259,13 @@ function setKey(k){ key=k; filt="all"; $$("#sylTabs button").forEach(x=>x.setAtt
 $("#sylTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; setKey(b.dataset.k); render(); history.replaceState(null,"","#"+key); });
 $("#sylFilter").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; filt=b.dataset.f; render(); });
 $("#sylQ").addEventListener("input",e=>{ q=e.target.value.trim().toLowerCase(); render(); });
-$("#tgrid").addEventListener("click",e=>{ const b=e.target.closest(".topic"); if(b) open(b.dataset.n); });
+$("#tgrid").addEventListener("click",e=>{ const hd=e.target.closest(".u-h"); if(hd&&PHONE.matches){ toggleU(hd); return; } const b=e.target.closest(".topic"); if(b) open(b.dataset.n); });
+$("#tgrid").addEventListener("keydown",e=>{ const hd=e.target.closest(".u-h"); if(hd&&PHONE.matches&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); toggleU(hd); } });
+function toggleU(hd){ const sec=hd.parentElement, k=key+sec.dataset.u, shut=!sec.classList.contains("shut");
+  sec.classList.toggle("shut",shut); hd.setAttribute("aria-expanded",String(!shut)); if(shut) OPENU.delete(k); else { OPENU.add(k);
+    if(window.gsap&&!BIZ.RM) gsap.from(sec.querySelectorAll(".topic"),{y:10,opacity:0,duration:.35,ease:"expo.out",stagger:.015,clearProps:"transform,opacity"});
+    const top=hd.getBoundingClientRect().top; if(top<70) scrollTo({top:scrollY+top-80,behavior:BIZ.RM?"auto":"smooth"}); } }
+PHONE.addEventListener("change",render);
 $("#askBot").addEventListener("click",e=>{ e.stopPropagation(); BIZ.bot.open(); });
 $("#sylReset").addEventListener("click",()=>{ SYL[key].topics.forEach(t=>delete done[did(key,t.n)]); store.set("ilm-done",done); render(); toast("Tracker cleared"); });
 const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^(ol|ig)(?:-(\d{1,2}\.\d{1,2}))?$/);
