@@ -50,7 +50,7 @@
     const me = { me: true, pos: 1, name: s.name, campus: D.profile.campus, avg: +myAvg().toFixed(1), trend: 0 };
     return { list: [me], me };
   }
-  const posTxt = n => n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");
+  const posTxt = n => !n ? "–" : n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");
   function renderRank(s) {
     if (!hasMarks()) {
       const none = `<p class="muted">Your class position appears here after Sir Fazil approves your first test.</p>`;
@@ -63,7 +63,7 @@
     const avg = myAvg(), si = stageOf(avg), st = STAGES[si], nx = STAGES[si + 1];
     const all = board("all", s), mine = board("campus", s), P = D.positions.length ? D.positions : [all.me.pos], moved = P.length > 1 ? P[P.length - 2] - P[P.length - 1] : 0;
     const pill = `<span class="stage-pill" style="--sc:${st[2]}"><i></i>${st[0]} stage</span>`;
-    document.getElementById("rankMini").innerHTML = `<b class="rk-big">#${all.me.pos}</b><span class="muted">in Sir Fazil's class</span>${pill}<small class="${moved >= 0 ? "up" : "down"}">${moved > 0 ? "▲ Up " + moved + " places" : moved < 0 ? "▼ Down " + -moved + " places" : "Same place"} since the last test</small>`;
+    document.getElementById("rankMini").innerHTML = `<b class="rk-big">${all.me.pos ? "#" + all.me.pos : "–"}</b><span class="muted">in Sir Fazil's class</span>${pill}<small class="${moved >= 0 ? "up" : "down"}">${moved > 0 ? "▲ Up " + moved + " places" : moved < 0 ? "▼ Down " + -moved + " places" : "Same place"} since the last test</small>`;
     document.getElementById("rankHero").innerHTML = `<span class="card-k">Your position</span>
       <div class="rk-row"><div class="rk-cell"><b class="rk-big">${posTxt(all.me.pos)}</b><small>among all of Sir Fazil's students</small></div>
       <div class="rk-cell"><b class="rk-big">${posTxt(mine.me.pos)}</b><small>at ${esc(D.profile.campus)}</small></div>

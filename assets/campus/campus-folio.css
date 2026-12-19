@@ -276,3 +276,19 @@ html.embed .campus-checker .mine-sec .section-head h2{font-size:1.2rem}
 :root:root:root:root:root:root:root:root:root body .fab.chat-fab .fab-ic{width:24px!important;height:24px!important}
 :root:root:root:root:root:root:root:root:root body .fab.chat-fab .fab-dot{position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:#3ccf7a;border:2px solid #141A16}
 :root[data-theme="dark"]:root:root:root:root:root:root:root:root body .fab.chat-fab{border-color:#e9efe9!important;box-shadow:3px 3px 0 #e9efe9!important}
+/* "Your position" card: it is a light card under the site theme, so its numbers use the theme ink (they were white on white) */
+.campus .rank-hero .rk-big{color:var(--text)}
+.campus .rank-hero .rk-cell small{color:var(--text-3)}
+.campus .rank-hero .card-k{color:var(--g-700,#195739)}
+[data-theme="dark"] .campus .rank-hero .card-k{color:var(--marigold)}
+/* dark theme: the marks table and the charts were drawn for a white page (white table, near-black bars and dots) */
+[data-theme="dark"] .campus .table-wrap{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+[data-theme="dark"] .campus .results :is(td,th){color:var(--text);border-bottom-color:rgba(255,255,255,.1)}
+[data-theme="dark"] .campus .results th,[data-theme="dark"] .campus .results td:nth-child(2){color:var(--text-3)}
+[data-theme="dark"] .campus svg :is(rect,circle)[fill="#141A16"]{fill:#dfe9e2}
+[data-theme="dark"] .campus svg :is(rect,circle)[fill="#195739"]{fill:#5DBB8A}
+[data-theme="dark"] .campus svg text[fill="#141A16"],[data-theme="dark"] .campus svg text:not([fill]){fill:#e8efe9}
+[data-theme="dark"] .campus svg text[fill="#5C655F"]{fill:#a9b8ae}
+
+[data-theme="dark"] .campus .results .st.ok{background:rgba(93,187,138,.18);color:#8fdcb2}
+[data-theme="dark"] .campus .results .st.wait{background:rgba(216,167,61,.18);color:#f0c869}
