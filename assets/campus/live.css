@@ -1,0 +1,63 @@
+/* Live classes in the portal (Dec 2026): the "Live now" card on Home and the full-screen class (stream + chat).
+   Site style: ink borders, white cards with a hard offset shadow, Archivo Wide headings, green #195739. */
+.lv-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;background:#E5484D;color:#fff;font:900 .6rem/1 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.lv-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:lvBlink 1.2s steps(2) infinite}
+.lv-badge.is-ended{background:#141A16}.lv-badge.is-ended::before{animation:none;opacity:.5}
+@keyframes lvBlink{50%{opacity:.25}}
+.lv-team{display:inline-block;margin-left:4px;padding:2px 6px;border-radius:6px;background:#195739;color:#fff;font:800 .56rem/1.2 "Archivo",ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+
+/* Home card */
+.lvb{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:16px 18px;border-radius:18px;background:#fff;color:#141A16;
+  border:1.5px solid #141A16;box-shadow:4px 4px 0 #141A16;animation:lvIn .35s ease-out}
+.lvb-t{display:grid;gap:6px;min-width:0}
+.lvb-t .lv-badge{justify-self:start}
+.lvb-t b{font:900 clamp(1rem,2.4vw,1.2rem)/1.15 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.lvb-t small{color:rgba(20,26,22,.62);font-size:.82rem}
+.lvb-go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:#195739;color:#fff;cursor:pointer;
+  font:900 .68rem/1 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:3px 3px 0 #141A16;transition:transform .15s,box-shadow .15s}
+.lvb-go svg{width:16px;height:16px}
+.lvb-go:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #141A16}
+.lvb-go:focus-visible{outline:2px solid #195739;outline-offset:3px}
+@media (max-width:520px){.lvb-go{width:100%;justify-content:center}}
+@keyframes lvIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* the class, full screen */
+html.lv-lock,html.lv-lock body{overflow:hidden}
+.lvo{position:fixed;inset:0;z-index:2147483000;display:grid;grid-template-rows:auto minmax(0,1fr);color:#141A16;
+  background-color:#F7F6F1;background-image:linear-gradient(rgba(20,26,22,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,26,22,.045) 1px,transparent 1px);background-size:22px 22px;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));animation:lvIn .25s ease-out}
+.lvo-h{display:flex;align-items:center;gap:10px;min-width:0;padding:2px 2px 12px}
+.lvo-h b{flex:1;min-width:0;font:900 clamp(.9rem,2.2vw,1.15rem)/1.2 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvo-x{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid #141A16;background:#fff;color:#141A16;font-size:1rem;cursor:pointer;box-shadow:3px 3px 0 #141A16}
+.lvo-x:focus-visible{outline:2px solid #195739;outline-offset:3px}
+.lvo-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:14px;min-height:0}
+.lvo-v{position:relative;align-self:start;aspect-ratio:16/9;max-height:100%;border-radius:16px;overflow:hidden;background:#000;border:1.5px solid #141A16;box-shadow:4px 4px 0 #141A16}
+.lvo-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lvo-c{display:flex;flex-direction:column;min-height:0;border-radius:16px;background:#fff;border:1.5px solid #141A16;box-shadow:4px 4px 0 #141A16;overflow:hidden}
+.lvo-ch{display:grid;gap:2px;padding:12px 14px;border-bottom:1px solid rgba(20,26,22,.12)}
+.lvo-ch b{font:900 .7rem/1 "Archivo Wide","Archivo",ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.lvo-ch small{font-size:.74rem;color:rgba(20,26,22,.6)}
+.lvo-m{flex:1;min-height:0;overflow:auto;margin:0;padding:8px;list-style:none;display:grid;align-content:start;gap:4px;overscroll-behavior:contain}
+.lvo-m li{display:grid;gap:2px;padding:8px 10px;border-radius:12px;font-size:.92rem;line-height:1.38;overflow-wrap:anywhere}
+.lvo-m li b{font-size:.76rem;color:rgba(20,26,22,.72)}
+.lvo-m li time{font-size:.66rem;color:rgba(20,26,22,.5)}
+.lvo-m li.is-staff{background:rgba(25,87,57,.09)}
+.lvo-m li.is-me{background:#F3F1EA}
+.lvo-m li.is-me b{color:#195739}
+.lvo-empty{color:rgba(20,26,22,.55);text-align:center;padding:28px 10px!important}
+.lvo-note{margin:0;padding:8px 14px;font-size:.8rem;color:#8A2D21;background:#FBEDEA;border-top:1px solid rgba(138,45,33,.18)}
+.lvo-say{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(20,26,22,.12)}
+.lvo-say input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(20,26,22,.25);background:#fff;color:#141A16;font:500 16px/1.2 "Archivo",ui-sans-serif,system-ui,sans-serif}
+.lvo-say input:focus{outline:none;border-color:#141A16;box-shadow:0 0 0 3px rgba(25,87,57,.18)}
+.lvo-say button{flex:none;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:12px;background:#195739;color:#fff;cursor:pointer}
+.lvo-say button svg{width:18px;height:18px}
+.lvo-say.is-off input{background:#F3F1EA;border-style:dashed}
+.lvo-say.is-off button{background:rgba(20,26,22,.25);cursor:not-allowed}
+@media (max-width:860px){
+  .lvo{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+  .lvo-b{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px}
+  .lvo-v{border-radius:12px;box-shadow:3px 3px 0 #141A16}
+  .lvo-c{border-radius:14px;box-shadow:3px 3px 0 #141A16}
+  .lvo-ch small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.lvb,.lvo{animation:none}.lv-badge::before{animation:none}}

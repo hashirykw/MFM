@@ -1144,7 +1144,7 @@
     const dv = await registerDevice();
     if (!dv.ok) { await DB.auth.signOut({ scope: "local" }); return loginFail(dv.reason === "device_limit" ? `This ID is already signed in on ${dv.max} device${dv.max > 1 ? "s" : ""}. Ask Sir Fazil's team on WhatsApp to add this one or reset your devices.` : "Couldn't sign in on this device. Try again."); }
     loginForm.classList.remove("sending"); loginForm.reset();
-    set(s); JUST_IN = true; show(s); loadProgress(); loadMistakes(); window.XA_NOTIFY && XA_NOTIFY.start(DB);
+    set(s); JUST_IN = true; show(s); loadProgress(); loadMistakes(); window.XA_NOTIFY && XA_NOTIFY.start(DB); window.XA_LIVE && XA_LIVE.start(DB);
   });
   /* demo IDs (config.js → demoLogins): one tap fills the form and signs in. Demo accounts see a preview of the books */
   (function demoButtons() {
@@ -1216,7 +1216,7 @@
     if (!dv.ok && (dv.reason === "signed_out" || dv.reason === "renewed_elsewhere")) return signOutHere("Your month was renewed on another device, so this one was signed out. Sign in again with your ID and password.");
     if (!dv.ok) return signOutHere(dv.reason === "device_limit" ? `This ID is already used on ${dv.max} device${dv.max > 1 ? "s" : ""}. Ask Sir Fazil's team to add this one or reset your devices.` : "");
     set(s); if (!saved || saved.id !== s.id) show(s); else { render(s); loadLectures(); feeRefresh(); }
-    loadProgress(); loadMistakes(); window.XA_NOTIFY && XA_NOTIFY.start(DB);
+    loadProgress(); loadMistakes(); window.XA_NOTIFY && XA_NOTIFY.start(DB); window.XA_LIVE && XA_LIVE.start(DB);
     xa00Bar(s);
   })();
   /* MFM-00 (Sir's own account, opened from the panel): switch the syllabus and campus to see what any student sees */
