@@ -238,6 +238,8 @@ html.embed .campus-checker .mine-sec .section-head h2{font-size:1.2rem}
   :root:root:root:root:root:root:root:root body .top :is(.snd-btn,.jn-in,.top-cart){width:40px!important;height:40px!important;min-width:40px!important}
 }
 @media (max-width:370px){:root:root:root:root:root:root:root:root body .top .brand>span{display:none!important}}
+/* signed in, the bar also carries the bell and the student badge: logo only on phones so nothing runs off the edge */
+@media (max-width:440px){:root:root:root:root:root:root:root:root body .top:has(.jn-me) .brand>span{display:none!important}}
 /* small phones (≤360px): forms and buttons fit inside their cards */
 :root:root:root:root:root:root:root:root body .fc-card form,:root:root:root:root:root:root:root:root body .fc-step{grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
 @media (max-width:360px){

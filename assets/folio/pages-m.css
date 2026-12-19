@@ -389,6 +389,25 @@
   html[data-theme] body.fp .pa-dash .stg small{font-size:.5rem!important}
   @media (max-width:380px){html[data-theme] body.fp .pa-dash .stages{gap:3px!important}html[data-theme] body.fp .pa-dash .stg{padding:7px 0!important;border-radius:10px!important}html[data-theme] body.fp .pa-dash .stg i{width:18px!important;height:18px!important}html[data-theme] body.fp .pa-dash .stg b{font-size:.46rem!important;letter-spacing:-.01em!important}html[data-theme] body.fp .pa-dash .stg small{font-size:.44rem!important}html[data-theme] body.fp .pa-dash .pa-kid{padding:7px 8px!important;gap:6px!important}html[data-theme] body.fp .pa-dash .pa-kid .pa-kt b{font-size:.56rem!important;letter-spacing:0!important}html[data-theme] body.fp .pa-dash .pa-kid .pa-kav{width:24px!important;height:24px!important;flex-basis:24px!important}html[data-theme] body.fp .pa-dash .pa-kid .pa-kpos b{font-size:.7rem!important}}
 
+  /* ================= STUDENT PORTAL ================= */
+  html[data-theme] body.fp #dash .stages{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:4px!important;overflow:visible!important;width:100%!important}
+  html[data-theme] body.fp #dash .stg{min-width:0!important;width:auto!important;padding:8px 2px!important;gap:3px!important}
+  html[data-theme] body.fp #dash .stg i{width:22px!important;height:22px!important}
+  html[data-theme] body.fp #dash .stg b{font-size:.56rem!important;letter-spacing:-.01em!important}
+  html[data-theme] body.fp #dash .stg small{font-size:.48rem!important}
+  html[data-theme] body.fp #dash .sp-shelf{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  html[data-theme] body.fp #dash .sp-card{grid-template-columns:1fr!important;gap:8px!important;padding:10px!important;border-radius:16px!important;align-content:start!important}
+  html[data-theme] body.fp #dash .sp-card .sp-cover{width:72%!important;margin:0 auto!important}
+  html[data-theme] body.fp #dash .sp-card .sp-book{transform:none!important}
+  html[data-theme] body.fp #dash .sp-card .sp-tag{font-size:.44rem!important;line-height:1.3!important;padding:3px 6px!important}
+  html[data-theme] body.fp #dash .sp-card h3{font-size:.7rem!important;line-height:1.15!important;margin:4px 0 0!important}
+  html[data-theme] body.fp #dash .sp-card .sp-meta{display:none!important}
+  html[data-theme] body.fp #dash .sp-card .sp-prog{margin:4px 0 0!important}
+  html[data-theme] body.fp #dash .sp-card .sp-prog small{font-size:.56rem!important}
+  html[data-theme] body.fp #dash .sp-card .sp-acts{margin-top:6px!important}
+  html[data-theme] body.fp #dash .sp-card .sp-go{width:100%!important;justify-content:center!important;padding:9px 6px!important;font-size:.5rem!important;gap:6px!important}
+  html[data-theme] body.fp #dash .sp-card .sp-toc{display:none!important}
+
 
   /* ================= COURSES ================= */
   html[data-theme] body.fp .c-switch .seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;gap:2px!important;padding:4px!important}
