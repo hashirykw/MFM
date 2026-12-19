@@ -221,3 +221,41 @@ html.embed .campus-checker .mine-sec .section-head h2{font-size:1.2rem}
 }
 /* photos show as photographs in the paper theme (an old rule inverted them, turning the crash-course photo into a negative) */
 @layer fpbridge{ html[data-theme="light"]:root:root:root:root:root body .ph>img{filter:none!important} }
+
+/* ---------- header, every page and every width (19 Dec): the brand gives way, the buttons never leave the screen ---------- */
+:root:root:root:root:root:root:root:root body .top .wrap{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+:root:root:root:root:root:root:root:root body .top .brand{flex:0 1 auto!important;min-width:0!important}
+:root:root:root:root:root:root:root:root body .top .brand>span{min-width:0!important}
+:root:root:root:root:root:root:root:root body .top .top-r{flex:none!important;margin-left:auto!important;flex-wrap:nowrap!important;gap:8px!important}
+@media (max-width:1100px){
+  :root:root:root:root:root:root:root:root body .top .top-cart:not(.has){display:none!important}
+  :root:root:root:root:root:root:root:root body .top .brand small{display:none!important}
+  :root:root:root:root:root:root:root:root body .top .brand b{white-space:normal!important;max-width:9.6em!important;line-height:1.12!important}
+}
+@media (max-width:860px){:root:root:root:root:root:root:root:root body .top .top-ic:not(.top-cart.has){display:none!important}}
+@media (max-width:430px){
+  :root:root:root:root:root:root:root:root body .top .top-r{gap:6px!important}
+  :root:root:root:root:root:root:root:root body .top :is(.snd-btn,.jn-in,.top-cart){width:40px!important;height:40px!important;min-width:40px!important}
+}
+@media (max-width:370px){:root:root:root:root:root:root:root:root body .top .brand>span{display:none!important}}
+/* small phones (≤360px): forms and buttons fit inside their cards */
+:root:root:root:root:root:root:root:root body .fc-card form,:root:root:root:root:root:root:root:root body .fc-step{grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
+@media (max-width:360px){
+  :root:root:root:root:root:root:root:root body .btn{padding-inline:13px!important;letter-spacing:.04em!important;max-width:100%!important;min-width:0!important}
+  :root:root:root:root:root:root:root:root body .fc-step .btn,:root:root:root:root:root:root:root:root body .fc-step button{font-size:.66rem!important}
+}
+@media (max-width:360px){
+  :root:root:root:root:root:root:root:root body .fc-alt{max-width:100%!important;padding-inline:14px!important;font-size:.56rem!important;letter-spacing:.04em!important}
+  :root:root:root:root:root:root:root:root body .dock :is(a,button){font-size:.5rem!important;letter-spacing:.02em!important;min-width:0!important}
+  :root:root:root:root:root:root:root:root body .sheet h4{padding-right:66px!important}
+}
+/* the free check's step tabs: all four always on screen (the current step shows its name, the others their number) */
+:root:root:root:root:root:root:root:root body .fc-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+:root:root:root:root:root:root:root:root body .fc-tabs li{min-width:0!important}
+@media (max-width:440px){
+  :root:root:root:root:root:root:root:root body .fc-tabs{display:flex!important;gap:6px!important}
+  :root:root:root:root:root:root:root:root body .fc-tabs li{flex:none!important;font-size:0!important;justify-content:center!important;padding:8px!important}
+  :root:root:root:root:root:root:root:root body .fc-tabs li.on{flex:1 1 auto!important;font-size:.6rem!important;justify-content:flex-start!important}
+  :root:root:root:root:root:root:root:root body .fc-tabs li i{font-size:.62rem!important}
+}
+@media (max-width:360px){:root:root:root:root:root:root:root:root body .more-link{font-size:.6rem!important;letter-spacing:.06em!important;max-width:100%!important}}
