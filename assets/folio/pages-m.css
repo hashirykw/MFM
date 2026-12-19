@@ -311,9 +311,12 @@
   html[data-theme] body.fp .ct-steps li strong{font-size:.8rem!important}
   html[data-theme] body.fp .ct-reg{display:none!important}
   html[data-theme] body.fp .ct-soc{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
-  html[data-theme] body.fp .ct-soc>a{display:grid!important;justify-items:center!important;text-align:center!important;gap:6px!important;padding:12px 4px!important;min-height:0!important}
+  html[data-theme] body.fp .ct-soc>a{display:grid!important;grid-template-rows:auto auto!important;justify-items:center!important;align-content:center!important;text-align:center!important;gap:8px!important;padding:12px 4px!important;min-height:0!important;height:100%!important}
   html[data-theme] body.fp .ct-soc .soc-t b{display:none!important}
-  html[data-theme] body.fp .ct-soc .soc-t .folio{font-size:.46rem!important;letter-spacing:.1em!important}
+  html[data-theme] body.fp .ct-soc .soc-t{display:block!important;width:100%!important;text-align:center!important;margin:0!important}
+  html[data-theme] body.fp .ct-soc .soc-t .folio{display:block!important;margin:0!important;font-size:.5rem!important;letter-spacing:.12em!important;white-space:nowrap!important;text-align:center!important}
+  html[data-theme] body.fp .ct-soc .ct-dm{display:none!important}
+  @media (max-width:380px){html[data-theme] body.fp .ct-soc{gap:6px!important}html[data-theme] body.fp .ct-soc>a{padding:10px 2px!important}html[data-theme] body.fp .ct-soc .soc-t .folio{font-size:.4rem!important;letter-spacing:.05em!important}}
   html[data-theme] body.fp .ct-soc .soc-ic{margin:0!important}
 
 
