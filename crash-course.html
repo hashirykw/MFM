@@ -133,6 +133,7 @@
 <link rel="stylesheet" href="/assets/cmdk.css?v=aaff9a4c">
 <link rel="stylesheet" href="/assets/top.css?v=bcbbfc4a">
 <link rel="stylesheet" href="/assets/folio/reviews.css?v=95988daf">
+<link rel="stylesheet" href="/assets/folio/faq.css?v=d146fa3b">
 <link rel="stylesheet" href="/assets/folio/pages.css?v=6257e068">
 <link rel="stylesheet" href="/assets/folio/pages-m.css?v=e11f1513">
 <!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=3bdc7541"><!-- campus:head:end -->
@@ -270,10 +271,10 @@
 
 
 
-<section class="s-ink tear-tb sec" id="faq">
-  <div class="wrap faq-g">
-    <div class="sec-head"><div class="meta"><span class="folio">Questions</span><span class="hair"></span></div><h2 class="title" data-split>Crash course <em>questions.</em></h2></div>
-    <div class="faq" id="faqList" data-rv></div>
+<section class="s-paper sec mfaq-sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap mfaq">
+    <div class="mfaq-h"><span class="mfaq-k">Questions</span><h2 class="mfaq-t" id="faq-h">Crash course <em>questions.</em></h2><p class="mfaq-n">still unsure? his team answers on WhatsApp</p><a class="mfaq-a" href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%20Sir%2C%20I%20have%20a%20question." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Ask on WhatsApp</a></div>
+    <div class="mfaq-l" id="faqList"></div>
   </div>
 </section>
 
@@ -533,8 +534,11 @@ const FAQ = [['When are they?', 'The 16-week crash course starts in January, bef
   ['How do I pay?', 'In person, you pay the fee at the campus or the workshop venue. Online seats are paid by bank transfer to Sir Fazil’s account: send the screenshot when you register, it is checked within about 15 minutes, and your pass comes on WhatsApp.'],
   ['Can I join online?', 'Yes. Both the crash course and the workshop have an online batch, live with Sir Fazil, so students anywhere can join. The joining link comes with your pass. Prefer to be there in person? Choose a campus, or the workshop venue.'],
   ['Is it for O Level or IGCSE?', 'Both. O Level 2058 and IGCSE 0493 have the same two papers and content, so one course covers either.'],
-  ['Can I join if I didn’t study with Sir Fazil?', 'Yes. Both revise the whole syllabus, so students from any school or teacher can join.']];
-$('#faqList').innerHTML = FAQ.map(([q, a]) => '<details><summary>' + esc(q) + '<i></i></summary><p>' + esc(a) + '</p></details>').join('');
+  ['Can I join if I didn’t study with Sir Fazil?', 'Yes. Both revise the whole syllabus, so students from any school or teacher can join.'],
+  ['What does the crash course cover?', 'The whole syllabus once more, in order: all 15 passages and 20 Hadiths, the Seerah, the first community, the Qur’an and Hadith compilation and the four Caliphs, with a timed paper marked against the Cambridge levels every week and Sir Fazil’s notes chapter by chapter.'],
+  ['What happens in the exam workshop?', 'Four days just before the exam, in the third week of April: how to read each question, plan it and write it for full marks in the time. Part (a) against part (b), timing every question, two full mock papers marked with comments, and last-week tips.']];
+$('#faqList').innerHTML = FAQ.map(([q, a], i) => '<details' + (i ? '' : ' open') + '><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('');
+$('#faqList').addEventListener('toggle', e => { if (e.target.open) $('#faqList').querySelectorAll('details').forEach(o => { if (o !== e.target) o.open = false; }); }, true);
 $('#faqList').addEventListener('toggle', e => { if (e.target.open) Snd.soft(); }, true);
 });
 </script>

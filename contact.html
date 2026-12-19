@@ -109,6 +109,7 @@
 
 <link rel="stylesheet" href="/assets/cmdk.css?v=aaff9a4c">
 <link rel="stylesheet" href="/assets/top.css?v=bcbbfc4a">
+<link rel="stylesheet" href="/assets/folio/faq.css?v=d146fa3b">
 <link rel="stylesheet" href="/assets/folio/pages.css?v=6257e068">
 <!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=3bdc7541"><!-- campus:head:end -->
 </head>
@@ -265,14 +266,10 @@
   </div>
 </section>
 
-<section class="s-lapis tear-t sec" id="faq">
-  <div class="wrap faq-g">
-    <div class="sec-head">
-      <div class="meta"><span class="folio">Questions</span><span class="hair"></span></div>
-      <h2 class="title" data-split>Before you <em>enquire.</em></h2>
-      <p class="lede" data-rv>Evening classes in Jauhar, Gulshan, North Nazimabad, Defence and Bahadurabad; mornings at Head Start, Froebel&rsquo;s, Credo and The Academy; live online directly with Sir or through Forte, Gives and Max Academy; and recorded lectures by section.</p>
-    </div>
-    <div class="faq" id="faqList" data-rv></div>
+<section class="s-paper sec mfaq-sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap mfaq">
+    <div class="mfaq-h"><span class="mfaq-k">Questions</span><h2 class="mfaq-t" id="faq-h">Before you <em>enquire.</em></h2><p class="mfaq-n">still unsure? his team answers on WhatsApp</p><a class="mfaq-a" href="https://wa.me/923332488819?text=Assalam%20o%20Alaikum%20Sir%2C%20I%20have%20a%20question." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Ask on WhatsApp</a></div>
+    <div class="mfaq-l" id="faqList"></div>
   </div>
 </section>
 </main>
@@ -402,7 +399,8 @@ const FAQ=[["Which syllabuses does Sir Fazil teach?","Cambridge O Level Islamiya
  ["Is the answer check really free?","Yes: your first 5 answer checks are free. Choose an instant check through our trained AI, back in about 30 minutes, or a check by an experienced team within 24 hours."],
  ["I already study with Sir Fazil. How do I get my portal login?","Tap Register at the top and choose \"I'm already a student\". It takes 5 short steps: you, your parent, your campus (with your campus code or GR number), this month's fee slip and a selfie. Once it's checked, usually within about an hour, your login arrives by email and your parent gets their own."],
  ["Is there a crash course before the exam?","Yes. Crash courses run in Karachi before each exam series, with workshops online. Dates, venues and registration are on the crash course page."]];
-$("#faqList").innerHTML=FAQ.map(([q,a])=>"<details><summary>"+esc(q)+"<i>+</i></summary><p>"+esc(a)+"</p></details>").join("");
+$("#faqList").innerHTML=FAQ.map(([q,a],i)=>"<details"+(i?"":" open")+"><summary>"+esc(q)+"</summary><p>"+esc(a)+"</p></details>").join("");
+$("#faqList").addEventListener("toggle",e=>{ if(e.target.open) $("#faqList").querySelectorAll("details").forEach(o=>{ if(o!==e.target) o.open=false; }); },true);
 $("#faqList").addEventListener("toggle",e=>{ if(e.target.open) Snd.soft(); },true);
 });
 </script>
