@@ -178,17 +178,9 @@
     const pos = lastPos(k), wait = k.results.filter(r => !r[3]), marked = d.length > 0;
     const span = nx ? nx[1] - st[1] : 10, into = Math.min(100, (a - st[1]) / span * 100);
     const wa = `https://wa.me/${XA.WA}?text=${encodeURIComponent(`Assalam o Alaikum, I'm ${k.name}'s parent (${k.id}). I'd like to ask about ${first(k)}'s progress.`)}`;
-    return `
-      <div class="dash-top">
-        <div><h1>${fn}'s progress</h1><p class="muted">${esc(k.syllabus)} · ${esc(k.campus)}</p></div>
-      </div>
-      ${window.XA_FEE && k.fee ? XA_FEE.card(k.fee, { who: "parent", name: k.name, student: k.sid }) : ""}
-      <div class="home-grid pa-grid">
-        ${reportHTML(k, k.repI || 0)}
-        ${attCard(k)}
-        ${actCard(k)}
-        ${asgCard(k)}
-        ${!marked ? `<article class="card rank-hero pa-rank"><span class="card-k">Class position</span><p class="muted">${fn}'s position appears after Sir Fazil approves the first test.</p></article>
+    const ov = [
+      window.XA_FEE && k.fee ? XA_FEE.card(k.fee, { who: "parent", name: k.name, student: k.sid }) : "",
+      !marked ? `<article class="card rank-hero pa-rank"><span class="card-k">Class position</span><p class="muted">${fn}'s position appears after Sir Fazil approves the first test.</p></article>
         <article class="card pa-latest"><span class="card-k">Latest approved result</span><p class="muted">No approved results yet. You'll get a notification when marks are in.</p></article>` : `
         <article class="card rank-hero pa-rank"><span class="card-k">Class position</span>
           <div class="rk-row"><div class="rk-cell"><b class="rk-big">${pos ? posTxt(pos) : "–"}</b><small>among all of Sir Fazil's students</small></div>
@@ -199,29 +191,61 @@
         <article class="card pa-latest"><span class="card-k">Latest approved result</span>
           <div class="pa-mark"><b>${k.real && k.raw.length ? k.raw[k.raw.length - 1].marks : last[2]}<small>/${k.real && k.raw.length ? k.raw[k.raw.length - 1].max : 50}</small></b><span><strong>${esc(last[0])}</strong><small>${last[1]} · approved by Sir Fazil</small></span></div>
           ${k.feedback ? `<blockquote class="pa-fb"><span>Sir Fazil's comment</span>${esc(k.feedback)}</blockquote>` : ""}
-        </article>`}
-        <article class="card next glass glass-ink pa-next"><span class="card-k">Next class</span><h3>${nextClass(k)}</h3><p>${esc(k.campus)} · ${esc(k.batch)}</p>
-          <a class="btn btn-bone btn-sm" href="/#timetable">Full timetable</a></article>
-        ${!marked ? "" : `<article class="card stage-card"><span class="card-k">Stage</span>
+        </article>`,
+      `<article class="card next glass glass-ink pa-next"><span class="card-k">Next class</span><h3>${nextClass(k)}</h3><p>${esc(k.campus)} · ${esc(k.batch)}</p>
+          <a class="btn btn-bone btn-sm" href="/#timetable">Full timetable</a></article>`,
+      `<article class="card wait"><span class="card-k">Waiting for Sir Fazil</span>${wait.length ? `<ul class="mini">${wait.map(w => `<li><span>${esc(w[0])}</span><span>${w[1]}</span></li>`).join("")}</ul><p class="muted pa-small">Marks appear here once Sir Fazil approves them.</p>` : `<p class="muted pa-small">Nothing waiting. Every test so far is approved.</p>`}</article>`,
+      !marked ? "" : `<article class="card stage-card pa-wide"><span class="card-k">Stage</span>
           <div class="stages">${STAGES.map((x, i) => `<span class="stg${i === si ? " on" : i < si ? " done" : ""}" style="--sc:${x[2]}"><i></i><b>${x[0]}</b><small>${x[1]}%+</small></span>`).join("")}</div>
           ${nx ? `<div class="stg-bar"><i style="--w:${into.toFixed(0)}%;--sc:${st[2]}"></i></div><p class="muted">${fn} is in <b style="color:${st[2]}">${st[0]}</b>, ${(nx[1] - a).toFixed(1)}% from <b style="color:${nx[2]}">${nx[0]}</b>.</p>` : `<p class="muted">${fn} is in the top stage.</p>`}
-        </article>`}
-        ${k.skills.length ? `<article class="card skills"><span class="card-k">Skills</span><div class="rings">${k.skills.map(s => `<div class="ring2"><i style="--p:${s[1]}"><b>${s[1]}</b></i>${s[0]}</div>`).join("")}</div></article>` : ""}
-        <article class="card wait"><span class="card-k">Waiting for Sir Fazil</span>${wait.length ? `<ul class="mini">${wait.map(w => `<li><span>${esc(w[0])}</span><span>${w[1]}</span></li>`).join("")}</ul><p class="muted pa-small">Marks appear here once Sir Fazil approves them.</p>` : `<p class="muted pa-small">Nothing waiting. Every test so far is approved.</p>`}</article>
-        <article class="card chart-card pa-wide"><span class="card-k">Test marks (%)</span>${marksChart(k)}</article>
-        <article class="card pa-wide"><span class="card-k">Class position after each test</span>${posChart(k)}</article>
-        <div class="table-wrap scroll-x pa-wide"><table class="results"><thead><tr><th>Test</th><th>Date</th><th>Mark</th><th>Status</th></tr></thead><tbody>
+        </article>`].join("");
+    const marks = [
+      k.skills.length ? `<article class="card skills pa-wide"><span class="card-k">Skills</span><div class="rings">${k.skills.map(s => `<div class="ring2"><i style="--p:${s[1]}"><b>${s[1]}</b></i>${s[0]}</div>`).join("")}</div></article>` : "",
+      `<article class="card chart-card pa-wide"><span class="card-k">Test marks (%)</span>${marksChart(k)}</article>`,
+      `<article class="card pa-wide"><span class="card-k">Class position after each test</span>${posChart(k)}</article>`,
+      `<div class="table-wrap scroll-x pa-wide"><table class="results"><thead><tr><th>Test</th><th>Date</th><th>Mark</th><th>Status</th></tr></thead><tbody>
           ${!k.results.length ? `<tr><td colspan="4" class="muted">No tests marked yet.</td></tr>` : ""}${k.results.map((r, i) => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2] == null || !r[3] ? "–" : (k.real && k.raw[i] ? k.raw[i].marks + "/" + k.raw[i].max : Math.round(r[2] * 2) + "%")}</td><td><span class="st ${r[3] ? "ok" : "wait"}">${r[3] ? "Approved" : "With Sir Fazil"}</span></td></tr>`).join("")}
-        </tbody></table></div>
-        <article class="card news pa-wide"><span class="card-k">Announcements</span><ul class="ann">${(k.real ? (k.ann.length ? k.ann : [["No announcements yet", ""]]) : ANN).map(x => `<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join("")}</ul></article>
-        ${portalGives(fn)}
+        </tbody></table></div>`].join("");
+    const ann = k.real ? (k.ann.length ? k.ann : [["No announcements yet", ""]]) : [];
+    const msgs = `<article class="card news pa-wide"><span class="card-k">Announcements</span><ul class="ann">${ann.map(x => `<li><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join("")}</ul></article>
         <article class="card pa-wide pa-help">
           <div><span class="card-k">Questions about ${fn}?</span><p class="muted">Sir Fazil's team answers on WhatsApp. Your message already says who you are.</p></div>
           <div class="pa-help-a"><a class="btn btn-sm" href="${wa}" target="_blank" rel="noopener">Message Sir Fazil's team</a>
           ${k.real ? "" : `<button class="btn btn-line btn-sm" type="button" data-remove="${c}" data-plain>Remove ${fn} from this phone</button>`}</div>
         </article>
-      </div>`;
+        ${portalGives(fn)}`;
+    const asg = asgCard(k);
+    const TABS = [["overview", "Overview", ov], ["marks", "Marks", marks, k.results.filter(r => r[3]).length],
+      ["reports", "Reports", reportHTML(k, k.repI || 0), k.reports.length], ["attendance", "Attendance", attCard(k) + actCard(k)],
+      ...(asg ? [["assignments", "Assignments", asg, (k.assignments || []).length]] : []), ["messages", "Messages", msgs, k.real ? k.ann.length : 0]];
+    if (!TABS.some(t => t[0] === tab)) tab = "overview";
+    return `
+      <div class="dash-top">
+        <div><h1>${fn}'s progress</h1><p class="muted">${esc(k.syllabus)} · ${esc(k.campus)}</p></div>
+      </div>
+      <nav class="pa-tabs" role="tablist" aria-label="${fn}'s sections">${TABS.map(([id, label, , n], i) => `<button class="pa-tab" type="button" role="tab" id="pt-${id}" data-pt="${id}" aria-controls="pp-${id}" aria-selected="${id === tab}" tabindex="${id === tab ? 0 : -1}"><i aria-hidden="true">${String(i + 1).padStart(2, "0")}</i><span>${label}</span>${n ? `<em>${n}</em>` : ""}</button>`).join("")}</nav>
+      ${TABS.map(([id, , html]) => `<section class="pa-pane" id="pp-${id}" role="tabpanel" aria-labelledby="pt-${id}" data-pp="${id}"${id === tab ? "" : " hidden"}><div class="home-grid pa-grid">${html}</div></section>`).join("")}`;
   }
+
+  /* tabs: one section at a time, remembered for this visit */
+  let tab = (() => { try { return sessionStorage.getItem("pa-tab") || "overview"; } catch (e) { return "overview"; } })();
+  function setTab(id, focus) {
+    const btn = main.querySelector(`[data-pt="${id}"]`); if (!btn) return;
+    tab = id; try { sessionStorage.setItem("pa-tab", id); } catch (e) {}
+    main.querySelectorAll("[data-pt]").forEach(b => { const on = b === btn; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    main.querySelectorAll("[data-pp]").forEach(p => { p.hidden = p.dataset.pp !== id; });
+    if (focus) btn.focus();
+    btn.scrollIntoView({ block: "nearest", inline: "center", behavior: motion ? "smooth" : "auto" });
+    const bar = main.querySelector(".pa-tabs"); if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start", behavior: motion ? "smooth" : "auto" });
+    sfx("tap");
+  }
+  main.addEventListener("click", e => { const b = e.target.closest("[data-pt]"); if (b) setTab(b.dataset.pt); });
+  main.addEventListener("keydown", e => {
+    const b = e.target.closest("[data-pt]"); if (!b || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const all = [...main.querySelectorAll("[data-pt]")], i = all.indexOf(b);
+    const j = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length;
+    e.preventDefault(); setTab(all[j].dataset.pt, true);
+  });
 
   /* attendance: only the classes the campus marked; a red note if the 3-in-a-row alert went out */
   /* time on the website: the last 7 days, live */
@@ -370,7 +394,7 @@
 
   main.addEventListener("change", e => {
     const sel = e.target.closest("[data-rep]"); if (!sel || !state) return;
-    KIDS[state.cur].repI = +sel.value; pick(state.cur, true);
+    KIDS[state.cur].repI = +sel.value; tab = "reports"; pick(state.cur, true);
     const r = $("report"); if (r) r.scrollIntoView({ block: "start" });
   });
   main.addEventListener("click", e => {
@@ -403,7 +427,8 @@
     if (error) return;                                     /* offline: keep showing the saved copy */
     if (!me || !me.ok || me.role !== "parent" || me.status !== "active") { state = null; save(null); await DB.auth.signOut({ scope: "local" }); return show(); }
     if (await loadKids()) { const cur = state.cur; renderKids(); pick(cur, true); show();
-      if (location.hash === "#report") requestAnimationFrame(() => { const r = $("report"); if (r) r.scrollIntoView({ block: "start" }); }); }
+      const h = location.hash.slice(1), to = h === "report" ? "reports" : h === "attendance" || h === "activity" ? "attendance" : "";
+      if (to) requestAnimationFrame(() => { setTab(to); const r = $(h); if (r) r.scrollIntoView({ block: "start" }); }); }
     window.XA_NOTIFY && XA_NOTIFY.start(DB);
   })();
   if (DB) DB.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT" && state && state.real) { state = null; save(null); show(); } });
