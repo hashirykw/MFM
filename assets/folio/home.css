@@ -1831,3 +1831,54 @@ html.hc-lock{overflow:hidden}
 .app .big .pt-up{font:800 .72rem/1 var(--f-display);font-style:normal;color:var(--emerald);vertical-align:middle;margin-left:4px}
 .app .pt-axis{display:flex;justify-content:space-between;margin-top:6px}
 .nt-list li.nt-h{counter-increment:none;grid-column:1/-1;display:block;border:0;padding:12px 0 2px;font:800 11px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--emerald)}.nt-list li.nt-h::before{content:none}
+
+/* ---------- the home enrolment form, in four steps like the enrolment page (19 Dec) ---------- */
+.ef-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;padding-bottom:12px;border-bottom:2px solid var(--rule-2)}
+.ef-live{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text-2)}
+.ef-live i{width:8px;height:8px;border-radius:50%;background:#2e9a5f;box-shadow:0 0 0 4px rgba(46,154,95,.18)}
+.ef-steps{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);margin:2px 0 2px;padding:0;list-style:none}
+.ef-steps[hidden]{display:none}
+.ef-steps::before,.ef-steps::after{content:"";position:absolute;top:17px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:var(--rule-2)}
+.ef-steps::after{right:auto;width:calc((100% - 100% / var(--n)) * var(--at) / (var(--n) - 1));background:#195739;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.ef-steps li{position:relative;z-index:1;display:grid;justify-items:center}
+.ef-steps button{all:unset;display:grid;justify-items:center;gap:7px;cursor:default;-webkit-tap-highlight-color:transparent}
+.ef-steps li.is-done button{cursor:pointer}
+.ef-steps button:focus-visible .ef-d{outline:2px solid #195739;outline-offset:3px}
+.ef-d{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1.5px solid var(--rule-2);font:800 .85rem/1 var(--f-display);color:var(--text-3);transition:background .3s,border-color .3s,color .3s,transform .3s}
+.ef-steps small{font:700 .6rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);transition:color .3s}
+.ef-steps li.is-now .ef-d{background:#141A16;border-color:#141A16;color:#fff;box-shadow:0 0 0 5px rgba(25,87,57,.18);transform:scale(1.06)}
+.ef-steps li.is-now small{color:var(--text)}
+.ef-steps li.is-done .ef-d{background:#195739;border-color:#195739;color:transparent;position:relative}
+.ef-steps li.is-done .ef-d::after{content:"";position:absolute;width:11px;height:6px;border:2.2px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.ef-steps li.is-done small{color:#195739}
+.ef-step{display:grid;gap:14px}
+.ef-step[hidden],.ef-rec[hidden],#joinForm .field[hidden],#efCampRow[hidden],.ef-foot[hidden]{display:none}
+.ef-t{display:grid;gap:4px;padding:12px 14px;border:1px dashed var(--rule-2);border-radius:14px;background:rgba(25,87,57,.04)}
+.ef-k{font:700 .6rem/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:#195739}
+.ef-t h3{margin:2px 0 0;font:900 clamp(1.05rem,1.8vw,1.3rem)/1.15 var(--f-display);text-transform:uppercase}
+.ef-t p{margin:0;font-size:.86rem;color:var(--text-2)}
+.ef-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ef-door{display:flex;flex-direction:column;gap:4px;padding:12px 14px;text-align:left;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--paper);color:var(--text);text-decoration:none;cursor:pointer;font:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.ef-door b{font:700 .9rem/1.25 var(--f-body);color:inherit}
+.ef-door small{font:500 .78rem/1.35 var(--f-body);color:var(--text-3)}
+.ef-door.on{border-color:#195739;background:#195739;color:#fff;box-shadow:3px 3px 0 #141A16}
+.ef-door.on small{color:rgba(255,255,255,.8)}
+a.ef-door:hover{border-color:var(--text);box-shadow:3px 3px 0 var(--text);transform:translate(-1px,-1px)}
+.ef-seg{display:flex;width:100%}
+.ef-seg button{flex:1 1 0;min-width:0;white-space:normal!important;line-height:1.2!important;padding:8px 10px!important}
+.ef-rec{display:grid;gap:10px;padding:14px;border-radius:14px;background:rgba(25,87,57,.06);border:1px solid var(--rule)}
+.ef-rec p{margin:0;font-size:.88rem;color:var(--text-2)}
+.ef-near{display:block;font-size:.78rem;font-weight:700;color:#195739}
+.ef-near[hidden]{display:none}
+.ef-foot{display:flex;gap:10px;align-items:stretch}
+.ef-foot .ef-back{flex:0 0 auto}
+.ef-foot .ef-next{flex:1;justify-content:center}
+.ef-in{animation:efIn .45s cubic-bezier(.2,.8,.2,1)}
+.ef-back-in{animation:efBack .45s cubic-bezier(.2,.8,.2,1)}
+.ef-shake{animation:efShake .4s}
+@keyframes efIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes efBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes efShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media (max-width:560px){.ef-d{width:32px;height:32px}.ef-steps::before,.ef-steps::after{top:15px}.ef-steps small{font-size:.54rem;letter-spacing:.08em}.ef-doors{grid-template-columns:1fr}.ef-door{padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){.ef-in,.ef-back-in,.ef-shake{animation:none}.ef-steps::after{transition:none}}
+#fMsgOut:empty{display:none}

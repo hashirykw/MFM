@@ -158,56 +158,90 @@ const Lbx = (() => {
   });
 })();
 
-/* ---------- admission form → Sir Fazil's team (admin panel → Queries), WhatsApp only as an extra ---------- */
+/* ---------- admission form, in four steps like the enrolment page → Sir Fazil's team (admin panel → Queries); WhatsApp only as an extra ---------- */
 (() => {
   const f = $('#joinForm'), out = $('#fMsgOut');
   if (!f) return;
   const DB = 'https://xgrqzlfmnkdosbaahkvn.supabase.co', KEY = 'sb_publishable_X8jX1yaiIyIcHNMoHUcZCg_FjWYwZCX';
-  const F = { name: $('#fName'), phone: $('#fPhone'), pphone: $('#fPPhone'), email: $('#fEmail'), mode: $('#fMode'), course: $('#fCourse'), session: $('#fSession'), city: $('#fCity'), msg: $('#fMsg'), consent: $('#fConsent'), hp: $('#fWebsite') };
-  seg($('#fRole'));
-  $$('[data-course]').forEach(a => a.addEventListener('click', () => { if ([...F.course.options].some(o => o.value === a.dataset.course)) F.course.value = a.dataset.course; }));
-  const bad = (el, t) => { el.setAttribute('aria-invalid', 'true'); out.textContent = t; el.focus(); return false; };
-  Object.values(F).forEach(el => el && el.addEventListener('input', () => el.removeAttribute('aria-invalid')));
+  const F = { name: $('#fName'), phone: $('#fPhone'), pname: $('#fPName'), pphone: $('#fPPhone'), email: $('#fEmail'), session: $('#fSession'), area: $('#fArea'), camp: $('#fCamp'), msg: $('#fMsg'), consent: $('#fConsent'), hp: $('#fWebsite') };
+  ['#sMode', '#sCourse', '#fRole'].forEach(id => seg($(id)));
+  const pick = id => $(id + ' button[aria-pressed="true"]');
+  const MODE = () => ((pick('#sMode') || {}).dataset || {}).v || 'campus';
+  $$('[data-course]').forEach(a => a.addEventListener('click', () => { const v = /0493/.test(a.dataset.course) ? '0493' : '2058'; const b = $('#sCourse button[data-v="' + v + '"]'); if (b) b.click(); }));
+  Object.values(F).forEach(el => el && el.addEventListener('input', () => { el.removeAttribute('aria-invalid'); out.textContent = ''; }));
   const phone = v => { const d = String(v || '').replace(/\D/g, ''); if (/^0?3\d{9}$/.test(d)) return '+92' + d.replace(/^0/, ''); if (/^923\d{9}$/.test(d)) return '+' + d; return d.length >= 10 && d.length <= 15 ? '+' + d : null; };
   const device = () => { try { const d = localStorage.getItem('xa-device'); return /^d-[0-9a-f]{16,64}$/.test(d || '') ? d : null; } catch (e) { return null; } };
-  let busy = false;
+  /* four short steps: class, student, parent, campus. Next checks only the step on screen. */
+  const LAST = 4, NAMES = ['Class', 'Student', 'Parent', 'Campus']; let STEP = 1, busy = false;
+  const stepOf = el => { const p = el && el.closest('.ef-step'); return p ? +p.dataset.s : 1; };
+  function go(n, quiet) {
+    n = Math.max(1, Math.min(LAST, n)); const from = STEP; STEP = n;
+    $$('#joinForm .ef-step').forEach(p => { const on = +p.dataset.s === n; p.hidden = !on; if (on && from !== n) { p.classList.remove('ef-in', 'ef-back-in'); void p.offsetWidth; p.classList.add(n > from ? 'ef-in' : 'ef-back-in'); } });
+    $$('#efSteps li').forEach(li => { const k = +li.dataset.s; li.classList.toggle('is-done', k < n); li.classList.toggle('is-now', k === n); const b = $('button', li); b.disabled = k > n; b.tabIndex = k < n ? 0 : -1; if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    $('#efSteps').style.setProperty('--at', n - 1);
+    $('#efBack').hidden = n === 1; const nx = $('#fSend'); nx.textContent = n < LAST ? 'Next: ' + (n === 3 && MODE() !== 'campus' ? 'Last step' : NAMES[n]) : 'Send my form'; nx.classList.toggle('is-send', n === LAST);
+    out.textContent = ''; $('#fNote').hidden = n < LAST;
+    if (!quiet) { const top = f.getBoundingClientRect().top; if (top < 70 || top > innerHeight * .5) scrollTo({ top: scrollY + top - 96, behavior: reduced ? 'auto' : 'smooth' }); }
+  }
+  $$('#efSteps button').forEach(b => b.addEventListener('click', () => { const k = +b.closest('li').dataset.s; if (k < STEP) go(k); }));
+  $('#efBack').addEventListener('click', () => go(STEP - 1));
+  function mode() {
+    const m = MODE(), camp = m === 'campus'; $('#recBox').hidden = m !== 'recorded';
+    $$('#joinForm .ef-c1').forEach(x => { x.hidden = m === 'recorded'; });
+    $('#efCampRow').hidden = !camp; $('#efL4').textContent = camp ? 'Campus' : 'Finish'; NAMES[3] = camp ? 'Campus' : 'Finish';
+    $('#efT4').textContent = camp ? 'Your campus' : 'Last step'; $('#efS4').innerHTML = camp ? 'Tell us where you live and we&rsquo;ll suggest the nearest campus.' : 'Anything Sir Fazil&rsquo;s team should know before they message you?';
+    $('#efFoot').hidden = m === 'recorded'; $('#efSteps').hidden = m === 'recorded'; go(STEP, true);
+  }
+  $('#sMode').addEventListener('click', () => setTimeout(mode, 0));
+  let CAMPS = [], SUGGEST = ''; const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  fetch(DB + '/rest/v1/rpc/signup_campuses', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.ok ? r.json() : []).then(list => {
+    CAMPS = (Array.isArray(list) ? list : []).filter(c => c && c.name && c.kind !== 'crash' && c.kind !== 'online');
+    F.camp.insertAdjacentHTML('beforeend', CAMPS.map(c => '<option>' + esc(c.name) + '</option>').join('')); }).catch(() => { });
+  F.area.addEventListener('input', () => { const a = norm(F.area.value), n = $('#fNear'); SUGGEST = '';
+    if (a.length < 3) { n.hidden = true; return; } const hit = CAMPS.find(c => c.area && (norm(c.area).includes(a) || a.includes(norm(c.area)))) || CAMPS.find(c => norm(c.name).includes(a));
+    SUGGEST = hit ? hit.name : ''; n.hidden = !hit || !!F.camp.value; if (hit) n.textContent = 'Nearest to you: ' + hit.name; });
+  mode();
+  const bad = (el, t) => { if (stepOf(el) !== STEP) go(stepOf(el), true); el.setAttribute('aria-invalid', 'true'); out.textContent = t; el.focus(); const pane = el.closest('.ef-step'); if (pane) { pane.classList.remove('ef-shake'); void pane.offsetWidth; pane.classList.add('ef-shake'); } return false; };
   f.addEventListener('submit', async e => {
-    e.preventDefault(); out.textContent = ''; if (F.hp.value || busy) return;
-    if (F.name.value.trim().length < 3) return bad(F.name, 'Add the student\'s full name.');
+    e.preventDefault(); out.textContent = ''; if (F.hp.value || busy || MODE() === 'recorded') return;
     const p1 = phone(F.phone.value), p2 = phone(F.pphone.value);
-    if (!p1) return bad(F.phone, 'Add the student\'s WhatsApp number, e.g. 0300 1234567.');
-    if (!p2) return bad(F.pphone, 'Add a parent\'s WhatsApp number.');
-    if (p1.slice(-10) === p2.slice(-10)) return bad(F.pphone, 'The parent\'s number must be different from the student\'s.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(F.email.value.trim())) return bad(F.email, 'Add a real email, like you@gmail.com.');
-    if (!F.mode.value) return bad(F.mode, 'Choose how you want to study.');
-    if (!F.course.value) return bad(F.course, 'Choose a course.');
-    if (!F.session.value) return bad(F.session, 'Choose your exam session.');
+    if (STEP >= 2) {
+      if (F.name.value.trim().length < 2) return bad(F.name, 'Add the student\'s name so Sir Fazil\'s team knows who\'s joining.');
+      if (!p1) return bad(F.phone, 'Add the student\'s WhatsApp number, like 0300 1234567.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(F.email.value.trim())) return bad(F.email, 'Add a real email, like you@gmail.com.');
+    }
+    if (STEP >= 3) {
+      if (!p2) return bad(F.pphone, 'Add a parent\'s WhatsApp number.');
+      if (p1.slice(-10) === p2.slice(-10)) return bad(F.pphone, 'The parent\'s number must be different from the student\'s.');
+    }
+    if (STEP < LAST) return go(STEP + 1);
     if (!F.consent.checked) { out.textContent = 'Tick the box so Sir Fazil\'s team can reply on WhatsApp.'; F.consent.focus(); return; }
-    const role = segVal($('#fRole')), name = F.name.value.trim();
-    const txt = `Assalam o Alaikum Sir Fazil! I'd like to join your Islamiyat classes.\n\nName: ${name}\nI am the: ${role}\nWhatsApp: ${F.phone.value.trim()}\nHow: ${F.mode.value}\nCourse: ${F.course.value}\nExam: ${F.session.value}${F.city.value.trim() ? `\nArea & school: ${F.city.value.trim()}` : ''}${F.msg.value.trim() ? `\nNote: ${F.msg.value.trim()}` : ''}`;
-    const note = ['ADMISSION (website home page)', 'How: ' + F.mode.value, 'Course: ' + F.course.value, 'I am the: ' + role,
-      F.city.value.trim() ? 'Area & school: ' + F.city.value.trim() : '', F.msg.value.trim() ? 'Message: ' + F.msg.value.trim() : ''].filter(Boolean).join('\n').slice(0, 1000);
-    const btn = $('#fSend'); busy = true; btn.disabled = true; btn.dataset.state = 'loading';
+    const role = segVal($('#fRole')), name = F.name.value.trim(), m = MODE(), course = pick('#sCourse').textContent, howTxt = pick('#sMode').textContent;
+    const camp = m === 'campus' ? (F.camp.value || SUGGEST) : 'Online';
+    const txt = `Assalam o Alaikum Sir Fazil! I'd like to join your Islamiyat classes.\n\nName: ${name}\nI am the: ${role}\nWhatsApp: ${F.phone.value.trim()}\nHow: ${howTxt}\nCourse: ${course}\nExam: ${F.session.value}${camp ? `\nCampus: ${camp}` : ''}${F.msg.value.trim() ? `\nNote: ${F.msg.value.trim()}` : ''}`;
+    const note = ['ADMISSION (website home page)', 'Wants: ' + howTxt, 'Course: ' + course, 'I am the: ' + role,
+      m === 'campus' ? 'Area: ' + (F.area.value.trim() || '-') + '\nCampus: ' + (camp || 'not chosen') + (F.camp.value ? '' : ' (suggested)') : '',
+      F.pname.value.trim() ? 'Parent: ' + F.pname.value.trim() : '', F.msg.value.trim() ? 'Message: ' + F.msg.value.trim() : ''].filter(Boolean).join('\n').slice(0, 1000);
+    const btn = $('#fSend'); busy = true; btn.disabled = true; btn.dataset.state = 'loading'; const label = btn.textContent; btn.textContent = 'Sending…';
     let r = null;
     try {
       const res = await fetch(DB + '/rest/v1/rpc/submit_query', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p: { kind: 'other', name, phone: p1, parent_phone: p2, email: F.email.value.trim(), syllabus: /0493/.test(F.course.value) ? '0493' : '2058',
-          session: F.session.value, campus: /online/i.test(F.mode.value) ? 'Online' : '', note, device: device() } }) });
+        body: JSON.stringify({ p: { kind: 'other', name, phone: p1, parent_phone: p2, email: F.email.value.trim(), syllabus: pick('#sCourse').dataset.v,
+          session: F.session.value, campus: camp || '', note, device: device() } }) });
       r = res.ok ? await res.json() : null;
     } catch (x) { r = null; }
-    busy = false; btn.disabled = false; btn.removeAttribute('data-state');
+    busy = false; btn.disabled = false; btn.removeAttribute('data-state'); btn.textContent = label;
     if (r && !r.ok && /too_many|device_day|busy/.test(r.reason || '')) { out.textContent = 'Too many forms from this number just now. Please message the team on WhatsApp instead.'; return; }
     const ok = !!(r && r.ok);
     $('#fOpen').href = waLink(txt + (ok ? `\n\nForm ref: #${r.id}` : ''));
     $('#fDoneH').textContent = ok ? 'Form received.' : 'Send it on WhatsApp.';
     $('#fDoneP').innerHTML = ok
-      ? `Thank you, ${esc(name.split(' ')[0])}. Your form <b>#${esc(String(r.id))}</b> is with Sir Fazil's team. They will contact you on WhatsApp at <b>${esc(F.phone.value.trim())}</b> with your batch, timings and fee.`
+      ? `Thank you, ${esc(name.split(' ')[0])}. Your form <b>#${esc(String(r.id))}</b> is with Sir Fazil's team. They will contact you on WhatsApp at <b>${esc(F.phone.value.trim())}</b> with your batch, timings and fee${camp && camp !== 'Online' ? ` for <b>${esc(camp)}</b>` : ''}.`
       : 'We couldn\'t reach the team just now. Your details are written out: tap below and send them on WhatsApp.';
     $('#fOpen').textContent = ok ? 'Also message on WhatsApp' : 'Open WhatsApp';
-    if (/recorded/i.test(F.mode.value) && ok) $('#fDoneP').innerHTML += ' Recorded lectures can also be bought right now, section by section, <a href="#sections">here</a>.';
     f.hidden = true; $('#fDone').hidden = false;
     $('#fDone').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
   });
-  $('#fAgain').onclick = () => { f.reset(); f.hidden = false; $('#fDone').hidden = true; };
+  $('#fAgain').onclick = () => { f.reset(); f.hidden = false; $('#fDone').hidden = true; go(1, true); };
 })();
 })();
