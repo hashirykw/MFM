@@ -189,6 +189,41 @@
   html[data-theme] body.fp .score-card .score-top :is(h3,.h3,h4){font-size:.9rem!important}
   html[data-theme] body.fp .score-card .score-top p{font-size:.72rem!important;margin:4px 0 6px!important}
 
+  /* marked answer: smaller, tighter green cards */
+  html[data-theme] body.fp #sample .sample-grid{gap:10px!important}
+  html[data-theme] body.fp #sample .script-head{padding:10px 12px!important;gap:4px!important}
+  html[data-theme] body.fp #sample .script-head span:first-child{font-size:.56rem!important;letter-spacing:.16em!important}
+  html[data-theme] body.fp #sample .script-head span:last-child{font-size:.72rem!important;line-height:1.4!important}
+  html[data-theme] body.fp #sample .script-body{padding:10px 12px!important;gap:8px!important;background:none!important}
+  html[data-theme] body.fp #sample .script-body p,html[data-theme] body.fp #sample .script-body :is(span,mark,b){font-size:.74rem!important;line-height:1.55!important}
+  html[data-theme] body.fp #sample .comment{margin:0 10px 10px!important;padding:8px 10px!important;border-radius:10px!important}
+  html[data-theme] body.fp #sample .comment :is(b,span){font-size:.7rem!important;line-height:1.4!important}
+  html[data-theme] body.fp #sample .score-card{padding:12px!important}
+  html[data-theme] body.fp #sample .score-card .score-top{grid-template-columns:68px minmax(0,1fr)!important;gap:10px!important}
+  html[data-theme] body.fp #sample .score-card .big-ring{width:68px!important;height:68px!important}
+  html[data-theme] body.fp #sample .score-card .big-ring span{font-size:1.35rem!important}
+  html[data-theme] body.fp #sample .score-card .score-top .h3{font-size:.78rem!important;line-height:1.15!important}
+  html[data-theme] body.fp #sample .score-card .score-top p{font-size:.66rem!important;margin:2px 0 4px!important}
+  html[data-theme] body.fp #sample .score-card .status-pill{font-size:.56rem!important;padding:3px 8px!important}
+  html[data-theme] body.fp #sample .score-card .bars{gap:6px!important;margin:10px 0!important}
+  html[data-theme] body.fp #sample .score-card .bar-lbl :is(span,b){font-size:.66rem!important}
+  html[data-theme] body.fp #sample .score-card .bar-track{height:5px!important;margin-top:3px!important}
+  html[data-theme] body.fp #sample .score-card .ai-tabs{margin-bottom:8px!important;padding:3px!important}
+  html[data-theme] body.fp #sample .score-card .ai-tabs button{font-size:.5rem!important;padding:7px 8px!important;min-height:0!important}
+  html[data-theme] body.fp #sample .score-card .fb{gap:4px!important;margin:0 0 8px!important}
+  html[data-theme] body.fp #sample .score-card .fb li{font-size:.7rem!important;line-height:1.4!important;padding:2px 0 2px 24px!important;min-height:0!important}
+  html[data-theme] body.fp #sample .score-card .fb li::before{width:16px!important;height:16px!important;font-size:.6rem!important;top:2px!important}
+  html[data-theme] body.fp #sample .score-card .fb-sir{font-size:.7rem!important;line-height:1.45!important;padding:8px 10px!important;margin:0!important}
+  html[data-theme] body.fp #sample .score-card .fb-sir b{font-size:.56rem!important}
+  html[data-theme] body.fp #sample .score-card{gap:10px!important;row-gap:10px!important}
+  html[data-theme] body.fp #sample .score-card .bars{margin:0!important;padding:0!important}
+  html[data-theme] body.fp #sample .score-card .ai-tabs{margin:0!important;min-height:0!important}
+  html[data-theme] body.fp #sample .score-card .ai-tabs button{height:auto!important}
+  html[data-theme] body.fp #sample .score-card .tab-panel{margin:0!important;padding:0!important}
+  html[data-theme] body.fp #sample .script{padding-bottom:0!important}
+  html[data-theme] body.fp #sample .script .comment{margin-bottom:10px!important}
+  html[data-theme] body.fp #sample .score-card .model{font-size:.72rem!important;line-height:1.5!important}
+
 
   /* ================= COURSES ================= */
   html[data-theme] body.fp .c-switch .seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;gap:2px!important;padding:4px!important}
