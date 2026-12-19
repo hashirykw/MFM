@@ -155,6 +155,7 @@
   html[data-theme] body.fp .ai-steps li mfm-more{position:static!important;grid-column:3!important;grid-row:1!important;width:28px!important;height:28px!important}
   html[data-theme] body.fp .ai-steps li .h3{grid-row:1!important}
   html[data-theme] body.fp .c-switch{position:relative!important;top:0!important}
+  html[data-theme] body.fp .script-body p{display:block!important;-webkit-line-clamp:unset!important;line-clamp:none!important;overflow:visible!important;text-overflow:clip!important;max-height:none!important}
   html[data-theme] body.fp #free-check .fc-path-cta{display:none!important}
   html[data-theme] body.fp #sample .comment{margin-inline:0!important;padding:10px 12px!important}
   html[data-theme] body.fp #sample .comment :is(b,span){font-size:.78rem!important}
