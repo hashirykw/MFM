@@ -6,39 +6,37 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 PAGES = {
  'index': ('Islamiyat, taught the way it is', 'marked.', 'O Level 2058 · IGCSE 0493 · Karachi & online', 'nabawi'),
- 'courses': ('Two papers, taught the way', 'they’re marked.', 'O Level 2058 · IGCSE 0493 · recorded course', 'kaaba'),
+ 'courses': ('Two papers, taught the way', 'they’re marked.', 'Campus classes · live online · recorded lectures', 'kaaba'),
  'syllabus': ('Every topic, ticked off as', 'you learn it.', '83 topics · passages, Hadiths, Seerah, Caliphs', 'quran'),
  'lab': ('Learn it here before', 'the exam asks.', 'Zakat · timeline · passages · Hadiths · key terms', 'quran'),
- 'paper-checker': ('Your answer,', 'marked within hours.', 'Part (a) knowledge · part (b) understanding', 'mihrab'),
- 'portal': ('Your course,', 'in one place.', 'Notes · lectures · results · rank · fees', 'nabawi'),
- 'parent': ('Your child’s progress,', 'without asking twice.', 'Marks · position · attendance · fees', 'mihrab'),
+ 'paper-checker': ('Your answer,', 'checked and marked.', 'Instant check · 30 min  ·  Team check · 24 hrs', 'mihrab'),
+ 'portal': ('Your course,', 'in one place.', 'Live classes · lectures · notes · results · rank', 'nabawi'),
+ 'parent': ('Your child’s progress,', 'without asking twice.', 'Marks · position · attendance · live classes · fees', 'mihrab'),
  'past-papers': ('Sit it like', 'the real thing.', '2058 & 0493 papers 2020–2026 · timed', 'badr'),
- 'notes': ('Notes written the way', 'answers get marked.', 'Paper 1 & 2 notes · workbooks · Study Pack', 'quran'),
+ 'notes': ('Notes written the way', 'answers get marked.', 'Full Study Pack Rs 8,000 · each pack Rs 2,000', 'quran'),
  'crash-course': ('Islamiyat', 'crash course.', 'The weeks before the exam · Karachi & online', 'badr'),
  'reviews': ('In his students’', 'own words.', '7,000+ students since 2012', 'mihrab'),
  'about': ('Mohammad Fazil', 'Maniya.', 'IBA gold medalist · 15+ years · Cambridge-trained', 'hira'),
- 'contact': ('Seats go fast.', 'One message gets you one.', 'WhatsApp 0333 2488819 · @islamiyatwithmfm', 'nabawi'),
+ 'contact': ('Seats go fast.', 'One message gets you one.', 'Campus · live online · recorded lectures', 'nabawi'),
 }
 TPL = '''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/folio/base.css"><style>
+/* the site's own look (Dec 2026): grid paper, ink type, one green accent, a white card with an ink border and a hard shadow */
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-body{background:#F8F4EA url(/assets/folio/img/paper/paper-light.webp);background-size:1024px;font-family:var(--f-body);color:oklch(19% .03 163)}
-.g{position:absolute;inset:0;background-image:linear-gradient(oklch(19% .03 163 / .055) 1px,transparent 1px),linear-gradient(90deg,oklch(19% .03 163 / .055) 1px,transparent 1px);background-size:28px 28px}
-.l{position:absolute;left:72px;top:64px;right:520px;bottom:64px;display:flex;flex-direction:column}
-.b{display:flex;align-items:center;gap:14px;font:900 20px/1 var(--f-display);text-transform:uppercase}
-.b img{width:54px;height:54px;border-radius:50%}
-.b small{display:block;font:700 12px/1 var(--f-display);letter-spacing:.14em;color:oklch(48% .025 163);margin-top:6px}
-h1{margin:auto 0 0;font:900 64px/.95 var(--f-display);text-transform:uppercase;letter-spacing:-.01em}
-h1 em{font-style:normal;color:oklch(44.5% .095 166);background:linear-gradient(oklch(80% .145 80),oklch(80% .145 80)) 0 92%/100% .2em no-repeat}
-p{margin:26px 0 0;font:700 15px/1.4 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:oklch(36% .03 163)}
-.r{position:absolute;right:64px;top:52px;bottom:0;width:400px;border-radius:200px 200px 0 0;background:oklch(25.6% .045 173);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.r::before{content:"";position:absolute;inset:14px 14px 0;border:2px solid oklch(80% .145 80 / .55);border-bottom:0;border-radius:190px 190px 0 0}
-.r .pl{position:absolute;left:34px;right:34px;top:70px;padding:12px;background:#f4eddd;border:1px solid rgba(0,0,0,.2)}
-.r .pl img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
-.r .t{position:absolute;left:0;right:0;bottom:46px;text-align:center;font:900 15px/1 var(--f-display);color:#f3ecdc;text-transform:uppercase}
-.r .t span{display:block;margin-top:12px;font:400 26px/1 var(--f-hand);text-transform:none;color:oklch(80% .145 80)}
-.tear{position:absolute;left:0;right:0;bottom:0;height:16px;background:oklch(25.6% .045 173)}
-</style></head><body><div class="g"></div><div class="l"><div class="b"><img src="/mfm-logo.webp?v=3"><span>Mohammad Fazil Maniya<small>Islamiyat · 2058 · 0493</small></span></div>
-<h1>{a} <em>{b}</em></h1><p>{c}</p></div><div class="r"><div class="pl"><img src="/assets/folio/img/folio/{img}.webp"></div><div class="t">mohammadfazilmaniya.com<span>When you learn, teach.</span></div></div><div class="tear"></div></body></html>'''
+body{background-color:#F7F6F1;background-image:linear-gradient(rgba(20,26,22,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,26,22,.06) 1px,transparent 1px);background-size:28px 28px;font-family:"Archivo",var(--f-body);color:#141A16}
+.l{position:absolute;left:72px;top:64px;width:600px;bottom:64px;display:flex;flex-direction:column}
+.b{display:flex;align-items:center;gap:14px;font:900 20px/1 "Archivo Wide",var(--f-display);text-transform:uppercase}
+.b img{width:56px;height:56px;border-radius:50%;border:2px solid #141A16}
+.b small{display:block;font:700 12px/1 "Archivo Wide",var(--f-display);letter-spacing:.14em;color:rgba(20,26,22,.6);margin-top:7px}
+h1{margin:auto 0 0;font:900 62px/.98 "Archivo Wide",var(--f-display);text-transform:uppercase;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#195739;background:linear-gradient(rgba(25,87,57,.16),rgba(25,87,57,.16)) 0 88%/100% .34em no-repeat}
+p{display:inline-block;white-space:nowrap;margin:28px 0 0;padding:10px 14px;border:2px solid #141A16;border-radius:12px;background:#fff;font:800 14px/1.3 "Archivo Wide",var(--f-display);letter-spacing:.1em;text-transform:uppercase;box-shadow:5px 5px 0 #141A16;align-self:flex-start}
+.r{position:absolute;right:64px;top:64px;width:400px;bottom:64px;border-radius:28px;background:#fff;border:3px solid #141A16;box-shadow:14px 14px 0 #141A16;display:flex;flex-direction:column;overflow:hidden}
+.r .pl{flex:1;margin:18px 18px 0;border-radius:18px;background:#F3F1EA;border:2px solid rgba(20,26,22,.14);display:grid;place-items:center;overflow:hidden}
+.r .pl img{width:92%;aspect-ratio:4/3;object-fit:contain;display:block}
+.r .t{padding:18px 20px 22px;text-align:center;font:900 15px/1 "Archivo Wide",var(--f-display);text-transform:uppercase;letter-spacing:.06em}
+.r .t span{display:block;margin-top:10px;font:400 26px/1 var(--f-hand);text-transform:none;letter-spacing:0;color:#195739}
+</style></head><body><div class="l"><div class="b"><img src="/mfm-logo.webp?v=3"><span>Mohammad Fazil Maniya<small>Islamiyat · 2058 · 0493</small></span></div>
+<h1>{a} <em>{b}</em></h1><p>{c}</p></div><div class="r"><div class="pl"><img src="/assets/folio/img/folio/{img}.webp"></div><div class="t">mohammadfazilmaniya.com<span>When you learn, teach.</span></div></div></body></html>'''
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(executable_path='/usr/bin/google-chrome')
