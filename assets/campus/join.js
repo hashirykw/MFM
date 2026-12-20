@@ -91,8 +91,20 @@
   }
   /* the portal signs in (or out) after the page has loaded: keep the top bar in step with this device's session */
   let barKey = null;
-  const barSync = () => { const me = signedIn(), k = me ? me.id + "|" + (me.name || "") : ""; if (barKey !== null && k !== barKey) topBar(); };
+  const barSync = () => { const me = signedIn(), k = me ? me.id + "|" + (me.name || "") : ""; if (barKey !== null && k !== barKey) { topBar(); bellEverywhere(); } };
   addEventListener("storage", barSync); setInterval(barSync, 1500);
+  /* the same top bar on every page: a signed-in student gets the notifications bell everywhere, not only
+     in the portal and the checker. The database and bell scripts load only for signed-in students, so
+     visitors' pages stay light. Keep these two ?v= in step with portal.html when those files change. */
+  function bellEverywhere() {
+    if (window.XA_NOTIFY || document.querySelector('script[src^="/assets/campus/notify.js"]')) return;
+    if (document.documentElement.classList.contains("embed") || !signedIn()) return;
+    const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    (window.supabase ? Promise.resolve() : load("/assets/campus/supabase.js?v=bcb55476"))
+      .then(() => { const db = window.XA_MAKE_DB ? XA_MAKE_DB() : window.XA_DB; if (!db) throw 0; return load("/assets/campus/notify.js?v=081bd2fa").then(() => db); })
+      .then(db => { window.XA_NOTIFY && XA_NOTIFY.start(db); })
+      .catch(() => {});
+  }
   /* Sign out asks for a second tap, then clears this device's session */
   function wireOut(out) {
     if (!out) return;
@@ -643,7 +655,7 @@
   };
   window.XA_JOIN = { open, close, device: DEVICE, shrink, quickCheck,
     selfie: { html: selfieBox, wire: wireSelfie, get: () => SELFIE, reset: () => { SELFIE = ""; stopCam(); }, stop: stopCam } };
-  topBar();
+  topBar(); bellEverywhere();
   /* every "Register" link opens the panel (the home page's section embeds it instead) */
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-join], a[href='/#register'], a[href='#register']"); if (!a) return;

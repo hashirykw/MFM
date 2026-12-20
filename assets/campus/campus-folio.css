@@ -302,3 +302,24 @@ html.embed #ws.ws::before,html.embed #ws.ws::after{display:none!important}
 html.embed .asg-pick .aset{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 html.embed .asg-pick .aset::before,html.embed .asg-pick .aset::after{display:none!important}
 html.embed .asg-pick .aset+.aset{margin-top:26px!important;padding-top:22px!important;border-top:1.5px dashed rgba(20,26,22,.16)!important}
+/* one header on every page: every button in the top bar has the same height, corner and edge
+   (the bell, search and cart used to be a different size or a circle) */
+:root:root:root:root:root:root:root:root:root body #top .top-r :is(.xn-bell,.top-ic,.snd-btn,.menu-btn,.jn-me,.jn-out,.jn-in){height:44px!important;min-height:44px!important;box-sizing:border-box!important;border-radius:12px!important;border:1px solid rgba(20,26,22,.2)!important;background:#fbfaf6!important;box-shadow:0 2px 0 rgba(20,26,22,.08)!important;color:#141A16!important}
+:root:root:root:root:root:root:root:root:root body #top .top-r :is(.xn-bell,.top-ic,.snd-btn,.jn-out,.jn-in){width:44px!important;min-width:44px!important;padding:0!important;place-items:center!important;justify-content:center!important;align-items:center!important}
+:root:root:root:root:root:root:root:root:root body #top .top-r :is(.xn-bell,.top-ic,.snd-btn,.menu-btn,.jn-me,.jn-out,.jn-in):hover{border-color:rgba(20,26,22,.45)!important;transform:translateY(-1px)}
+:root:root:root:root:root:root:root:root:root body #top .top-r .tsw{height:44px!important;border-radius:12px!important}
+:root[data-theme="dark"]:root:root:root:root:root:root:root:root body #top .top-r :is(.xn-bell,.top-ic,.snd-btn,.menu-btn,.jn-me,.jn-out,.jn-in){background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.16)!important;color:#EEF2EE!important;box-shadow:none!important}
+@media (max-width:430px){
+  :root:root:root:root:root:root:root:root:root body #top .top-r :is(.xn-bell,.top-ic,.snd-btn,.menu-btn,.jn-me,.jn-out,.jn-in){height:40px!important;min-height:40px!important}
+  :root:root:root:root:root:root:root:root:root body #top .top-r :is(.xn-bell,.top-ic,.snd-btn,.menu-btn,.jn-out,.jn-in){width:40px!important;min-width:40px!important}
+  :root:root:root:root:root:root:root:root:root body #top .top-r .jn-me{width:40px!important;min-width:40px!important;padding:0!important;justify-content:center!important}
+  :root:root:root:root:root:root:root:root:root body #top .top-r .tsw{height:40px!important}
+}
+/* phones: bell, theme, your profile, then the menu last */
+@media (max-width:640px){
+  :root:root:root:root:root:root:root:root:root body #top .top-r > .xn{order:1!important}
+  :root:root:root:root:root:root:root:root:root body #top .top-r > .tsw{order:2!important}
+  :root:root:root:root:root:root:root:root:root body #top .top-r > .jn-bar{order:3!important}
+  :root:root:root:root:root:root:root:root:root body #top .top-r > .menu-btn{order:4!important}
+}
+

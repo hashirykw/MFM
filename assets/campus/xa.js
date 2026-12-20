@@ -46,6 +46,11 @@
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: window.XA_DB_KEY || "mfm-auth" }
     }) : null;
   } catch (e) { window.XA_DB = null; }
+  /* pages without the database script (most public pages) can build the same client later, once it is loaded */
+  window.XA_MAKE_DB = function () {
+    if (!window.XA_DB && window.supabase) { try { window.XA_DB = window.supabase.createClient(URL, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: window.XA_DB_KEY || "mfm-auth" } }); } catch (e) {} }
+    return window.XA_DB;
+  };
 
   var C = window.RA_CONFIG || {};
   var WA = C.whatsapp || "923332488819";
