@@ -131,6 +131,10 @@ window.XA_BOOKS = [
 60
 ],
 [
+"Q13 · God’s blessings and control of the created world (except Surah Fatiha)",
+66
+],
+[
 "Q14 · Allah’s Messengers (all four)",
 70
 ],
