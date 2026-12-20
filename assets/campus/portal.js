@@ -836,7 +836,18 @@
     document.querySelectorAll("#lbFilters .pill").forEach(p => p.classList.toggle("on", p === b)); renderBoard(b.dataset.f, get());
   });
   document.getElementById("lbShow").addEventListener("change", e => {
-    if (REAL && DB) { REAL.board_hidden = !e.target.checked; DB.rpc("set_board_hidden", { p_hidden: !e.target.checked }); }
+    const box = e.target, hide = !box.checked;
+    if (REAL && DB) {
+      REAL.board_hidden = hide;
+      /* keep this device's saved copy in step too, or a reload shows the old switch until the database answers */
+      try { const k = cacheKey(REAL.id), c = JSON.parse(localStorage.getItem(k) || "null"); if (c) { c.board_hidden = hide; localStorage.setItem(k, JSON.stringify(c)); } } catch (er) {}
+      DB.rpc("set_board_hidden", { p_hidden: hide }).then(({ error }) => {
+        if (!error) return;
+        box.checked = hide; REAL.board_hidden = !hide;
+        try { localStorage.setItem("xa-lb-hide", !hide ? "1" : "0"); } catch (er) {}
+        XA.toast && XA.toast("Couldn't save that. Check your internet and try again.");
+      });
+    }
     try { localStorage.setItem("xa-lb-hide", e.target.checked ? "0" : "1"); } catch (er) {}
     renderBoard(document.querySelector("#lbFilters .pill.on").dataset.f, get());
   });

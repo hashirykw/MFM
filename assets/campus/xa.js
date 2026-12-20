@@ -221,6 +221,7 @@
     var escT = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
     function build() {
       list.innerHTML = [].map.call(sel.options, function (o, i) {
+        if (o.value === "" && sel.hasAttribute("data-noph")) return ""; /* a "Jump to…" prompt is not a choice */
         return '<li role="option" data-i="' + i + '" aria-selected="' + (o.selected && o.value !== "" ? "true" : "false") + '"' + (o.value === "" ? " data-empty" : "") + '><span>' + escT(o.textContent) + "</span></li>";
       }).join("");
       sync();
@@ -228,8 +229,9 @@
     function sync() {
       var o = sel.options[sel.selectedIndex];
       btn.innerHTML = '<span id="' + (sel.id ? sel.id + "-v" : "") + '" class="' + (!o || o.value === "" ? "ph" : "") + '">' + (o ? escT(o.textContent) : "") + "</span>" + CHEV;
-      [].forEach.call(list.querySelectorAll("li"), function (li, i) { li.setAttribute("aria-selected", i === sel.selectedIndex && sel.value !== "" ? "true" : "false"); });
+      [].forEach.call(list.querySelectorAll("li"), function (li) { li.setAttribute("aria-selected", +li.dataset.i === sel.selectedIndex && sel.value !== "" ? "true" : "false"); });
     }
+    var lo = function () { return sel.hasAttribute("data-noph") && sel.options[0] && sel.options[0].value === "" ? 1 : 0; };
     var sheetMode = function () { return matchMedia("(max-width:640px)").matches; };
     function open() {
       document.querySelectorAll(".xsel.open").forEach(function (x) { if (x !== wrap) x._close(); });
@@ -244,7 +246,7 @@
         document.documentElement.classList.add("xsel-lock"); list.classList.add("is-sheet"); document.body.appendChild(list);
       }
       requestAnimationFrame(function () { list.classList.add("show"); });
-      wrap.classList.add("open"); btn.setAttribute("aria-expanded", "true"); act = Math.max(0, sel.selectedIndex); mark(); sfx.open();
+      wrap.classList.add("open"); btn.setAttribute("aria-expanded", "true"); act = Math.max(lo(), sel.selectedIndex); mark(); sfx.open();
       back.push("xsel", function () { close(false, true); });
     }
     function close(focus, fromBack) {
@@ -255,7 +257,7 @@
       if (focus) btn.focus({ preventScroll: true });
     }
     wrap._close = close;
-    function mark() { [].forEach.call(list.querySelectorAll("li"), function (li, i) { li.classList.toggle("act", i === act); }); var c = list.children[act]; if (c) c.scrollIntoView({ block: "nearest" }); }
+    function mark() { [].forEach.call(list.querySelectorAll("li"), function (li) { li.classList.toggle("act", +li.dataset.i === act); }); var c = list.querySelector('[data-i="' + act + '"]'); if (c) c.scrollIntoView({ block: "nearest" }); }
     function pick(i) { if (i < 0 || i >= sel.options.length) return; sel.selectedIndex = i; sync(); sel.dispatchEvent(new Event("change", { bubbles: true })); var f = sel.closest(".field"); if (f && sel.value) f.classList.remove("invalid"); close(true); sfx.tap(); }
     btn.addEventListener("click", function (e) { e.stopPropagation(); wrap.classList.contains("open") ? close() : open(); });
     list.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li) { e.stopPropagation(); pick(+li.dataset.i); } });
@@ -264,7 +266,7 @@
       if (["ArrowDown", "ArrowUp", "Enter", " "].indexOf(e.key) > -1 && !isOpen) { e.preventDefault(); open(); return; }
       if (!isOpen) return;
       if (e.key === "ArrowDown") { e.preventDefault(); act = Math.min(act + 1, sel.options.length - 1); mark(); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); act = Math.max(act - 1, 0); mark(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); act = Math.max(act - 1, lo()); mark(); }
       else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(act); }
       else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
       else if (e.key === "Tab") close();
@@ -282,8 +284,65 @@
 
   var toast = function (msg) { if (window.RA && RA.toast) RA.toast(msg); };
 
+  /* ---------------- a student's settings follow their account ----------------
+     Theme, sound, the leaderboard switch, the page reached in each book, the syllabus tracker and past-paper
+     scores are saved on this device as before, and also on the student's account (set_my_prefs, ADMIN-MFM 0111).
+     The first page a signed-in student opens in a tab brings the account's copy down, so a reload or another
+     device shows the same settings. */
+  var prefSync = (function () {
+    var RE = /^(ra-theme|ra-sound|xa-lb-hide|ilm-done|ilm-pp|ilm-exam-log|xa-bk-[a-z0-9-]{1,20}|xa-nt-[a-z0-9-]{1,40})$/;
+    var LS; try { LS = window.localStorage; } catch (e) { return { pull: function () {} }; }
+    var me = function () { try { var s = JSON.parse(LS.getItem("xa-student")); return s && s.id && /^MFM-/i.test(s.id) ? s.id : ""; } catch (e) { return ""; } };
+    var orig = Storage.prototype.setItem, pend = {}, t = 0, quiet = false, dbP = null;
+    function db() {
+      if (window.XA_DB) return Promise.resolve(window.XA_DB);
+      if (window.supabase) return Promise.resolve(window.XA_MAKE_DB());
+      return dbP || (dbP = new Promise(function (ok, no) {
+        var sc = document.createElement("script"); sc.src = "/assets/campus/supabase.js?v=bcb55476";
+        sc.onload = function () { var d = window.XA_MAKE_DB(); d ? ok(d) : no(); }; sc.onerror = no; document.head.appendChild(sc);
+      }));
+    }
+    function push() {
+      clearTimeout(t); var p = pend; pend = {};
+      if (!Object.keys(p).length || !me()) return;
+      db().then(function (d) { return d.rpc("set_my_prefs", { p: p }); })
+        .then(function (r) { if (r && r.error) throw r.error; })
+        .catch(function () { for (var k in p) if (!(k in pend)) pend[k] = p[k]; });
+    }
+    Storage.prototype.setItem = function (k, v) {
+      orig.apply(this, arguments);
+      if (this !== LS || quiet) return;
+      if (RE.test(k) && me()) { pend[k] = String(v); clearTimeout(t); t = setTimeout(push, 1200); }
+      else if (k === "xa-student" && me()) setTimeout(pull, 0);
+    };
+    addEventListener("pagehide", push);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) push(); });
+    function pull(force) {
+      var id = me(); if (!id) return;
+      var flag = "xa-prefs-in"; try { if (!force && sessionStorage.getItem(flag) === id) return; sessionStorage.setItem(flag, id); } catch (e) {}
+      db().then(function (d) { return d.rpc("my_prefs"); }).then(function (r) {
+        var srv = (r && r.data) || {}, changed = [], up = {};
+        quiet = true;
+        try {
+          Object.keys(srv).forEach(function (k) { if (RE.test(k) && typeof srv[k] === "string" && !(k in pend) && LS.getItem(k) !== srv[k]) { orig.call(LS, k, srv[k]); changed.push(k); } });
+          for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (RE.test(k) && !(k in srv)) up[k] = LS.getItem(k); }   /* first time on the account: send what this device has */
+        } finally { quiet = false; }
+        if (Object.keys(up).length) { for (var k2 in up) pend[k2] = up[k2]; push(); }
+        if (!changed.length) return;
+        if (changed.indexOf("ra-theme") > -1) { try { document.documentElement.dataset.theme = JSON.parse(LS.getItem("ra-theme")); } catch (e) {} }
+        try { window.dispatchEvent(new CustomEvent("xa-prefs", { detail: changed })); } catch (e) {}
+        /* pages that read their tracker only once while loading: show the account's copy straight away */
+        var pg = location.pathname.replace(/\.html$/, "");
+        var need = (/\/syllabus$/.test(pg) && changed.indexOf("ilm-done") > -1) || (/\/past-papers$/.test(pg) && (changed.indexOf("ilm-pp") > -1 || changed.indexOf("ilm-exam-log") > -1));
+        if (need && performance.now() < 8000) location.reload();
+      }).catch(function () { try { sessionStorage.removeItem(flag); } catch (e) {} });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { pull(); }); else pull();
+    return { pull: pull, push: push };
+  })();
+
   window.XA = { WA: WA, AFFILS: AFFILS, AFFIL_NAMES: FORM_CAMPUSES, FORM_CAMPUSES: FORM_CAMPUSES, FORM_GROUPS: FORM_GROUPS, BRANCHES: {},
     wa: wa, query: query, grCheck: grCheck, form: form, isPhone: isPhone, reduce: reduce, openModal: openModal, closeModal: closeModal,
-    sfx: sfx, refreshSelects: refreshSelects, back: back, pref: pref, toast: toast,
+    sfx: sfx, refreshSelects: refreshSelects, back: back, pref: pref, prefSync: prefSync, toast: toast,
     nudge: { used: true, wait: function () {} }, consent: { prefsOK: function () { return true; } } };
 })();

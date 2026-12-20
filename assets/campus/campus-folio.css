@@ -323,3 +323,6 @@ html.embed .asg-pick .aset+.aset{margin-top:26px!important;padding-top:22px!impo
 :root[data-theme="dark"] .campus .rank-hero .rk-cell,:root[data-theme="dark"] .campus .prog-card .pf{border-left-color:rgba(255,255,255,.22)!important}
 .campus .sp-safe li{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:2px 0 2px 12px!important;border-left:2px solid rgba(226,200,135,.55)!important}
 
+/* phone bottom sheet: room for its heading (an older rule forced 6px padding and the heading sat on the first row) */
+html[data-theme][data-theme][data-theme][data-theme] .xsel-list.is-sheet{padding:48px 8px 10px!important}
+.xsel-list.is-sheet::before{left:18px;right:18px;top:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -149,7 +149,7 @@
   }
   function load(id) {
     var b = BOOKS.filter(function (x) { return x[0] === id; })[0] || BOOKS[0], p = pass();
-    book = b; $("#frdBook", el).value = b[0]; $("#frdT", el).textContent = b[2];
+    book = b; $("#frdBook", el).value = b[0]; $("#frdT", el).innerHTML = esc(b[2]).replace(/\uFDFA/g, '<span class="saw" aria-label="peace be upon him">\uFDFA</span>');
     urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = [];
     if (io) io.disconnect();
     var box = $("#frdB", el), mark = wm(p ? p.m : "");

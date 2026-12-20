@@ -519,3 +519,6 @@
 /* no boxes inside boxes on the public pages (laptop and phone): the hero "ways" panel and the step lists inside the practice/test cards */
 @layer ckfix{html[data-theme] body.fp .phero aside.ways{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html[data-theme] body.fp .phero aside.ways::before,html[data-theme] body.fp .phero aside.ways::after{display:none!important}html[data-theme] body.fp .pt-way .pt-steps{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}}
 
+
+/* ﷺ inside headings: Amiri, a touch smaller, never taller than the line, never uppercased or letter-spaced */
+.saw{font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif!important;font-weight:400!important;font-style:normal;text-transform:none!important;letter-spacing:0!important;font-size:.92em;line-height:0;display:inline-block;vertical-align:.02em;margin:0 .12em;white-space:nowrap}

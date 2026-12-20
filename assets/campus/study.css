@@ -267,3 +267,9 @@ html body #ppViewer .pv-panes>.pv-pane{min-height:0!important;align-self:stretch
 }
 /* phones: an opened topic list shows in full and the page scrolls as one (no small scroll box inside the card) */
 @media (max-width:760px){.sp-toc ol{max-height:none;overflow:visible}}
+
+/* ﷺ inside headings: Amiri, a touch smaller, never taller than the line, never uppercased or letter-spaced */
+.saw{font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif!important;font-weight:400!important;font-style:normal;text-transform:none!important;letter-spacing:0!important;font-size:.92em;line-height:0;display:inline-block;vertical-align:.02em;margin:0 .12em;white-space:nowrap}
+/* reader header: the book name wraps to two lines instead of being cut off */
+:is(#bookReader,#ppViewer) .br-id b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-wrap:balance}
+@media (max-width:600px){:is(#bookReader,#ppViewer) .br-id b{font-size:.76rem;line-height:1.22;letter-spacing:0}}

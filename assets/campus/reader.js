@@ -22,6 +22,9 @@
   const me = () => { try { return JSON.parse(localStorage.getItem("xa-student")) || {}; } catch (e) { return {}; } };
   const saved = id => +(XA.pref.get("xa-bk-" + id) || 0);
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  /* ﷺ is one wide Arabic glyph; inside an uppercase wide heading the fallback font draws it huge over the next line.
+     Set it in Amiri, slightly smaller, with no line height of its own */
+  const ttl = t => esc(t).replace(/\uFDFA/g, '<span class="saw" aria-label="peace be upon him">\uFDFA</span>');
 
   /* ---------- shelves: Notes tab and Workbooks tab ---------- */
   const ARW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
@@ -31,11 +34,11 @@
         <button class="sp-cover" type="button" data-open="${b.id}" aria-label="Open ${esc(b.title)}"><span class="sp-book"><img src="/assets/img/books/covers/${b.id}-front.webp" alt="" width="420" height="594" loading="lazy" draggable="false"></span></button>
         <div class="sp-body">
           <span class="sp-tag">${esc(b.tag)}</span>
-          <h3>${esc(b.title)}</h3>
+          <h3>${ttl(b.title)}</h3>
           <ul class="sp-meta"><li><b>${b.pages}</b> pages</li><li><b>${b.chapters.length}</b> ${unit}</li><li>${b.kind === "Notes" ? "Study notes" : "With marking schemes"}</li></ul>
           <div class="sp-prog" aria-label="${pct}% read"><span><i style="width:${pct}%"></i></span><small>${at > 1 ? `${pct}% read · page ${at}` : "Not started"}</small></div>
           <div class="sp-acts"><button class="btn btn-sm sp-go" type="button" data-open="${b.id}">${at > 1 ? `Continue reading` : "Start reading"} ${ARW}</button></div>
-          ${b.chapters.length ? `<details class="sp-toc"><summary>All ${b.chapters.length} ${unit}</summary><ol>${b.chapters.map(c => `<li><button type="button" data-open="${b.id}" data-page="${c[1]}"><span>${esc(c[0])}</span><small>p. ${c[1]}</small></button></li>`).join("")}</ol></details>` : ""}
+          ${b.chapters.length ? `<details class="sp-toc"><summary>All ${b.chapters.length} ${unit}</summary><ol>${b.chapters.map(c => `<li><button type="button" data-open="${b.id}" data-page="${c[1]}"><span>${ttl(c[0])}</span><small>p. ${c[1]}</small></button></li>`).join("")}</ol></details>` : ""}
         </div>
       </article>`;
   }
@@ -56,6 +59,8 @@
       filt(sh, b.dataset.f);
     });
   });
+  /* reading positions came down from the student's account (another device): refresh "continue from" */
+  addEventListener("xa-prefs", e => { if (!book && (e.detail || []).some(k => /^xa-(bk|nt)-/.test(k))) renderShelf(); });
   [shelf, wbShelf].forEach(sh => sh && sh.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) open(t.dataset.open, +t.dataset.page || 0); }));
 
   /* ---------- reader ---------- */
@@ -68,7 +73,7 @@
   /* ID watermark, tiled diagonally across every page so a photo or screenshot always says whose copy it was */
   function mark() {
     const s = me(), id = esc(`${s.id || "MFM"}${s.name && s.name !== "Student" ? " · " + s.name : ""}`);
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='360' height='240'><text x='20' y='140' transform='rotate(-28 180 120)' font-family='Onest,Arial,sans-serif' font-size='17' font-weight='700' fill='rgba(20,26,22,0.075)'>${id}</text></svg>`;
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='360' height='240'><text x='20' y='140' transform='rotate(-28 180 120)' font-family='Onest,Arial,sans-serif' font-size='17' font-weight='700' fill='rgba(20,26,22,0.1)'>${id}</text></svg>`;
     modal.style.setProperty("--wm", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
   }
 
@@ -76,10 +81,12 @@
     book = BOOKS.find(b => b.id === id); if (!book) return;
     sel.closest(".br-ch").hidden = false;
     mark();
-    document.getElementById("br-title").textContent = book.title;
-    kind.textContent = `${book.kind === "Notes" ? "Notes" : "Workbook"} · ${book.tag}`; thumb.hidden = false; thumb.src = `/assets/img/books/covers/${book.id}-front.webp`;
+    document.getElementById("br-title").innerHTML = ttl(book.title);
+    kind.textContent = `${book.kind === "Notes" ? "Notes" : "Workbook"} · ${book.tag.replace(/^Paper (\d) · Section /, "P$1 · ")}`; thumb.hidden = false; thumb.src = `/assets/img/books/covers/${book.id}-front.webp`;
     modal.className = modal.className.replace(/\bv-\w+/g, "").trim() + " v-mfm"; refused = null;
-    sel.innerHTML = `<option value="">${book.kind === "Notes" ? "Jump to a topic" : "Jump to a question"}</option>` + book.chapters.map(c => `<option value="${c[1]}">${esc(c[0])}</option>`).join("");
+    const jl = book.kind === "Notes" ? "Jump to a topic" : "Jump to a question";
+    sel.setAttribute("data-noph", ""); const lab = document.querySelector('label[for="brChapter"]'); if (lab) lab.textContent = jl;
+    sel.innerHTML = `<option value="">${jl}</option>` + book.chapters.map(c => `<option value="${c[1]}">${esc(c[0])}</option>`).join("");
     let html = "";
     for (let n = 1; n <= book.pages; n++) html += `<div class="br-page" data-n="${n}" style="aspect-ratio:1075/1520"><span class="br-num">${n}</span></div>`;
     pages.innerHTML = html;
@@ -187,7 +194,7 @@
   async function openPdf(o) {
     book = { id: o.id, title: o.title, pages: 1, chapters: [], pdf: true, doc: null };
     mark();
-    document.getElementById("br-title").textContent = o.title;
+    document.getElementById("br-title").innerHTML = ttl(o.title);
     kind.textContent = "Class notes"; thumb.hidden = true;
     sel.closest(".br-ch").hidden = true;
     where.textContent = "Opening…"; bar.style.transform = "scaleX(0)";
@@ -255,13 +262,14 @@
   addEventListener("keydown", e => {
     if (!isOpen()) return;
     const k = (e.key || "").toLowerCase();
-    if (k === "meta" || k === "os" || k === "printscreen" || (e.shiftKey && (e.ctrlKey || e.metaKey)) || (e.altKey && k === "printscreen")) { held = true; black(); }
+    /* any modifier starts a shortcut: black out on the first key, before the rest of Cmd+Shift+3/4/5 or Win+Shift+S lands */
+    if (["meta", "os", "shift", "control", "alt", "altgraph", "printscreen", "snapshot", "fn"].includes(k) || e.metaKey || e.ctrlKey || e.altKey) { held = true; black(); }
     if ((e.ctrlKey || e.metaKey) && ["s", "p", "u", "c", "a"].includes(k)) { e.preventDefault(); black(1500); }
     if (k === "f12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c", "s"].includes(k))) { e.preventDefault(); black(2500); }
   }, true);
   addEventListener("keyup", e => {
     const k = (e.key || "").toLowerCase();
-    if (k === "meta" || k === "os" || k === "printscreen" || k === "shift" || k === "control") { held = false; black(1800); }
+    if (["meta", "os", "shift", "control", "alt", "altgraph", "printscreen", "snapshot", "fn"].includes(k)) { held = e.metaKey || e.ctrlKey || e.altKey || e.shiftKey; black(1800); }
   }, true);
   document.documentElement.addEventListener("mouseleave", () => { if (matchMedia("(pointer:fine)").matches) black(); });
   document.documentElement.addEventListener("mouseenter", () => { if (document.hasFocus() && !held) black(300); });
