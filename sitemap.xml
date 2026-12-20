@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mohammadfazilmaniya.com/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://mohammadfazilmaniya.com/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://mohammadfazilmaniya.com/photos/in-class.webp</image:loc></image:image><image:image><image:loc>https://mohammadfazilmaniya.com/photos/sir-fazil-formal.webp</image:loc></image:image><image:image><image:loc>https://mohammadfazilmaniya.com/fazil-standout.webp</image:loc></image:image></url>
   <url><loc>https://mohammadfazilmaniya.com/paper-checker</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mohammadfazilmaniya.com/portal</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://mohammadfazilmaniya.com/parent</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
@@ -10,6 +10,6 @@
   <url><loc>https://mohammadfazilmaniya.com/courses</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mohammadfazilmaniya.com/syllabus</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mohammadfazilmaniya.com/reviews</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mohammadfazilmaniya.com/about</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mohammadfazilmaniya.com/about</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://mohammadfazilmaniya.com/photos/sir-fazil-formal.webp</image:loc></image:image><image:image><image:loc>https://mohammadfazilmaniya.com/photos/sir-fazil-event.webp</image:loc></image:image><image:image><image:loc>https://mohammadfazilmaniya.com/photos/in-class.webp</image:loc></image:image></url>
   <url><loc>https://mohammadfazilmaniya.com/contact</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
