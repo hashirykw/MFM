@@ -513,3 +513,6 @@
 /* the pop-up that "Read more" opens */
 .m-pop h2{font:900 clamp(1.1rem,5vw,1.5rem)/1.05 var(--f-display);text-transform:uppercase;margin:0 44px 12px 0}
 .m-pop p{font-size:.95rem;line-height:1.6;margin:0}
+
+/* the checker inside the student portal: no page paper of its own, so it sits on the portal page with no panel edge */
+@layer ckfix{html.embed,html.embed body{background:transparent!important;background-image:none!important}html.embed body::before,html.embed body::after{display:none!important}}

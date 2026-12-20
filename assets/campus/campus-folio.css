@@ -292,3 +292,13 @@ html.embed .campus-checker .mine-sec .section-head h2{font-size:1.2rem}
 
 [data-theme="dark"] .campus .results .st.ok{background:rgba(93,187,138,.18);color:#8fdcb2}
 [data-theme="dark"] .campus .results .st.wait{background:rgba(216,167,61,.18);color:#f0c869}
+/* Portal > Checker: no boxes inside boxes. The portal's frame and the checker's own card are flattened,
+   so the assignment and its question cards sit straight on the page (phones and laptops) */
+.campus .dash .chk-wrap{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;min-height:0!important}
+.campus .dash .chk-wrap::before,.campus .dash .chk-wrap::after{display:none!important}
+html.embed #workspace{padding:0 0 18px!important}
+html.embed #ws.ws{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.embed #ws.ws::before,html.embed #ws.ws::after{display:none!important}
+html.embed .asg-pick .aset{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+html.embed .asg-pick .aset::before,html.embed .asg-pick .aset::after{display:none!important}
+html.embed .asg-pick .aset+.aset{margin-top:26px!important;padding-top:22px!important;border-top:1.5px dashed rgba(20,26,22,.16)!important}
