@@ -679,6 +679,41 @@
       ${c.stage === "sent_back" ? `<p class="chk-fix">${h(c.reason || "Your teacher sent this back.")}</p><p class="muted">This didn't use your test for the month. Send it again when it's ready.</p>` : ""}
     </article>`;
   }
+  /* the checked papers: one short row each; tapping a row opens that paper on its own, with a Back button,
+     so the whole list doesn't take up the page (the phone's back button closes it too) */
+  let MINE = [], OPEN = null;
+  const keyOf = c => String(c.id || (c.at + "|" + (c.paper || "")));
+  function rowOf(c) {
+    const cc = c.stage === "sent_back" ? { ...c, status: "returned" } : c;
+    const st = cc.stage && STAGES.some(x => x[0] === cc.stage) ? [STAGES.find(x => x[0] === cc.stage)[1], cc.stage === "released" ? "ok" : "wait"] : STATE[cc.status] || ["With Sir Fazil", "wait"];
+    if (cc.mode === "practice" && cc.speed === "reviewed" && (cc.status === "ai_done" || cc.status === "pending_review")) st[0] = "With an MFM examiner";
+    const when = new Date(cc.at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+    const right = cc.marks != null ? `<span class="chk-row__m">${h(cc.marks)}${cc.max != null ? `<small>/${h(cc.max)}</small>` : ""}</span>` : `<span class="status ${st[1]}">${cc.status === "returned" ? "Returned" : st[0]}</span>`;
+    return `<button type="button" class="chk-row" data-k="${h(keyOf(c))}"><span class="chk-row__t"><b>${h(String(cc.paper || "Answer").replace(/^(Practice|Test) · /, ""))}</b><small>${cc.mode === "test" ? "Test" : "Practice"} · ${h(when)}${cc.pages ? ` · ${cc.pages} file${cc.pages > 1 ? "s" : ""}` : ""}</small></span>${right}<i class="chk-row__go" aria-hidden="true"></i></button>`;
+  }
+  function drawMine() {
+    const list = $("mineList"); if (!list) return;
+    const c = OPEN && MINE.find(x => keyOf(x) === OPEN);
+    if (OPEN && !c) OPEN = null;
+    list.classList.toggle("is-open", !!c);
+    list.innerHTML = c ? `<div class="chk-one"><button type="button" class="chk-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All checked papers</button>${card(c)}</div>`
+      : MINE.length ? MINE.map(rowOf).join("") : `<p class="muted">Nothing checked yet. Send an answer above and it shows here.</p>`;
+  }
+  function openMine(k) {
+    OPEN = k; drawMine();
+    try { history.pushState({ xaMine: 1 }, ""); } catch (e) {}
+    $("mine").scrollIntoView({ block: "start", behavior: XA.reduce ? "auto" : "smooth" });
+  }
+  function closeMine(fromBack) {
+    if (!OPEN) return; const k = OPEN; OPEN = null; drawMine();
+    if (!fromBack && history.state && history.state.xaMine) { try { history.back(); } catch (e) {} }
+    const b = document.querySelector(`#mineList .chk-row[data-k="${CSS.escape(k)}"]`); if (b) { b.scrollIntoView({ block: "center" }); b.focus({ preventScroll: true }); }
+  }
+  document.addEventListener("click", e => {
+    const r = e.target.closest("#mineList .chk-row"); if (r) { openMine(r.dataset.k); return; }
+    if (e.target.closest("#mineList .chk-back")) closeMine(false);
+  });
+  addEventListener("popstate", () => { if (OPEN) closeMine(true); });
   /* the list refreshes on its own: every 20 s while an answer is being checked, every minute while
      one is with Sir (for half an hour), and whenever the student comes back to the page */
   async function aiRefresh(s, poll) {
@@ -689,7 +724,7 @@
     let rows = [];
     try { const { data, error } = await DB.rpc("my_checks"); if (!error && Array.isArray(data)) rows = data; } catch (e) {}
     sec.hidden = false;
-    list.innerHTML = rows.length ? rows.map(card).join("") : `<p class="muted">Nothing checked yet. Send an answer above and it shows here.</p>`;
+    MINE = rows; drawMine();
     if (location.hash === "#mine" && !poll) sec.scrollIntoView({ block: "start" });
     const n = typeof poll === "number" ? poll : 0;
     const busy = rows.some(r => r.status === "marking"), waiting = rows.some(r => r.status === "pending_review" || r.status === "ai_done" || r.status === "awaiting_ta" || r.stage === "approved");

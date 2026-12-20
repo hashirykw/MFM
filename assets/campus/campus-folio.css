@@ -315,13 +315,6 @@ html.embed .asg-pick .aset+.aset{margin-top:26px!important;padding-top:22px!impo
   :root:root:root:root:root:root:root:root:root body #top .top-r .jn-me{width:40px!important;min-width:40px!important;padding:0!important;justify-content:center!important}
   :root:root:root:root:root:root:root:root:root body #top .top-r .tsw{height:40px!important}
 }
-/* phones: bell, theme, your profile, then the menu last */
-@media (max-width:640px){
-  :root:root:root:root:root:root:root:root:root body #top .top-r > .xn{order:1!important}
-  :root:root:root:root:root:root:root:root:root body #top .top-r > .tsw{order:2!important}
-  :root:root:root:root:root:root:root:root:root body #top .top-r > .jn-bar{order:3!important}
-  :root:root:root:root:root:root:root:root:root body #top .top-r > .menu-btn{order:4!important}
-}
 /* no boxes inside boxes in the portals either: the past-papers panel, the number tiles inside
    "Your position" and "Your progress", and the chips in the notes header become plain, separated by a thin rule */
 .campus .dash #ppBox.pp-box{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
