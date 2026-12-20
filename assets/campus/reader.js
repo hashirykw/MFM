@@ -361,13 +361,17 @@
      so there the student's ID moves across the page the whole time (like the lecture player) and is tiled on every page. */
   const isOpen = () => modal.classList.contains("open");
   let offT = 0;
-  const black = (ms) => { if (!isOpen()) return; clearTimeout(offT); modal.classList.add("shielded"); if (ms) offT = setTimeout(() => { if (document.hasFocus() && !document.hidden && !held) modal.classList.remove("shielded"); }, ms); };
+  /* after a screenshot shortcut (Cmd+Shift+3/4/5, Win+Shift+S, PrintScreen) the page stays black until the
+     student taps "keep reading": with Cmd+Shift+4 the keys are let go BEFORE the box is dragged, so a timed
+     return let the capture catch the page */
+  const black = (ms) => { if (!isOpen()) return; clearTimeout(offT); modal.classList.add("shielded"); if (ms) offT = setTimeout(() => { if (document.hasFocus() && !document.hidden && !held && !modal.dataset.sticky) modal.classList.remove("shielded"); }, ms); };
   let held = false;
   addEventListener("keydown", e => {
     if (!isOpen()) return;
     const k = (e.key || "").toLowerCase();
     /* any modifier starts a shortcut: black out on the first key, before the rest of Cmd+Shift+3/4/5 or Win+Shift+S lands */
     if (["meta", "os", "shift", "control", "alt", "altgraph", "printscreen", "snapshot", "fn"].includes(k) || e.metaKey || e.ctrlKey || e.altKey) { held = true; black(); }
+    if (((e.metaKey || e.ctrlKey) && e.shiftKey) || k === "printscreen" || k === "snapshot") modal.dataset.sticky = "1";
     if ((e.ctrlKey || e.metaKey) && ["s", "p", "u", "c", "a"].includes(k)) { e.preventDefault(); black(1500); }
     if (k === "f12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c", "s"].includes(k))) { e.preventDefault(); black(2500); }
   }, true);
@@ -392,6 +396,6 @@
   }
   new MutationObserver(() => {
     if (isOpen()) { const s = me(); trace.textContent = `${s.id || "MFM"}${s.name && s.name !== "Student" ? " · " + s.name : ""}${s.phone ? " · " + s.phone : ""}`; cancelAnimationFrame(tRaf); tRaf = requestAnimationFrame(tStep); }
-    else cancelAnimationFrame(tRaf);
+    else { cancelAnimationFrame(tRaf); if (modal.dataset.sticky) delete modal.dataset.sticky; }
   }).observe(modal, { attributes: true, attributeFilter: ["class"] });
 })();

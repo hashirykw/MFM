@@ -806,7 +806,7 @@
   let shT = 0;
   function shield(on, ms) {
     clearTimeout(shT);
-    document.querySelectorAll("#reader, #player, #bookReader, #lesson").forEach(m => m.classList.toggle("shielded", on));
+    document.querySelectorAll("#reader, #player, #bookReader, #lesson").forEach(m => { if (!on && m.dataset.sticky) return; m.classList.toggle("shielded", on); });
     if (on && ms) shT = setTimeout(() => { if (document.hasFocus() && !document.hidden) shield(false); }, ms);
   }
   document.addEventListener("visibilitychange", () => { if (document.hidden) shield(true); else if (document.hasFocus()) shield(false); });
@@ -824,7 +824,7 @@
     if (k === "printscreen" && navigator.clipboard) navigator.clipboard.writeText("").catch(() => {});
   }, true);
   addEventListener("keyup", e => { if ((e.key || "").toLowerCase() === "printscreen" && guarded().length) { shield(true, 2500); if (navigator.clipboard) navigator.clipboard.writeText("").catch(() => {}); } }, true);
-  document.querySelectorAll(".shield").forEach(sh => sh.addEventListener("click", e => { e.stopPropagation(); if (!document.hidden) shield(false); }));
+  document.querySelectorAll(".shield").forEach(sh => sh.addEventListener("click", e => { e.stopPropagation(); if (document.hidden) return; const m = sh.closest(".modal"); if (m) delete m.dataset.sticky; shield(false); }));
   document.addEventListener("copy", e => { if (guarded().length) e.preventDefault(); });
   document.addEventListener("dragstart", e => { if (e.target.closest && e.target.closest("#reader, #player, #bookReader, #lesson")) e.preventDefault(); });
 
