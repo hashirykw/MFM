@@ -322,4 +322,11 @@ html.embed .asg-pick .aset+.aset{margin-top:26px!important;padding-top:22px!impo
   :root:root:root:root:root:root:root:root:root body #top .top-r > .jn-bar{order:3!important}
   :root:root:root:root:root:root:root:root:root body #top .top-r > .menu-btn{order:4!important}
 }
+/* no boxes inside boxes in the portals either: the past-papers panel, the number tiles inside
+   "Your position" and "Your progress", and the chips in the notes header become plain, separated by a thin rule */
+.campus .dash #ppBox.pp-box{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+.campus .dash #ppBox.pp-box::before,.campus .dash #ppBox.pp-box::after{display:none!important}
+.campus .rank-hero .rk-cell,.campus .prog-card .pf{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:2px 0 2px 12px!important;border-left:2px solid color-mix(in oklab,var(--g-700,#195739) 45%,transparent)!important}
+:root[data-theme="dark"] .campus .rank-hero .rk-cell,:root[data-theme="dark"] .campus .prog-card .pf{border-left-color:rgba(255,255,255,.22)!important}
+.campus .sp-safe li{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:2px 0 2px 12px!important;border-left:2px solid rgba(226,200,135,.55)!important}
 
