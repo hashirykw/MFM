@@ -38,7 +38,7 @@
           <ul class="sp-meta"><li><b>${b.pages}</b> pages</li><li><b>${b.chapters.length}</b> ${unit}</li><li>${b.kind === "Notes" ? "Study notes" : "With marking schemes"}</li></ul>
           <div class="sp-prog" aria-label="${pct}% read"><span><i style="width:${pct}%"></i></span><small>${at > 1 ? `${pct}% read · page ${at}` : "Not started"}</small></div>
           <div class="sp-acts"><button class="btn btn-sm sp-go" type="button" data-open="${b.id}">${at > 1 ? `Continue reading` : "Start reading"} ${ARW}</button></div>
-          ${b.chapters.length ? `<details class="sp-toc"><summary>All ${b.chapters.length} ${unit}</summary><ol>${b.chapters.map(c => `<li><button type="button" data-open="${b.id}" data-page="${c[1]}"><span>${ttl(c[0])}</span><small>p. ${c[1]}</small></button></li>`).join("")}</ol></details>` : ""}
+          ${b.chapters.length ? `<details class="sp-toc"><summary>All ${b.chapters.length} ${unit}</summary><ol>${b.chapters.map(c => `<li><button type="button" data-open="${b.id}" data-page="${c[1]}">${(x => `<span>${x.lab ? `<b class="sp-toc__q">${x.lab}</b> ` : ""}${ttl(x.title)}${x.sec ? ` <i class="sp-toc__s">${x.sec}</i>` : ""}</span>`)(parse(c, 0))}<small>p. ${c[1]}</small></button></li>`).join("")}</ol></details>` : ""}
         </div>
       </article>`;
   }
@@ -68,7 +68,109 @@
   const sel = document.getElementById("brChapter"), where = document.getElementById("brWhere"), bar = document.getElementById("brBar");
   const kind = document.getElementById("brKind"), thumb = document.getElementById("brThumb"), zl = document.getElementById("brZ");
   let book = null, io = null, cur = 1, zoom = 1;
-  XA.refreshSelects(); /* the chapter list uses the site's own themed dropdown (bottom sheet on phones) */
+  /* ---------- topic list: laid out like the book's own contents page ----------
+     Section bands, question numbers, page numbers and the topic being read, with a search box.
+     A panel under the button on laptops, a bottom sheet on phones. The <select> stays (hidden) as the state. */
+  sel.closest(".br-ch").classList.add("fp-keep-native");
+  /* the site's own dropdown scripts may have wrapped it already: take the select back out */
+  const unwrapSel = () => { const w = sel.closest(".xsel"); if (w) { w.parentNode.insertBefore(sel, w); w.remove(); } delete sel._x; sel.hidden = true; };
+  unwrapSel(); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(unwrapSel, 0));
+  XA.refreshSelects();
+  const SEC = { "1.1": "15 Passages of the Holy Qur’an", "1.2": "History & Importance of the Qur’an", "1.3": "The Life of the Holy Prophet \uFDFA", "1.4": "The First Islamic Community",
+    "2.1": "20 Hadiths of the Holy Prophet \uFDFA", "2.2": "History & Importance of Hadith", "2.3": "The 4 Rightly Guided Caliphs", "2.4": "Articles of Faith, Jihad & Pillars of Islam" };
+  const CHEV = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+  const tocBtn = document.createElement("button");
+  tocBtn.type = "button"; tocBtn.className = "br-tocbtn"; tocBtn.setAttribute("aria-haspopup", "dialog"); tocBtn.setAttribute("aria-expanded", "false");
+  sel.hidden = true; sel.closest(".br-ch").appendChild(tocBtn);
+  const toc = document.createElement("div");
+  toc.className = "br-toc"; toc.hidden = true; toc.setAttribute("role", "dialog"); toc.setAttribute("aria-label", "Topics in this book");
+  toc.innerHTML = `<div class="br-toc__head"><i class="br-toc__grab" aria-hidden="true"></i><div class="br-toc__ttl"><small>Contents</small><b id="brTocT">Topics</b></div>
+      <button type="button" class="br-toc__x" aria-label="Close" data-plain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <label class="br-toc__find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Find a topic or question number" aria-label="Find a topic" autocomplete="off"></label>
+    <div class="br-toc__list" tabindex="-1"></div><p class="br-toc__none" hidden>No topic matches that.</p>`;
+  (modal.querySelector(".br-box") || modal).appendChild(toc);
+  const tocList = toc.querySelector(".br-toc__list"), tocFind = toc.querySelector("input"), tocNone = toc.querySelector(".br-toc__none");
+  let tocShade = null, CH = [];
+  /* "1.3 · Q7 · Hazrat Hamza (R)" -> section 1.3, label Q7, title; "Passage 4 · Surah Shura" -> P4; "Hadith 2 · Mercy" -> H2 */
+  function parse(c, i) {
+    let parts = String(c[0]).split(" · "), sec = "", lab = "", sub = false;
+    if (/^\d\.\d$/.test(parts[0])) sec = parts.shift();
+    const m = (parts[0] || "").match(/^(Q|Passage|Hadith)\s*(\d+)$/i);
+    if (m && parts.length > 1) { lab = (m[1][0].toUpperCase() === "Q" ? "Q" : m[1][0].toUpperCase()) + m[2]; parts.shift(); }
+    const title = parts.join(" · ");
+    if (!lab && sec === "1.1" && /^Allah/.test(title)) sub = true;   /* the three theme headings of the 15 passages */
+    return { i, sec, lab, title, page: c[1], sub };
+  }
+  function buildToc() {
+    CH = book.chapters.map(parse);
+    document.getElementById("brTocT").innerHTML = ttl(book.title);
+    let html = "", last = null;
+    CH.forEach(c => {
+      if (c.sec !== last) {
+        if (last !== null) html += `</ol></section>`;
+        const n = CH.filter(x => x.sec === c.sec && !x.sub).length;
+        html += `<section class="br-toc__sec">` + (c.sec ? `<h4><span>Section ${c.sec}</span><b>${ttl(SEC[c.sec] || "")}</b><em>${n} topic${n > 1 ? "s" : ""}</em></h4>` : "") + `<ol>`;
+        last = c.sec;
+      }
+      html += `<li${c.sub ? ' class="is-sub"' : ""}><button type="button" data-i="${c.i}"><span class="br-toc__q">${c.lab || (c.sub ? "" : "•")}</span><span class="br-toc__t">${ttl(c.title)}</span><span class="br-toc__p">${c.page}</span></button></li>`;
+    });
+    tocList.innerHTML = html + (last !== null ? `</ol></section>` : "");
+    tocFind.value = ""; filterToc(); tocK = null; markToc();
+  }
+  function curIdx() { let k = -1; CH.forEach((c, i) => { if (c.page <= cur) k = i; }); return k; }
+  let tocK = null;
+  function markToc(force) {
+    if (!book || !CH.length) return;
+    const k = curIdx(), c = CH[k];
+    if (k === tocK && !force) return; tocK = k;
+    tocBtn.innerHTML = `<span class="br-tocbtn__k">${c ? (c.sec ? "Section " + c.sec : "Reading") : (book.kind === "Notes" ? "Topics" : "Questions")}</span><span class="br-tocbtn__v">${c ? (c.lab ? `<b>${c.lab}</b> ` : "") + ttl(c.title) : (book.kind === "Notes" ? "Jump to a topic" : "Jump to a question")}</span>${CHEV}`;
+    tocList.querySelectorAll("button[data-i]").forEach(b => { const on = +b.dataset.i === k; b.classList.toggle("is-cur", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  }
+  function filterToc() {
+    const q = tocFind.value.trim().toLowerCase().replace(/^q\s*(\d)/, "q$1");
+    let any = false;
+    tocList.querySelectorAll(".br-toc__sec").forEach(sec => {
+      let shown = 0;
+      sec.querySelectorAll("li").forEach(li => { const c = CH[+li.firstElementChild.dataset.i]; const hit = !q || (c.lab + " " + c.title + " " + c.sec).toLowerCase().includes(q) || c.lab.toLowerCase() === q; li.hidden = !hit; if (hit) shown++; });
+      sec.hidden = !shown; if (shown) any = true;
+    });
+    tocNone.hidden = any;
+  }
+  const sheet = () => matchMedia("(max-width:640px)").matches;
+  function openToc() {
+    if (!book || !CH.length || !toc.hidden) return;
+    if (tocFind.value) { tocFind.value = ""; filterToc(); }
+    markToc(true); toc.hidden = false; toc.classList.toggle("is-sheet", sheet()); tocBtn.setAttribute("aria-expanded", "true");
+    tocShade = document.createElement("div"); tocShade.className = "br-toc__shade"; (toc.parentNode).insertBefore(tocShade, toc);
+    tocShade.addEventListener("click", () => closeToc());
+    requestAnimationFrame(() => { toc.classList.add("show"); tocShade && tocShade.classList.add("on"); const c = tocList.querySelector(".is-cur"); if (c) c.scrollIntoView({ block: "center" }); });
+    XA.back && XA.back.push("brtoc", () => closeToc(true)); XA.sfx.open();
+    if (!sheet()) setTimeout(() => tocFind.focus({ preventScroll: true }), 60);
+  }
+  function closeToc(fromBack) {
+    if (toc.hidden) return;
+    toc.classList.remove("show"); tocBtn.setAttribute("aria-expanded", "false");
+    const sh = tocShade; tocShade = null; if (sh) { sh.classList.remove("on"); setTimeout(() => sh.remove(), 220); }
+    setTimeout(() => { if (!toc.classList.contains("show")) toc.hidden = true; }, 200);
+    if (!fromBack && XA.back) XA.back.pop("brtoc");
+  }
+  tocBtn.addEventListener("click", e => { e.stopPropagation(); toc.hidden ? openToc() : closeToc(); });
+  toc.querySelector(".br-toc__x").addEventListener("click", () => closeToc());
+  tocFind.addEventListener("input", filterToc);
+  /* Escape closes only the topic list, not the reader under it */
+  addEventListener("keydown", e => { if (e.key === "Escape" && !toc.hidden) { e.preventDefault(); e.stopImmediatePropagation(); closeToc(); tocBtn.focus({ preventScroll: true }); } }, true);
+  toc.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target === tocFind) { const f = tocList.querySelector("li:not([hidden]) button"); if (f) f.click(); }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const bs = [...tocList.querySelectorAll("li:not([hidden]) button")]; if (!bs.length) return; e.preventDefault();
+      const i = bs.indexOf(document.activeElement); bs[Math.max(0, Math.min(bs.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))].focus();
+    }
+  });
+  tocList.addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    const c = CH[+b.dataset.i]; closeToc(); XA.sfx.tap(); jump(c.page, true);
+  });
+
 
   /* ID watermark, tiled diagonally across every page so a photo or screenshot always says whose copy it was */
   function mark() {
@@ -82,11 +184,12 @@
     sel.closest(".br-ch").hidden = false;
     mark();
     document.getElementById("br-title").innerHTML = ttl(book.title);
-    kind.textContent = `${book.kind === "Notes" ? "Notes" : "Workbook"} · ${book.tag.replace(/^Paper (\d) · Section /, "P$1 · ")}`; thumb.hidden = false; thumb.src = `/assets/img/books/covers/${book.id}-front.webp`;
+    kind.textContent = `${book.kind === "Notes" ? "Notes" : "Workbook"} · ${/&/.test(book.tag) ? book.tag.replace(/^Paper (\d) · Section /, "P$1 · ") : book.tag}`; thumb.hidden = false; thumb.src = `/assets/img/books/covers/${book.id}-front.webp`;
     modal.className = modal.className.replace(/\bv-\w+/g, "").trim() + " v-mfm"; refused = null;
     const jl = book.kind === "Notes" ? "Jump to a topic" : "Jump to a question";
     sel.setAttribute("data-noph", ""); const lab = document.querySelector('label[for="brChapter"]'); if (lab) lab.textContent = jl;
     sel.innerHTML = `<option value="">${jl}</option>` + book.chapters.map(c => `<option value="${c[1]}">${esc(c[0])}</option>`).join("");
+    unwrapSel(); buildToc();
     let html = "";
     for (let n = 1; n <= book.pages; n++) html += `<div class="br-page" data-n="${n}" style="aspect-ratio:1075/1520"><span class="br-num">${n}</span></div>`;
     pages.innerHTML = html;
@@ -145,7 +248,7 @@
     cur = Math.max(1, Math.min(book.pages, Math.floor((scroller.scrollTop + scroller.clientHeight * .35) / h) + 1));
     where.innerHTML = `Page <b>${cur}</b> of ${book.pages}`;
     bar.style.transform = `scaleX(${cur / book.pages})`;
-    const ch = [...book.chapters].reverse().find(c => c[1] <= cur), v = ch ? String(ch[1]) : ""; if (sel.value !== v) { sel.value = v; if (sel._x) sel._x.sync(); }
+    const ch = [...book.chapters].reverse().find(c => c[1] <= cur), v = ch ? String(ch[1]) : ""; if (sel.value !== v) { sel.value = v; if (sel._x) sel._x.sync(); } if (!book.pdf && CH.length) markToc();
     clearTimeout(rt); rt = setTimeout(() => { if (book) XA.pref.set((book.pdf ? "xa-nt-" : "xa-bk-") + book.id, cur); }, 400);
   }, { passive: true });
   sel.addEventListener("change", () => { if (sel.value) jump(+sel.value, true); });
@@ -169,6 +272,7 @@
   /* when the reader closes, free the pages and refresh "continue from" on the shelf */
   new MutationObserver(() => {
     if (!modal.classList.contains("open") && book) {
+      closeToc();
       if (io) io.disconnect(); pages.querySelectorAll(".br-page").forEach(p => { if (p._url) URL.revokeObjectURL(p._url); }); pages.innerHTML = ""; XA.pref.set((book.pdf ? "xa-nt-" : "xa-bk-") + book.id, cur);
       if (book.doc) { try { book.doc.destroy(); } catch (e) {} }
       const wasPdf = book.pdf; book = null; if (!wasPdf) renderShelf();
