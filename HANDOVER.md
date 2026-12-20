@@ -13,7 +13,7 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
 3. Everything new must look like the site: grid paper (`linear-gradient(rgba(20,26,22,.045) 1px, transparent 1px)` at 22px),
    ink `#141A16`, green `#195739`, white cards with an ink border and a hard offset shadow, **Archivo Wide** (uppercase)
    headings and **Archivo** body. Not green-and-gold. Check phones (390px) as well as laptops (1366px).
-4. Campus registration keeps the **GR / roll number**.
+4. The **GR / roll number** is asked only at TP Core (Jauhar), TP Core (Gulshan) and TP Core × TCR (North Nazimabad) (`gr` in `signup_campuses()`, admin migration 0110). One WhatsApp number = one student account (`phone_taken`).
 
 ## Release checklist (every change)
 

@@ -227,7 +227,7 @@
         <label class="jn-f jn-f--camp"${data.ctype || data.campus ? "" : " hidden"}><span class="jn-l" data-ctl>${esc(CT_LABEL[data.ctype] || "Campus")}</span><input name="campus" value="${esc(data.campus || "")}" placeholder="${esc(CT_PH[data.ctype] || "Type to search…")}" autocomplete="off" required role="combobox" aria-expanded="false" aria-autocomplete="list"><span class="jn-ok" aria-hidden="true"></span><span class="jn-err" role="alert"></span><div class="jn-pick" role="listbox" hidden></div></label>
         <div class="jn-row">
           ${field("joinCode", "Campus code", 'autocapitalize="characters" maxlength="8" placeholder="From your class"' + (data._finish && data.joinCode ? " readonly" : ""))}
-          ${field("grNo", "GR / roll number", 'required maxlength="30" placeholder="e.g. 536"')}
+          ${field("grNo", "GR / roll number", 'maxlength="30" placeholder="e.g. 536"')}
         </div>
         <div class="jn-grwarn" hidden><p>This number is already registered at this campus.</p><label><input type="checkbox" name="grAck"${data.grAck ? " checked" : ""}> It's mine, send it anyway</label></div>
         <div class="jn-chips" data-name="syllabus" role="radiogroup" aria-label="Syllabus"><span class="jn-l">Syllabus</span><div class="jn-tiles jn-tiles--4">${["2058", "0493"].map(x => tile(x, data.syllabus === x, x === "2058" ? "O Level" : "IGCSE", x)).join("")}</div><span class="jn-err" role="alert"></span></div>
@@ -374,10 +374,10 @@
   const typeOf = kind => kind === "school" ? "school" : kind === "evening" ? "coaching" : "online";
   async function campuses() {
     if (CAMPUSES) return CAMPUSES;
-    try { const c = JSON.parse(sessionStorage.getItem("xa-camp") || "null"); if (c && Date.now() - c.at < 36e5) return (CAMPUSES = c.list); } catch (e) {}
+    try { const c = JSON.parse(sessionStorage.getItem("xa-camp2") || "null"); if (c && Date.now() - c.at < 36e5) return (CAMPUSES = c.list); } catch (e) {}
     const r = await rpc("signup_campuses", {});
     CAMPUSES = Array.isArray(r) ? r : [];
-    try { sessionStorage.setItem("xa-camp", JSON.stringify({ at: Date.now(), list: CAMPUSES })); } catch (e) {}
+    try { sessionStorage.setItem("xa-camp2", JSON.stringify({ at: Date.now(), list: CAMPUSES })); } catch (e) {}
     return CAMPUSES;
   }
   const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -385,7 +385,9 @@
   function wirePicker(input) {
     const list = input.parentElement.querySelector(".jn-pick"); let items = [], at = -1;
     const codeBox = $("[name=joinCode]", host).closest(".jn-f");
-    const showCode = () => { const c = campusOf(input.value); codeBox.hidden = !(c && c.code); };
+    const grBox = $("[name=grNo]", host).closest(".jn-f");
+    /* the campus code shows for schools, coaching and online partners; the GR number only at the campuses that give one */
+    const showCode = () => { const c = campusOf(input.value); codeBox.hidden = !(c && c.code); grBox.hidden = !(c && c.gr); if (grBox.hidden) { const w = $(".jn-grwarn", host); if (w) w.hidden = true; } };
     async function show() {
       const all = await campuses(), q = norm(input.value);
       const hay = c => norm(c.name + " " + (c.aliases || []).join(" ") + " " + (c.area || ""));
@@ -448,7 +450,7 @@
     parentEmail: v => !v.trim() || isEmail(v) || "Check the parent's email, or leave it empty.",
     campus: v => !!campusOf(v) || "Pick your campus from the list.",
     joinCode: v => { const c = campusOf(data.campus); return !(c && c.code) || /^[A-Z0-9]{4,8}$/i.test(v.trim()) || "Enter the campus code your class was given."; },
-    grNo: v => v.trim().length >= 1 || "Enter your GR or roll number.",
+    grNo: v => { const c = campusOf(data.campus); return !(c && c.gr) || v.trim().length >= 1 || "Enter your GR or roll number."; },
     studentId: v => /^(mfm-?)?\d{1,6}$/i.test(v.trim()) || "Your ID looks like MFM-12."
   };
   function valid(f) {
@@ -509,7 +511,8 @@
   /* ---------------------------------------------------------------- sending */
   const WHY = {
     phone: "Check the WhatsApp number.", name: "Enter the full name.", email: "Enter a working email.", parent_phone: "Enter the parent's WhatsApp number.",
-    same_phone: "The parent's number must be different from the student's.", join_code: "That campus code isn't right. Ask your class teacher for it.",
+    same_phone: "The parent's number must be different from the student's.",
+    phone_taken: "This WhatsApp number already has a student account. Sign in with your student ID instead, or message Sir's team on WhatsApp.", join_code: "That campus code isn't right. Ask your class teacher for it.",
     join_code_needed: "Enter your campus code.", gr_no: "Enter your GR or roll number.", selfie: "Take the selfie again.", campus: "Pick your campus from the list.",
     too_many: "Too many tries for now. Wait a few minutes and send again.", device_day: "This device has sent 50 sign-ups today. Try again tomorrow.",
     busy: "We're very busy right now. Send again in a few minutes.", no_match: "We couldn't find a student with that ID and number.",
@@ -562,7 +565,7 @@
     const fd = new FormData();
     if (kind === "existing") {
       Object.entries({ name: data.name, phone: data.phone, parentPhone: data.parentPhone, email: data.email.trim(), parentEmail: (data.parentEmail || "").trim(),
-        centre: data.campus, joinCode: (data.joinCode || "").trim().toUpperCase(), grNo: data.grNo, grKind: "gr", grAck: data.grAck ? "true" : "", parentName: (data.parentName || "").trim(),
+        centre: data.campus, joinCode: (data.joinCode || "").trim().toUpperCase(), grNo: (campusOf(data.campus) || {}).gr ? data.grNo : "", grKind: "gr", grAck: data.grAck ? "true" : "", parentName: (data.parentName || "").trim(),
         syllabus: data.syllabus, session: data.session, selfie: SELFIE, purpose: "reregister" }).forEach(([k, v]) => fd.append(k, v || ""));
     } else {
       Object.entries({ studentId: data.studentId.trim().toUpperCase().replace(/^(MFM-?)?/, "MFM-"), phone: data.phone, selfie: SELFIE, purpose: "renew", renewDevice: DEVICE }).forEach(([k, v]) => fd.append(k, v || ""));
@@ -637,7 +640,7 @@
     const need = [];
     if (!own) need.push(d.pick ? "your TPC branch" : "your campus");
     if (!data.parentPhone) need.push("a parent's WhatsApp");
-    if (!data.grNo) need.push("your GR number");
+    if (!data.grNo && own && own.gr) need.push("your GR number");
     need.push("a selfie", "this month's fee slip");
     data._finish = "Just add " + need.slice(0, -1).join(", ") + " and " + need[need.length - 1] + ".";
     const ok = k => RULE[k] ? RULE[k](String(data[k] || "")) === true : !!data[k];
