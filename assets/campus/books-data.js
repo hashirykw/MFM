@@ -949,156 +949,160 @@ window.XA_BOOKS = [
 "pages": 132,
 "chapters": [
 [
-"Handout 1.1 15 Passages of the Holy Qur'an",
+"1.1 · Handout: 15 Passages of the Holy Qur’an",
 17
 ],
 [
-"Allah in himself",
+"1.1 · Allah in Himself",
 17
 ],
 [
-"Passage # 1: Surah Baqarah (2:255) – Ayat Al-Kursi",
+"1.1 · Passage 1 · Surah Baqarah (2:255), Ayat al-Kursi",
 17
 ],
 [
-"Passage # 2: Surah Anam (6:101-103)",
+"1.1 · Passage 2 · Surah Anam (6:101-103)",
 18
 ],
 [
-"Passage # 3: Surah Fussilat (41:37)",
+"1.1 · Passage 3 · Surah Fussilat (41:37)",
 20
 ],
 [
-"Passage # 4: Surah Shura (42:4-5)",
+"1.1 · Passage 4 · Surah Shura (42:4-5)",
 21
 ],
 [
-"Passage # 5: Surah Ikhlas (112:1-4)",
+"1.1 · Passage 5 · Surah Ikhlas (112:1-4)",
 22
 ],
 [
-"Allah’s relationship with the created world",
+"1.1 · Allah’s relationship with the created world",
 23
 ],
 [
-"Passage # 6: Surah Fatiha (1:1-7)",
+"1.1 · Passage 6 · Surah Fatiha (1:1-7)",
 23
 ],
 [
-"Passage # 7: Surah Baqarah (2:21-22)",
+"1.1 · Passage 7 · Surah Baqarah (2:21-22)",
 24
 ],
 [
-"Passage # 8: Surah Alaq (96:1-5)",
+"1.1 · Passage 8 · Surah Alaq (96:1-5)",
 25
 ],
 [
-"Passage # 9: Passage Zalzalah (99:1-8)",
+"1.1 · Passage 9 · Surah Zalzalah (99:1-8)",
 26
 ],
 [
-"Passage # 10: Surah Nas (114: 1-6)",
+"1.1 · Passage 10 · Surah Nas (114:1-6)",
 27
 ],
 [
-"Allah’s Messengers",
+"1.1 · Allah’s Messengers",
 28
 ],
 [
-"Passage # 11: Al-Baqarah (2:30–37)",
+"1.1 · Passage 11 · Surah Baqarah (2:30-37)",
 28
 ],
 [
-"Passage # 12: Surah Anaam (6:75-79)",
+"1.1 · Passage 12 · Surah Anam (6:75-79)",
 30
 ],
 [
-"Passage # 13: Surah Maidah (5:110)",
+"1.1 · Passage 13 · Surah Maidah (5:110)",
 31
 ],
 [
-"Passage # 14: Surah Duha (93:1-11)",
+"1.1 · Passage 14 · Surah Duha (93:1-11)",
 32
 ],
 [
-"Passage # 15: Surah Kawthar (108)",
+"1.1 · Passage 15 · Surah Kawthar (108)",
 34
 ],
 [
-"Q1 · Stage 1 and 2",
+"1.2 · Q1 · Stage 1 and 2",
 44
 ],
 [
-"Q2 · Stage 2 and 3",
+"1.2 · Q2 · Stage 2 and 3",
 47
 ],
 [
-"Q3 · Stage 1, 2 and 3",
+"1.2 · Q3 · Stage 1, 2 and 3",
 52
 ],
 [
-"Q4 · 23 years of Revelation (ways, nature, circumstances, Makkan and Madinan)",
+"1.2 · Q4 · 23 years of Revelation (ways, nature, circumstances, Makkan and Madinan)",
 56
 ],
 [
-"Q5 · Experience of the First Revelation",
+"1.2 · Q5 · Experience of the First Revelation",
 62
 ],
 [
-"Q6 · Circumstances of Revelation (Ikhlas & Kawthar)",
+"1.2 · Q6 · Circumstances of Revelation (Ikhlas & Kawthar)",
 66
 ],
 [
-"Q8 · Allah in Himself (all passages)",
+"1.2 · Q8 · Allah in Himself (all passages)",
 70
 ],
 [
-"Q9 · Ayat al-Kursi and Surah Ikhlas only",
+"1.2 · Q9 · Ayat al-Kursi and Surah Ikhlas only",
 73
 ],
 [
-"Q10 · Sura 6:101–103, Sura 41:37 and Sura 42:4–5 only",
+"1.2 · Q10 · Sura 6:101-103, Sura 41:37 and Sura 42:4-5 only",
 76
 ],
 [
-"Q11 · Allah’s relationship with the created world",
+"1.2 · Q11 · Allah’s relationship with the created world",
 80
 ],
 [
-"Q12 · Mankind’s duties towards Allah",
+"1.2 · Q12 · Mankind’s duties towards Allah",
 84
 ],
 [
-"Q13 · God’s blessings and control of the created world (except Surah Fatiha)",
+"1.2 · Q13 · God’s blessings and control of the created world (except Surah Fatiha)",
 88
 ],
 [
-"Q14 · Allah’s Messengers (all four)",
+"1.2 · Q14 · Allah’s Messengers (all four)",
 92
 ],
 [
-"Q15 · Hazrat Adam (AS) and Hazrat Ibrahim (AS)",
+"1.2 · Q15 · Hazrat Adam (AS) and Hazrat Ibrahim (AS)",
 98
 ],
 [
-"Q16 · Hazrat Isa (AS) and the Holy Prophet ﷺ",
+"1.2 · Q16 · Hazrat Isa (AS) and the Holy Prophet ﷺ",
 101
 ],
 [
-"",
+"1.2 · Q17 · Qur’an and Sunnah relationship",
 104
 ],
 [
-"",
+"1.2 · Q18 · Ijma",
 107
 ],
 [
-"Q20 · Four sources together",
+"1.2 · Q19 · Qiyas",
 110
 ],
 [
-"Q21 · Qur’an and Sunnah with Ijma",
+"1.2 · Q20 · Four sources together",
 114
+],
+[
+"1.2 · Q21 · Qur’an and Sunnah with Ijma",
+119
 ]
 ]
 },
@@ -1111,212 +1115,216 @@ window.XA_BOOKS = [
 "pages": 211,
 "chapters": [
 [
-"Q1 · Life before revelation",
+"1.3 · Q1 · Life before revelation",
 12
 ],
 [
-"Q2 · Stages of preaching",
+"1.3 · Q2 · Stages of preaching",
 16
 ],
 [
-"Q3 · Opposition and persecution of the Holy Prophet ﷺ",
+"1.3 · Q3 · Opposition and persecution of the Holy Prophet ﷺ",
 19
 ],
 [
-"",
+"1.3 · Q4 · Opposition and persecution of the followers",
 24
 ],
 [
-"",
+"1.3 · Q6 · Migration to Abyssinia",
 31
 ],
 [
-"",
+"1.3 · Q7 · Boycott of Banu Hashim",
 35
 ],
 [
-"",
+"1.3 · Q8 · Visit to Taif",
 38
 ],
 [
-"",
+"1.3 · Q9 · Isra wa Miraj",
 42
 ],
 [
-"",
+"1.3 · Q10 · Pledges of Aqaba",
 45
 ],
 [
-"",
+"1.3 · Q11 · Events outside Makkah before migration (Taif and Aqaba)",
 48
 ],
 [
-"",
+"1.3 · Q12 · Relationship with the Quraish before and after revelation",
 51
 ],
 [
-"",
+"1.3 · Q13 · Family support and opposition in Makkah",
 54
 ],
 [
-"",
+"1.3 · Q14 · Growth of Islam from revelation until migration",
 56
 ],
 [
-"",
+"1.3 · Q15 · Events that led to the migration",
 58
 ],
 [
-"",
+"1.3 · Q16 · Migration to Madinah",
 61
 ],
 [
-"",
+"1.3 · Q17 · Experiences in the caves",
 66
 ],
 [
-"",
+"1.3 · Q18 · 1 AH: Masjid, Azan, Brotherhood and Treaty",
 69
 ],
 [
-"",
+"1.3 · Q19 · Constitution of Madinah",
 72
 ],
 [
-"",
+"1.3 · Q20 · 2 AH Battle of Badr",
 74
 ],
 [
-"",
+"1.3 · Q21 · 3 AH Battle of Uhud",
 78
 ],
 [
-"",
+"1.3 · Q22 · 5 AH Battle of the Trench and Banu Quraiza",
 82
 ],
 [
-"Q24 · 7 AH Letters to Kings",
+"1.3 · Q23 · 6 AH Treaty of Hudaibiya",
 86
 ],
 [
-"Q25 · 7 AH Khyber and 8 AH Battle of Muta",
+"1.3 · Q24 · 7 AH Letters to Kings",
 89
 ],
 [
-"Q26 · 8 AH Conquest of Makkah",
+"1.3 · Q25 · 7 AH Khyber and 8 AH Battle of Muta",
 91
 ],
 [
-"Q27 · 8 AH Hunain, Siege of Taif and 9 AH Tabuk",
+"1.3 · Q26 · 8 AH Conquest of Makkah",
 94
 ],
 [
-"Q28 · 10–11 AH Deputations, Farewell Hajj and Sermon, last sickness and demise",
+"1.3 · Q27 · 8 AH Hunain, Siege of Taif and 9 AH Tabuk",
 97
 ],
 [
-"Q29 · Farewell Hajj and Sermon only",
+"1.3 · Q28 · 10-11 AH Deputations, Farewell Hajj and Sermon, last sickness and demise",
 101
 ],
 [
-"Q30 · Conduct as a leader in battle",
+"1.3 · Q29 · Farewell Hajj and Sermon only",
 103
 ],
 [
-"Q31 · Relations with the Hypocrites",
+"1.3 · Q30 · Conduct as a leader in battle",
 106
 ],
 [
-"Q32 · Relations with the Jews",
+"1.3 · Q31 · Relations with the Hypocrites",
 107
 ],
 [
-"Q33 · Patience and forgiveness",
+"1.3 · Q32 · Relations with the Jews",
 109
 ],
 [
-"Q34 · Generosity, honesty and simplicity",
+"1.3 · Q33 · Patience and forgiveness",
 111
 ],
 [
-"Q35 · Humility, justice and trustworthiness",
+"1.3 · Q34 · Generosity, honesty and simplicity",
 113
 ],
 [
-"Q36 · Rights of women as wives, mothers and daughters",
+"1.3 · Q35 · Humility, justice and trustworthiness",
 115
 ],
 [
-"Q1 · Hazrat Abu Bakr (R)",
+"1.3 · Q36 · Rights of women as wives, mothers and daughters",
 117
 ],
 [
-"Q2 · Hazrat Umar (R)",
+"1.4 · Q1 · Hazrat Abu Bakr (R)",
 141
 ],
 [
-"Q3 · Hazrat Uthman (R)",
+"1.4 · Q2 · Hazrat Umar (R)",
 144
 ],
 [
-"Q5 · Conversion to Islam of the above four",
+"1.4 · Q3 · Hazrat Uthman (R)",
 146
 ],
 [
-"Q4 · Hazrat Ali (R)",
+"1.4 · Q5 · Conversion to Islam of the above four",
 149
 ],
 [
-"Q6 · Hazrat Talha, Zubair, Saad, Abdur Rahman bin Auf, Abu Ubaidah and Saeed bin Zaid (R)",
+"1.4 · Q4 · Hazrat Ali (R)",
 149
 ],
 [
-"Q7 · Hazrat Hamza (R) and Hazrat Khalid (R)",
+"1.4 · Q6 · Hazrat Talha, Zubair, Saad, Abdur Rahman bin Auf, Abu Ubaidah and Saeed bin Zaid (R)",
 154
 ],
 [
-"Q9 · Abu Talib and Hazrat Zaid bin Harith (R)",
+"1.4 · Q7 · Hazrat Hamza (R) and Hazrat Khalid (R)",
 157
 ],
 [
-"Q10 · Hazrat Halima Sadia (R) and Hazrat Aminah (R)",
+"1.4 · Q9 · Abu Talib and Hazrat Zaid bin Harith (R)",
 163
 ],
 [
-"Q12 · Hazrat Khadija (R)",
+"1.4 · Q10 · Hazrat Halima Sadia (R) and Hazrat Aminah (R)",
 166
 ],
 [
-"Q13 · Hazrat Aisha (R)",
+"1.4 · Q12 · Hazrat Khadija (R)",
 173
 ],
 [
-"Q14 · Hazrat Sawda (R) and Hazrat Hafsa (R)",
+"1.4 · Q13 · Hazrat Aisha (R)",
 177
 ],
 [
-"Q15 · Any two wives after Hazrat Khadija (R)",
+"1.4 · Q14 · Hazrat Sawda (R) and Hazrat Hafsa (R)",
 180
 ],
 [
-"Q17 · Hazrat Zainab (R) and Hazrat Fatima (R)",
+"1.4 · Q15 · Any two wives after Hazrat Khadija (R)",
 184
 ],
 [
-"Q19 · Hazrat Hassan (R) and Hazrat Hussain (R)",
+"1.4 · Q17 · Hazrat Zainab (R) and Hazrat Fatima (R)",
 191
 ],
 [
-"Q20 · Emigrants and Helpers (Muhajirin and Ansar)",
+"1.4 · Q19 · Hazrat Hassan (R) and Hazrat Hussain (R)",
 194
 ],
 [
-"Q21 · Scribes of Divine Revelation (tasks)",
+"1.4 · Q20 · Emigrants and Helpers (Muhajirin and Ansar)",
 200
 ],
 [
-"Q22 · Hazrat Zayd ibn Thabit, Hazrat Abdullah bin Masud and Hazrat Ubay bin Kab (R)",
+"1.4 · Q21 · Scribes of Divine Revelation (tasks)",
 204
+],
+[
+"1.4 · Q22 · Hazrat Zayd ibn Thabit, Hazrat Abdullah bin Masud and Hazrat Ubay bin Kab (R)",
+207
 ]
 ]
 },
@@ -1329,175 +1337,175 @@ window.XA_BOOKS = [
 "pages": 100,
 "chapters": [
 [
-"Hadith No. 1 (Sincerity)",
+"2.1 · Hadith 1 · Sincerity",
 15
 ],
 [
-"Hadith No 2 (Importance of Love care)",
+"2.1 · Hadith 2 · Importance of love and care",
 16
 ],
 [
-"Hadith No 3 (Usage of Tongue, Neighbor and Guests)",
+"2.1 · Hadith 3 · Usage of tongue, neighbour and guests",
 17
 ],
 [
-"Hadith No 4 (Pillars of Islam and differentiating lawful and unlawful)",
+"2.1 · Hadith 4 · Pillars of Islam and lawful and unlawful",
 18
 ],
 [
-"Hadith No 5: (Non-financial forms of Charity)",
+"2.1 · Hadith 5 · Non-financial forms of charity",
 19
 ],
 [
-"Hadith No 6 (Stopping evil as per ability and authority)",
+"2.1 · Hadith 6 · Stopping evil as per ability and authority",
 20
 ],
 [
-"Hadith No.7 (Importance of Jihad)",
+"2.1 · Hadith 7 · Importance of Jihad",
 21
 ],
 [
-"Hadith No 8 (Non war martyrs)",
+"2.1 · Hadith 8 · Non-war martyrs",
 22
 ],
 [
-"Hadith No 9 (respect of hard work and lawful earning)",
+"2.1 · Hadith 9 · Respect of hard work and lawful earning",
 23
 ],
 [
-"Hadith No 10 (taking care of widows and poor)",
+"2.1 · Hadith 10 · Taking care of widows and the poor",
 24
 ],
 [
-"Hadith No 11 (Taking care of the orphan)",
+"2.1 · Hadith 11 · Taking care of the orphan",
 24
 ],
 [
-"Hadith No 12 (Reponsiblities of a Muslim Ruler)",
+"2.1 · Hadith 12 · Responsibilities of a Muslim ruler",
 25
 ],
 [
-"Hadith No 13 (Attachment with Quran)",
+"2.1 · Hadith 13 · Attachment with the Qur’an",
 26
 ],
 [
-"Hadith No 14 (Merciful Business Transactions)",
+"2.1 · Hadith 14 · Merciful business transactions",
 27
 ],
 [
-"Hadith No 15 (Mercy)",
+"2.1 · Hadith 15 · Mercy",
 28
 ],
 [
-"Hadith No 16 (Unity and one ummah)",
+"2.1 · Hadith 16 · Unity and one ummah",
 29
 ],
 [
-"Hadith No 17 (Modesty, Decency)",
+"2.1 · Hadith 17 · Modesty, decency",
 30
 ],
 [
-"Hadith No 18 (Importance of Faith and rejection of pride)",
+"2.1 · Hadith 18 · Importance of faith and rejection of pride",
 31
 ],
 [
-"Hadith No 19 (This life is a test)",
+"2.1 · Hadith 19 · This life is a test",
 32
 ],
 [
-"Hadith No 20 (Sincerity)",
+"2.1 · Hadith 20 · Sincerity",
 33
 ],
 [
-"Q1 · Stages of compilation (Holy Prophet, Companions and Tabain)",
+"2.2 · Q1 · Stages of compilation (Holy Prophet, Companions and Tabain)",
 43
 ],
 [
-"Q2 · Compilation in Taba Tabain and features of books",
+"2.2 · Q2 · Compilation in Taba Tabain and features of books",
 45
 ],
 [
-"Q3 · Types of Hadith and criteria for authenticity",
+"2.2 · Q3 · Types of Hadith and criteria for authenticity",
 48
 ],
 [
-"Q4 · Parts of Hadith, checks and categories",
+"2.2 · Q4 · Parts of Hadith, checks and categories",
 50
 ],
 [
-"Q5 · Categories of Ahadith (Sahih, Hasan and Daef)",
+"2.2 · Q5 · Categories of Ahadith (Sahih, Hasan and Daef)",
 53
 ],
 [
-"Q6 · Rules for authenticity (Sanad and Matn checks)",
+"2.2 · Q6 · Rules for authenticity (Sanad and Matn checks)",
 55
 ],
 [
-"Q7 · Need for compilation of Hadith",
+"2.2 · Q7 · Need for compilation of Hadith",
 56
 ],
 [
-"Q8 · Isnad, Matn, checks and their importance",
+"2.2 · Q8 · Isnad, Matn, checks and their importance",
 58
 ],
 [
-"Q9 · Musnad and Musannaf collections",
+"2.2 · Q9 · Musnad and Musannaf collections",
 59
 ],
 [
-"Q10 · Relationship between Isnad, Matn, Musnad and Musannaf",
+"2.2 · Q10 · Relationship between Isnad, Matn, Musnad and Musannaf",
 61
 ],
 [
-"Q11 · Major themes of Hadith (communal)",
+"2.2 · Q11 · Major themes of Hadith (communal)",
 68
 ],
 [
-"Q12 · Major themes (communal – brotherhood)",
+"2.2 · Q12 · Major themes (communal, brotherhood)",
 72
 ],
 [
-"Q13 · Major themes (communal – benefits)",
+"2.2 · Q13 · Major themes (communal, benefits)",
 74
 ],
 [
-"Q14 · Major themes of Hadith (individual)",
+"2.2 · Q14 · Major themes of Hadith (individual)",
 77
 ],
 [
-"Q15 · Hadith as a source of guidance",
+"2.2 · Q15 · Hadith as a source of guidance",
 81
 ],
 [
-"Q16 · Sources of Islamic Law",
+"2.2 · Q16 · Sources of Islamic law",
 85
 ],
 [
-"Q17 · Sources of Islamic Law",
+"2.2 · Q17 · Sources of Islamic law",
 86
 ],
 [
-"Q18 · Sources of Islamic Law",
+"2.2 · Q18 · Sources of Islamic law",
 87
 ],
 [
-"Q19 · Sources of Islamic Law",
+"2.2 · Q19 · Sources of Islamic law",
 88
 ],
 [
-"Q20 · Sources of Islamic Law",
+"2.2 · Q20 · Sources of Islamic law",
 88
 ],
 [
-"Q21 · Sources of Islamic Law",
+"2.2 · Q21 · Sources of Islamic law",
 89
 ],
 [
-"Q22 · Sources of Islamic Law",
+"2.2 · Q22 · Sources of Islamic law",
 90
 ],
 [
-"Q23 · Write about how the four sources of Islamic law are used in law making.",
+"2.2 · Q23 · How the four sources of Islamic law are used in law making",
 90
 ]
 ]
@@ -1511,284 +1519,288 @@ window.XA_BOOKS = [
 "pages": 225,
 "chapters": [
 [
-"Q1 · Election and the expedition to Syria",
+"2.3 · Q1 · Election and the expedition to Syria",
 13
 ],
 [
-"Q2 · Refusal to pay Zakat and the apostasy movement",
+"2.3 · Q2 · Refusal to pay Zakat and the apostasy movement",
 16
 ],
 [
-"Q3 · Four false prophets",
+"2.3 · Q3 · Four false prophets",
 19
 ],
 [
-"Q4 · Battle of Yamama and compilation of the Qur’an",
+"2.3 · Q4 · Battle of Yamama and compilation of the Qur’an",
 22
 ],
 [
-"Q5 · Compilation of the Qur’an (see Section 1.2)",
+"2.3 · Q5 · Compilation of the Qur’an (see Section 1.2)",
 25
 ],
 [
-"Q6 · Expansion: campaigns in Iraq (Persians)",
+"2.3 · Q6 · Expansion: campaigns in Iraq (Persians)",
 26
 ],
 [
-"Q7 · Expansion: campaigns in Syria (Byzantines)",
+"2.3 · Q7 · Expansion: campaigns in Syria (Byzantines)",
 30
 ],
 [
-"Q8 · His leadership",
+"2.3 · Q8 · His leadership",
 31
 ],
 [
-"Q9 · Accomplishments as caliph",
+"2.3 · Q9 · Accomplishments as caliph",
 34
 ],
 [
-"Q10 · Administration",
+"2.3 · Q10 · Administration",
 36
 ],
 [
-"Q11 · Battles of Namaraq, the Bridge and Buwaib",
+"2.3 · Q11 · Battles of Namaraq, the Bridge and Buwaib",
 38
 ],
 [
-"Q12 · Battle of Qadisiyah and conquest of Madain",
+"2.3 · Q12 · Battle of Qadisiyah and conquest of Madain",
 40
 ],
 [
-"Q13 · Battles of Jalula and Nahavand",
+"2.3 · Q13 · Battles of Jalula and Nahavand",
 43
 ],
 [
-"Q14 · Damascus, Fihl and Emessa",
+"2.3 · Q14 · Damascus, Fihl and Emessa",
 46
 ],
 [
-"Q15 · Yarmouk, Jerusalem and Northern Syria",
+"2.3 · Q15 · Yarmouk, Jerusalem and Northern Syria",
 48
 ],
 [
-"Q16 · Conquest of Egypt",
+"2.3 · Q16 · Conquest of Egypt",
 51
 ],
 [
-"Q17 · Administrative reforms",
+"2.3 · Q17 · Administrative reforms",
 53
 ],
 [
-"Q18 · Administrative reforms and their benefits",
+"2.3 · Q18 · Administrative reforms and their benefits",
 56
 ],
 [
-"Q19 · Compilation of the Qur’an (see Section 1.2)",
+"2.3 · Q19 · Compilation of the Qur’an (see Section 1.2)",
 59
 ],
 [
-"Q20 · Election and administration",
+"2.3 · Q20 · Election and administration",
 60
 ],
 [
-"Q21 · Expansion and naval combats",
+"2.3 · Q21 · Expansion and naval combats",
 63
 ],
 [
-"Q22 · Expansion and administration",
+"2.3 · Q22 · Expansion and administration",
 65
 ],
 [
-"Q23 · Difficulties, charges and martyrdom",
+"2.3 · Q23 · Difficulties, charges and martyrdom",
 68
 ],
 [
-"Q24 · Martyrdom of Hazrat Usman (R) and election of Hazrat Ali (R)",
+"2.3 · Q24 · Martyrdom of Hazrat Usman (R) and election of Hazrat Ali (R)",
 72
 ],
 [
-"Q25 · Battle of the Camel",
+"2.3 · Q25 · Battle of the Camel",
 75
 ],
 [
-"Q26 · Battle of Siffin",
+"2.3 · Q26 · Battle of Siffin",
 77
 ],
 [
-"Q27 · Emergence of the Kharijites and arbitration",
+"2.3 · Q27 · Emergence of the Kharijites and arbitration",
 80
 ],
 [
-"Q28 · Battle of Nahrawan and fall of Egypt",
+"2.3 · Q28 · Battle of Nahrawan and fall of Egypt",
 82
 ],
 [
-"Q29 · Martyrdom of Hazrat Usman (R) and Hazrat Ali (R)",
+"2.3 · Q29 · Martyrdom of Hazrat Usman (R) and Hazrat Ali (R)",
 84
 ],
 [
-"Q30 · Leadership qualities of Hazrat Ali (R)",
+"2.3 · Q30 · Leadership qualities of Hazrat Ali (R)",
 87
 ],
 [
-"Q31 · Caliphs as role models",
+"2.3 · Q31 · Caliphs as role models",
 90
 ],
 [
-"Q32 · The Rightly Guided Caliphs",
+"2.3 · Q32 · The Rightly Guided Caliphs",
 92
 ],
 [
-"Q1 · Tawhid (Oneness of Allah)",
+"2.4 · Q1 · Tawhid (Oneness of Allah)",
 96
 ],
 [
-"Q2 · Shirk and its categories",
+"2.4 · Q2 · Shirk and its categories",
 98
 ],
 [
-"Q3 · Benefits of Tawhid in everyday life",
+"2.4 · Q3 · Benefits of Tawhid in everyday life",
 100
 ],
 [
-"Q4 · Angels",
+"2.4 · Q4 · Angels",
 102
 ],
 [
-"Q5 · Angels and their encounters with Hazrat Ibrahim (AS) and the Holy Prophet ﷺ",
+"2.4 · Q5 · Angels and their encounters with Hazrat Ibrahim (AS) and the Holy Prophet ﷺ",
 105
 ],
 [
-"",
+"2.4 · Q6 · Roles of angels in everyday lives",
 106
 ],
 [
-"",
+"2.4 · Q7 · Revealed Books",
 109
 ],
 [
-"Q10 · Life after Death and the Day of Judgement",
+"2.4 · Q9 · Prophets",
 114
 ],
 [
-"Q11 · Allah’s predestination and decree",
+"2.4 · Q10 · Life after Death and the Day of Judgement",
 118
 ],
 [
-"Q12 · Jihad in everyday lives",
+"2.4 · Q11 · Allah’s predestination and decree",
 121
 ],
 [
-"Q13 · Military Jihad",
+"2.4 · Q12 · Jihad in everyday lives",
 123
 ],
 [
-"Q14 · Shahadah (Declaration of Faith)",
+"2.4 · Q13 · Military Jihad",
 126
 ],
 [
-"Q15 · Significance of Shahadah",
+"2.4 · Q14 · Shahadah (Declaration of Faith)",
 129
 ],
 [
-"Q16 · Purification of the body (Wudu, Ghusl and Tayammum)",
+"2.4 · Q15 · Significance of Shahadah",
 131
 ],
 [
-"Q17 · Wudu",
+"2.4 · Q16 · Purification of the body (Wudu, Ghusl and Tayammum)",
 133
 ],
 [
-"Q18 · Preparation for Prayer",
+"2.4 · Q17 · Wudu",
 136
 ],
 [
-"Q19 · Call to prayer (Azan) and steps of prayer",
+"2.4 · Q18 · Preparation for Prayer",
 137
 ],
 [
-"Q20 · Qaza prayers and importance of prayer",
+"2.4 · Q19 · Call to prayer (Azan) and steps of prayer",
 140
 ],
 [
-"Q21 · Friday prayers",
+"2.4 · Q20 · Qaza prayers and importance of prayer",
 142
 ],
 [
-"Q22 · Eid prayers and festivals",
+"2.4 · Q21 · Friday prayers",
 144
 ],
 [
-"Q23 · Importance and benefits of prayer",
+"2.4 · Q22 · Eid prayers and festivals",
 147
 ],
 [
-"Q24 · Dua and its importance",
+"2.4 · Q23 · Importance and benefits of prayer",
 150
 ],
 [
-"Q25 · The Masjid and its importance",
+"2.4 · Q24 · Dua and its importance",
 152
 ],
 [
-"Q26 · Qasr prayers and Salat ul Janazah",
+"2.4 · Q25 · The Masjid and its importance",
 156
 ],
 [
-"Q27 · Fasting",
+"2.4 · Q26 · Qasr prayers and Salat ul Janazah",
 159
 ],
 [
-"Q28 · Benefits of fasting",
+"2.4 · Q27 · Fasting",
 162
 ],
 [
-"Q29 · Sadqa-tul-Fitr and Taraweeh prayer",
+"2.4 · Q28 · Benefits of fasting",
 165
 ],
 [
-"Q31 · Zakat",
+"2.4 · Q29 · Sadqa-tul-Fitr and Taraweeh prayer",
 168
 ],
 [
-"Q32 · Benefits of Zakat",
+"2.4 · Q31 · Zakat",
 174
 ],
 [
-"Q33 · Procedure of Hajj and Talbiyah",
+"2.4 · Q32 · Benefits of Zakat",
 176
 ],
 [
-"Q34 · Differences between Hajj and Umrah",
+"2.4 · Q33 · Procedure of Hajj and Talbiyah",
 179
 ],
 [
-"Q35 · Benefits of Hajj and equality",
+"2.4 · Q34 · Differences between Hajj and Umrah",
 182
 ],
 [
-"Q36 · Beliefs and practices of the rituals, importance of the Black Stone",
+"2.4 · Q35 · Benefits of Hajj and equality",
 184
 ],
 [
-"Q37 · Details of rituals, importance of Hazrat Ibrahim (AS)",
+"2.4 · Q36 · Beliefs and practices of the rituals, importance of the Black Stone",
 186
 ],
 [
-"Q38 · Kinds of Tawaf and importance of Umrah",
+"2.4 · Q37 · Details of rituals, importance of Hazrat Ibrahim (AS)",
 189
 ],
 [
-"Q39 · Conditions of Hajj and restrictions of Ihram",
+"2.4 · Q38 · Kinds of Tawaf and importance of Umrah",
 192
 ],
 [
-"Q40 · 10th Zilhaj, Eid ul Azha and importance of Madinah",
+"2.4 · Q39 · Conditions of Hajj and restrictions of Ihram",
 194
 ],
 [
-"Q41 · Importance of the day of Arafat, Eid ul Azha",
+"2.4 · Q40 · 10th Zilhaj, Eid ul Azha and importance of Madinah",
 197
+],
+[
+"2.4 · Q41 · Importance of the day of Arafat, Eid ul Azha",
+200
 ]
 ]
 }
