@@ -150,6 +150,10 @@
   ],
   "rewrites": [
     {
+      "source": "/notes/:slug",
+      "destination": "/api/topic?slug=:slug"
+    },
+    {
       "source": "/auth/v1/:path*",
       "destination": "https://xgrqzlfmnkdosbaahkvn.supabase.co/auth/v1/:path*"
     },

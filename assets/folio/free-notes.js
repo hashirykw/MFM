@@ -159,7 +159,7 @@
     io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); page(e.target); } }); }, { root: box, rootMargin: "800px 0px" });
     Array.prototype.forEach.call(box.children, function (d) { io.observe(d); });
     chaptersOf(b[0]).then(function (ch) { $("#frdCh", el).innerHTML = '<option value="1">Chapters</option>' + ch.map(function (c) { return '<option value="' + c[1] + '">' + esc(c[0]) + "</option>"; }).join(""); });
-    var last = (get("mfm-read-at") || {})[b[0]]; if (last > 1) setTimeout(function () { var d = $('[data-n="' + last + '"]', el); if (d) d.scrollIntoView({ block: "start" }); }, 60);
+    var last = goTo || (get("mfm-read-at") || {})[b[0]]; goTo = 0; if (last > 1) setTimeout(function () { var d = $('[data-n="' + last + '"]', el); if (d) d.scrollIntoView({ block: "start" }); }, 60);
   }
   function page(d) {
     var p = pass(), id = book[0], n = d.getAttribute("data-n");
@@ -169,8 +169,11 @@
         var at = get("mfm-read-at") || {}; at[id] = +n; set("mfm-read-at", at); })
       .catch(function (e) { if (String(e && e.message) === "pass") { close(); gate(function () { open(id); }); } });
   }
-  function open(id) {
-    if (!pass()) return gate(function () { open(id); });
+  var goTo = 0;
+  /* open(id, page): a topic page's "Read this topic" link opens the book at that topic */
+  function open(id, pg) {
+    if (pg) goTo = +pg || 0;
+    if (!pass()) return gate(function () { open(id, pg); });
     if (!el) build();
     el.hidden = false; requestAnimationFrame(function () { el.classList.add("open"); }); document.documentElement.classList.add("hc-lock");
     load(id || (book && book[0]) || BOOKS[0][0]);
@@ -179,6 +182,8 @@
     if (!el) return; el.classList.remove("open"); document.documentElement.classList.remove("hc-lock");
     setTimeout(function () { el.hidden = true; urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = []; $("#frdB", el).innerHTML = ""; }, 250);
   }
-  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-read]"); if (t) { e.preventDefault(); open(t.getAttribute("data-read") || ""); } });
+  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-read]"); if (t) { e.preventDefault(); open(t.getAttribute("data-read") || "", t.getAttribute("data-page")); } });
+  /* /notes#read=nt-1-34:157 opens that book at that page */
+  var hm = location.hash.match(/^#read=(nt-\d-\d\d)(?::(\d+))?$/); if (hm) setTimeout(function () { open(hm[1], hm[2]); }, 400);
   window.MFM_READ = { open: open, close: close };
 })();
