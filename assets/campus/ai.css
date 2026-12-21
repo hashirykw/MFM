@@ -594,3 +594,11 @@ section#workspace .section-head h2,section#workspace .section-head .lede{margin:
 :root[data-theme="dark"] .chk-row__m{color:var(--marigold,#e7c15a)}
 :root[data-theme="dark"] .chk-back{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:var(--text,#ecefe9)}
 @media (prefers-reduced-motion:reduce){.chk-row{transition:none}}
+
+/* 21 Dec: on a narrow question card the two upload buttons didn't fit side by side ("Upload Pa…" ran under the next button).
+   The card is a size container; when it is narrower than two buttons need, they stack, full width, and the label never spills. */
+.aq{container-type:inline-size}
+.aq-go__t b{overflow:hidden;text-overflow:ellipsis}
+@container (max-width:330px){
+  .aq-btns{grid-template-columns:minmax(0,1fr)!important}
+}
