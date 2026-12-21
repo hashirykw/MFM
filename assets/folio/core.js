@@ -668,11 +668,14 @@ function bot() {
     if (keep !== false && !/typing/.test(who || '')) { hist.push([who || 'b', html]); hist = hist.slice(-30); try { sessionStorage.setItem('ilm-bot-log', JSON.stringify(hist)); } catch (e) { } }
     return m;
   }
-  function reply(html) {
+  function reply(ans) {
     const t = say('<i></i><i></i><i></i>', 'b typing', false);
-    setTimeout(() => { t.remove(); say(html); Snd.soft(); chips(); }, RA.RM ? 50 : 380 + Math.random() * 300);
+    const slow = setTimeout(() => { if (t.isConnected) { t.classList.add('long'); t.insertAdjacentHTML('beforeend', '<span>Checking Sir’s notes…</span>'); log.scrollTop = log.scrollHeight; } }, 1600);
+    const min = new Promise(r => setTimeout(r, RA.RM ? 50 : 380 + Math.random() * 300));
+    const done = html => { clearTimeout(slow); t.remove(); say(html); Snd.soft(); chips(); };
+    Promise.all([Promise.resolve(ans), min]).then(([h]) => done(h || 'Ask Sir Fazil on WhatsApp.')).catch(() => done('Something went wrong there. Try again, or ask Sir Fazil on WhatsApp.'));
   }
-  function ask(q) { q = String(q || '').trim(); if (!q) return; box.classList.add('talked'); say(RA.esc(q), 'u'); reply(RA.botAnswer ? RA.botAnswer(q) : 'Ask on WhatsApp.'); }
+  function ask(q) { q = String(q || '').trim(); if (!q) return; box.classList.add('talked'); say(RA.esc(q), 'u'); let a; try { a = RA.botAnswer ? RA.botAnswer(q) : 'Ask on WhatsApp.'; } catch (e) { a = 'Ask Sir Fazil on WhatsApp.'; } reply(a); }
   function chips() { const c = RA.botChips ? RA.botChips() : []; chipsEl.innerHTML = c.map(t => '<button class="chip" type="button">' + RA.esc(t) + '</button>').join(''); }
   let greeted = false;
   function open() {
@@ -1024,6 +1027,7 @@ document.addEventListener('click', e => {
 /* ---------------------------------------------------------------- Sir Fazil’s Assistant answers */
 (function () {
   const { SYL, PMETA, PRODUCTS, DEFS, DATES, PASSAGES, HADITHS } = D;
+  const OL_TOPICS = D.OL_TOPICS || [], PTOPIC = n => (OL_TOPICS.find(t => t.pn === n) || {}).n || '1.1', HTOPIC = n => (OL_TOPICS.find(t => t.hn === n) || {}).n || '5.1';
   let ctx = { lvl: null }; try { ctx = JSON.parse(sessionStorage.getItem('ilm-bot-ctx') || '{"lvl":null}'); } catch (e) { }
   const save = () => { try { sessionStorage.setItem('ilm-bot-ctx', JSON.stringify(ctx)); } catch (e) { } };
   const PCODE = { ol: '2058', ig: '0493' }, LNAME = { ol: 'O Level Islamiyat 2058', ig: 'IGCSE Islamiyat 0493' };
@@ -1045,7 +1049,7 @@ document.addEventListener('click', e => {
     { k: ["i'm in", 'im in', 'doing', 'studying', 'i am in', 'my level', 'i study'], a: q => { const l = lvlFrom(q); if (!l) return 'Which one: O Level 2058 or IGCSE 0493? The content is the same; only the grading differs.'; ctx.lvl = l; save(); return 'Got it, <b>' + LNAME[l] + '</b>. Try “what\'s in paper 2”, “passage 5”, “define ijma” or “notes”.' + acts([['Syllabus', 'syllabus.html#' + l], ['Past papers', 'past-papers.html'], ['Notes', 'notes.html']]); } },
     { k: ['fees', 'fee', 'price of class', 'cost of class', 'charges', 'kitni', 'paisay', 'price', 'prices'], a: () => 'Fees and notes prices depend on the batch, the centre and the format, so Sir Fazil’s team quotes them directly. Send your course and exam session.' + acts([contactBtn('Ask about fees', 'Assalam o Alaikum Sir, what are the fees for your ' + (L() ? LNAME[L()] : 'Islamiyat') + ' classes?'), ['Enrol form', 'contact.html#enrol']]) },
     { k: ['timings', 'timing', 'batch', 'schedule', 'days', 'class time', 'waqt', 'kab'], a: () => 'Batch timings change every session and differ by centre. Send your course and area for this session’s schedule.' + acts([contactBtn('Ask timings', 'Assalam o Alaikum Sir, what are the current batch timings' + (L() ? ' for ' + LNAME[L()] : '') + '?')]) },
-    { k: ['where', 'location', 'address', 'campus', 'centre', 'center', 'academy', 'school', 'institute'], a: () => 'Evenings: <b>TP Core</b> in Jauhar and Gulshan, <b>TP Core / TCR</b> in North Nazimabad, <b>TP Core / Burraq</b> in Defence and <b>Maniya’s</b> in Bahadurabad. Online: Forte, Gives and Max Academy. Mornings he teaches at Head Start, Froebel’s, Credo School and The Academy.' + acts([['Where he teaches', 'about.html#schools']]) },
+    { k: ['where', 'location', 'address', 'campus', 'centre', 'center', 'academy', 'school', 'institute', 'where does', 'where do', 'where is', 'kahan', 'kaha', 'which areas', 'near me'], a: () => 'Evenings: <b>TP Core</b> in Jauhar and Gulshan, <b>TP Core / TCR</b> in North Nazimabad, <b>TP Core / Burraq</b> in Defence and <b>Maniya’s</b> in Bahadurabad. Online: Forte, Gives and Max Academy. Mornings he teaches at Head Start, Froebel’s, Credo School and The Academy.' + acts([['Where he teaches', 'about.html#schools']]) },
     { k: ['online', 'zoom', 'abroad', 'remote', 'outside karachi', 'recorded', 'recording', 'missed', 'noon', 'learnedguys', 'course online'], a: () => 'Yes. There are live online batches through Forte, Gives and Max Academy for students across Pakistan and abroad, and a full <b>topical recorded course</b> for 2058 and 0493 (about 180 hours, taught in Urdu) that you can watch at your own pace. His YouTube channel has free lessons too.' + acts([['Recorded course', C.recordedCourse || 'courses.html#rec', 1], ['YouTube', YT || 'about.html', YT ? 1 : 0]]) },
     { k: ['crash', 'revision', 'workshop', 'seminar', 'last minute'], a: () => 'Ask about this session’s revision and crash classes. New batches are announced on his Instagram first.' + acts([IG ? ['Instagram', IG, 1] : ['Contact', 'contact.html'], contactBtn('Ask about revision', 'Assalam o Alaikum Sir, are there revision or crash classes this session?')]) },
     { k: ['instagram', 'insta', 'youtube', 'social', 'videos', 'reel', 'lectures', 'channel'], a: () => 'Follow Sir Fazil on Instagram for batch updates, on YouTube for free Islamiyat lessons, and join his WhatsApp channel for tips and resources.' + acts([IG ? ['Instagram', IG, 1] : null, YT ? ['YouTube', YT, 1] : null, C.whatsappChannel ? ['WhatsApp channel', C.whatsappChannel, 1] : null].filter(Boolean)) },
@@ -1097,17 +1101,45 @@ document.addEventListener('click', e => {
       if (w != null) { if (n != null && w < n) return 'Your wealth of <b>Rs ' + fmt(w) + '</b> is below the nisab of Rs ' + fmt(n) + ', so <b>no zakat is due</b> on it this year.' + acts([]);
         return '<b>Zakat</b> = ' + fmt(w) + ' × 2.5% = <b>Rs ' + fmt(Math.round(w * 0.025)) + '</b>' + (n == null ? '<br><span class="muted">Due only if this is at or above the nisab and has been held for a lunar year. Add “nisab 150000” to check.</span>' : '') + acts([]); } }
     return null; }
+  /* ---- answers from Sir's notes (ask-mfm): a bank of thousands of questions written from his four notes
+     booklets, matched with spelling correction, and anything new answered from the notes themselves ---- */
+  const ASK_URL = 'https://xgrqzlfmnkdosbaahkvn.supabase.co/functions/v1/ask-mfm';
+  /* the words of the syllabus: a question that uses one is about Islamiyat, not about classes or fees */
+  const STOP = new Set('what when where which while with from that this they them their there have been were about would could should because after before during into your yours does done said says also only just more most many much some such than then very will shall tell explain describe write give define meaning name list main points short long notes question answer paper part marks exam level class classes fees'.split(' '));
+  let VOCAB_ = null; const vocab = () => VOCAB_ || (VOCAB_ = (() => { const v = new Set(); const add = t => String(t || '').toLowerCase().replace(/[’']/g, '').split(/[^a-z]+/).forEach(w => { if (w.length >= 3 && !STOP.has(w)) v.add(w); });
+    (DEFS || []).forEach(d => add(d[0])); (PASSAGES || []).forEach(p => add(p.sura)); DATE_KEYS.forEach(d => add(d[0]));
+    'islam islamic islamiyat allah muslim muslims quranic holy pillar pillars faith belief beliefs worship mercy charity sadaqah ramadan eid hereafter akhirah paradise hell qadr predestination wahy jibril gabriel adam ibrahim abraham musa moses isa jesus nuh noah yusuf sulaiman dawud ismail hajar mary maryam ummah khutbah sermon farewell boycott hamza hudaybiyah banu hashim abu talib zaid ali hasan khalid ubaidah talha zubair saad abdur rahman zayd thabit ubay masud scribes wives mothers daughters zainab ruqayya kulthum hafsa sawda halima aminah abdul muttalib ruler rulers kingdom pledge pledges conquest expedition apostasy false prophets compiled compile standardised mushaf quran hadith hadiths sunnah prophet companion companions caliph caliphs caliphate battle treaty migration hijrah prayer salat namaz fasting roza zakat hajj umrah tawhid shirk angels prophets judgement jihad shahadah wudu ghusl tayammum azan friday masjid janazah ijma qiyas surah sura passage passages ayat revelation compilation makkah madinah badr uhud trench khandaq hudaibiya khyber tabuk hunain taif abyssinia aqaba miraj isra abubakr umar uthman usman khadija aisha fatima hamza khalid bilal hassan hussain ansar muhajirin quraish quraysh yamama qadisiyah yarmouk siffin camel kharijites'.split(' ').forEach(w => v.add(w));
+    return v; })());
+  const topical = q => { const V = vocab(); return q.trim().split(' ').some(w => w.length >= 3 && (V.has(w) || (w.length >= 5 && [...V].some(k => Math.abs(k.length - w.length) <= 1 && k[0] === w[0] && lev(k, w) <= 1)))); };
+  const md = s => { const lines = esc(String(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n+/); let html = '', ul = false;
+    lines.forEach(l => { const li = l.match(/^\s*[-•]\s+(.*)/); if (li) { if (!ul) { html += '<ul>'; ul = true; } html += '<li>' + li[1] + '</li>'; } else { if (ul) { html += '</ul>'; ul = false; } if (l.trim()) html += '<p>' + l + '</p>'; } });
+    return html + (ul ? '</ul>' : ''); };
+  const srcLine = t => t ? '<span class="bot-src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/></svg>From Sir’s notes · ' + esc(String(t).replace(/^Section\s*/, '').replace(/\s*·\s*(Write|Give|Describe|Explain|Outline|Narrate)\b.*$/, '')) + '</span>' : '';
+  const notFound = raw => 'That one isn’t in Sir’s notes yet. Ask Sir Fazil directly; your question is already filled in.' + acts([contactBtn('Ask Sir Fazil', 'Assalam o Alaikum Sir, I have an Islamiyat question: ' + raw)]);
+  function fromNotes(raw, q, best) {
+    const local = () => { try { return when(q) || define(q) || (best ? best.a(q) : null); } catch (e) { return null; } };
+    const ctl = window.AbortController ? new AbortController() : null; const to = setTimeout(() => ctl && ctl.abort(), 25000);
+    return fetch(ASK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: String(raw).slice(0, 300) }), signal: ctl ? ctl.signal : undefined })
+      .then(r => r.json()).then(j => {
+        clearTimeout(to);
+        if (j && j.answer) return md(j.answer) + srcLine(j.topic);
+        const l = local(); if (l) return l;
+        if (j && j.busy) return 'Lots of students are asking right now. Try again in a little while, or ask Sir Fazil directly.' + acts([contactBtn('Ask Sir Fazil', 'Assalam o Alaikum Sir, I have an Islamiyat question: ' + raw)]);
+        return notFound(raw);
+      }).catch(() => { clearTimeout(to); return local() || notFound(raw); });
+  }
   RA.botAnswer = function (raw) {
-    const q = norm(raw); const l = lvlFrom(q); if (l && l !== ctx.lvl && !/i'?m in|doing|studying/.test(q)) { ctx.lvl = l; save(); }
-    const c = calc(raw); if (c) return c;
-    const p = passage(q); if (p) return p;
-    const h = hadith(q); if (h) return h;
-    const w = when(q); if (w) return w;
-    if (/define|definition|what is|what are|meaning of|whats /.test(q)) { const d = define(q); if (d) return d; }
-    let best = null, bs = 0; for (const it of INT) { const s = has(q, it.k); if (s > bs) { bs = s; best = it; } }
-    if (best) return best.a(q);
-    const d = define(q); if (d) return d;
-    return 'I don’t have that one saved yet. Ask Sir Fazil directly; your question is already filled in.' + acts([contactBtn('Ask Sir Fazil', 'Assalam o Alaikum Sir, I have an Islamiyat question: ' + raw)]);
+    try {
+      const q = norm(raw); const l = lvlFrom(q); if (l && l !== ctx.lvl && !/i'?m in|doing|studying/.test(q)) { ctx.lvl = l; save(); }
+      const c = calc(raw); if (c) return c;
+      const p = passage(q); if (p) return p;
+      const h = hadith(q); if (h) return h;
+      let best = null, bs = 0; for (const it of INT) { const s = has(q, it.k); if (s > bs) { bs = s; best = it; } }
+      /* fees, timings, campuses, enrolment, past papers and the like are answered here straight away */
+      if (best && !topical(q)) return best.a(q);
+      if (q.trim().split(' ').length <= 1 && best) return best.a(q);
+      return fromNotes(raw, q, best);
+    } catch (e) { return notFound(raw); }
   };
   RA.botChips = function () { const c = ctx.lvl ? PCODE[ctx.lvl] : null; return c ? ['Define ijma', 'Passage 14', 'Hadith 16', c + ' past papers', 'How do I answer part (b)?'] : ['Define tawhid', 'When was Badr?', 'Sura 112', 'Command words', '2058 vs 0493', 'Fees', 'Notes']; };
 })();
