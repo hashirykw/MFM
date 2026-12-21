@@ -47,8 +47,10 @@
     const m = res.filter(r => r.marks != null && +r.max > 0).sort((a, b) => new Date(a.at) - new Date(b.at));
     return GROUPS.map(([, name, ts]) => { const xs = m.filter(r => ts.includes(r.task)).slice(-5); return xs.length ? [name, Math.round(xs.reduce((a, r) => a + r.marks / r.max * 100, 0) / xs.length)] : null; }).filter(Boolean);
   }
-  const MIST = { tense: "Tenses", verb_form: "Verb forms", agreement: "Subject–verb agreement", article: "Articles (a, an, the)", preposition: "Prepositions",
-    spelling: "Spelling", punctuation: "Punctuation", run_on: "Run-on sentences", capitals: "Capital letters", word_choice: "Word choice" };
+  const MIST = { wrong_fact: "Wrong facts", missing_detail: "Missing details", no_names_dates: "Names and dates", out_of_order: "Order of events",
+    no_evidence: "Qur'an and Hadith evidence", history_in_b: "Part (b): story instead of meaning", no_example_today: "Examples from today",
+    not_developed: "Points not explained", off_question: "Off the question", other: "Other slips" };
+  const mistName = k => MIST[k] || String(k || "").replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
   const dRange = (a, b) => `${new Date(a).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} – ${new Date(b).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`;
 
   /* ---------- the progress report: figures for one period, compared with the period before ---------- */
@@ -83,7 +85,7 @@
         <div class="rp-bar"><span class="rp-bn">${esc(a.title)}<small>${a.due ? "due " + fmtD(a.due) : ""}${a.late ? " · sent late" : ""}</small></span>${a.pct != null ? `<span class="rp-bt"><i style="width:${Math.max(2, a.pct)}%"></i></span><b>${a.pct}%</b>` : `<span class="rp-st${a.missed ? " rp-st--bad" : ""}">${a.missed ? "Missed" : a.sent ? "Being marked" : "Not sent yet"}</span>`}</div>`).join("")}</div></div>` : "";
     const mk = d.mistakes || [], mmax = Math.max(1, ...mk.map(m => m.n));
     const mistakes = mk.length ? `<div class="rp-sec"><span class="rp-h">Most common mistakes</span><div class="rp-bars">${mk.map((m, j) => `
-        <div class="rp-bar rp-mk"><span class="rp-bn"><em>${j + 1}</em>${esc(MIST[m.kind] || m.kind)}<small>in ${m.answers} of ${d.answers} answers</small></span><span class="rp-bt"><i style="width:${m.n / mmax * 100}%"></i></span><b>${m.n}<small>times</small></b></div>`).join("")}</div></div>` : "";
+        <div class="rp-bar rp-mk"><span class="rp-bn"><em>${j + 1}</em>${esc(mistName(m.kind))}<small>in ${m.answers} of ${d.answers} answers</small></span><span class="rp-bt"><i style="width:${m.n / mmax * 100}%"></i></span><b>${m.n}<small>times</small></b></div>`).join("")}</div></div>` : "";
     return `<article class="card pa-wide pa-rep" id="report" style="scroll-margin-top:96px">
       <div class="rp-top"><div><span class="card-k">Progress report</span><h3>${dRange(R.from, R.to)}</h3></div>
         ${k.reports.length > 1 ? `<label class="rp-pick"><span class="sr-only">Earlier reports</span><select data-rep>${k.reports.map((x, j) => `<option value="${j}"${x === R ? " selected" : ""}>${dRange(x.from, x.to)}</option>`).join("")}</select></label>` : ""}</div>

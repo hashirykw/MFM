@@ -357,11 +357,18 @@
   document.getElementById("progFilters").addEventListener("click", e => { const b = e.target.closest("[data-pf]"); if (!b) return; progF = b.dataset.pf; progChart(); });
 
   /* ---------- top 3 mistakes, counted from the checker's own list of errors in the last 10 marked answers ---------- */
-  const MIST = { tense: ["Tenses", "Keep to one tense. In a past-tense story, check every verb."], verb_form: ["Verb forms", "went, not goed; could go, not could went; better, not more better."],
-    agreement: ["Subject–verb agreement", "he has / they have; one of the boys is."], article: ["Articles: a, an, the", "an emergency, the principal; a before a consonant sound, an before a vowel sound."],
-    preposition: ["Prepositions", "interested in, good at, arrive at, depend on."], spelling: ["Spelling", "Including there / their / they're and your / you're."],
-    punctuation: ["Punctuation", "Commas after linking words, apostrophes (don't), and speech marks."], run_on: ["Run-on sentences", "End each sentence with a full stop; don't join two sentences with a comma."],
-    capitals: ["Capital letters", "I, names, and the first word of every sentence."], word_choice: ["Word choice", "No slang; pick the exact word for the meaning."], other: ["Other slips", "Read your answer once more before you send it."] };
+  /* the checker's mistake kinds for Islamiyat (ai-mark: kind enum); any new kind falls back to a readable name */
+  const MIST = { wrong_fact: ["Wrong facts", "A name, date, place or event is wrong. Check them against Sir's notes."],
+    missing_detail: ["Missing details", "An important event or point is left out. Cover every point Sir's notes give for this question."],
+    no_names_dates: ["Names and dates", "Say who, when and where: names of the companions, the year (AH) and the place."],
+    out_of_order: ["Order of events", "Tell the events in the order they happened."],
+    no_evidence: ["Qur'an and Hadith evidence", "Back your point with a verse or a Hadith where one fits."],
+    history_in_b: ["Part (b): story instead of meaning", "In part (b), don't retell the story. Explain why it matters."],
+    no_example_today: ["Examples from today", "Where the question asks, give an example from a Muslim's life today."],
+    not_developed: ["Points not explained", "Don't just state a point: explain it in a sentence or two."],
+    off_question: ["Off the question", "Keep to what the question asks."],
+    other: ["Other slips", "Read your answer once more before you send it."] };
+  const mistName = k => MIST[k] || [String(k || "").replace(/_/g, " ").replace(/^./, c => c.toUpperCase()), ""];
   let MISTAKES = null;
   async function loadMistakes() {
     if (!DB) return;
@@ -371,7 +378,7 @@
     const m = MISTAKES, top = m ? (m.kinds || []).filter(k => k.kind !== "other").slice(0, 3) : [];
     const max = Math.max(1, ...top.map(k => k.n));
     const html = !m ? `<p class="muted">Loading…</p>` : !top.length ? `<p class="muted">${m.checks ? "No repeated mistakes in your recent answers. Keep it up!" : "Shows after your next checked answer: the MFM team notes every mistake it finds."}</p>`
-      : `<ol class="mist-l">${top.map((k, i) => { const t = MIST[k.kind] || [k.kind, ""]; return `<li><span class="mist-n">${i + 1}</span><div><b>${esc(t[0])}</b><small>${esc(t[1])}</small><span class="mist-bar"><i style="width:${k.n / max * 100}%"></i></span></div><em><b>${k.n}</b>${k.n === 1 ? "time" : "times"}<small>in ${k.answers} of ${m.checks}</small></em></li>`; }).join("")}</ol>
+      : `<ol class="mist-l">${top.map((k, i) => { const t = mistName(k.kind); return `<li><span class="mist-n">${i + 1}</span><div><b>${esc(t[0])}</b><small>${esc(t[1])}</small><span class="mist-bar"><i style="width:${k.n / max * 100}%"></i></span></div><em><b>${k.n}</b>${k.n === 1 ? "time" : "times"}<small>in ${k.answers} of ${m.checks}</small></em></li>`; }).join("")}</ol>
         <p class="muted mist-note">From your last ${m.checks} checked ${m.checks === 1 ? "answer" : "answers"}.</p>`;
     document.querySelectorAll("[data-mist]").forEach(el => el.innerHTML = html);
   }
