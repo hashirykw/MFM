@@ -355,7 +355,7 @@ $("#sMode").addEventListener("click",()=>setTimeout(mode,0));
 $$(".way[data-way]").forEach(a=>a.addEventListener("click",()=>{ const b=$('#sMode button[data-v="'+(a.dataset.way==="Live online"?"online":"campus")+'"]'); if(b) b.click(); }));
 let CAMPS=[]; const norm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 fetch(DB+"/rest/v1/rpc/signup_campuses",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:"{}"}).then(r=>r.ok?r.json():[]).then(list=>{
-  CAMPS=(Array.isArray(list)?list:[]).filter(c=>c&&c.name&&c.kind!=="crash"&&c.kind!=="online");
+  CAMPS=(Array.isArray(list)?list:[]).filter(c=>c&&c.name&&c.kind!=="crash"&&c.kind!=="online"&&c.kind!=="direct");
   $("#fCamp").insertAdjacentHTML("beforeend",CAMPS.map(c=>'<option>'+esc(c.name)+'</option>').join("")); }).catch(()=>{});
 let SUGGEST="";
 $("#fArea").addEventListener("input",()=>{ const a=norm($("#fArea").value); SUGGEST=""; const n=$("#fNear");

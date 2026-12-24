@@ -195,7 +195,7 @@ const Lbx = (() => {
   $('#sMode').addEventListener('click', () => setTimeout(mode, 0));
   let CAMPS = [], SUGGEST = ''; const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   fetch(DB + '/rest/v1/rpc/signup_campuses', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.ok ? r.json() : []).then(list => {
-    CAMPS = (Array.isArray(list) ? list : []).filter(c => c && c.name && c.kind !== 'crash' && c.kind !== 'online');
+    CAMPS = (Array.isArray(list) ? list : []).filter(c => c && c.name && c.kind !== 'crash' && c.kind !== 'online' && c.kind !== 'direct');
     F.camp.insertAdjacentHTML('beforeend', CAMPS.map(c => '<option>' + esc(c.name) + '</option>').join('')); }).catch(() => { });
   F.area.addEventListener('input', () => { const a = norm(F.area.value), n = $('#fNear'); SUGGEST = '';
     if (a.length < 3) { n.hidden = true; return; } const hit = CAMPS.find(c => c.area && (norm(c.area).includes(a) || a.includes(norm(c.area)))) || CAMPS.find(c => norm(c.name).includes(a));

@@ -167,7 +167,7 @@ const Cart = (() => {
     $('#hcCampF', el).hidden = !atCampus;
     $('#hcEmailL', el).textContent = pay === 'bank' ? 'Email *' : 'Email (optional)'; $('#hcEmailH', el).hidden = pay !== 'bank';
     $('#hcSend', el).innerHTML = (pay === 'bank' ? 'Continue to payment ' : 'Place my order ') + ARR;
-    if (atCampus) campuses().then(list => { const sel = $('#hcCamp', el); if (sel.options.length > 1) return; sel.insertAdjacentHTML('beforeend', list.filter(c => c && c.name).map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')); });
+    if (atCampus) campuses().then(list => { const sel = $('#hcCamp', el); if (sel.options.length > 1) return; sel.insertAdjacentHTML('beforeend', list.filter(c => c && c.name && c.kind !== 'direct').map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')); });
   }
   function open() { if (!el) build(); render(); el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('hc-lock'); setTimeout(() => { const x = $('.hc-x', el); x && x.focus({ preventScroll: true }); }, 60); sfx('open'); }
   function close() { if (!el) return; el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('hc-lock'); }
