@@ -159,6 +159,8 @@
   /* every screen slides in (or back), the progress bar fills, finished steps tick */
   function render(dir) {
     stopCam();
+    /* the slip is kept only while the page is open: after a reload, ask for it again instead of failing at Send */
+    if (view.door === "existing" && view.step >= 4 && !SLIP) view.step = 3;
     const html = view.door === "new" ? newForm() : view.door === "existing" ? existingForm() : view.door === "renew" ? renewForm() : view.door === "done" ? doneScreen() : chooser();
     host.innerHTML = `<div class="jn-pane ${reduce ? "" : "jn-anim-" + (dir === "back" ? "back" : dir === "resume" ? "fade" : "fwd")}">${html}</div>`;
     wire();
@@ -293,18 +295,28 @@
   }
   function wireSlip(box) {
     const input = $("input[type=file]", box), drop = $(".jn-drop", box), prev = $(".jn-prev", box), gate = $(".jn-gate", box), err = $(".jn-err", box);
+    const show = f => { const pdf = /pdf/i.test(f.type); drop.hidden = true; prev.hidden = false; box.classList.add("has");
+      $("img", prev).hidden = pdf; $(".jn-prev__pdf", prev).hidden = !pdf; if (!pdf) $("img", prev).src = URL.createObjectURL(f); };
+    /* coming back to this step: the slip already added is still here */
+    if (SLIP) { show(SLIP); const g = GATE && GATE.verdict && GATE.verdict !== "payment"; gate.className = "jn-gate " + (g ? "bad" : "ok"); gate.textContent = g ? GATE.why || "Upload the correct picture first." : "Your slip is added ✓"; }
     input.addEventListener("change", async () => {
-      const f = input.files && input.files[0]; if (!f) return; input.value = "";
-      if (f.size > 15e6) { err.textContent = "That file is too big. Take a photo instead."; return; }
-      err.textContent = ""; drop.hidden = true; prev.hidden = false; box.classList.add("has");
-      const pdf = /pdf/i.test(f.type);
-      $("img", prev).hidden = pdf; $(".jn-prev__pdf", prev).hidden = !pdf;
-      if (!pdf) $("img", prev).src = URL.createObjectURL(f);
+      const f = input.files && input.files[0]; if (!f) return;
+      if (f.size > 15e6) { input.value = ""; err.textContent = "That file is too big. Take a photo instead."; return; }
+      /* some phones hand over a photo that can't be read (still in the cloud, or deleted): say so at once */
+      let raw = null; try { raw = await f.arrayBuffer(); } catch (e) {}
+      const mime = f.type; input.value = "";
+      if (!raw || !raw.byteLength) { err.textContent = "Your phone couldn't open that photo. Take a new photo of the slip, or a screenshot of it, and add that."; sfx("error"); return; }
+      await addSlip(new Blob([raw], { type: mime }));
+    });
+    async function addSlip(f) {
+      err.textContent = ""; show(f); const pdf = /pdf/i.test(f.type);
       gate.className = "jn-gate wait"; gate.textContent = "Checking the photo…";
       SLIP = await shrink(f, 1800, .82);
       const small = pdf ? f : await shrink(f, 1100, .74);
       const mine = GATE = fetch(FN + "/slip-check?a=gate", { method: "POST", body: (() => { const d = new FormData(); d.append("photo", small, pdf ? "slip.pdf" : "slip.jpg"); return d; })() })
-        .then(r => r.json()).catch(() => ({ ok: true, verdict: "payment", skipped: true }));
+        .then(r => r.json()).catch(() => null)
+        /* the quick look couldn't run (weak internet, unusual file): never blame the student's photo for it */
+        .then(j => j && j.ok ? j : { ok: true, verdict: "payment", skipped: true });
       const v = await mine; if (mine !== GATE) return;
       GATE = v;
       if (!v || v.verdict === "payment") { gate.className = "jn-gate ok"; gate.textContent = v && v.skipped ? "Photo added" : "Looks like a payment ✓"; sfx("success"); }
@@ -313,7 +325,7 @@
         gate.textContent = v.verdict === "cover" ? "That's the front cover. Send the page with this month's payment."
           : v.verdict === "blank" ? "The photo is too dark or blurry. Take it again." : (v.why || "That doesn't look like a payment. Upload the correct picture.");
       }
-    });
+    }
     $(".jn-redo", box).addEventListener("click", () => { SLIP = null; GATE = null; box.classList.remove("has"); prev.hidden = true; drop.hidden = false; input.click(); });
   }
 
@@ -546,6 +558,16 @@
     const warn = $(".jn-grwarn", form);
     if (warn && !warn.hidden && !$("[name=grAck]", form).checked) { ok = false; warn.classList.add("shake"); setTimeout(() => warn.classList.remove("shake"), 500); }
     if (!ok) { sfx("error"); form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake"); const b = $(".bad, .jn-err:not(:empty)", form); if (b) b.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); return; }
+    /* the campus code is checked here, on its own step, not after the slip and the selfie */
+    const codeF = $("[name=joinCode]", form);
+    if (kind === "existing" && codeF && (campusOf(data.campus) || {}).code) {
+      const nb = $(".jn-go", form), sp = $("span", nb), was = sp.textContent; nb.disabled = true; sp.textContent = "Checking the code…";
+      const c = await Promise.race([rpc("campus_code_check", { p_campus: data.campus, p_code: codeF.value }).catch(() => null), new Promise(z => setTimeout(z, 6000))]);
+      nb.disabled = false; sp.textContent = was; if (!form.isConnected) return;
+      if (c && c.ok === false) { const b = codeF.closest(".jn-f"); b.classList.remove("good"); b.classList.add("bad");
+        $(".jn-err", b).textContent = c.reason === "too_many" ? WHY.too_many : `That's not the code for ${data.campus}. Check the campus and the code your teacher sent.`;
+        sfx("error"); b.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); return; }
+    }
     if (kind === "existing" && view.step < 4) { sfx("pop"); go("existing", view.step + 1); return; }
     if (kind === "new" && view.step < 3) { sfx("pop"); go("new", view.step + 1); return; }
 

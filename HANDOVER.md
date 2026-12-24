@@ -129,3 +129,4 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 - A lecture's section comes from its topic name, so topics must match the section names exactly. Don't start a lecture title with a number and a dash ("7–8 AH"): the database reads it as the lecture's number.
 - Never commit YouTube ids: this repo is public.
 - `tools/campus/apply.py` drops `trust.css` from other pages when run over the whole site. Check `git diff` and keep only the pages you meant to change.
+- Registration (`assets/campus/join.js`, 24 Dec): the slip stays on screen when a student goes back a step; a draft reopened without its slip returns to the slip step; unreadable photos get their own message; a failed quick look never rejects a slip. The Campus step calls `campus_code_check(p_campus, p_code)` and carries on if the database doesn't have it (not created yet; until then a wrong code still only shows at Send).
