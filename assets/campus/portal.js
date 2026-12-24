@@ -179,7 +179,7 @@
     const c = D.lectures.find(l => l[3] > 0 && l[3] < 100) || D.lectures.find(l => !l[3]) || D.lectures[0];
     document.getElementById("contBox").innerHTML = c ? `<div class="cont-row"><span class="thumb"><span class="play"></span></span><div style="display:grid;gap:6px;flex:1"><b>${esc(c[1])}</b><small class="muted">${esc(topicName(c[0]))}${c[2] ? " · " + esc(c[2]) : ""}</small><div class="prog"><i style="--w:${c[3]}%"></i></div></div></div>` : `<p class="muted">Sir Fazil's recorded lectures appear here as soon as he adds them.</p>`;
     document.getElementById("annList").innerHTML = D.ann.length ? D.ann.map(a => `<li><b>${esc(a[0])}</b><small>${esc(a[1] || "")}</small></li>`).join("") : `<li><small>No announcements yet.</small></li>`;
-    renderNotes("all"); lecChips(); renderLectures("all");
+    renderNotes("all"); renderLectures();
     document.getElementById("paperList").innerHTML = REAL ? (D.papers.length ? D.papers.map(p => `<div class="card prow"><div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div><a class="btn btn-line btn-sm" href="${p[2]}">${p[3]}</a></div>`).join("") : `<div class="card prow"><div><b>No papers yet</b><small>Write or photograph an answer in Paper Checking and the MFM team marks it.</small></div><a class="btn btn-sm" href="/paper-checker">Open Paper Checking</a></div>`) : D.papers.map(p => `<div class="card prow"><div><b>${p[0]}</b><small>${p[1].startsWith("Done") ? p[1] : "Assigned by Sir Fazil"}</small></div>${p[1].startsWith("Done") ? `<a class="btn btn-line btn-sm" href="${p[2]}">Review</a>` : `<span class="due">${p[1]}</span><a class="btn btn-sm" href="${p[2]}">Start</a>`}</div>`).join("");
     chart(); table(); progChart(); drawMistakes();
   }
@@ -212,17 +212,37 @@
   /* the lectures: one numbered list in Sir's order (1, 2, 3…), each with its topic beside it, filtered by topic
      chips or by searching ("letter" finds every letter lecture). A video and a notes-only class sit in the same list. */
   let LQ = "";
-  const lecNo = (l, k) => { const m = /^\s*(\d{1,4})\s*[.)\-–:]\s*/.exec(l[1]); return m ? +m[1] : k + 1; };
+  const lecNo = (l, k) => {
+    /* a lecture's number is its place in its own section (1, 2, 3…); an assignment keeps the number in its title */
+    if (l[5] !== "assignment") { const n = D.lectures.filter(x => x[5] !== "assignment" && x[0] === l[0]).indexOf(l); if (n >= 0) return n + 1; }
+    const m = /^\s*(\d{1,4})\s*[.)\-–:]\s*/.exec(l[1]); return m ? +m[1] : k + 1; };
   /* assignments live in their own tab, so the Lectures tab lists and counts only lectures and class notes */
   const isLec = l => l[5] !== "assignment";
   const lecTitle = l => l[1].replace(/^\s*\d{1,4}\s*[.)\-–:]\s*/, "") || l[1];
+  /* Paper 1 | Paper 2, then that paper's four sections as cards. Anything outside the eight sections
+     (live class recordings, class activity) gets a third tab, only when there is some. */
+  let LPAPER = null, LSEC = null;
+  const paperOf = id => (D.topics.find(t => t[0] === id) || [, "Other"])[1];
+  const hm = m => m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? " " + m % 60 + "m" : "") : m + "m";
+  const lecMins = ls => ls.reduce((a, l) => a + (l[5] === "video" ? parseInt(l[2], 10) || 0 : 0), 0);
+  const lecNext = ls => ls.find(l => l[3] > 0 && l[3] < 100) || ls.find(l => !l[3]);
+  const secLabel = id => { const p = paperOf(id), k = D.topics.filter(t => t[1] === p).findIndex(t => t[0] === id) + 1; return p === "Other" ? "More" : `${p} · Section ${k}`; };
+  function lecPick(sec) { LSEC = sec; LPAPER = paperOf(sec); }
   function lecChips() {
-    const seen = [];
-    const LS = D.lectures.filter(isLec);
-    LS.forEach(l => { const t = seen.find(x => x[0] === l[0]); t ? t[2]++ : seen.push([l[0], topicName(l[0]), 1]); });
-    const on = (document.querySelector("#lecFilters .pill.on") || {}).dataset?.f || "all";
-    document.getElementById("lecFilters").innerHTML = `<button class="pill${on === "all" ? " on" : ""}" data-f="all">All<i>${LS.length}</i></button>`
-      + seen.map(([id, name, n]) => `<button class="pill${on === id ? " on" : ""}" data-f="${esc(id)}">${esc(name)}<i>${n}</i></button>`).join("");
+    const LS = D.lectures.filter(isLec), box = document.getElementById("lecFilters");
+    const of = id => LS.filter(l => l[0] === id);
+    if (!LS.length) { box.innerHTML = ""; return; }
+    if (!LSEC || !of(LSEC).length) lecPick((lecNext(LS) || LS[0])[0]);
+    const papers = ["Paper 1", "Paper 2"].concat(LS.some(l => paperOf(l[0]) === "Other") ? ["Other"] : []);
+    box.innerHTML = `<div class="lx-papers" role="group" aria-label="Paper">${papers.map(p => { const ls = LS.filter(l => paperOf(l[0]) === p);
+        return `<button type="button" class="lx-paper" data-paper="${p}" aria-pressed="${p === LPAPER}"><b>${p === "Other" ? "More" : p}</b><span>${ls.length} ${ls.length === 1 ? "lecture" : "lectures"}${lecMins(ls) ? " · " + hm(lecMins(ls)) : ""}</span></button>`; }).join("")}</div>
+      <div class="lx-secs" role="group" aria-label="${LPAPER === "Other" ? "More lectures" : LPAPER + " sections"}">${D.topics.filter(t => t[1] === LPAPER && (LPAPER !== "Other" || of(t[0]).length)).map(([id, , name], k) => {
+        const ls = of(id), done = ls.filter(l => l[3] >= 100).length;
+        return `<button type="button" class="lx-sec" data-sec="${esc(id)}" aria-pressed="${id === LSEC}"${ls.length ? "" : " disabled"}>
+          <span class="lx-sec-n" aria-hidden="true">${k + 1}</span>
+          <span class="lx-sec-m"><small>${LPAPER === "Other" ? "Extra" : "Section " + (k + 1)}</small><b>${esc(name)}</b>
+            <span class="lx-sec-c">${ls.length ? `${ls.length} ${ls.length === 1 ? "lecture" : "lectures"}${lecMins(ls) ? " · " + hm(lecMins(ls)) : ""}` : "Not in your lectures yet"}</span></span>
+          <span class="lx-bar" role="img" aria-label="${done} of ${ls.length} watched"><i style="width:${ls.length ? Math.round(done * 100 / ls.length) : 0}%"></i></span></button>`; }).join("")}</div>`;
   }
   /* ---------- assignments: Sir's assignment, done on paper, photographed and sent from the paper checking ---------- */
   const A_ST = { todo: ["To do", "todo"], checking: ["Sent · being checked", "wait"], waiting: ["Checked · Sir Fazil is approving", "wait"], marked: ["Marked", "ok"], returned: ["Returned", "bad"], incomplete: ["Needs one more thing", "bad"] };
@@ -263,43 +283,58 @@
   }
   document.getElementById("asgList") && document.getElementById("asgList").addEventListener("click", e => { const b = e.target.closest(".lrow"); if (b) openLesson(D.lectures[+b.dataset.l][4]); });
   document.getElementById("asgHero") && document.getElementById("asgHero").addEventListener("click", e => { const b = e.target.closest("[data-asgo]"); if (b) openLesson(D.lectures[+b.dataset.asgo][4]); });
-  function renderLectures(f) {
+  function renderLectures() {
+    lecChips();
     const q = LQ.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
     const LS = D.lectures.filter(isLec);
-    const rows = D.lectures.map((l, i) => [l, i, lecNo(l, i)])
-      .filter(([l]) => isLec(l) && (f === "all" || l[0] === f) && (!words.length || words.every(w => (l[1] + " " + topicName(l[0])).toLowerCase().includes(w))));
+    document.getElementById("lecFilters").hidden = !!words.length || !LS.length;      /* a search looks through every section */
+    const rows = D.lectures.map((l, i) => [l, i, isLec(l) ? lecNo(l, i) : 0])
+      .filter(([l]) => isLec(l) && (words.length ? words.every(w => (l[1] + " " + topicName(l[0]) + " " + secLabel(l[0])).toLowerCase().includes(w)) : l[0] === LSEC));
     const ext = l => (l[6] ? `<span class="lec-chip">${l[6]} ${l[6] === 1 ? "note" : "notes"}</span>` : "") + (l[7] ? `<span class="lec-chip lec-chip--cw">Classwork</span>` : "");
     const total = LS.length;
     const hero = document.getElementById("lecHero");
     if (hero) {
       const vids = LS.filter(l => l[5] === "video"), seen = LS.filter(l => l[3] >= 100).length;
       const mins = vids.reduce((a, l) => a + (parseInt(l[2], 10) || 0), 0), pct = total ? Math.round(seen * 100 / total) : 0;
-      const next = LS.find(l => l[3] > 0 && l[3] < 100) || LS.find(l => !l[3]);
+      const next = lecNext(LS);
       hero.hidden = !total;
       hero.innerHTML = total ? `<div class="lh-ring" style="--p:${pct}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="lh-ring__v" cx="22" cy="22" r="19" pathLength="100"/></svg><b>${pct}<small>%</small></b></div>
         <div class="lh-m"><span class="lh-k">Sir Fazil's lectures</span><b>${seen} of ${total} done</b>
           <span class="lh-stats"><span><i>${total}</i> ${total === 1 ? "lecture" : "lectures"}</span>${mins ? `<span><i>${mins >= 60 ? Math.floor(mins / 60) + "h " + (mins % 60) + "m" : mins + "m"}</i> of video</span>` : ""}${(t => `<span><i>${t}</i> ${t === 1 ? "topic" : "topics"}</span>`)(new Set(LS.map(l => l[0])).size)}</span></div>
-        ${next ? `<button class="lh-go" type="button" data-l="${D.lectures.indexOf(next)}"><span>${next[3] > 0 ? "Continue" : seen ? "Up next" : "Start here"}</span><b>${String(lecNo(next, D.lectures.indexOf(next))).padStart(2, "0")} · ${esc(lecTitle(next))}</b></button>` : ""}` : "";
+        ${next ? `<button class="lh-go" type="button" data-l="${D.lectures.indexOf(next)}"><span>${next[3] > 0 ? "Continue" : seen ? "Up next" : "Start here"}</span><b>${esc(lecTitle(next))}</b></button>` : ""}` : "";
     }
-    document.getElementById("lecCount").textContent = !total ? "" : rows.length === total ? `${total} ${total === 1 ? "lecture" : "lectures"} from Sir Fazil` : `${rows.length} of ${total} lectures`;
+    document.getElementById("lecCount").innerHTML = !total ? "" : words.length ? `${rows.length} of ${total} lectures match`
+      : `<span>${esc(secLabel(LSEC))}</span><b>${esc(topicName(LSEC))}</b>`;
     document.getElementById("lecGrid").innerHTML = !total
       ? `<p class="muted">No recorded lectures yet. Sir Fazil adds each class here after it's taught.</p>`
-      : !rows.length ? `<div class="lec-none"><b>No lectures match${q ? ` "${esc(LQ.trim())}"` : ""}</b><span>Try another word, or tap All.</span></div>`
+      : !rows.length ? `<div class="lec-none"><b>No lectures match${q ? ` "${esc(LQ.trim())}"` : ""}</b><span>Try another word, or clear the search to see every section.</span></div>`
       : rows.map(([l, i, n]) => { if (l[5] === "assignment") return asgRow(l, i, n); const notes = l[5] === "notes", done = l[3] >= 100;
-        return `<button class="lec lrow${notes ? " lrow--notes" : ""}${done ? " lrow--done" : ""}" data-l="${i}" style="--d:${Math.min(i, 12) * 28}ms">
+        return `<button class="lec lrow${notes ? " lrow--notes" : ""}${done ? " lrow--done" : ""}" data-l="${i}" style="--d:${Math.min(n, 12) * 24}ms">
           <span class="lrow__n">${String(n).padStart(2, "0")}</span>
           <span class="lrow__m"><b>${esc(lecTitle(l))}</b><small>${notes ? "Class notes" : esc(l[2] || "Lecture")}${done ? ` · <em>${notes ? "Opened" : "Watched"}</em>` : l[3] ? ` · ${l[3]}% watched` : ""}${l[10] ? ` · <span class="lrow__me">You: ${l[10]}/5</span>` : ""}</small>${l[6] || l[7] ? `<span class="lec-chips">${ext(l)}</span>` : ""}</span>
-          <span class="lrow__t">${esc(topicName(l[0]))}</span>
+          ${words.length ? `<span class="lrow__t">${esc(secLabel(l[0]))}</span>` : ""}
           <span class="lrow__go" aria-hidden="true">${notes ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>` : done ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>` : `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`}</span>
           ${l[3] && !done && !notes ? `<span class="lrow__p"><i style="--w:${l[3]}%"></i></span>` : ""}</button>`; }).join("");
   }
   document.getElementById("lecHero") && document.getElementById("lecHero").addEventListener("click", e => {
     const b = e.target.closest(".lh-go"); if (!b) return;
     const row = document.querySelector(`#lecGrid .lrow[data-l="${b.dataset.l}"]`);
-    if (row) row.click(); else { const f = document.querySelector('#lecFilters .pill[data-f="all"]'); if (f) f.click(); setTimeout(() => { const r = document.querySelector(`#lecGrid .lrow[data-l="${b.dataset.l}"]`); if (r) r.click(); }, 0); }
+    if (row) return row.click();
+    LQ = ""; if (lecQ) lecQ.value = ""; lecPick(D.lectures[+b.dataset.l][0]); renderLectures();
+    const r = document.querySelector(`#lecGrid .lrow[data-l="${b.dataset.l}"]`); if (r) r.click();
   });
   const lecQ = document.getElementById("lecQ");
-  if (lecQ) lecQ.addEventListener("input", () => { LQ = lecQ.value; const f = document.querySelector("#lecFilters .pill.on"); renderLectures(f ? f.dataset.f : "all"); });
+  if (lecQ) lecQ.addEventListener("input", () => { LQ = lecQ.value; renderLectures(); });
+  document.getElementById("lecFilters").addEventListener("click", e => {
+    const p = e.target.closest("[data-paper]"), c = e.target.closest("[data-sec]"); if (!p && !c) return;
+    if (c) lecPick(c.dataset.sec);
+    else { const ls = D.lectures.filter(l => isLec(l) && paperOf(l[0]) === p.dataset.paper), n = lecNext(ls) || ls[0];
+      if (!n) return; lecPick(n[0]); }
+    try { XA.sfx.tap(); } catch (err) {}
+    renderLectures();
+    const again = document.querySelector(c ? `#lecFilters [data-sec="${c.dataset.sec}"]` : `#lecFilters [data-paper="${p.dataset.paper}"]`); if (again) again.focus({ preventScroll: true });
+    if (c && innerWidth < 760) document.getElementById("lecCount").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  });
   function chart() {
     if (!D.results.some(r => r[2] != null)) { document.getElementById("chart").innerHTML = `<p class="muted">Your marks chart starts with your first approved test.</p>`; return; }
     const narrow = innerWidth < 600, done = D.results.filter(r => r[2] != null), W = narrow ? 340 : 640, H = narrow ? 230 : 240, P = narrow ? 28 : 34, bw = (W - P * 2) / done.length;
@@ -575,7 +610,7 @@
       document.addEventListener("keydown", e => { if (e.key === "Escape" && !sh.hidden) { set(false); mo.focus(); } });
     } }
   document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.dataset.go); } });
-  [["noteFilters", f => renderNotes(f)], ["lecFilters", f => renderLectures(f)]].forEach(([id, fn]) =>
+  [["noteFilters", f => renderNotes(f)]].forEach(([id, fn]) =>
     document.getElementById(id).addEventListener("click", e => {
       const b = e.target.closest(".pill"); if (!b) return;
       document.querySelectorAll(`#${id} .pill`).forEach(p => p.classList.toggle("on", p === b)); fn(b.dataset.f);
@@ -600,7 +635,7 @@
     const b = e.target.closest(".lrow, .lec"); if (!b) return; const l = D.lectures[+b.dataset.l];
     if (l[5] !== "video") return openLesson(l[4]);
     document.getElementById("pl-title").textContent = l[1];
-    document.getElementById("plMeta").textContent = topicName(l[0]) + (l[2] ? " · " + l[2] : "");
+    document.getElementById("plMeta").textContent = secLabel(l[0]) + " · " + topicName(l[0]) + (l[2] ? " · " + l[2] : "");
     const px = document.getElementById("plExtra");
     px.hidden = !(l[6] || l[7]);
     px.innerHTML = (l[6] ? `<button class="btn btn-line btn-sm" type="button" data-lnotes="${esc(l[4])}">Notes for this class (${l[6]})</button>` : "")
@@ -628,7 +663,7 @@
     if (error || !data || !data.ok) { msg.textContent = data && data.reason === "too_many" ? "Too many changes, try again later" : "Couldn't save. Check your internet"; return; }
     const l = D.lectures.find(x => x[4] === lid); if (l) { l[10] = data.stars; l[11] = data.remark || ""; }
     msg.textContent = `Saved: ${data.stars}/5. Thank you`; btn.textContent = "Update"; XA.sfx && XA.sfx.success && XA.sfx.success();
-    const f = document.querySelector("#lecFilters .pill.on"); renderLectures(f ? f.dataset.f : "all");
+    renderLectures();
   }
   document.addEventListener("click", e => {
     const box = e.target.closest(".rate__in"); if (!box) return;
@@ -676,7 +711,7 @@
     drawPics(body);
     const i = D.lectures.findIndex(x => x[4] === lid);
     if (i >= 0 && r.kind === "assignment" && r.mine) { const L = D.lectures[i]; L[13] = r.mine.state; L[14] = r.mine.marks ?? null; L[16] = !!r.mine.late; renderAssignments(); }
-    if (i >= 0 && r.kind === "notes" && !D.lectures[i][3]) { D.lectures[i][3] = 100; const f = document.querySelector("#lecFilters .pill.on"); renderLectures(f ? f.dataset.f : "all"); }
+    if (i >= 0 && r.kind === "notes" && !D.lectures[i][3]) { D.lectures[i][3] = 100; renderLectures(); }
   }
   document.getElementById("lesson").addEventListener("contextmenu", e => e.preventDefault());
   /* note files are fetched with the student's own session and shown only inside the portal: a PDF opens in the
@@ -1137,8 +1172,8 @@
     });
     // Sir's order: the order he added them in (his numbering), not grouped by topic
     D.lectures.sort((a, b) => (a[8] - b[8]) || String(a[9]).localeCompare(String(b[9])));
-    D.topics = topics; lecChips(); renderAssignments();
-    const f = document.querySelector("#lecFilters .pill.on"); renderLectures(f ? f.dataset.f : "all");
+    D.topics = topics; renderAssignments();
+    renderLectures();
     const nf = document.querySelector("#noteFilters .pill.on"); renderNotes(nf ? nf.dataset.f : "all");
     const s = get(); if (s) render(s);
   }

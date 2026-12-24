@@ -1,0 +1,68 @@
+/* =========================================================================
+   Portal → Lectures: Paper 1 | Paper 2, that paper's four sections, then the
+   open section's lectures as one numbered sheet. Loaded last on /portal.
+   ========================================================================= */
+.campus .dash{--lx-g:var(--g-700,#195739);--lx-gd:#0F4A2F;--lx-cream:#F7F6EF;--lx-ink:var(--lx-g)}
+[data-theme="dark"] .campus .dash{--lx-ink:#8FCBA9}
+.campus .dash .lec-tools{gap:16px}
+.lx-pick{display:grid;gap:14px;min-width:0}
+.lx-pick[hidden]{display:none}
+
+/* papers: two halves of one switch */
+.lx-papers{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:14px;border:1px solid var(--ps-edge);background:var(--ps-card);box-shadow:0 4px 0 -1px var(--ps-shelf);padding:5px;gap:5px}
+:root:root:root:root:root:root body.fp.fp .campus .dash .lx-paper{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;min-height:52px;padding:12px 16px;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:var(--text)!important;text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
+.lx-paper b{font:900 1rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;color:inherit}
+.lx-paper span{font:600 .8rem/1.2 var(--body);font-variant-numeric:tabular-nums;opacity:.78;color:inherit}
+:root:root:root:root:root:root body.fp.fp .campus .dash .lx-paper:hover{background:color-mix(in oklab,var(--lx-g) 9%,transparent)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash .lx-paper[aria-pressed="true"]{background:var(--lx-g)!important;color:var(--lx-cream)!important}
+
+/* the four sections */
+.lx-secs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+:root:root:root:root:root:root body.fp.fp .campus .dash .lx-sec{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:204px;padding:16px 16px 20px;overflow:hidden;text-align:left;cursor:pointer;white-space:normal;
+  border:1px solid var(--ps-edge)!important;border-radius:16px!important;background:var(--ps-card)!important;box-shadow:0 4px 0 -1px var(--ps-shelf)!important;color:var(--text)!important;transition:transform .2s,box-shadow .2s,background-color .2s,color .2s}
+:root:root:root:root:root:root body.fp.fp .campus .dash .lx-sec:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 7px 0 -1px var(--ps-shelf)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash .lx-sec:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 -1px var(--ps-shelf)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash .lx-sec[aria-pressed="true"]{background:var(--lx-g)!important;border-color:var(--lx-gd)!important;color:var(--lx-cream)!important;box-shadow:0 4px 0 -1px #0B3824!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash .lx-sec:disabled{cursor:default;opacity:.6;box-shadow:none!important;border-style:dashed!important}
+.lx-sec-n{font:900 3.5rem/.8 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px var(--lx-ink);padding:4px 2px 0}
+.lx-sec[aria-pressed="true"] .lx-sec-n{-webkit-text-stroke-color:#E3CD98}
+.lx-sec-m{display:flex;flex-direction:column;gap:5px;flex:1;width:100%;min-width:0}
+.lx-sec-m small{font:600 .8rem/1 var(--body);color:inherit;opacity:.75}
+.lx-sec-m b{font:900 .92rem/1.25 var(--display);color:inherit;text-wrap:balance;overflow-wrap:break-word}
+.lx-sec-c{margin-top:auto;padding-top:8px;font:600 .82rem/1.2 var(--body);font-variant-numeric:tabular-nums;color:inherit;opacity:.82}
+.lx-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:color-mix(in oklab,currentColor 13%,transparent)}
+.lx-bar i{display:block;height:100%;background:var(--lx-ink);transition:width .5s}
+.lx-sec[aria-pressed="true"] .lx-bar i{background:#E3CD98}
+.lx-paper:focus-visible,.lx-sec:focus-visible{outline:3px solid color-mix(in oklab,var(--lx-ink) 60%,transparent)!important;outline-offset:2px}
+
+/* the open section */
+.campus .dash .lx-count{display:grid;gap:5px;margin:14px 2px 0;font-size:.9rem;scroll-margin-top:calc(var(--ptop,72px) + 12px)}
+.campus .dash .lx-count:empty{display:none}
+.lx-count span{font:600 .85rem/1.2 var(--body);color:var(--text-3)}
+.lx-count b{font:900 clamp(1.15rem,2.4vw,1.6rem)/1.15 var(--display);color:var(--text);text-wrap:balance}
+.campus .dash #lecGrid{gap:0;border:1px solid var(--ps-edge);border-radius:16px;background:var(--ps-card);box-shadow:0 4px 0 -1px var(--ps-shelf);overflow:hidden}
+.campus .dash #lecGrid:has(>.muted),.campus .dash #lecGrid:has(>.lec-none){border:0;background:none;box-shadow:none;overflow:visible}
+:root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"n m go" "n t go";min-height:76px;padding:14px 18px;column-gap:12px;row-gap:6px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--text)!important;transform:none}
+:root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow+.lrow{border-top:1px solid var(--ps-edge)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow:hover{background:color-mix(in oklab,var(--lx-g) 7%,transparent)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow:focus-visible{outline:3px solid color-mix(in oklab,var(--lx-ink) 60%,transparent)!important;outline-offset:-3px}
+:root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow__n{width:auto;height:auto;border-radius:0;background:none!important;box-shadow:none!important;justify-content:start;font:900 1.7rem/1 var(--display)!important;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:transparent!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.1px var(--lx-ink)}
+:root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow--done .lrow__n{color:var(--lx-ink)!important;-webkit-text-fill-color:var(--lx-ink)}
+#lecGrid .lrow__m b{font:700 1rem/1.35 var(--body);letter-spacing:0;color:var(--text);text-wrap:pretty}
+#lecGrid .lrow__m small{font-variant-numeric:tabular-nums;color:var(--text-3)}
+#lecGrid .lrow__m small em{color:var(--lx-ink)}
+#lecGrid .lrow__t{border-radius:6px;background:color-mix(in oklab,var(--lx-ink) 12%,transparent);color:var(--lx-ink)}
+:root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow__go{width:44px;height:44px;border-radius:12px;background:var(--lx-g)!important;color:var(--lx-cream)!important}
+:root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow--done .lrow__go{background:color-mix(in oklab,var(--lx-ink) 14%,transparent)!important;color:var(--lx-ink)!important}
+
+@media (max-width:1180px){.lx-secs{grid-template-columns:1fr 1fr}
+  :root:root:root:root:root:root body.fp.fp .campus .dash .lx-sec{min-height:0;flex-direction:row;gap:16px;align-items:stretch}
+  .lx-sec-n{min-width:46px}}
+@media (max-width:640px){.lx-secs{grid-template-columns:1fr;gap:10px}
+  :root:root:root:root:root:root body.fp.fp .campus .dash .lx-sec{padding:14px 14px 18px;gap:12px}
+  .lx-sec-n{font-size:2.8rem;min-width:40px}
+  .lx-sec-c{padding-top:2px}
+  :root:root:root:root:root:root body.fp.fp .campus .dash .lx-paper{padding:10px 12px;flex-direction:column;gap:5px}
+  :root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow{grid-template-columns:42px minmax(0,1fr) auto;padding:13px 12px 13px 14px;column-gap:8px}
+  :root:root:root:root:root:root body.fp.fp .campus .dash #lecGrid .lrow__n{font-size:1.35rem!important}}
+@media (prefers-reduced-motion:reduce){.lx-sec,.lx-paper,.lx-bar i{transition:none!important}}

@@ -123,3 +123,9 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 - **Topic pages** `/notes/<topic>`: 200 pages, one per passage, Hadith and question of the four notes booklets. `vercel.json` rewrites them to `api/topic.js`, which fills `api/_shell.json` (notes.html's header and footer) with Supabase `notes_topic()` (ADMIN-MFM 0114): exam question, key questions answered from the notes (FAQ schema), section list, previous/next, and "Read this topic free", which opens the free reader at that page (`free-notes.js`: `data-page`, or `/notes#read=nt-1-34:157`). Cached a day at the edge.
 - After changing notes.html, its CSS/JS versions, or the books' contents, run `python3 tools/notes-pages/build.py`: it rebuilds `api/_shell.json`, `api/_topics.json`, the "Every topic" index on /notes, the sitemap entries and llms.txt between `<!-- topics:start -->` markers. Topic titles that don't stand alone are fixed in `FIX` / `CALIPH` there.
 - Installed app: name "MFM Islamiyat", maskable icons with the logo on the splash colour.
+
+## 24 Dec 2026: Lectures by paper and section
+- Portal → Lectures (`renderLectures` / `lecChips` in `assets/campus/portal.js`, styles in `assets/campus/lectures.css`): Paper 1 | Paper 2, four section cards each (count, hours, watched bar), then that section's lectures numbered from 1. Search looks through all eight sections. Lectures outside the eight sections get a "More" tab.
+- A lecture's section comes from its topic name, so topics must match the section names exactly. Don't start a lecture title with a number and a dash ("7–8 AH"): the database reads it as the lecture's number.
+- Never commit YouTube ids: this repo is public.
+- `tools/campus/apply.py` drops `trust.css` from other pages when run over the whole site. Check `git diff` and keep only the pages you meant to change.
