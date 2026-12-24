@@ -132,7 +132,7 @@
 <link rel="stylesheet" href="/assets/folio/bridge.css?v=06f91e80">
 
 <link rel="stylesheet" href="/assets/cmdk.css?v=aaff9a4c">
-<link rel="stylesheet" href="/assets/top.css?v=bcbbfc4a">
+<link rel="stylesheet" href="/assets/top.css?v=11638a67">
 <link rel="stylesheet" href="/assets/folio/reviews.css?v=95988daf">
 <link rel="stylesheet" href="/assets/folio/faq.css?v=d146fa3b">
 <link rel="stylesheet" href="/assets/folio/pages.css?v=6257e068">
@@ -331,7 +331,7 @@
 <script src="/config.js?v=24"></script>
 <script src="/assets/folio/luxe.js?v=fbb40891"></script>
 <script src="/assets/folio/mfm.js?v=4ce80491"></script>
-<script src="/assets/folio/core.js?v=dfe9a919"></script>
+<script src="/assets/folio/core.js?v=727aa3ac"></script>
 <script src="/assets/folio/shell.js?v=4fbe5d9c"></script>
 <script src="/assets/folio/reviews.js?v=4eb7db97" defer></script>
 <script>/* crash courses & workshops · live from Sir's admin panel (events_public); paid online ones go through the fee-slip function */
@@ -441,7 +441,8 @@ rpc('events_public').then(d => { if (Array.isArray(d)) { EVENTS = d; LIVE = true
 const phone = v => { let d = String(v || '').replace(/\D/g, ''); if (/^0?3\d{9}$/.test(d)) return '+92' + d.replace(/^0/, ''); if (/^923\d{9}$/.test(d)) return '+' + d; return d.length >= 10 ? '+' + d : null; };
 const device = () => { try { const d = localStorage.getItem('xa-device'); return /^d-[0-9a-f]{16,64}$/.test(d || '') ? d : ''; } catch (x) { return ''; } };
 const dr = document.createElement('div'); dr.className = 'evd'; dr.id = 'evd'; dr.setAttribute('role', 'dialog'); dr.setAttribute('aria-modal', 'true'); dr.innerHTML = '<div class="evd-in" id="evdIn"></div>'; document.body.appendChild(dr);
-const close = () => { dr.classList.remove('on'); document.documentElement.style.overflow = ''; };
+let HS = null; const hist = k => { if (!window.XA || !XA.back) return; HS = HS || XA.back.steps('ev', () => backToForm()); HS.at(k); };
+const close = () => { hist(0); dr.classList.remove('on'); document.documentElement.style.overflow = ''; };
 dr.addEventListener('click', e => { if (e.target === dr || e.target.closest('[data-x]')) close(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && dr.classList.contains('on')) close(); });
 let EV = null, FORM = null, SLIP = null, PICK = null;
@@ -495,7 +496,9 @@ async function submit(ev) {
   if (!r || !r.ok) return bad('rN', ({ full: 'Sorry, this one is full.', closed: 'Registration has closed.', soon: 'Registration opens once the dates are announced.', already: 'This number is already registered.', too_many: 'Too many tries. Please try again in an hour.', campus: 'Choose one of the campuses listed.' })[r && r.reason] || 'We couldn’t register you just now. Please try again, or message the team on WhatsApp.');
   done(r.id, false);
 }
+function backToForm() { const keep = FORM; open(EV); Object.entries({ rN: keep.name, rP: keep.phone.replace(/^\+92/, '0'), rP2: (keep.parent_phone || '').replace(/^\+92/, '0'), rE: keep.email, rSc: keep.school }).forEach(([k, v]) => { const f = $('#' + k); if (f) f.value = v; }); }
 function payStep() {
+  hist(1);
   $('#evdIn').innerHTML = head('Step 2 of 2 · online seat · pay ' + rs(EV.fee)) + `<div style="display:grid;gap:12px">
     ${C.payCard ? C.payCard(rs(EV.fee)) : ''}
     <label class="btn btn-ghost btn-block" for="rSlip" id="rDrop" style="cursor:pointer">Add the payment screenshot</label><input id="rSlip" type="file" accept="image/*,application/pdf" hidden>
@@ -506,7 +509,7 @@ function payStep() {
   $('#rSlip').addEventListener('change', e => { const f = e.target.files[0], er = $('#rErr2'); er.textContent = ''; SLIP = null; $('#rSend').disabled = true; if (!f) return;
     if (f.size > 6 * 1024 * 1024) { er.textContent = 'That file is over 6 MB. Send a screenshot instead.'; return; }
     SLIP = f; const pv = $('#rPrev'); pv.hidden = false; $('#rDrop').hidden = true; const im = $('img', pv); if (/^image\//.test(f.type)) im.src = URL.createObjectURL(f); else im.hidden = true; $('span', pv).textContent = f.name; $('#rSend').disabled = false; });
-  $('#rBack').addEventListener('click', () => { const keep = FORM; open(EV); Object.entries({ rN: keep.name, rP: keep.phone.replace(/^\+92/, '0'), rP2: (keep.parent_phone || '').replace(/^\+92/, '0'), rE: keep.email, rSc: keep.school }).forEach(([k, v]) => { const f = $('#' + k); if (f) f.value = v; }); });
+  $('#rBack').addEventListener('click', () => { hist(0); backToForm(); });
   $('#rSend').addEventListener('click', async () => {
     const b = $('#rSend'), er = $('#rErr2'); if (!SLIP) return; b.dataset.state = 'loading'; b.disabled = true;
     const fd = new FormData();
@@ -519,6 +522,7 @@ function payStep() {
   });
 }
 function done(id, paid) {
+  hist(0);
   const first = esc(FORM.name.split(' ')[0]);
   const msg = `Assalam o Alaikum, I registered for Sir Fazil's ${EV.title} (#${id}).\nName: ${FORM.name}\n${FORM.campus === 'Online' ? 'Online' : PICK && PICK.one ? 'At the venue' + (PICK.venue ? ': ' + PICK.venue : '') : 'Campus: ' + FORM.campus}`;
   $('#evdIn').innerHTML = `<div class="evd-ok"><span class="ct-tick">✓</span><h3>${paid ? 'Payment sent for checking' : 'You’re registered'}</h3>
@@ -545,7 +549,7 @@ $('#faqList').addEventListener('toggle', e => { if (e.target.open) Snd.soft(); }
 });
 </script>
 
-<!-- campus:tail:start --><script src="/assets/campus/xa.js?v=2a49ff1b"></script><script src="/assets/campus/join.js?v=553b9595"></script><!-- campus:tail:end -->
+<!-- campus:tail:start --><script src="/assets/campus/xa.js?v=652f3a27"></script><script src="/assets/campus/join.js?v=dbac7828"></script><!-- campus:tail:end -->
 <script src="/assets/folio/pages-m.js?v=3202ae1a" defer></script>
 <script src="/assets/folio/visitor-push.js?v=4bb9312a" defer></script>
 </body>

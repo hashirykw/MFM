@@ -174,8 +174,10 @@ const Lbx = (() => {
   /* four short steps: class, student, parent, campus. Next checks only the step on screen. */
   const LAST = 4, NAMES = ['Class', 'Student', 'Parent', 'Campus']; let STEP = 1, busy = false;
   const stepOf = el => { const p = el && el.closest('.ef-step'); return p ? +p.dataset.s : 1; };
+  /* the phone's Back goes to the step before, not off the page */
+  let HS = null; const hist = k => { if (!window.XA || !XA.back) return; HS = HS || XA.back.steps('ef', j => go(j + 1)); HS.at(k); };
   function go(n, quiet) {
-    n = Math.max(1, Math.min(LAST, n)); const from = STEP; STEP = n;
+    n = Math.max(1, Math.min(LAST, n)); const from = STEP; STEP = n; hist(n - 1);
     $$('#joinForm .ef-step').forEach(p => { const on = +p.dataset.s === n; p.hidden = !on; if (on && from !== n) { p.classList.remove('ef-in', 'ef-back-in'); void p.offsetWidth; p.classList.add(n > from ? 'ef-in' : 'ef-back-in'); } });
     $$('#efSteps li').forEach(li => { const k = +li.dataset.s; li.classList.toggle('is-done', k < n); li.classList.toggle('is-now', k === n); const b = $('button', li); b.disabled = k > n; b.tabIndex = k < n ? 0 : -1; if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
     $('#efSteps').style.setProperty('--at', n - 1);
@@ -239,7 +241,7 @@ const Lbx = (() => {
       ? `Thank you, ${esc(name.split(' ')[0])}. Your form <b>#${esc(String(r.id))}</b> is with Sir Fazil's team. They will contact you on WhatsApp at <b>${esc(F.phone.value.trim())}</b> with your batch, timings and fee${camp && camp !== 'Online' ? ` for <b>${esc(camp)}</b>` : ''}.`
       : 'We couldn\'t reach the team just now. Your details are written out: tap below and send them on WhatsApp.';
     $('#fOpen').textContent = ok ? 'Also message on WhatsApp' : 'Open WhatsApp';
-    f.hidden = true; $('#fDone').hidden = false;
+    f.hidden = true; $('#fDone').hidden = false; hist(0);
     $('#fDone').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
   });
   $('#fAgain').onclick = () => { f.reset(); f.hidden = false; $('#fDone').hidden = true; go(1, true); };

@@ -264,8 +264,13 @@
   }
   /* one section at a time, remembered for this visit */
   let tab = (() => { try { return sessionStorage.getItem("pa-tab") || "home"; } catch (e) { return "home"; } })();
-  function setTab(id) {
+  /* each section is a step, so Back returns to the last section, not out of the portal */
+  const tabStep = (id, push) => { try { const n = (history.state && history.state.xaN) || 0, st = { paView: id, xaN: push ? n + 1 : n }; push ? history.pushState(st, "") : history.replaceState(st, ""); } catch (e) {} };
+  addEventListener("popstate", e => { if (dash.hidden) return; const v = e.state && e.state.paView; if (v && v !== tab) setTab(v, true); });
+  function setTab(id, fromBack) {
     if (!SECS.some(s => s[0] === id)) return;
+    if (!fromBack && id !== tab) { tabStep(tab); tabStep(id, true); }
+    dispatchEvent(new Event("xa:step"));
     tab = id; try { sessionStorage.setItem("pa-tab", id); } catch (e) {}
     main.querySelectorAll(".pa-pane").forEach(p => { p.hidden = p.dataset.view !== id; });
     dash.dataset.view = id; renderNav();

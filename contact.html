@@ -109,7 +109,7 @@
 <link rel="stylesheet" href="/assets/folio/bridge.css?v=06f91e80">
 
 <link rel="stylesheet" href="/assets/cmdk.css?v=aaff9a4c">
-<link rel="stylesheet" href="/assets/top.css?v=bcbbfc4a">
+<link rel="stylesheet" href="/assets/top.css?v=11638a67">
 <link rel="stylesheet" href="/assets/folio/faq.css?v=d146fa3b">
 <link rel="stylesheet" href="/assets/folio/pages.css?v=6257e068">
 <link rel="stylesheet" href="/assets/folio/pages-m.css?v=bc4c71e8">
@@ -313,7 +313,7 @@
 <script src="/config.js?v=24"></script>
 <script src="/assets/folio/luxe.js?v=fbb40891"></script>
 <script src="/assets/folio/mfm.js?v=4ce80491"></script>
-<script src="/assets/folio/core.js?v=dfe9a919"></script>
+<script src="/assets/folio/core.js?v=727aa3ac"></script>
 <script src="/assets/folio/shell.js?v=4fbe5d9c"></script>
 <script>/* enrol + contact */
 RA.page(function(){
@@ -333,7 +333,9 @@ const fields=["fName","fPName","fPhone","fPPhone","fEmail","sCourse","fSess","fW
 /* the form is four short steps: class, student, parent, campus. Next checks only the step on screen. */
 const LAST=4, NAMES=["Class","Student","Parent","Campus"]; let STEP=1;
 const stepOf=el=>{ const p=el&&el.closest(".ef-step"); return p?+p.dataset.s:1; };
-function go(n,quiet){ n=Math.max(1,Math.min(LAST,n)); const from=STEP; STEP=n;
+/* the phone's Back goes to the step before, not off the page */
+let HS=null; const hist=k=>{ if(!window.XA||!XA.back) return; HS=HS||XA.back.steps("ef",j=>go(j+1)); HS.at(k); };
+function go(n,quiet){ n=Math.max(1,Math.min(LAST,n)); const from=STEP; STEP=n; hist(n-1);
   $$("#eForm .ef-step").forEach(p=>{ const on=+p.dataset.s===n; p.hidden=!on; if(on&&from!==n){ p.classList.remove("ef-in","ef-back-in"); void p.offsetWidth; p.classList.add(n>from?"ef-in":"ef-back-in"); } });
   $$("#efSteps li").forEach(li=>{ const k=+li.dataset.s; li.classList.toggle("is-done",k<n); li.classList.toggle("is-now",k===n); const b=$("button",li); b.disabled=k>n; b.tabIndex=k<n?0:-1; if(k===n) li.setAttribute("aria-current","step"); else li.removeAttribute("aria-current"); });
   $("#efSteps").style.setProperty("--at",n-1);
@@ -387,7 +389,7 @@ $("#eForm").addEventListener("submit",async e=>{ e.preventDefault(); if(MODE()==
   btn.disabled=false; btn.removeAttribute("data-state"); btn.textContent=label;
   if(r&&!r.ok&&(r.reason==="too_many"||r.reason==="device_day"||r.reason==="busy")){ err.textContent="Too many forms from this number just now. Please message the team on WhatsApp instead."; Snd.err(); return; }
   const ok=!!(r&&r.ok), ref=ok?r.id:"", first=esc(n.value.trim().split(" ")[0]);
-  const d=$("#eDone"); $("#eForm").hidden=true; d.hidden=false;
+  const d=$("#eDone"); $("#eForm").hidden=true; d.hidden=false; hist(0);
   d.innerHTML=ok
     ? '<span class="ct-tick">✓</span><h3>Form received</h3><p class="ct-ref">Reference <b>#'+esc(String(ref))+'</b></p><p>Thank you, '+first+'. Sir Fazil&rsquo;s team will contact you on WhatsApp at <b>'+esc(ph.show)+'</b> with the timings and fee'+(camp&&camp!=="Online"?' for <b>'+esc(camp)+'</b>':'')+'.</p><div class="ct-done-acts"><a class="btn btn-pri" href="'+wa(msg(ref))+'" target="_blank" rel="noopener">Also message on WhatsApp</a><a class="btn btn-ghost" href="/#free-check">Try a free answer check</a></div>'
     : '<span class="ct-tick ct-tick--warn">!</span><h3>Send it on WhatsApp</h3><p>We couldn&rsquo;t reach the team just now. Your message is written out: tap below and send it.</p><div class="ct-done-acts"><a class="btn btn-pri" href="'+wa(msg())+'" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn btn-ghost" type="button" id="eAgain">Back to the form</button></div>';
@@ -408,7 +410,7 @@ $("#faqList").addEventListener("toggle",e=>{ if(e.target.open) Snd.soft(); },tru
 });
 </script>
 
-<!-- campus:tail:start --><script src="/assets/campus/xa.js?v=2a49ff1b"></script><script src="/assets/campus/join.js?v=553b9595"></script><!-- campus:tail:end -->
+<!-- campus:tail:start --><script src="/assets/campus/xa.js?v=652f3a27"></script><script src="/assets/campus/join.js?v=dbac7828"></script><!-- campus:tail:end -->
 <script src="/assets/folio/pages-m.js?v=3202ae1a" defer></script>
 <script src="/assets/folio/visitor-push.js?v=4bb9312a" defer></script>
 </body>

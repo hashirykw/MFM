@@ -131,6 +131,16 @@
   /* ---------------------------------------------------------------- the sign-up panel */
   const DRAFT = "xa-join-draft";
   let host = null, overlay = null, view = { door: null, step: 0 }, data = {}, SELFIE = "", SLIP = null, GATE = null, CAMPUSES = null, FIN_CODES = null;
+  /* Some phones close the page to free memory while the camera or gallery is open, and reload it afterwards, which lost
+     the photo. The shrunk slip is kept for this tab only (gone when it is sent or the tab closes), and a page that
+     was restarted that way opens the form again at the same step with a word on what to do. */
+  const SKEY = "jn-slip", PKEY = "jn-picking"; let RESTARTED = false;
+  const keepSlip = b => { try { if (!b) return sessionStorage.removeItem(SKEY); const fr = new FileReader(); fr.onload = () => { try { if (SLIP === b) sessionStorage.setItem(SKEY, fr.result); } catch (e) {} }; fr.readAsDataURL(b); } catch (e) {} };
+  const picking = on => { try { on ? sessionStorage.setItem(PKEY, String(Date.now())) : sessionStorage.removeItem(PKEY); } catch (e) {} };
+  const bringBack = () => { try {
+    const u = sessionStorage.getItem(SKEY); if (u) { const [h, d] = u.split(","), raw = atob(d), a = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i); SLIP = new Blob([a], { type: (h.match(/data:([^;]+)/) || [, "image/jpeg"])[1] }); }
+    const t = +sessionStorage.getItem(PKEY) || 0; picking(false); RESTARTED = !SLIP && Date.now() - t < 15 * 6e4;
+  } catch (e) {} };
   const saveDraft = () => { if (view.door && view.door !== "new" && view.door !== "done") store.set(DRAFT, { door: view.door, step: view.step, data: Object.fromEntries(Object.entries(data).filter(([k]) => !/selfie|slip/i.test(k))), at: Date.now() }); };
   const loadDraft = () => { const d = store.get(DRAFT); return d && Date.now() - d.at < 3 * 864e5 ? d : null; };
 
@@ -143,18 +153,25 @@
       overlay.addEventListener("click", e => { if (e.target === overlay || e.target.closest(".jn-x")) close(); });
       addEventListener("keydown", e => { if (e.key === "Escape" && overlay.classList.contains("on")) close(); });
     }
+    if (!overlay.classList.contains("on") && B()) B().push("jn", () => close(true));
     overlay.classList.add("on"); document.documentElement.classList.add("jn-lock"); sfx("open");
     start(door, opts);
   }
-  function close() { if (!overlay) return; stopCam(); overlay.classList.remove("on"); document.documentElement.classList.remove("jn-lock"); sfx("close"); }
+  /* every step of the sign-up is a step for the phone's back button too: it goes to the step before, then closes the sheet */
+  const trail = [], B = () => window.XA && XA.back;
+  const stepIn = v => { trail.push(v); if (B()) B().push("jn:" + trail.length, () => { const p = trail.pop(); if (p) { view = p; saveDraft(); render("back"); } }); };
+  function close(fromBack) { if (!overlay || !overlay.classList.contains("on")) return; trail.length = 0; if (fromBack !== true && B()) B().drop("jn"); stopCam(); overlay.classList.remove("on"); document.documentElement.classList.remove("jn-lock"); sfx("close"); }
   function start(door, opts) {
     opts = opts || {};
     const d = !door && loadDraft();
-    if (d) { view = { door: d.door, step: d.step }; data = d.data || {}; render("resume"); return; }
+    if (d) { view = { door: d.door, step: d.step }; data = d.data || {}; if (overlay) for (let i = 0; i < d.step; i++) stepIn({ door: d.door, step: i }); render("resume"); return; }
     data = Object.assign({}, opts.prefill || {}); view = { door: door || null, step: 0 };
     render();
   }
-  function go(door, step, dir) { view = { door, step: step || 0 }; saveDraft(); render(dir || "fwd"); }
+  function go(door, step, dir) {
+    if (dir !== "back") stepIn({ door: view.door, step: view.step });
+    else { let k = trail.length - 1; while (k >= 0 && !(trail[k].door === door && trail[k].step === (step || 0))) k--; if (k >= 0) { const n = trail.length - k; trail.length = k; if (B()) B().drop("jn:", n); } }
+    view = { door, step: step || 0 }; saveDraft(); render(dir || "fwd"); }
 
   /* every screen slides in (or back), the progress bar fills, finished steps tick */
   function render(dir) {
@@ -299,7 +316,10 @@
       $("img", prev).hidden = pdf; $(".jn-prev__pdf", prev).hidden = !pdf; if (!pdf) $("img", prev).src = URL.createObjectURL(f); };
     /* coming back to this step: the slip already added is still here */
     if (SLIP) { show(SLIP); const g = GATE && GATE.verdict && GATE.verdict !== "payment"; gate.className = "jn-gate " + (g ? "bad" : "ok"); gate.textContent = g ? GATE.why || "Upload the correct picture first." : "Your slip is added ✓"; }
+    input.addEventListener("click", () => picking(true)); input.addEventListener("cancel", () => picking(false));
+    if (RESTARTED) { RESTARTED = false; err.textContent = "Your phone restarted the page while the photo was open. Take the photo with your camera app first, then tap here and choose it from your gallery."; }
     input.addEventListener("change", async () => {
+      picking(false);
       const f = input.files && input.files[0]; if (!f) return;
       if (f.size > 15e6) { input.value = ""; err.textContent = "That file is too big. Take a photo instead."; return; }
       /* some phones hand over a photo that can't be read (still in the cloud, or deleted): say so at once */
@@ -311,7 +331,7 @@
     async function addSlip(f) {
       err.textContent = ""; show(f); const pdf = /pdf/i.test(f.type);
       gate.className = "jn-gate wait"; gate.textContent = "Checking the photo…";
-      SLIP = await shrink(f, 1800, .82);
+      SLIP = await shrink(f, 1800, .82); keepSlip(SLIP);
       const small = pdf ? f : await shrink(f, 1100, .74);
       const mine = GATE = fetch(FN + "/slip-check?a=gate", { method: "POST", body: (() => { const d = new FormData(); d.append("photo", small, pdf ? "slip.pdf" : "slip.jpg"); return d; })() })
         .then(r => r.json()).catch(() => null)
@@ -326,7 +346,7 @@
           : v.verdict === "blank" ? "The photo is too dark or blurry. Take it again." : (v.why || "That doesn't look like a payment. Upload the correct picture.");
       }
     }
-    $(".jn-redo", box).addEventListener("click", () => { SLIP = null; GATE = null; box.classList.remove("has"); prev.hidden = true; drop.hidden = false; input.click(); });
+    $(".jn-redo", box).addEventListener("click", () => { SLIP = null; GATE = null; keepSlip(null); box.classList.remove("has"); prev.hidden = true; drop.hidden = false; input.click(); });
   }
 
   /* ---------------------------------------------------------------- the live selfie (camera only) */
@@ -604,9 +624,9 @@
     const claims = (store.get("xa-claims") || []).filter(c => Date.now() - c.at < 7 * 864e5);
     claims.push({ q: r.id, s: secret, at: Date.now(), k: kind });
     store.set("xa-claims", claims);
-    data._done = kind; store.set(DRAFT, null); SELFIE = ""; SLIP = null; GATE = null; finish();
+    data._done = kind; store.set(DRAFT, null); SELFIE = ""; SLIP = null; GATE = null; keepSlip(null); finish();
   }
-  function finish() { sfx("success"); view = { door: "done", step: 0 }; render("fwd"); }
+  function finish() { trail.length = 0; if (B()) B().drop("jn:"); sfx("success"); view = { door: "done", step: 0 }; render("fwd"); }
 
   /* ---------------------------------------------------------------- the registering device signs in by itself */
   let polls = 0;
@@ -689,6 +709,7 @@
     e.preventDefault(); open(a.dataset.door || null);
   });
   /* the home page: the panel lives in the #register section */
+  bringBack();
   const inline = document.getElementById("joinInline");
   if (inline) {
     host = inline; overlay = null;
@@ -706,6 +727,7 @@
   } else {
     const p = new URLSearchParams(location.search), fin = (p.get("finish") || "").replace(/[^A-Za-z0-9]/g, "");
     if (fin) location.replace("/?finish=" + fin + "#register");
+    else if (RESTARTED && loadDraft()) open(null);
     else if (p.get("join")) open("existing", { prefill: { campus: p.get("join"), joinCode: p.get("code") || "" } });
   }
   if (document.readyState === "complete") setTimeout(claimCheck, 1200); else addEventListener("load", () => setTimeout(claimCheck, 1200));

@@ -336,7 +336,7 @@ function smooth() {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const h = a.getAttribute('href'); if (h.length < 2) return;
     const el = document.getElementById(decodeURIComponent(h.slice(1))); if (!el) return;
-    e.preventDefault(); RA.go(el); history.replaceState(null, '', h);
+    e.preventDefault(); RA.go(el); history.replaceState(history.state, '', h);
   });
 }
 RA.go = function (target, offset) {
@@ -1014,7 +1014,7 @@ BIZ.fmt = n => Math.abs(n) >= 1000 ? Math.round(n).toLocaleString('en-PK') : (Ma
   });
   badge();
   /* the home page's bag links here with #cart: open the cart straight away */
-  if (location.hash === '#cart') { setTimeout(open, 350); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+  if (location.hash === '#cart') { setTimeout(open, 350); try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } }
 })();
 
 /* ---------------------------------------------------------------- copy buttons */

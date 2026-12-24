@@ -87,7 +87,9 @@
     var flush = function () { var f = after; after = []; f.forEach(function (fn) { try { fn(); } catch (x) {} }); };
     addEventListener("popstate", function (e) {
       if (skip) { skip--; e.stopImmediatePropagation(); if (!skip) setTimeout(flush, 0); return; }
-      if (stack.length) { var it = stack.pop(); e.stopImmediatePropagation(); it.close(true); }
+      if (stack.length) { var it = stack.pop(); e.stopImmediatePropagation(); it.close(true); return; }
+      /* a step left behind by a pop-up that is already closed: nothing to show there, so go one more */
+      if (e.state && e.state.xaLayer) { e.stopImmediatePropagation(); history.back(); }
     });
     /* A link to another page, tapped while a pop-up (the menu, search, cart…) is open: the pop-up's
        history step is undone first and the new page opens after it. Before this, closing the pop-up
@@ -115,6 +117,20 @@
         if (leaving) return;
         if (top && history.state && history.state.xaLayer === key) { skip++; history.back(); }
       },
+      /* the top steps whose key starts with "prefix" go together, in one history move */
+      drop: function (prefix, max) {
+        var n = 0, topKey = stack.length ? stack[stack.length - 1].key : "";
+        while (stack.length && stack[stack.length - 1].key.indexOf(prefix) === 0 && n < (max || 99)) { stack.pop(); n++; }
+        if (n && !leaving && history.state && history.state.xaLayer === topKey) { skip++; history.go(-n); }
+      },
+      /* a form in steps: at(2) = two steps in. Back shows the step before through show(n), never the start of the page */
+      steps: function (key, show) {
+        var self = this, n = 0;
+        return { at: function (k) {
+          while (n < k) { n++; self.push(key + ":" + n, function () { n--; show(n); }); }
+          if (n > k) { var m = n - k; n = k; self.drop(key + ":", m); }
+        } };
+      },
       after: function (fn) { if (!skip) return void setTimeout(fn, 0); after.push(fn); setTimeout(function () { if (after.length) { skip = 0; flush(); } }, 700); }
     };
   })();
@@ -129,6 +145,7 @@
       ["hc", function () { var e = document.getElementById("hc"); return !!(e && e.classList.contains("open")); }],
       ["lxBuy", function () { var e = document.getElementById("lxBuy"); return !!(e && e.classList.contains("open")); }],
       ["fcLook", function () { var e = document.getElementById("fcLook"); return !!(e && e.classList.contains("open")); }],
+      ["evd", function () { var e = document.getElementById("evd"); return !!(e && e.classList.contains("on")); }],
       ["frd", function () { var e = document.getElementById("frd"); return !!(e && !e.hidden && e.classList.contains("open")); }],
       ["cart", function () { var e = document.getElementById("cart"); return !!(e && e.classList.contains("open")); }],
       ["modal", function () { var e = document.getElementById("modal"); return !!(e && e.classList.contains("open")); }],
@@ -150,6 +167,37 @@
     };
     var raf = 0, kick = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; check(); }); };
     var start = function () { new MutationObserver(kick).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] }); };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+  })();
+
+  /* ---------------- "Back" in the top bar, on every page ----------------
+     One step back: the last screen on this site, whichever page or section it was. Someone who came straight to a
+     page (from Google or WhatsApp) has no last screen here, so it opens the home page instead (in a portal: its Home). */
+  (function () {
+    var start = function () {
+      var wrap = document.querySelector(".top .wrap"); if (!wrap || document.getElementById("stepBack")) return;
+      var b = document.createElement("button"); b.type = "button"; b.id = "stepBack"; b.className = "iconbtn step-back"; b.title = "Back";
+      b.setAttribute("data-plain", ""); b.setAttribute("aria-label", "Back to the previous screen");
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+      wrap.insertBefore(b, wrap.firstChild);
+      var home = /^\/(index(\.html)?)?$/.test(location.pathname);
+      var can = function () {
+        if (window.navigation && typeof navigation.canGoBack === "boolean") return navigation.canGoBack;
+        var s = history.state; if (s && (s.xaLayer || s.xaN > 0)) return true;
+        try { return !!document.referrer && new window.URL(document.referrer).origin === location.origin; } catch (e) { return false; }
+      };
+      var portalHome = function () { var d = document.getElementById("dash") || document.getElementById("paDash"); return d && !d.hidden ? (d.dataset.view === "home" ? 1 : 2) : 0; };
+      var paint = function () { b.hidden = !can() && (home || portalHome() === 1); };
+      b.addEventListener("click", function () {
+        sfx.tap && sfx.tap();
+        if (can()) return void history.back();
+        if (portalHome() === 2) { var h = document.querySelector('.dn[data-v="home"]'); if (h) return void h.click(); }
+        location.href = "/";
+      });
+      paint(); var later = function () { setTimeout(paint, 80); };
+      ["popstate", "pageshow", "hashchange", "xa:step"].forEach(function (n) { addEventListener(n, later); });
+      document.addEventListener("click", later);
+    };
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
   })();
 

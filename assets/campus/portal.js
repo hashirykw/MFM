@@ -330,10 +330,12 @@
   if (lecQ) lecQ.addEventListener("input", () => { LQ = lecQ.value; renderLectures(); });
   document.getElementById("lecFilters").addEventListener("click", e => {
     const p = e.target.closest("[data-paper]"), c = e.target.closest("[data-sec]"); if (!p && !c) return;
+    const was = LSEC; mark("lectures");
     if (c) lecPick(c.dataset.sec);
     else { const ls = D.lectures.filter(l => isLec(l) && paperOf(l[0]) === p.dataset.paper), n = lecNext(ls) || ls[0];
       if (!n) return; lecPick(n[0]); }
     try { XA.sfx.tap(); } catch (err) {}
+    if (LSEC !== was) mark("lectures", true);      /* each lecture section is a step of its own */
     renderLectures();
     const again = document.querySelector(c ? `#lecFilters [data-sec="${c.dataset.sec}"]` : `#lecFilters [data-paper="${p.dataset.paper}"]`); if (again) again.focus({ preventScroll: true });
     if (c && innerWidth < 760) document.getElementById("lecCount").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
@@ -582,13 +584,32 @@
   let curView = null;
   addEventListener("popstate", e => {
     if (dash.hidden) return;
-    const v = e.state && e.state.xaView; go(v || "home", true);
+    const st = e.state || {}, h = viewInHash();
+    if (st.xaView) { if (st.sec && D.topics.some(t => t[0] === st.sec)) { lecPick(st.sec); renderLectures(); } go(st.xaView, true); }
+    /* a link to a section (a tapped notification) opens that section; anything else stays where the student is */
+    else if (h && h !== curView) { go(h, true); mark(h); }
+    else if (curView) mark(curView);
   });
+  const VIEWS = ["home", "checker", "notes", "lectures", "live", "assignments", "papers", "rank", "profile", "checked"];
+  const viewInHash = () => { const h = location.hash.slice(1), v = VIEW_OF[h] || h; return VIEWS.includes(v) ? v : null; };
+  /* every step carries its section, its lecture section and how many steps deep it is */
+  const mark = (v, push) => { try { const n = (history.state && history.state.xaN) || 0, st = { xaView: v, xaN: push ? n + 1 : n }; if (v === "lectures" && LSEC) st.sec = LSEC; push ? history.pushState(st, "", location.pathname) : history.replaceState(st, ""); } catch (e) {} };
+  /* reloading, or coming back from another page: the section the student was in, not Home */
+  const lastView = () => {
+    let t = "navigate"; try { t = performance.getEntriesByType("navigation")[0].type; } catch (e) {}
+    if (t !== "reload" && t !== "back_forward") return null;
+    const st = history.state || {}; if (st.sec) lecPick(st.sec);
+    let v = st.xaView; if (!v) try { v = sessionStorage.getItem("mfm-view"); } catch (e) {}
+    return VIEWS.includes(v) ? v : null;
+  };
+  const viewY = {};
   /* one tab, two parts: Notes & workbooks, and Checked (checked papers + test results) */
   const VIEW_OF = { books: "notes", results: "checked" }, PARTS = { notes: ["notes", "books"], checked: ["checked", "results"] };
   function go(v, fromBack) {
     v = VIEW_OF[v] || v;
-    if (!fromBack && v !== curView) { try { curView === null ? history.replaceState({ xaView: v }, "") : history.pushState({ xaView: v }, ""); } catch (e) {} }
+    if (curView && v !== curView) viewY[curView] = Math.round(scrollY);
+    if (!fromBack && v !== curView) mark(v, curView !== null);
+    try { sessionStorage.setItem("mfm-view", v); } catch (e) {}
     const prevView = curView; curView = v; dash.dataset.view = v;
     document.querySelectorAll(".dn").forEach(b => { if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     { const nb = document.querySelector(`.dn[data-v="${v}"]`), t = document.getElementById("psTitle"), sb = document.getElementById("psSub");
@@ -600,7 +621,9 @@
     if (v === "checked") loadChecked();
     if (v === "checker") openChecker();
     else if (prevView === "checker") { loadProgress(); loadMistakes(); }
-    if (innerWidth < 1000) scrollTo({ top: 0, behavior: XA.reduce ? "auto" : "smooth" });
+    if (fromBack && prevView !== v) scrollTo({ top: viewY[v] || 0, behavior: "instant" });
+    else if (!fromBack && innerWidth < 1000) scrollTo({ top: 0, behavior: XA.reduce ? "auto" : "smooth" });
+    dispatchEvent(new Event("xa:step"));
   }
   document.querySelectorAll(".dn").forEach(b => b.addEventListener("click", () => go(b.dataset.v)));
   /* phone bar: the four main sections stay in the bar, the rest open from More */
@@ -1092,7 +1115,7 @@
         try { const c = JSON.parse(localStorage.getItem(cacheKey(s.id))); if (c && c.ok) useProgress(c); } catch (e) {}
       }
       attendanceCard();
-      render(s); curView = null; go(["#books", "#assignments", "#lectures", "#live"].includes(location.hash) ? location.hash.slice(1) : "home");
+      render(s); curView = null; go(lastView() || viewInHash() || "home");
       loadLectures(); feeRefresh();
       const want = lecInUrl(); if (want) openLecture(want);
     }
@@ -1300,6 +1323,7 @@
   /* signing out ends the session on this device: from here on get_lecture answers nothing, so a
      copied /portal?l=… link or a reopened tab can't play a lecture until a student signs in again */
   async function signOutHere(why) {
+    try { sessionStorage.removeItem("mfm-view"); } catch (e) {}
     XA.closeModal && XA.closeModal(player); closeVideo(); LIVE = null; setLecUrl(null);
     const was = get(); try { if (was) localStorage.removeItem(cacheKey(was.id)); } catch (e) {}
     set(null); show(null); REAL = null; MISTAKES = null; Object.assign(D, EMPTY());
@@ -1319,7 +1343,7 @@
     /* "Portal" in Sir's panel: /portal#xa00=<one-time token> signs this browser in as MFM-00, Sir's own account */
     const xa00 = (location.hash.match(/^#xa00=([A-Za-z0-9_-]{20,200})$/) || [])[1];
     if (xa00) {
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {}
       if (DB) { try { await DB.auth.signOut({ scope: "local" }); set(null); saved = null; await DB.auth.verifyOtp({ token_hash: xa00, type: "magiclink" }); } catch (e) {} }
     }
     let claimTok = null; try { claimTok = sessionStorage.getItem("xa-claim-token"); sessionStorage.removeItem("xa-claim-token"); } catch (e) {}

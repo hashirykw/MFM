@@ -247,7 +247,7 @@ body.focus-on #top,body.focus-on #dock,body.focus-on .chat-fab,body.focus-on .td
 @media (max-height:620px){#focus .fo-tip{display:none}}
 </style>
 <link rel="stylesheet" href="/assets/folio/pages-m.css?v=bc4c71e8">
-<link rel="stylesheet" href="/assets/top.css?v=bcbbfc4a">
+<link rel="stylesheet" href="/assets/top.css?v=11638a67">
 <!-- campus:head:start --><link rel="stylesheet" href="/assets/campus/campus-folio.css?v=f7a8cc79"><!-- campus:head:end -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://mohammadfazilmaniya.com/past-papers#papers","name":"O Level Islamiyat 2058 & IGCSE 0493 past papers with mark schemes","url":"https://mohammadfazilmaniya.com/past-papers","inLanguage":"en","learningResourceType":["Past paper","Mark scheme"],"educationalLevel":["Cambridge O Level","Cambridge IGCSE"],"isAccessibleForFree":true,"publisher":{"@id":"https://mohammadfazilmaniya.com/#org"},"about":["Islamiyat Paper 1","Islamiyat Paper 2","Cambridge O Level Islamiyat 2058","Cambridge IGCSE Islamiyat 0493"]}</script>
 </head>
@@ -445,7 +445,7 @@ body.focus-on #top,body.focus-on #dock,body.focus-on .chat-fab,body.focus-on .td
 <script src="/config.js?v=24"></script>
 <script src="/assets/folio/luxe.js?v=fbb40891"></script>
 <script src="/assets/folio/mfm.js?v=4ce80491"></script>
-<script src="/assets/folio/core.js?v=dfe9a919"></script>
+<script src="/assets/folio/core.js?v=727aa3ac"></script>
 <script src="/assets/folio/shell.js?v=4fbe5d9c"></script>
 <script>/* past papers · tracker · timer */
 RA.page(function(){
@@ -483,7 +483,7 @@ function render(){
     const sc=vars.map(v=>rec[tag+"_"+p+v]).filter(r=>r&&r.sc!=null); const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b.sc,0)/sc.length/m.m*100)+"% avg":"";
     return '<article class="pp-paper"><div class="pp-ph"><span class="pp-n">'+p+'</span><div><h3>'+esc(pname(V.code,p,V.year))+'</h3><small>'+dur(m.min)+" · "+m.m+" marks · "+m.w+'</small></div><span class="avg">'+avg+"</span></div>"+rows+"</article>"; }).join("");
   if(window.gsap&&!BIZ.RM) gsap.from("#ppList .pp-paper",{y:20,opacity:0,duration:.6,ease:"expo.out",stagger:.06,clearProps:"all"});
-  tracker(); history.replaceState(null,"","#p-"+V.code+"-"+V.year);
+  tracker(); history.replaceState(history.state,"","#p-"+V.code+"-"+V.year);
 }
 $("#ppList").addEventListener("click",e=>{
   const sb=e.target.closest("[data-sbs]"); if(sb){ const [tg,pv]=sb.dataset.sbs.split("|"); openCam(tg,pv,"qp",true); return; }
@@ -701,7 +701,7 @@ function closeExam(){ $("#exDone").hidden=true; $("#exWarn").hidden=true; exam.h
 });
 </script>
 
-<!-- campus:tail:start --><script src="/assets/campus/xa.js?v=2a49ff1b"></script><script src="/assets/campus/join.js?v=553b9595"></script><!-- campus:tail:end -->
+<!-- campus:tail:start --><script src="/assets/campus/xa.js?v=652f3a27"></script><script src="/assets/campus/join.js?v=dbac7828"></script><!-- campus:tail:end -->
 <script src="/assets/folio/pages-m.js?v=3202ae1a" defer></script>
 <script src="/assets/folio/visitor-push.js?v=4bb9312a" defer></script>
 </body>

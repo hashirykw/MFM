@@ -387,7 +387,9 @@ const Cart = (() => {
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('open')) close(); });
     }
     const field = (id, label, attrs = '', help = '') => `<label class="field"><span>${label}</span><input class="input" id="${id}" ${attrs}>${help ? `<small class="lx-help">${help}</small>` : ''}</label>`;
+    let HS = null; const hist = k => { if (!window.XA || !XA.back) return; HS = HS || XA.back.steps('lx', j => { step = j + 1; render(); }); HS.at(k); };
     function render() {
+      hist(step < 4 ? step - 1 : 0);
       const b = $('#lxBody', el), secs = [...pick].sort();
       $('#lxStep', el).textContent = step < 4 ? `Step ${step} of 3` : 'Sent';
       if (step === 1) {
@@ -485,7 +487,7 @@ const Cart = (() => {
       step = 4; render(); sfx('chime');
     }
     function open() { if (!pick.size) return; if (!el) build(); step = 1; render(); el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('hc-lock'); }
-    function close() { if (!el) return; el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('hc-lock'); }
+    function close() { if (!el) return; hist(0); el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('hc-lock'); }
     document.addEventListener('click', e => {
       if (!el || !el.contains(e.target)) return;
       if (e.target.closest('[data-lx-next]')) { step = 2; render(); }
