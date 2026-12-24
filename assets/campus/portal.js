@@ -122,7 +122,7 @@
     const u = document.getElementById("mlUntil");
     if (r.paid_until) { const end = new Date(Date.parse(r.paid_until) + (r.grace || 0) * 864e5); u.hidden = false; u.textContent = "Your portal is open until " + end.toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + "."; } else u.hidden = true;
     const rt = document.getElementById("mlRetake"); rt.hidden = !r.selfie_retake;
-    if (r.selfie_retake && window.XA_JOIN) { const h = document.getElementById("mlSelf"); h.innerHTML = XA_JOIN.selfie.html(); XA_JOIN.selfie.wire(h.firstElementChild); }
+    if (r.selfie_retake && window.XA_JOIN) { const h = document.getElementById("mlSelf"); XA_JOIN.selfie.reset(); h.innerHTML = XA_JOIN.selfie.html({ skip: false }); XA_JOIN.selfie.wire(h.firstElementChild); }
   }
   document.addEventListener("click", async e => {
     const c = e.target.closest("[data-copy]");

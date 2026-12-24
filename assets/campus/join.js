@@ -136,10 +136,11 @@
      was restarted that way opens the form again at the same step with a word on what to do. */
   const SKEY = "jn-slip", PKEY = "jn-picking"; let RESTARTED = false;
   const keepSlip = b => { try { if (!b) return sessionStorage.removeItem(SKEY); const fr = new FileReader(); fr.onload = () => { try { if (SLIP === b) sessionStorage.setItem(SKEY, fr.result); } catch (e) {} }; fr.readAsDataURL(b); } catch (e) {} };
-  const picking = on => { try { on ? sessionStorage.setItem(PKEY, String(Date.now())) : sessionStorage.removeItem(PKEY); } catch (e) {} };
+  const picking = on => { try { on ? sessionStorage.setItem(PKEY, on + ":" + Date.now()) : sessionStorage.removeItem(PKEY); } catch (e) {} };
   const bringBack = () => { try {
     const u = sessionStorage.getItem(SKEY); if (u) { const [h, d] = u.split(","), raw = atob(d), a = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i); SLIP = new Blob([a], { type: (h.match(/data:([^;]+)/) || [, "image/jpeg"])[1] }); }
-    const t = +sessionStorage.getItem(PKEY) || 0; picking(false); RESTARTED = !SLIP && Date.now() - t < 15 * 6e4;
+    SELFIE = sessionStorage.getItem("jn-self") || "";
+    const [w, t] = (sessionStorage.getItem(PKEY) || "").split(":"); picking(false); RESTARTED = Date.now() - (+t || 0) < 15 * 6e4 && !(w === "slip" ? SLIP : SELFIE) ? w : false;
   } catch (e) {} };
   const saveDraft = () => { if (view.door && view.door !== "new" && view.door !== "done") store.set(DRAFT, { door: view.door, step: view.step, data: Object.fromEntries(Object.entries(data).filter(([k]) => !/selfie|slip/i.test(k))), at: Date.now() }); };
   const loadDraft = () => { const d = store.get(DRAFT); return d && Date.now() - d.at < 3 * 864e5 ? d : null; };
@@ -221,7 +222,7 @@
         ${field("area", "Your area <em>Optional</em>", 'maxlength="60" placeholder="e.g. Gulshan, North Nazimabad, Defence" data-opt')}
         <label class="jn-f"><span class="jn-l">Campus you'd like to join</span><select name="wantCampus" class="jn-sel"><option value="">Suggest one near me</option></select><small class="jn-near" hidden></small></label>
         <label class="jn-check"><input type="checkbox" name="wantOnline"${data.wantOnline ? " checked" : ""}> I'd also like Sir Fazil's recorded lectures</label>`,
-      () => `${head("Step 4 of 4", "A quick selfie", "So the team knows who they're talking to. It stays private.")}
+      () => `${head("Step 4 of 4", "A quick selfie", "So the team knows who they're talking to. It stays private, and you can skip it.")}
         ${selfieBox()}`
     ];
     return `<button class="jn-back" type="button" data-to="${n ? "prev" : "choose"}">← Back</button>${stepper(n, NEW_STEPS)}
@@ -253,7 +254,7 @@
         <div class="jn-chips" data-name="session" role="radiogroup" aria-label="Exam session"><span class="jn-l">Exam session</span><div class="jn-tiles jn-tiles--3">${sessions().map(x => tile(x, data.session === x, x.split(" ")[0], x.split(" ")[1] || "")).join("")}</div><span class="jn-err" role="alert"></span></div>`,
       () => `${head("Step 4 of 5", "This month's fee slip", "A photo of this month's payment: the bank or app screenshot, or the fee card page.")}
         ${slipBox()}`,
-      () => `${head("Step 5 of 5", "A quick selfie", "A live photo so your portal is only ever yours. It stays private.")}
+      () => `${head("Step 5 of 5", "A quick selfie", "It keeps your portal yours and stays private. If your camera doesn't work, skip it.")}
         ${selfieBox()}`
     ];
     /* opened from a "Finish your registration" email: a short reminder of what's still needed */
@@ -316,8 +317,8 @@
       $("img", prev).hidden = pdf; $(".jn-prev__pdf", prev).hidden = !pdf; if (!pdf) $("img", prev).src = URL.createObjectURL(f); };
     /* coming back to this step: the slip already added is still here */
     if (SLIP) { show(SLIP); const g = GATE && GATE.verdict && GATE.verdict !== "payment"; gate.className = "jn-gate " + (g ? "bad" : "ok"); gate.textContent = g ? GATE.why || "Upload the correct picture first." : "Your slip is added ✓"; }
-    input.addEventListener("click", () => picking(true)); input.addEventListener("cancel", () => picking(false));
-    if (RESTARTED) { RESTARTED = false; err.textContent = "Your phone restarted the page while the photo was open. Take the photo with your camera app first, then tap here and choose it from your gallery."; }
+    input.addEventListener("click", () => picking("slip")); input.addEventListener("cancel", () => picking(false));
+    if (RESTARTED === "slip") { RESTARTED = false; err.textContent = "Your phone restarted the page while the photo was open. Take the photo with your camera app first, then tap here and choose it from your gallery."; }
     input.addEventListener("change", async () => {
       picking(false);
       const f = input.files && input.files[0]; if (!f) return;
@@ -349,47 +350,95 @@
     $(".jn-redo", box).addEventListener("click", () => { SLIP = null; GATE = null; keepSlip(null); box.classList.remove("has"); prev.hidden = true; drop.hidden = false; input.click(); });
   }
 
-  /* ---------------------------------------------------------------- the live selfie (camera only) */
-  let stream = null;
-  function selfieBox() {
-    return `<div class="jn-up jn-self" data-up="selfie"><span class="jn-l">Live selfie</span>
-      <div class="jn-cam"><video playsinline muted hidden></video><img alt="Your selfie" hidden><span class="jn-cam__face" aria-hidden="true"></span></div>
-      <div class="jn-cam__a"><button type="button" class="jn-cbtn" data-cam="start">Take selfie</button><button type="button" class="jn-cbtn on" data-cam="snap" hidden>Capture</button><button type="button" class="jn-link" data-cam="again" hidden>Take again</button></div>
-      <div class="jn-camhelp" hidden></div><span class="jn-err" role="alert"></span></div>`;
+  /* ---------------------------------------------------------------- the selfie (optional since 24 Dec 2026)
+     Three ways, so nobody is stuck on it: the camera inside the page; the phone's own camera app, for browsers and
+     apps (Instagram, Facebook…) that don't give a page the camera; or skipping it. The team can ask for one later. */
+  let stream = null, SKIPPED = false, camRun = 0;
+  const touch = () => matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 0;
+  const keepSelf = t => { try { t ? sessionStorage.setItem("jn-self", t) : sessionStorage.removeItem("jn-self"); } catch (e) {} };
+  function selfieBox(o) {
+    const skip = !(o && o.skip === false);
+    return `<div class="jn-up jn-self" data-up="selfie"><span class="jn-l">Selfie${skip ? " <em>Optional</em>" : ""}</span>
+      <div class="jn-cam"><video playsinline muted autoplay hidden></video><img alt="Your selfie" hidden><span class="jn-cam__face" aria-hidden="true"></span></div>
+      <p class="jn-cam__s" aria-live="polite" hidden></p>
+      <div class="jn-cam__a"><button type="button" class="jn-cbtn on" data-cam="start">Take selfie</button><button type="button" class="jn-cbtn on" data-cam="snap" hidden>Capture</button><button type="button" class="jn-cbtn" data-cam="again" hidden>Take again</button></div>
+      <div class="jn-cam__b"><label class="jn-cbtn" data-cam="app"${touch() ? "" : " hidden"}><input type="file" accept="image/*" capture="user" class="jn-file">Use my camera app</label>${skip ? `<button type="button" class="jn-cbtn jn-skip" data-cam="skip">Skip the selfie</button>` : ""}</div>
+      <span class="jn-err" role="alert"></span></div>`;
   }
-  function stopCam() { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
-  const inApp = () => /FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)|Snapchat/i.test(navigator.userAgent);
+  function stopCam() { camRun++; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  /* the front camera first, then any camera: some phones refuse the size or the "front" wish and answer nothing else */
+  async function openCam() {
+    const md = navigator.mediaDevices; if (!md || !md.getUserMedia) throw { name: "Unsupported" };
+    let last;
+    for (const video of [{ facingMode: "user", width: { ideal: 720 }, height: { ideal: 720 } }, { facingMode: "user" }, true]) {
+      try { return await md.getUserMedia({ video, audio: false }); }
+      catch (e) { last = e; if (/NotAllowed|Security|NotFound|PermissionDenied/.test(e.name || "")) break; await wait(350); }
+    }
+    throw last;
+  }
+  const square = (src, w, h, flip) => { const s = Math.min(w, h), c = document.createElement("canvas"); c.width = c.height = 480; const x = c.getContext("2d");
+    if (flip) { x.translate(480, 0); x.scale(-1, 1); } x.drawImage(src, (w - s) / 2, (h - s) / 2, s, s, 0, 0, 480, 480);
+    const d = x.getImageData(0, 0, 480, 480).data; let t = 0, n = 0; for (let i = 0; i < d.length; i += 404) { t += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; n++; }
+    return { url: c.toDataURL("image/jpeg", .74), light: t / n }; };
   function wireSelfie(box) {
-    const v = $("video", box), img = $("img", box), help = $(".jn-camhelp", box), b = k => $(`[data-cam=${k}]`, box);
-    if (SELFIE) { img.src = "data:image/jpeg;base64," + SELFIE; img.hidden = false; b("start").hidden = true; b("again").hidden = false; box.classList.add("has"); }
+    const v = $("video", box), img = $("img", box), say = $(".jn-cam__s", box), err = $(".jn-err", box), b = k => $(`[data-cam=${k}]`, box), file = $(".jn-file", box);
+    const tell = t => { say.textContent = t || ""; say.hidden = !t; };
+    const canSkip = !!b("skip");
+    const orSkip = canSkip ? (touch() ? " Use your camera app below, or skip this step." : " You can skip this step.") : touch() ? " Use your camera app below." : " Open the portal on your phone to take it.";
+    function idle() { v.hidden = true; box.classList.remove("live", "busy", "dark"); b("snap").hidden = true; b("start").hidden = !!SELFIE; b("again").hidden = !SELFIE; b("start").disabled = false; }
+    function done(url) { stopCam(); SELFIE = url.split(",")[1] || ""; SKIPPED = false; keepSelf(SELFIE); img.src = url; img.hidden = false; tell(""); err.textContent = ""; box.classList.remove("skipped"); box.classList.add("has", "flash");
+      setTimeout(() => box.classList.remove("flash"), 500); idle(); if (canSkip) b("skip").hidden = true; sfx("success"); }
+    if (SELFIE) { img.src = "data:image/jpeg;base64," + SELFIE; img.hidden = false; box.classList.add("has"); idle(); if (canSkip) b("skip").hidden = true; }
+    else if (SKIPPED && canSkip) skipped();
+    if (RESTARTED === "selfie") { RESTARTED = false; if (!SELFIE) tell("Your phone restarted the page while the camera was open. Try Take selfie" + (canSkip ? ", or skip this step." : ".")); }
+    function skipped() { SKIPPED = true; box.classList.add("skipped"); tell("Selfie skipped. You can send your form now."); b("skip").hidden = true; err.textContent = ""; }
+    function failed(e) {
+      idle(); const n = (e && e.name) || "";
+      tell((/NotAllowed|Security|PermissionDenied/.test(n) ? "The camera is blocked here." : /NotFound|DevicesNotFound/.test(n) ? "No camera was found on this device." : /NotReadable|TrackStart|Abort/.test(n) ? "Another app is using the camera. Close it and try again." : n === "Unsupported" ? "This app doesn't let a page use the camera." : "The camera didn't start.") + orSkip);
+      if (touch()) { b("app").hidden = false; box.classList.add("useapp"); }
+      sfx("error");
+    }
     async function startCam() {
-      help.hidden = true;
+      stopCam(); const run = camRun; err.textContent = ""; box.classList.remove("skipped"); SKIPPED = false; if (canSkip) b("skip").hidden = false;
+      box.classList.add("busy"); b("start").disabled = true; tell("Starting the camera. If your phone asks, tap Allow.");
+      /* some in-app browsers never answer: after a few seconds the other ways are pointed out, and the button works again */
+      const slow = setTimeout(() => { if (run === camRun && !stream) { tell("Still waiting for the camera." + orSkip); b("start").disabled = false; if (touch()) box.classList.add("useapp"); } }, 7000);
+      let st = null;
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 720 } }, audio: false });
-        v.srcObject = stream; v.hidden = false; img.hidden = true; await v.play();
-        b("start").hidden = true; b("snap").hidden = false; b("again").hidden = true; box.classList.add("live");
-      } catch (e) {
-        const android = /Android/i.test(navigator.userAgent);
-        const chrome = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";
-        help.hidden = false;
-        help.innerHTML = inApp()
-          ? `<p>This app blocks the camera. Open the page in your browser to take the selfie.</p>${android ? `<a class="jn-cbtn on" href="${chrome}">Open in Chrome</a>` : `<p class="jn-small">Tap ••• or the share button, then <b>Open in Safari</b>.</p>`}`
-          : `<p>Allow the camera for this site (tap the lock or camera icon next to the address), then try again.</p><button type="button" class="jn-cbtn" data-cam="start2">Try again</button>`;
-        help.innerHTML += `<a class="jn-link" href="https://wa.me/${WA_TEAM}?text=${encodeURIComponent("Assalam o Alaikum, I can't take the selfie for Sir Fazil's portal registration.")}" target="_blank" rel="noopener">Can't take a selfie? Contact your TA</a>`;
-        const t = $("[data-cam=start2]", help); if (t) t.addEventListener("click", startCam);
-      }
+        st = await openCam();
+        if (run !== camRun || !box.isConnected) return st.getTracks().forEach(t => t.stop());
+        stream = st; v.muted = true; v.srcObject = st; v.hidden = false; img.hidden = true; box.classList.remove("has");
+        Promise.resolve(v.play()).catch(() => {});            /* autoplay rules differ; the picture itself is what counts */
+        for (let i = 0; i < 50 && !v.videoWidth; i++) { await wait(100); if (i === 15) Promise.resolve(v.play()).catch(() => {}); }
+        if (run !== camRun) return;
+        if (!v.videoWidth) throw { name: "NoPicture" };
+        box.classList.remove("busy", "useapp"); box.classList.add("live"); b("start").hidden = true; b("start").disabled = false; b("snap").hidden = false; b("again").hidden = true; tell("Hold still, then tap Capture.");
+        st.getTracks().forEach(t => t.addEventListener("ended", () => { if (run === camRun && stream === st) { stopCam(); failed({ name: "Abort" }); } }));
+      } catch (e) { if (run !== camRun) return; stopCam(); img.hidden = !SELFIE; if (SELFIE) box.classList.add("has"); failed(e); }
+      finally { clearTimeout(slow); }
     }
     b("start").addEventListener("click", startCam);
     b("again").addEventListener("click", startCam);
     b("snap").addEventListener("click", () => {
-      const s = Math.min(v.videoWidth, v.videoHeight); if (!s) return;
-      const c = document.createElement("canvas"); c.width = c.height = 480;
-      const ctx = c.getContext("2d"); ctx.translate(480, 0); ctx.scale(-1, 1);
-      ctx.drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, 0, 0, 480, 480);
-      const url = c.toDataURL("image/jpeg", .72); SELFIE = url.split(",")[1] || "";
-      stopCam(); v.hidden = true; img.src = url; img.hidden = false; box.classList.remove("live"); box.classList.add("has", "flash");
-      setTimeout(() => box.classList.remove("flash"), 500);
-      b("snap").hidden = true; b("again").hidden = false; $(".jn-err", box).textContent = ""; sfx("success");
+      if (!v.videoWidth) return;
+      const p = square(v, v.videoWidth, v.videoHeight, true);
+      if (p.light < 16) { tell("That's too dark to see you. Face a light, or check nothing covers the camera."); box.classList.add("dark"); sfx("error"); return; }
+      done(p.url);
+    });
+    if (canSkip) b("skip").addEventListener("click", () => { stopCam(); idle(); skipped(); sfx("pop"); });
+    /* the phone's own camera app */
+    file.addEventListener("click", () => { stopCam(); idle(); picking("selfie"); }); file.addEventListener("cancel", () => picking(false));
+    file.addEventListener("change", async () => {
+      picking(false); const f = file.files && file.files[0]; if (!f) return;
+      tell("Adding your photo…");
+      try {
+        const u = window.URL.createObjectURL(new Blob([await f.arrayBuffer()], { type: f.type || "image/jpeg" })); file.value = "";
+        const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });
+        const p = square(im, im.naturalWidth, im.naturalHeight, false); window.URL.revokeObjectURL(u);
+        if (p.light < 16) { tell("That photo is too dark to see you. Take it again facing a light" + (canSkip ? ", or skip this step." : ".")); sfx("error"); return; }
+        done(p.url);
+      } catch (e) { file.value = ""; tell("That photo couldn't be opened. Take it again" + (canSkip ? ", or skip this step." : ".")); sfx("error"); }
     });
   }
 
@@ -574,7 +623,7 @@
     const wantSlip = !!$("[data-up=slip]", form), wantSelfie = !!$("[data-up=selfie]", form);
     if (wantSlip && !SLIP) { $(".jn-err", $("[data-up=slip]", form)).textContent = "Upload this month's fee slip."; ok = false; }
     if (wantSlip && SLIP && GATE && GATE.verdict && GATE.verdict !== "payment") { $(".jn-err", $("[data-up=slip]", form)).textContent = "Upload the correct picture first."; ok = false; }
-    if (wantSelfie && !SELFIE) { $(".jn-err", $("[data-up=selfie]", form)).textContent = "Take the live selfie."; ok = false; }
+    if (wantSelfie && !SELFIE && !SKIPPED) { $(".jn-err", $("[data-up=selfie]", form)).textContent = "Take a selfie, or tap Skip the selfie."; ok = false; }
     const warn = $(".jn-grwarn", form);
     if (warn && !warn.hidden && !$("[name=grAck]", form).checked) { ok = false; warn.classList.add("shake"); setTimeout(() => warn.classList.remove("shake"), 500); }
     if (!ok) { sfx("error"); form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake"); const b = $(".bad, .jn-err:not(:empty)", form); if (b) b.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); return; }
@@ -601,7 +650,7 @@
     const r = await rpc("submit_query", { p: { kind: "lead", name: data.name, phone: data.phone, parent_phone: data.parentPhone, email: data.email.trim(), selfie: SELFIE, device: DEVICE,
       campus: near, note: [data.area ? "Area: " + data.area : "", near ? "Wants to join: " + near + (data.wantCampus ? "" : " (suggested)") : "", data.wantOnline ? "Also wants the online recorded course" : ""].filter(Boolean).join(" · ") } });
       if (!r || !r.ok) { $(".jn-go span", form).textContent = "Send"; return fail(form, r && r.reason); }
-      data._done = "new"; store.set(DRAFT, null); SELFIE = ""; finish(); return;
+      data._done = "new"; store.set(DRAFT, null); SELFIE = ""; SKIPPED = false; keepSelf(""); finish(); return;
     }
     const secret = rand(24), claim = await sha(secret);
     const fd = new FormData();
@@ -624,7 +673,7 @@
     const claims = (store.get("xa-claims") || []).filter(c => Date.now() - c.at < 7 * 864e5);
     claims.push({ q: r.id, s: secret, at: Date.now(), k: kind });
     store.set("xa-claims", claims);
-    data._done = kind; store.set(DRAFT, null); SELFIE = ""; SLIP = null; GATE = null; keepSlip(null); finish();
+    data._done = kind; store.set(DRAFT, null); SELFIE = ""; SKIPPED = false; keepSelf(""); SLIP = null; GATE = null; keepSlip(null); finish();
   }
   function finish() { trail.length = 0; if (B()) B().drop("jn:"); sfx("success"); view = { door: "done", step: 0 }; render("fwd"); }
 
@@ -683,8 +732,8 @@
     if (!own) need.push(d.pick ? "your TPC branch" : "your campus");
     if (!data.parentPhone) need.push("a parent's WhatsApp");
     if (!data.grNo && own && own.gr) need.push("your GR number");
-    need.push("a selfie", "this month's fee slip");
-    data._finish = "Just add " + need.slice(0, -1).join(", ") + " and " + need[need.length - 1] + ".";
+    need.push("this month's fee slip");
+    data._finish = "Just add " + (need.length > 1 ? need.slice(0, -1).join(", ") + " and " : "") + need[need.length - 1] + ".";
     const ok = k => RULE[k] ? RULE[k](String(data[k] || "")) === true : !!data[k];
     const step = !["name", "phone", "parentPhone", "email"].every(ok) ? 0 : !(["campus", "grNo", "joinCode"].every(ok) && data.syllabus && data.session) ? 1 : 2;
     view = { door: "existing", step }; saveDraft();
@@ -699,7 +748,7 @@
     return fetch(FN + "/slip-check?a=gate", { method: "POST", body: d }).then(r => r.json()).catch(() => ({ ok: true, verdict: "payment", skipped: true }));
   };
   window.XA_JOIN = { open, close, device: DEVICE, shrink, quickCheck,
-    selfie: { html: selfieBox, wire: wireSelfie, get: () => SELFIE, reset: () => { SELFIE = ""; stopCam(); }, stop: stopCam } };
+    selfie: { html: selfieBox, wire: wireSelfie, get: () => SELFIE, ready: () => !!SELFIE || SKIPPED, reset: () => { SELFIE = ""; SKIPPED = false; keepSelf(""); stopCam(); }, stop: stopCam } };
   topBar(); bellEverywhere();
   /* every "Register" link opens the panel (the home page's section embeds it instead) */
   document.addEventListener("click", e => {

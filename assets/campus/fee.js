@@ -98,7 +98,7 @@
       if (GATE && typeof GATE.then === "function") GATE = await Promise.race([GATE, new Promise(r => setTimeout(() => r(null), 4000))]);
       if (GATE && GATE.verdict && GATE.verdict !== "payment") { say("Upload the correct picture first: this month's payment, not the cover."); sfx("error"); return; }
       const needSelfie = CUR.who !== "parent" && window.XA_JOIN;
-      if (needSelfie && !XA_JOIN.selfie.get()) { say("Take the live selfie too."); sfx("error"); return; }
+      if (needSelfie && !XA_JOIN.selfie.ready()) { say("Take a selfie, or tap Skip the selfie."); sfx("error"); return; }
       go.disabled = true; go.textContent = "Uploading…"; f.classList.add("sending"); bar.style.width = "8%";
       try {
         const { data: u } = await DB.auth.getUser(); const uid = u && u.user && u.user.id; if (!uid) throw new Error("signin");

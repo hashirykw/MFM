@@ -120,7 +120,7 @@ html.jn-lock{overflow:hidden}
 .jn-self.has .jn-cam__face,.jn-self.live .jn-cam__face{display:none}
 .jn-self.flash .jn-cam::after{content:"";position:absolute;inset:0;background:#fff;animation:jnFlash .45s ease-out forwards}
 .jn-cam__a{display:flex;justify-content:center;gap:.6rem;align-items:center}
-.jn-cbtn{border:1.5px solid var(--ember);background:#fff;color:var(--ember-deep);border-radius:999px;padding:.55rem 1.1rem;font:700 .88rem var(--body);cursor:pointer;text-decoration:none;transition:all .2s}
+.jn-cbtn{border:1.5px solid var(--ember);background:#fff;color:var(--ember-deep);border-radius:12px;min-height:46px;padding:.55rem 1.15rem;display:inline-flex;align-items:center;justify-content:center;font:700 .92rem var(--body);cursor:pointer;text-decoration:none;transition:all .2s}
 .jn-cbtn.on,.jn-cbtn:hover{background:var(--ember);color:#fff}
 .jn-camhelp{text-align:center;font-size:.85rem;background:#F4F6F2;border-radius:var(--r-md);padding:.7rem;margin-top:.5rem;animation:jnRise .3s var(--ease)}
 .jn-camhelp p{margin:0 0 .5rem}
@@ -443,3 +443,23 @@ html.jn-lock{overflow:hidden}
 .jn-f--camp .jn-pick .jn-opt{border-radius:10px}
 .jn-f--camp .jn-pick .jn-opt:hover,.jn-f--camp .jn-pick .jn-opt.on{background:rgba(25,87,57,.08)}
 .jn-f--camp.open input{border-color:#141A16}
+
+/* selfie: camera in the page, the phone's camera app, or skip (24 Dec 2026) */
+.jn-self [hidden]{display:none!important}
+.jn-self .jn-l em{font-style:normal;font-weight:500;opacity:.7}
+.jn-self .jn-cam{width:11.5rem;height:11.5rem}
+.jn-self.busy .jn-cam__face{animation:jnRing 1.4s ease-in-out infinite}
+.jn-cam__s{margin:0 auto .6rem;max-width:34ch;text-align:center;font:600 .92rem/1.45 var(--body);color:var(--text,#141A16)}
+.jn-cam__a,.jn-cam__b{flex-wrap:wrap}
+.jn-cam__b{display:flex;justify-content:center;gap:.6rem;margin-top:.6rem}
+.jn-self label.jn-cbtn{position:relative;overflow:hidden;margin:0;cursor:pointer}
+.jn-file{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0;cursor:pointer;font-size:0}
+.jn-self label.jn-cbtn:focus-within{outline:3px solid rgba(25,87,57,.45);outline-offset:2px}
+.jn-self .jn-skip{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
+.jn-self .jn-skip:hover{background:rgba(25,87,57,.1);color:var(--ember-deep)}
+.jn-self.useapp label.jn-cbtn{background:var(--ember);color:#fff}
+.jn-self.useapp [data-cam="start"]{background:#fff;color:var(--ember-deep)}
+.jn-self.skipped .jn-cam{opacity:.5}
+.jn-self.live:not(.dark) .jn-cam__b{display:none}
+#joinInline .jn-cam__s{color:#fff}
+#joinInline .jn-self .jn-skip{background:none;color:#fff;border-color:transparent}
