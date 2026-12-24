@@ -589,3 +589,8 @@ section#verify{padding-top:clamp(56px,7vw,104px)!important;padding-bottom:calc(c
 
 /* the initial on the green avatar reads in cream (it was dark on dark green) */
 @layer fpbridge{:root:root:root:root:root:root body.fp.fp .campus .dash-side .me .avatar{color:#F7F6EF!important;-webkit-text-fill-color:#F7F6EF!important}}
+
+/* the Nexlyr bar at the end of every section: the same size as in the site's footer */
+.campus .dash-main>.ps-nx{margin-top:auto;padding-top:20px}
+:root:root:root:root:root:root:root:root body .ps-nx .nxb{margin:0!important;padding:8px 10px 8px 14px!important;min-height:0!important;border-radius:14px!important}
+:root:root:root:root:root:root:root:root body .ps-nx .nxb svg{max-height:22px}

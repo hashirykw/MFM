@@ -176,7 +176,7 @@
     document.getElementById("today").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
     document.getElementById("waitList").innerHTML = D.wait.length ? D.wait.map(w => `<li><span>${esc(w[0])}</span><span>${esc(w[1])}</span></li>`).join("") : `<li><span class="muted">Nothing waiting for Sir Fazil.</span></li>`;
     document.getElementById("rings").innerHTML = D.skills.length ? D.skills.map(k => `<div class="ring2"><i style="--p:${k[1]}"><b>${k[1]}</b></i>${k[0]}</div>`).join("") : `<p class="muted">Skill scores appear once your papers are marked.</p>`;
-    const c = D.lectures.find(l => l[3] > 0 && l[3] < 100) || D.lectures.find(l => !l[3]) || D.lectures[0];
+    const c = D.lectures.find(l => l[3] > 0 && l[3] < 95) || D.lectures.find(l => !l[3]) || D.lectures[0];
     document.getElementById("contBox").innerHTML = c ? `<div class="cont-row"><span class="thumb"><span class="play"></span></span><div style="display:grid;gap:6px;flex:1"><b>${esc(c[1])}</b><small class="muted">${esc(topicName(c[0]))}${c[2] ? " · " + esc(c[2]) : ""}</small><div class="prog"><i style="--w:${c[3]}%"></i></div></div></div>` : `<p class="muted">Sir Fazil's recorded lectures appear here as soon as he adds them.</p>`;
     document.getElementById("annList").innerHTML = D.ann.length ? D.ann.map(a => `<li><b>${esc(a[0])}</b><small>${esc(a[1] || "")}</small></li>`).join("") : `<li><small>No announcements yet.</small></li>`;
     renderNotes("all"); renderLectures();
@@ -225,7 +225,10 @@
   const paperOf = id => (D.topics.find(t => t[0] === id) || [, "Other"])[1];
   const hm = m => m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? " " + m % 60 + "m" : "") : m + "m";
   const lecMins = ls => ls.reduce((a, l) => a + (l[5] === "video" ? parseInt(l[2], 10) || 0 : 0), 0);
-  const lecNext = ls => ls.find(l => l[3] > 0 && l[3] < 100) || ls.find(l => !l[3]);
+  /* the last few seconds are often a goodbye screen: 95% watched counts as finished */
+  const lecDone = l => l[3] >= 95;
+  const lecPct = ls => ls.length ? Math.round(ls.reduce((a, l) => a + (lecDone(l) ? 100 : l[3]), 0) / ls.length) : 0;
+  const lecNext = ls => ls.find(l => l[3] > 0 && !lecDone(l)) || ls.find(l => !l[3]);
   const secLabel = id => { const p = paperOf(id), k = D.topics.filter(t => t[1] === p).findIndex(t => t[0] === id) + 1; return p === "Other" ? "More" : `${p} · Section ${k}`; };
   function lecPick(sec) { LSEC = sec; LPAPER = paperOf(sec); }
   function lecChips() {
@@ -237,12 +240,12 @@
     box.innerHTML = `<div class="lx-papers" role="group" aria-label="Paper">${papers.map(p => { const ls = LS.filter(l => paperOf(l[0]) === p);
         return `<button type="button" class="lx-paper" data-paper="${p}" aria-pressed="${p === LPAPER}"><b>${p === "Other" ? "More" : p}</b><span>${ls.length} ${ls.length === 1 ? "lecture" : "lectures"}${lecMins(ls) ? " · " + hm(lecMins(ls)) : ""}</span></button>`; }).join("")}</div>
       <div class="lx-secs" role="group" aria-label="${LPAPER === "Other" ? "More lectures" : LPAPER + " sections"}">${D.topics.filter(t => t[1] === LPAPER && (LPAPER !== "Other" || of(t[0]).length)).map(([id, , name], k) => {
-        const ls = of(id), done = ls.filter(l => l[3] >= 100).length;
+        const ls = of(id), done = ls.filter(lecDone).length, pct = lecPct(ls);
         return `<button type="button" class="lx-sec" data-sec="${esc(id)}" aria-pressed="${id === LSEC}"${ls.length ? "" : " disabled"}>
           <span class="lx-sec-n" aria-hidden="true">${k + 1}</span>
           <span class="lx-sec-m"><small>${LPAPER === "Other" ? "Extra" : "Section " + (k + 1)}</small><b>${esc(name)}</b>
-            <span class="lx-sec-c">${ls.length ? `${ls.length} ${ls.length === 1 ? "lecture" : "lectures"}${lecMins(ls) ? " · " + hm(lecMins(ls)) : ""}` : "Not in your lectures yet"}</span></span>
-          <span class="lx-bar" role="img" aria-label="${done} of ${ls.length} watched"><i style="width:${ls.length ? Math.round(done * 100 / ls.length) : 0}%"></i></span></button>`; }).join("")}</div>`;
+            <span class="lx-sec-c">${ls.length ? `${ls.length} ${ls.length === 1 ? "lecture" : "lectures"}${lecMins(ls) ? " · " + hm(lecMins(ls)) : ""}` : "Not in your lectures yet"}${pct ? ` · ${pct}% watched` : ""}</span></span>
+          <span class="lx-bar" role="img" aria-label="${pct}% watched, ${done} of ${ls.length} finished"><i style="width:${pct}%"></i></span></button>`; }).join("")}</div>`;
   }
   /* ---------- assignments: Sir's assignment, done on paper, photographed and sent from the paper checking ---------- */
   const A_ST = { todo: ["To do", "todo"], checking: ["Sent · being checked", "wait"], waiting: ["Checked · Sir Fazil is approving", "wait"], marked: ["Marked", "ok"], returned: ["Returned", "bad"], incomplete: ["Needs one more thing", "bad"] };
@@ -294,8 +297,8 @@
     const total = LS.length;
     const hero = document.getElementById("lecHero");
     if (hero) {
-      const vids = LS.filter(l => l[5] === "video"), seen = LS.filter(l => l[3] >= 100).length;
-      const mins = vids.reduce((a, l) => a + (parseInt(l[2], 10) || 0), 0), pct = total ? Math.round(seen * 100 / total) : 0;
+      const vids = LS.filter(l => l[5] === "video"), seen = LS.filter(lecDone).length;
+      const mins = vids.reduce((a, l) => a + (parseInt(l[2], 10) || 0), 0), pct = lecPct(LS);
       const next = lecNext(LS);
       hero.hidden = !total;
       hero.innerHTML = total ? `<div class="lh-ring" style="--p:${pct}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="lh-ring__v" cx="22" cy="22" r="19" pathLength="100"/></svg><b>${pct}<small>%</small></b></div>
@@ -308,13 +311,13 @@
     document.getElementById("lecGrid").innerHTML = !total
       ? `<p class="muted">No recorded lectures yet. Sir Fazil adds each class here after it's taught.</p>`
       : !rows.length ? `<div class="lec-none"><b>No lectures match${q ? ` "${esc(LQ.trim())}"` : ""}</b><span>Try another word, or clear the search to see every section.</span></div>`
-      : rows.map(([l, i, n]) => { if (l[5] === "assignment") return asgRow(l, i, n); const notes = l[5] === "notes", done = l[3] >= 100;
+      : rows.map(([l, i, n]) => { if (l[5] === "assignment") return asgRow(l, i, n); const notes = l[5] === "notes", done = lecDone(l);
         return `<button class="lec lrow${notes ? " lrow--notes" : ""}${done ? " lrow--done" : ""}" data-l="${i}" style="--d:${Math.min(n, 12) * 24}ms">
           <span class="lrow__n">${String(n).padStart(2, "0")}</span>
-          <span class="lrow__m"><b>${esc(lecTitle(l))}</b><small>${notes ? "Class notes" : esc(l[2] || "Lecture")}${done ? ` · <em>${notes ? "Opened" : "Watched"}</em>` : l[3] ? ` · ${l[3]}% watched` : ""}${l[10] ? ` · <span class="lrow__me">You: ${l[10]}/5</span>` : ""}</small>${l[6] || l[7] ? `<span class="lec-chips">${ext(l)}</span>` : ""}</span>
+          <span class="lrow__m"><b>${esc(lecTitle(l))}</b><small>${notes ? "Class notes" : esc(l[2] || "Lecture")}${done ? ` · <em>${notes ? "Opened" : "Watched"}</em>` : ""}${l[10] ? ` · <span class="lrow__me">You: ${l[10]}/5</span>` : ""}</small>${l[6] || l[7] ? `<span class="lec-chips">${ext(l)}</span>` : ""}</span>
           ${words.length ? `<span class="lrow__t">${esc(secLabel(l[0]))}</span>` : ""}
           <span class="lrow__go" aria-hidden="true">${notes ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>` : done ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>` : `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`}</span>
-          ${l[3] && !done && !notes ? `<span class="lrow__p"><i style="--w:${l[3]}%"></i></span>` : ""}</button>`; }).join("");
+          ${l[3] && !notes ? `<span class="lrow__pc" role="img" aria-label="${l[3]}% watched"><i><u style="width:${l[3]}%"></u></i><b>${l[3]}%</b></span>` : ""}</button>`; }).join("");
   }
   document.getElementById("lecHero") && document.getElementById("lecHero").addEventListener("click", e => {
     const b = e.target.closest(".lh-go"); if (!b) return;
@@ -635,12 +638,12 @@
     const b = e.target.closest(".lrow, .lec"); if (!b) return; const l = D.lectures[+b.dataset.l];
     if (l[5] !== "video") return openLesson(l[4]);
     document.getElementById("pl-title").textContent = l[1];
-    document.getElementById("plMeta").textContent = secLabel(l[0]) + " · " + topicName(l[0]) + (l[2] ? " · " + l[2] : "");
+    document.getElementById("plMeta").innerHTML = lecMeta(topicName(l[0]), l[2]);
     const px = document.getElementById("plExtra");
     px.hidden = !(l[6] || l[7]);
     px.innerHTML = (l[6] ? `<button class="btn btn-line btn-sm" type="button" data-lnotes="${esc(l[4])}">Notes for this class (${l[6]})</button>` : "")
       + (l[7] ? `<a class="btn btn-sm" href="/paper-checker?cw=${encodeURIComponent(l[4])}">Check your classwork now</a>` : "");
-    const pr = document.getElementById("plRate"); pr.innerHTML = rateBox(l[4]); pr.hidden = false;
+    const pr = document.getElementById("plRate"); pr.innerHTML = rateBox(l[4]); plRateShow(false);
     openLecture(l[4]);
   });
 
@@ -793,12 +796,14 @@
     ["plExtra", "plRate"].forEach(i => { const n = document.getElementById(i); if (n) n.hidden = true; });
     if (l) document.getElementById("pl-title").textContent = lecTitle(l);
     openLecture(b.dataset.liveLec); });
+  /* the name can end in an Arabic sign, which pulls the minutes into it: <bdi> keeps the two apart */
+  const lecMeta = (topic, mins) => `<bdi>${esc(topic)}</bdi>${mins ? ` <span>· ${esc(mins)}</span>` : ""}`;
   async function openLecture(lid) {
     if (FEE) return feeOpen();
     player.classList.remove("is-max"); vpEl && vpEl.classList.remove("is-fs");
     XA.openModal("player");
     if (!lid || !DB) return lecFail("net");
-    setLecUrl(lid);
+    setLecUrl(lid); lpOpen(lid);
     lecFail("net"); $("vpHint").textContent = "Loading the lecture…"; vpState("vp-loading");
     let r;
     try {
@@ -811,9 +816,10 @@
     if (!player.classList.contains("open")) return;
     if (!r || !r.ok) return lecFail(r && r.reason);
     $("pl-title").textContent = r.title;
-    $("plMeta").textContent = r.topic + (r.minutes ? " · " + r.minutes + " min" : "");
+    $("plMeta").innerHTML = lecMeta(r.topic, r.minutes ? r.minutes + " min" : "");
     LIVE = { id: r.student_id, name: r.name };
     vStart();
+    lpSync(lid);
     openVideo(unveil(r.v));
     r = null;                                  /* let go of the id as soon as the player has it */
   }
@@ -838,7 +844,7 @@
     vx = Math.random() * 120 + 10; vy = Math.random() * 80 + 10;
     cancelAnimationFrame(vRaf); vRaf = requestAnimationFrame(vStep);
   }
-  new MutationObserver(() => { if (player.classList.contains("open")) vStart(); else { cancelAnimationFrame(vRaf); closeVideo(); LIVE = null; if (lecInUrl()) setLecUrl(null); const fe = document.fullscreenElement || document.webkitFullscreenElement; if (fe) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} } try { window.screen.orientation.unlock(); } catch (e) {} } })
+  new MutationObserver(() => { if (player.classList.contains("open")) vStart(); else { cancelAnimationFrame(vRaf); closeVideo(); LP = null; LIVE = null; if (lecInUrl()) setLecUrl(null); const fe = document.fullscreenElement || document.webkitFullscreenElement; if (fe) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} } try { window.screen.orientation.unlock(); } catch (e) {} } })
     .observe(player, { attributes: true, attributeFilter: ["class"] });
 
   /* notes and lectures black out when the app goes to the background, the window loses focus,
@@ -942,8 +948,8 @@
   function vpShow() { vpEl.classList.add("vp-ui"); clearTimeout(vpHideT); vpHideT = setTimeout(() => { if (vpEl.classList.contains("vp-playing")) vpEl.classList.remove("vp-ui"); }, 3000); }
   function openVideo(id) {
     closeVideo();
-    const scr = $("screen"), mount = document.createElement("div"); mount.id = "ytMount"; scr.prepend(mount);
-    scr.classList.add("has-video"); vpEl.classList.remove("tap-through"); vpState("vp-loading"); vpShow();
+    const scr = $("screen"), fit = document.createElement("div"), mount = document.createElement("div"); fit.className = "yt-fit"; fit.id = "ytFit"; mount.id = "ytMount"; fit.append(mount); scr.prepend(fit);
+    scr.classList.add("has-video"); vpEl.classList.remove("tap-through"); vpEl.classList.add("vp-first"); vpState("vp-loading"); vpShow();
     $("vpCur").textContent = "0:00"; $("vpDur").textContent = "0:00"; $("vpSeek").value = 0; $("vpSpeed").textContent = "1x";
     loadYT().then(() => {
       if (!player.classList.contains("open")) return;
@@ -951,15 +957,15 @@
         videoId: id, host: "https://www.youtube-nocookie.com",
         playerVars: { autoplay: 1, controls: 0, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, disablekb: 1, iv_load_policy: 3, cc_load_policy: 0, showinfo: 0, origin: location.origin },
         events: {
-          onReady: e => { e.target.playVideo(); vpStartT = setTimeout(() => { if (yp && ![1, 3].includes(yp.getPlayerState())) { vpEl.classList.add("tap-through"); vpState("vp-paused"); } }, 1800); },
+          onReady: e => { e.target.playVideo(); vpStartT = setTimeout(() => { if (yp && ![1, 3].includes(yp.getPlayerState())) { vpEl.classList.remove("vp-first"); vpEl.classList.add("tap-through"); vpState("vp-paused"); } }, 1800); },
           /* 100: removed or private; 101/150/153: embedding switched off or the video is age-restricted (18+) */
           onError: e => { closeVideo(); $("screen").classList.add("has-video"); vpState("vp-paused"); vpEl.classList.add("tap-through", "vp-error");
             $("vpHint").textContent = e.data === 100 ? "This lecture was taken down. Ask Sir Fazil's team on WhatsApp." : "This lecture can't play right now. Sir Fazil's team is fixing it."; },
           onStateChange: e => {
             const st = e.data;
-            if (st === 1) { vpEl.classList.remove("tap-through"); vpState("vp-playing"); vpShow(); }
-            else if (st === 2) { vpState("vp-paused"); vpEl.classList.add("vp-ui"); }
-            else if (st === 0) { vpState("vp-ended"); vpEl.classList.add("vp-ui"); }
+            if (st === 1) { vpEl.classList.remove("tap-through"); vpState("vp-playing"); vpShow(); lpResume(); setTimeout(() => vpEl.classList.remove("vp-first"), 1100); }
+            else if (st === 2) { vpState("vp-paused"); vpEl.classList.add("vp-ui"); lpSave(); }
+            else if (st === 0) { vpState("vp-ended"); vpEl.classList.add("vp-ui"); lpSave(); if (player.classList.contains("is-max")) exitFs(); plRateShow(true); }
             else if (st === 3) vpState("vp-loading");
           }
         }
@@ -968,17 +974,68 @@
       vpTick = setInterval(() => {
         if (!yp || !yp.getDuration) return;
         const d = yp.getDuration() || 0, c = yp.getCurrentTime() || 0;
+        lpTick(c, d);
         $("vpDur").textContent = tfmt(d); if (!vpEl.classList.contains("seeking")) { $("vpCur").textContent = tfmt(c); $("vpSeek").value = d ? Math.round(c / d * 1000) : 0; }
         $("vpSeek").style.setProperty("--p", (d ? c / d * 100 : 0) + "%");
       }, 250);
     }).catch(() => { vpState("vp-paused"); $("vpHint").textContent = "The lecture couldn't load. Check your internet and open it again."; vpEl.classList.add("tap-through", "vp-error"); });
   }
   function closeVideo() {
+    lpSave();
     clearInterval(vpTick); clearTimeout(vpStartT); clearTimeout(vpHideT);
     try { if (yp && yp.destroy) yp.destroy(); } catch (e) {}
-    yp = null; const m = $("ytMount"); if (m) m.remove(); $("screen").querySelectorAll("iframe").forEach(f => f.remove());
-    vpEl.classList.remove("vp-error", "tap-through"); $("vpHint").textContent = "Tap the video to start";
+    yp = null; const m = $("ytFit"); if (m) m.remove(); $("screen").querySelectorAll("iframe").forEach(f => f.remove());
+    vpEl.classList.remove("vp-error", "tap-through", "vp-first"); $("vpHint").textContent = "Tap the video to start";
   }
+  /* ---------- how much of a lecture was really watched ----------
+     100 marks, one per 1% of the video. A mark is set once half of that 1% has actually played, so skipping
+     ahead doesn't count. Kept on this device per student, and in their account when the database has
+     lecture_progress (ADMIN-MFM migration 0118). */
+  let LP = null, lpLast = null, lpAt = 0, lpNoDb = false;
+  const lpKey = () => "mfm-lp:" + ((get() || {}).id || "x");
+  function lpAll() { try { return JSON.parse(localStorage.getItem(lpKey()) || "{}") || {}; } catch (e) { return {}; } }
+  function lpPct(lid) { return (String((lpAll()[lid] || {}).s || "").match(/1/g) || []).length; }
+  function lpOpen(lid) { const o = lpAll()[lid] || {}; LP = { id: lid, seen: Array.from({ length: 100 }, (_, i) => (o.s || "")[i] === "1" ? 1 : 0), part: new Array(100).fill(0), pos: o.p || 0, resume: o.p || 0, dirty: false }; lpLast = null; lpAt = Date.now(); lpDraw(); }
+  function lpDraw() {
+    if (!LP) return; const n = LP.seen.reduce((a, b) => a + b, 0);
+    $("plPct").textContent = n + "%"; $("plBar").style.width = n + "%"; $("plProg").setAttribute("aria-label", n + "% of this lecture watched");
+    $("vpSeen").style.background = `linear-gradient(90deg,${LP.seen.map((v, i) => `${v ? "var(--vp-seen)" : "transparent"} ${i}% ${i + 1}%`).join(",")})`;
+    const l = D.lectures.find(x => x[4] === LP.id); if (l && n > l[3]) l[3] = n;
+  }
+  function lpTick(c, d) {
+    if (!LP || !d || !yp || yp.getPlayerState() !== 1) { lpLast = null; return; }
+    const step = lpLast == null ? 0 : c - lpLast; lpLast = c; LP.pos = Math.floor(c);
+    if (step > 0 && step < 3) {                      /* ordinary playing (also at 2x), not a jump */
+      const k = Math.min(99, Math.floor(c / d * 100)); LP.part[k] += step;
+      if (!LP.seen[k] && LP.part[k] >= d / 100 * .5) { LP.seen[k] = 1; LP.dirty = true; lpDraw(); }
+    }
+    if (Date.now() - lpAt > 20000) lpSave();
+  }
+  function lpSave() {
+    if (!LP || (!LP.dirty && LP.pos === LP.resume)) return;
+    const all = lpAll(), s = LP.seen.join(""); all[LP.id] = { s, p: LP.pos }; lpAt = Date.now(); LP.dirty = false; LP.resume = LP.pos;
+    try { localStorage.setItem(lpKey(), JSON.stringify(all)); } catch (e) {}
+    if (DB && !lpNoDb) DB.rpc("lecture_progress", { p_lecture: LP.id, p_seen: s, p_pos: LP.pos }).then(({ error }) => { if (error && /PGRST202|42883/.test(error.code || "")) lpNoDb = true; }, () => {});
+    renderLectures();
+  }
+  /* what this student watched on their other device joins what is on this one */
+  async function lpSync(lid) {
+    if (!DB || lpNoDb) return;
+    try {
+      const { data, error } = await DB.rpc("lecture_progress", { p_lecture: lid });
+      if (error) { if (/PGRST202|42883/.test(error.code || "")) lpNoDb = true; return; }
+      if (!data || !data.ok || !LP || LP.id !== lid) return;
+      LP.seen = LP.seen.map((v, i) => v || (data.seen || "")[i] === "1" ? 1 : 0); if (!LP.resume && data.pos) LP.resume = data.pos; lpDraw();
+    } catch (e) {}
+  }
+  function lpResume() {
+    if (!LP || LP.done) return; LP.done = true;
+    const d = yp.getDuration() || 0; if (LP.resume > 15 && LP.resume < d - 20) { yp.seekTo(LP.resume, true); lpLast = null; }
+  }
+  addEventListener("pagehide", lpSave); document.addEventListener("visibilitychange", () => { if (document.hidden) lpSave(); });
+  /* "how well did you understand it" stays folded away until the student opens it or the lecture ends */
+  function plRateShow(on) { const b = $("plRateBtn"), x = $("plRate"); x.hidden = !on; b.setAttribute("aria-expanded", on); if (on) x.scrollIntoView({ block: "nearest" }); }
+  $("plRateBtn").addEventListener("click", () => plRateShow($("plRate").hidden));
   /* full screen covers the whole player (video, moving ID, controls, close button), so the ID never disappears */
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   /* true full screen where the browser allows it (laptops, Android); otherwise (iPhone) the player fills the window */
@@ -1002,6 +1059,12 @@
   $("vpBig").addEventListener("click", () => { toggle(); vpShow(); });
   $("vpPlay").addEventListener("click", () => { toggle(); vpShow(); });
   $("vpBack").addEventListener("click", () => { if (yp) yp.seekTo(Math.max(0, yp.getCurrentTime() - 10), true); vpShow(); });
+  $("vpFwd").addEventListener("click", () => { if (yp) yp.seekTo(Math.min((yp.getDuration() || 1) - 1, yp.getCurrentTime() + 10), true); vpShow(); });
+  vpEl.addEventListener("pointermove", e => { if (e.pointerType === "mouse") vpShow(); });
+  addEventListener("keydown", e => {
+    if (!player.classList.contains("open") || !yp || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|BUTTON)$/.test(e.target.tagName)) return;
+    const id = { " ": "vpPlay", k: "vpPlay", ArrowLeft: "vpBack", ArrowRight: "vpFwd", f: "vpFs", m: "vpMute" }[e.key]; if (!id) return; e.preventDefault(); $(id).click();
+  });
   $("vpReplay").addEventListener("click", () => { if (yp) { yp.seekTo(0, true); yp.playVideo(); } });
   const seek = $("vpSeek");
   seek.addEventListener("input", () => { vpEl.classList.add("seeking"); vpShow(); if (yp) $("vpCur").textContent = tfmt(seek.value / 1000 * (yp.getDuration() || 0)); });
@@ -1167,7 +1230,7 @@
     const topics = BASE_TOPICS.slice(), low = x => String(x || "").trim().toLowerCase(), find = name => topics.find(t => low(t[2]) === low(name) || low(t[3]) === low(name));  /* t[3]: the older name, for lectures saved before Dec 2026 */
     D.lectures = data.map(l => {
       let t = find(l.topic); if (!t) { t = ["t" + topics.length, "Other", String(l.topic).trim()]; topics.push(t); }
-      return [t[0], l.title, l.minutes ? l.minutes + " min" : "", l.watched ? 100 : 0, l.id, l.kind || "video", l.notes || 0, !!l.classwork, l.sort ?? 0, l.at || "", l.stars || 0, l.remark || "",
+      return [t[0], l.title, l.minutes ? l.minutes + " min" : "", (l.kind || "video") === "video" ? Math.max(l.pct || 0, lpPct(l.id)) : l.watched ? 100 : 0, l.id, l.kind || "video", l.notes || 0, !!l.classwork, l.sort ?? 0, l.at || "", l.stars || 0, l.remark || "",
         l.due || null, l.a || null, l.marks ?? null, l.max ?? null, !!l.late, l.late_ok !== false];
     });
     // Sir's order: the order he added them in (his numbering), not grouped by topic

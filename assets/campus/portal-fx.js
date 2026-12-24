@@ -14,6 +14,11 @@
   "use strict";
   const doc = document, body = doc.body, dash = doc.getElementById("dash") || doc.getElementById("paDash");   /* the parent portal uses the same shell */
   if (!dash) return;
+  /* the site footer steps aside in the portal, so its Nexlyr bar closes every section instead, at the same size */
+  { const nx = doc.querySelector(".foot .nxb"), main = dash.querySelector(".dash-main");
+    if (nx && main) { const w = doc.createElement("div"); w.className = "ps-nx"; w.append(nx.cloneNode(true));
+      const keep = () => { if (main.lastElementChild !== w) main.append(w); };
+      keep(); new MutationObserver(keep).observe(main, { childList: true }); } }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const S = n => { const m = window.MFMSound; if (m && m.on && m[n]) try { m[n](); } catch (e) {} };
