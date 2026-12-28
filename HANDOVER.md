@@ -136,3 +136,7 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 - **Back = one step (24 Dec)**: `XA.back` in `assets/campus/xa.js`. `push/pop` for pop-ups, `steps(key, show)` for forms in steps, `drop(prefix)` to clear several at once. Used by the sign-up sheet (`join.js`), enrolment forms (home, contact), lecture buying and event sign-up. Portal and parent sections and each lecture section are history steps; reload or returning from another page reopens the last section. The arrow in the top bar (`#stepBack`) is on every page with `xa.js`. Use `history.replaceState(history.state, …)`, never `null`, or the step is lost.
 - **Fee slip survives a page restart (24 Dec)**: Android can reload the page while the camera is open. `join.js` keeps the shrunk slip in sessionStorage (`jn-slip`, removed once sent) and reopens the form at the slip step with a note.
 - **Selfie (24 Dec)**: optional. `wireSelfie` in `join.js`: page camera (front, then any), the phone's camera app (`capture="user"`), or skip. Every camera failure ends in a message plus those two ways; too-dark pictures are refused. `XA_JOIN.selfie.ready()` = taken or skipped. The portal's "clearer selfie" card has no skip.
+
+## 28 Dec 2026: `/fix` (send one thing again)
+- `fix.html` + `assets/campus/fix.js|css`: opened from the "Ask to fix" email or WhatsApp link (`/fix#t=…`). Shows only what the team asked for and sends it to the `fix-item` function.
+  noindex, not in the menu or sitemap. The database side is ADMIN-MFM migration 0124.
