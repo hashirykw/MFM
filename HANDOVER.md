@@ -142,3 +142,13 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
   noindex, not in the menu or sitemap. The database side is ADMIN-MFM migration 0124.
 
 - 29 Dec 2026: **TP Core (Online)** added to the sign-up fallback list, home and About logo walls, the online card, contact answers and the site helper. The live sign-up list comes from the database (ADMIN-MFM 0127).
+
+## 29 Dec 2026 changes
+
+- **Syllabus topics open as question pages**: `open(n)` in `syllabus.html`, styles `assets/folio/topic-page.css`, questions `assets/folio/topic-questions.js`
+  (`MFM_TQ["3.8"] = {a:[...], b:[...]}`, taken from the four notes booklets). Part (a) 18 min, part (b) 7 min, answer plan = the notes' paragraph headings,
+  past paper chips link to `/past-papers#p-<code>-<year>`. "I've written it" is saved in `ilm-qw`; both parts written ticks the topic (`ilm-done`).
+  27 topics have no part (b) in the notes, so they show part (a) only.
+- **Registration received** (`doneScreen` in `join.js`): the query number, what happens next, and a "we have your registration" strip (`pendingStrip`) when they come back.
+- **Assistant**: "define X" and "when was X" answer from the page itself; the rest goes to `ask-mfm` (admin migration 0128: exam wording).
+- **Installed app**: icons are `?v=3` in the manifest so older installs refresh their name and splash screen.

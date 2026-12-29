@@ -69,7 +69,7 @@
 
   /* ---------------------------------------------------------------- styles (loaded once) */
   if (!document.querySelector('link[href^="/assets/campus/join.css"]')) {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/campus/join.css?v=89ad0c11"; document.head.appendChild(l);
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/campus/join.css?v=7e41bad1"; document.head.appendChild(l);
   }
 
   /* ---------------------------------------------------------------- top bar: Sign in · Register */
@@ -204,7 +204,7 @@
     `<li class="${i < n ? "is-done" : i === n ? "is-now" : ""}"${i === n ? ' aria-current="step"' : ""}><span class="jn-steps__d">${i < n ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.3 2.3 4.6-5"/></svg>' : i + 1}</span><small>${l}</small></li>`).join("")}</ol>`;
 
   function chooser() {
-    return `${head("Mohammad Fazil Maniya", "Join the portal", "Notes, recorded lectures, timed papers and paper checking by the MFM team.")}
+    return `${head("Mohammad Fazil Maniya", "Join the portal", "Notes, recorded lectures, timed papers and paper checking by the MFM team.")}${pendingStrip()}
       <button class="jn-door jn-door--main" type="button" data-door="new"><span class="jn-door__ic">✦</span><span><b>I'm a new student</b><small>4 short steps · we'll call you</small></span><span class="jn-door__go">→</span></button>
       <button class="jn-door" type="button" data-door="existing"><span class="jn-door__ic">🎓</span><span><b>I'm already a student of Sir Fazil</b><small>Get your portal login · 5 short steps</small></span><span class="jn-door__go">→</span></button>
       <div class="jn-links"><button class="jn-link" type="button" data-door="renew">Renew a month</button><a class="jn-link" href="/portal">Have a login? Sign in</a></div>`;
@@ -275,15 +275,29 @@
         <button class="jn-go" type="submit"><span>Send</span></button>
       </form>`;
   }
+  /* registration received: a number to quote, what happens next, and where the login will arrive */
+  const refBox = id => id ? `<div class="jn-ref"><span>Your registration number</span><b>#${esc(String(id))}</b><button class="jn-link" type="button" data-copyref="${esc(String(id))}">Copy</button></div>` : "";
   function doneScreen() {
-    const lead = data._done === "new";
+    const lead = data._done === "new", renew = data._done === "renew", id = data._ref;
+    const mail = `<b>${esc(data.email || "your email")}</b>`;
+    const steps = lead ? [["We have your details", "Nothing else to fill in."], ["The team messages you", `On WhatsApp at <b>${esc(data.phone || "")}</b>.`], ["You join your class", "They help you with the campus, timings and fee."]]
+      : renew ? [["We have your slip", "Nothing else to fill in."], ["We check it", "Usually within about an hour."], ["Your portal opens again", "This device signs in by itself."]]
+      : [["We have your form", "Nothing else to fill in."], ["We check your slip and details", "Usually within about an hour."], ["Your login is emailed", `To ${mail}. On busy days it can arrive the next morning. Check Spam too.`], ["Your parent gets a login", "On email or WhatsApp, soon after yours."]];
+    const wa = "https://wa.me/923332488819?text=" + encodeURIComponent(`Assalam o Alaikum, I registered on the website${id ? ". My registration number is #" + id : ""}. My name is ${data.name || ""}`);
     return `<div class="jn-done"><svg class="jn-tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg>
-      <h3 class="jn-t">${lead ? "Thank you!" : "Sent. You're all done."}</h3>
-      <p class="jn-sub">${lead ? `Sir Fazil's team will message you on WhatsApp at <b>${esc(data.phone || "")}</b>.`
-        : data._done === "renew" ? `If your slip and photo are correct, your portal opens again within about an hour (give or take 30 minutes). This device signs in by itself.`
-        : `If your details and pictures are correct, your login will reach <b>${esc(data.email || "your email")}</b> within about an hour (give or take 30 minutes). Your parent's portal login will be sent on WhatsApp soon after.`}</p>
-      ${lead ? "" : `<p class="jn-note">You can close this page. This phone signs in by itself once your login is ready. If anything needs checking, our team will contact you on WhatsApp.</p>`}
-      <button class="jn-go jn-go--line" type="button" data-close><span>Done</span></button></div>`;
+      <h3 class="jn-t">${renew ? "Renewal received" : "Registration received"}</h3>
+      <p class="jn-sub">${data.name ? "Thank you, <b>" + esc(data.name.trim().split(/\s+/)[0]) + "</b>. " : ""}You're done, please don't send the form again.</p>
+      ${refBox(id)}
+      <ol class="jn-next">${steps.map(([a, b], i) => `<li class="${i ? "" : "ok"}"><i aria-hidden="true">${i ? i + 1 : "✓"}</i><span><b>${a}</b><small>${b}</small></span></li>`).join("")}</ol>
+      ${lead ? "" : `<p class="jn-note">If anything needs fixing, we'll email you a link to send just that one thing.</p>`}
+      <button class="jn-go" type="button" data-close><span>Done</span></button>
+      <a class="jn-link jn-help" href="${wa}" target="_blank" rel="noopener">Need help? Message the team</a></div>`;
+  }
+  /* coming back to the form while a registration is still being checked: say so, so nobody sends it twice */
+  function pendingStrip() {
+    const c = (store.get("xa-claims") || []).filter(x => Date.now() - x.at < 3 * 864e5).sort((a, b) => b.at - a.at)[0];
+    if (!c || signedIn()) return "";
+    return `<div class="jn-pend" role="status"><b>We have your ${c.k === "renew" ? "renewal" : "registration"} #${esc(String(c.q))}</b><small>It's being checked. ${c.k === "renew" ? "Your portal opens again by itself." : "Your login will come by email."} No need to send it again.</small></div>`;
   }
   /* the next three exam sessions, e.g. in December 2026: May/June 2027, Oct/Nov 2027, May/June 2028 */
   function sessions() {
@@ -546,6 +560,7 @@
     $$("[data-to]", host).forEach(b => b.addEventListener("click", () => {
       if (b.dataset.to === "choose") { store.set(DRAFT, null); go(null, 0, "back"); } else go(view.door, view.step - 1, "back");
     }));
+    $$("[data-copyref]", host).forEach(b => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText("#" + b.dataset.copyref); b.textContent = "Copied"; } catch (e) { b.textContent = "Take a screenshot"; } }));
     $$("[data-close]", host).forEach(b => b.addEventListener("click", () => overlay ? close() : start(null)));
     $$(".jn-form input", host).forEach(f => {
       if (f.type === "file") return;
@@ -650,7 +665,7 @@
     const r = await rpc("submit_query", { p: { kind: "lead", name: data.name, phone: data.phone, parent_phone: data.parentPhone, email: data.email.trim(), selfie: SELFIE, device: DEVICE,
       campus: near, note: [data.area ? "Area: " + data.area : "", near ? "Wants to join: " + near + (data.wantCampus ? "" : " (suggested)") : "", data.wantOnline ? "Also wants the online recorded course" : ""].filter(Boolean).join(" · ") } });
       if (!r || !r.ok) { $(".jn-go span", form).textContent = "Send"; return fail(form, r && r.reason); }
-      data._done = "new"; store.set(DRAFT, null); SELFIE = ""; SKIPPED = false; keepSelf(""); finish(); return;
+      data._done = "new"; data._ref = r.id; store.set(DRAFT, null); SELFIE = ""; SKIPPED = false; keepSelf(""); finish(); return;
     }
     const secret = rand(24), claim = await sha(secret);
     const fd = new FormData();
@@ -673,7 +688,7 @@
     const claims = (store.get("xa-claims") || []).filter(c => Date.now() - c.at < 7 * 864e5);
     claims.push({ q: r.id, s: secret, at: Date.now(), k: kind });
     store.set("xa-claims", claims);
-    data._done = kind; store.set(DRAFT, null); SELFIE = ""; SKIPPED = false; keepSelf(""); SLIP = null; GATE = null; keepSlip(null); finish();
+    data._done = kind; data._ref = r.id; store.set(DRAFT, null); SELFIE = ""; SKIPPED = false; keepSelf(""); SLIP = null; GATE = null; keepSlip(null); finish();
   }
   function finish() { trail.length = 0; if (B()) B().drop("jn:"); sfx("success"); view = { door: "done", step: 0 }; render("fwd"); }
 

@@ -671,7 +671,7 @@ function bot() {
   function reply(ans) {
     const t = say('<i></i><i></i><i></i>', 'b typing', false);
     const slow = setTimeout(() => { if (t.isConnected) { t.classList.add('long'); t.insertAdjacentHTML('beforeend', '<span>Checking Sir’s notes…</span>'); log.scrollTop = log.scrollHeight; } }, 1600);
-    const min = new Promise(r => setTimeout(r, RA.RM ? 50 : 380 + Math.random() * 300));
+    const min = new Promise(r => setTimeout(r, RA.RM ? 50 : 220));
     const done = html => { clearTimeout(slow); t.remove(); say(html); Snd.soft(); chips(); };
     Promise.all([Promise.resolve(ans), min]).then(([h]) => done(h || 'Ask Sir Fazil on WhatsApp.')).catch(() => done('Something went wrong there. Try again, or ask Sir Fazil on WhatsApp.'));
   }
@@ -1119,7 +1119,7 @@ document.addEventListener('click', e => {
   function fromNotes(raw, q, best) {
     const local = () => { try { return when(q) || define(q) || (best ? best.a(q) : null); } catch (e) { return null; } };
     const ctl = window.AbortController ? new AbortController() : null; const to = setTimeout(() => ctl && ctl.abort(), 25000);
-    return fetch(ASK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: String(raw).slice(0, 300) }), signal: ctl ? ctl.signal : undefined })
+    return fetch(ASK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: String(raw).slice(0, 700) }), signal: ctl ? ctl.signal : undefined })
       .then(r => r.json()).then(j => {
         clearTimeout(to);
         if (j && j.answer) return md(j.answer) + srcLine(j.topic);
@@ -1138,6 +1138,9 @@ document.addEventListener('click', e => {
       /* fees, timings, campuses, enrolment, past papers and the like are answered here straight away */
       if (best && !topical(q)) return best.a(q);
       if (q.trim().split(' ').length <= 1 && best) return best.a(q);
+      /* "define ijma", "when was Badr": the site already knows these, so they answer at once */
+      if (/^\s*(define|definition of|meaning of)\b/.test(q)) { const d = define(q); if (d) return d; }
+      if (/^\s*(when (was|is|did)|date of)\b/.test(q) && q.trim().split(' ').length <= 6) { const w = when(q); if (w) return w; }
       return fromNotes(raw, q, best);
     } catch (e) { return notFound(raw); }
   };

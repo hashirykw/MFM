@@ -463,3 +463,20 @@ html.jn-lock{overflow:hidden}
 .jn-self.live:not(.dark) .jn-cam__b{display:none}
 #joinInline .jn-cam__s{color:#fff}
 #joinInline .jn-self .jn-skip{background:none;color:#fff;border-color:transparent}
+
+/* 29 Dec 2026: registration received */
+.jn-ref{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 .8rem;text-align:left;margin:.9rem 0 1rem;padding:.8rem 1rem;border:1.5px solid #141A16;border-radius:.9rem;background:#fff;box-shadow:4px 4px 0 #141A16}
+.jn-ref span{font-size:.84rem;color:#56605A}.jn-ref b{grid-row:2;font-size:1.7rem;line-height:1.1;font-weight:900;color:#195739;font-variant-numeric:tabular-nums}
+.jn-ref .jn-link{grid-row:1/3;grid-column:2;min-height:2.75rem;padding:0 .4rem}
+.jn-next{list-style:none;margin:0 0 1rem;padding:0;text-align:left}
+.jn-next li{position:relative;display:flex;gap:.8rem;padding:0 0 .95rem}
+.jn-next li:not(:last-child)::before{content:"";position:absolute;left:.92rem;top:1.9rem;bottom:0;width:2px;background:#C9D2CC}
+.jn-next i{flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border:1.5px solid #141A16;border-radius:50%;background:#fff;font:800 .84rem Archivo,sans-serif;color:#141A16}
+.jn-next .ok i{background:#195739;border-color:#195739;color:#fff}
+.jn-next b{display:block;font-size:.98rem;line-height:1.35;color:#141A16}.jn-next small{display:block;font-size:.88rem;line-height:1.45;color:#56605A}.jn-next small b{display:inline;font-size:inherit;overflow-wrap:anywhere}
+.jn-help{display:flex;align-items:center;justify-content:center;min-height:2.75rem}
+.jn-pend{margin:0 0 .9rem;padding:.8rem 1rem;border:1.5px solid #195739;border-radius:.9rem;background:#E9F3ED}
+.jn-pend b{display:block;font-size:.98rem;color:#195739}.jn-pend small{display:block;margin-top:.15rem;font-size:.86rem;line-height:1.45;color:#141A16}
+/* the tick is always there; the drawing is only an extra */
+.jn-done .jn-tick circle,.jn-done .jn-tick path{stroke-dashoffset:0;animation:jnTick .6s ease-out both}
+@keyframes jnTick{from{stroke-dashoffset:151}}
