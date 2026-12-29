@@ -60,7 +60,7 @@
   var FORM_GROUPS = [
     ["School", ["Head Start School System", "Froebel's Education Centre", "Credo School", "The Academy"]],
     ["Evening classes", ["TP Core (Jauhar)", "TP Core (Gulshan)", "TP Core × TCR (North Nazimabad)", "TP Core × Burraq (Defence)", "Maniya's (Bahadurabad)"]],
-    ["Online", ["Forte Institute", "Gives", "Max Academy", "Online, directly with Sir Fazil"]]
+    ["Online", ["TP Core (Online)", "Forte Institute", "Gives", "Max Academy", "Online, directly with Sir Fazil"]]
   ];
   var FORM_CAMPUSES = FORM_GROUPS.reduce(function (a, g) { return a.concat(g[1]); }, []);
   var AFFILS = FORM_GROUPS.map(function (g, i) { return { id: ["schools", "evening", "online"][i], title: g[0], list: g[1].map(function (n) { return [n, ""]; }) }; });

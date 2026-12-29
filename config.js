@@ -49,7 +49,8 @@ window.RA_CONFIG = {
       { n: 'TP Core · Burraq', a: 'Defence', logo: '/logos/tpc.webp' },
       { n: 'Maniya’s', a: 'Bahadurabad' }
     ] },
-    { name: 'Live online', note: 'Pakistan & abroad', text: 'Live online batches for students across Pakistan and abroad, through three online academies.', centres: [
+    { name: 'Live online', note: 'Pakistan & abroad', text: 'Live online batches for students across Pakistan and abroad, through four online academies.', centres: [
+      { n: 'TP Core Online', a: 'Online', logo: '/logos/tpc.webp' },
       { n: 'Forte Institute', a: 'Online', logo: '/logos/forte.webp' },
       { n: 'Gives', a: 'Online', logo: '/logos/gives.webp' },
       { n: 'Max Academy', a: 'Online', logo: '/logos/max.webp' }
@@ -83,7 +84,7 @@ window.RA_CONFIG = {
       { n: 'Calibre Institute', logo: '/logos/calibre.webp' }, { n: 'Students Forum', logo: '/logos/studentsforum.webp' }, { n: 'AZ Academy', logo: '/logos/az.webp' }
     ],
     online: [
-      { n: 'Online directly with MFM', now: 1, logo: '/mfm-logo.webp?v=3', a: 'Online directly with MFM' }, { n: 'Forte Institute', now: 1, logo: '/logos/forte.webp' }, { n: 'Gives', now: 1, logo: '/logos/gives.webp' }, { n: 'Max Academy', now: 1, logo: '/logos/max.webp' },
+      { n: 'Online directly with MFM', now: 1, logo: '/mfm-logo.webp?v=3', a: 'Online directly with MFM' }, { n: 'The Professionals Core Online', now: 1, logo: '/logos/tpc.webp' }, { n: 'Forte Institute', now: 1, logo: '/logos/forte.webp' }, { n: 'Gives', now: 1, logo: '/logos/gives.webp' }, { n: 'Max Academy', now: 1, logo: '/logos/max.webp' },
       { n: 'VIFHE', logo: '/logos/vifhe.webp' }, { n: 'Noon Academy', logo: '/logos/noon.webp' }, { n: 'Learned Guys', logo: '/logos/learnedguys.webp' }, { n: 'Prep Up', logo: '/logos/prepup.webp' }, { n: 'ED 360', logo: '/logos/ed360.webp' }, { n: 'The Platform', logo: '/logos/platform.webp?v=2' }
     ]
   },

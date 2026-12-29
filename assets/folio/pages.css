@@ -210,3 +210,5 @@ body.fp .ef-door.on small{color:rgba(255,255,255,.8)}
 body.fp a.ef-door:hover{border-color:var(--text);box-shadow:3px 3px 0 var(--text);transform:translate(-1px,-1px)}
 body.fp .ef-door:focus-visible{outline:2px solid #195739;outline-offset:3px}
 @media (max-width:560px){body.fp .ef-doors{grid-template-columns:1fr}body.fp .ef-door{min-height:0}}
+/* five or more logos in a place card: a touch smaller, so they stay on one row */
+.pl-logos:has(span:nth-child(5)){gap:6px;flex-wrap:nowrap}.pl-logos:has(span:nth-child(5))>span{flex:0 1 46px;min-width:0;width:46px;height:auto;aspect-ratio:1}

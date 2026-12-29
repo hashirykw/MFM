@@ -140,3 +140,5 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 ## 28 Dec 2026: `/fix` (send one thing again)
 - `fix.html` + `assets/campus/fix.js|css`: opened from the "Ask to fix" email or WhatsApp link (`/fix#t=…`). Shows only what the team asked for and sends it to the `fix-item` function.
   noindex, not in the menu or sitemap. The database side is ADMIN-MFM migration 0124.
+
+- 29 Dec 2026: **TP Core (Online)** added to the sign-up fallback list, home and About logo walls, the online card, contact answers and the site helper. The live sign-up list comes from the database (ADMIN-MFM 0127).
