@@ -1901,3 +1901,9 @@ body.menu-open .hb-fab{opacity:0;pointer-events:none}
 .hb-panel iframe{display:block;width:100%;height:100%;border:0;background:transparent}
 @media (max-width:640px){.hb-panel{right:10px;left:10px;width:auto;bottom:calc(var(--dock-h,72px) + 88px + env(safe-area-inset-bottom));height:min(520px,calc(100svh - var(--dock-h,72px) - 120px))}}
 @keyframes hbIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+/* 30 Dec 2026: the still masjid shown before the 3D starts (same view, so nothing jumps) */
+.stage .stage-fallback.still picture{position:absolute;inset:0;display:block}
+.stage .stage-fallback.still img{width:100%;height:100%;object-fit:contain;opacity:1}
+.stage .stage-fallback.still .st-d{display:none}
+[data-theme="dark"] .stage .stage-fallback.still .st-d{display:block}
+[data-theme="dark"] .stage .stage-fallback.still .st-l{display:none}

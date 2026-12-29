@@ -222,9 +222,16 @@ function init() {
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
   const t0 = performance.now();
+  // weak devices: after 20 slow frames (over 45 ms each) draw at normal sharpness; if still slow, only draw while it is being dragged
+  let sum = 0, n = 0, lite = 0, active = 0, last = 0;
+  for (const k of ['pointerdown', 'pointermove']) canvas.addEventListener(k, e => { if (k === 'pointerdown' || e.buttons) active = performance.now() + 1500; });
   function frame() {
     requestAnimationFrame(frame);
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden) { last = 0; return; }
+    const now = performance.now();
+    if (lite > 1 && now > active) { last = 0; return; }
+    if (lite < 2 && last) { sum += now - last; if (++n === 20) { if (sum / n > 45) { lite++; if (lite === 1) { renderer.setPixelRatio(1); size(); } } sum = n = 0; } }
+    last = now;
     const t = (performance.now() - t0) / 1000;
     o.step(); root.rotation.y = o.yaw;
     aim(THREE, camera, look, dir, dist, o.pitch);

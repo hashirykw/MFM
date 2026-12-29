@@ -1,0 +1,194 @@
+{
+ "shared": [
+  "assets/folio/legacy-2.css",
+  "assets/folio/base.css",
+  "assets/folio/bridge.css"
+ ],
+ "pages": {
+  "404": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css"
+   ]
+  ],
+  "index": [
+   [
+    "assets/folio/base.css",
+    "assets/folio/home.css",
+    "assets/folio/home-m.css",
+    "assets/folio/faq.css",
+    "assets/top.css",
+    "assets/campus/campus-folio.css"
+   ]
+  ],
+  "about": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css",
+    "assets/folio/pages.css",
+    "assets/folio/pages-m.css"
+   ],
+   [
+    "assets/campus/campus-folio.css",
+    "assets/folio/trust.css"
+   ]
+  ],
+  "assistant": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css",
+    "assets/folio/pages.css",
+    "assets/folio/reviews.css"
+   ]
+  ],
+  "contact": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css",
+    "assets/folio/faq.css",
+    "assets/folio/pages.css",
+    "assets/folio/pages-m.css"
+   ]
+  ],
+  "courses": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css"
+   ],
+   [
+    "assets/campus/campus-folio.css",
+    "assets/folio/pages-m.css"
+   ]
+  ],
+  "crash-course": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css",
+    "assets/folio/reviews.css",
+    "assets/folio/faq.css",
+    "assets/folio/pages.css",
+    "assets/folio/pages-m.css"
+   ]
+  ],
+  "notes": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css"
+   ],
+   [
+    "assets/campus/campus-folio.css",
+    "assets/folio/notes.css",
+    "assets/folio/pages-m.css"
+   ]
+  ],
+  "paper-checker": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/folio/free-check.css",
+    "assets/cmdk.css",
+    "assets/top.css"
+   ],
+   [
+    "assets/campus/ai.css",
+    "assets/campus/campus-folio.css",
+    "assets/folio/practice.css",
+    "assets/folio/pages-m.css"
+   ]
+  ],
+  "parent": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css"
+   ],
+   [
+    "assets/campus/portal.css",
+    "assets/campus/campus-folio.css",
+    "assets/campus/portal-shell.css",
+    "assets/campus/study.css",
+    "assets/campus/live.css",
+    "assets/campus/parent.css"
+   ]
+  ],
+  "past-papers": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css"
+   ],
+   [
+    "assets/folio/pages-m.css",
+    "assets/top.css"
+   ]
+  ],
+  "portal": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css"
+   ],
+   [
+    "assets/campus/portal.css",
+    "assets/campus/campus-folio.css",
+    "assets/campus/portal-shell.css",
+    "assets/campus/study.css",
+    "assets/campus/live.css",
+    "assets/campus/lectures.css"
+   ]
+  ],
+  "reviews": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css",
+    "assets/folio/pages.css",
+    "assets/folio/pages-m.css",
+    "assets/folio/reviews.css"
+   ]
+  ],
+  "syllabus": [
+   [
+    "assets/folio/legacy-2.css",
+    "assets/folio/base.css",
+    "assets/folio/bridge.css",
+    "assets/cmdk.css",
+    "assets/top.css"
+   ],
+   [
+    "assets/campus/campus-folio.css",
+    "assets/folio/pages-m.css",
+    "assets/folio/topic-page.css"
+   ]
+  ]
+ }
+}

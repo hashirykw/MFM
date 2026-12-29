@@ -152,3 +152,13 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 - **Registration received** (`doneScreen` in `join.js`): the query number, what happens next, and a "we have your registration" strip (`pendingStrip`) when they come back.
 - **Assistant**: "define X" and "when was X" answer from the page itself; the rest goes to `ask-mfm` (admin migration 0128: exam wording).
 - **Installed app**: icons are `?v=3` in the manifest so older installs refresh their name and splash screen.
+
+## 30 Dec 2026: speed
+
+- **CSS is packed**: pages load `assets/min/shared.css` + `assets/min/<page>-N.css`, not the source files. After changing ANY css run
+  `(cd tools/folio && npm ci)` once, then `node tools/speed/css.mjs`; it re-packs and updates every page's `?v=`. Lists are in `tools/speed/pages.json`.
+  (Css named inside JS, like `join.css`, and `fix.html` are not packed: bump `?v=` by hand as before.)
+- **3D starts on the first move, touch or scroll** (home, reviews, 404). Home shows a still of the same masjid first: `assets/folio/img/folio/mosque-{phone,laptop}-{light,dark}.webp`.
+  If the masjid model changes, take new stills. On weak devices `mosque3d.js` lowers its sharpness, then only draws while dragged.
+- Logos are at most 174 px tall (`?v=5`), the small round logo is `mfm-logo-128.webp`, the photo is `nabawi-640/1170.webp`.
+- Test with Lighthouse WITH software 3D (`--enable-unsafe-swiftshader --use-angle=swiftshader`), the way PageSpeed runs it.
