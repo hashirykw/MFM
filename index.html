@@ -669,14 +669,14 @@
 </div>
 
 <script src="/assets/folio/home-data.js?v=243d5669"></script>
-<script src="/assets/folio/luxe.js?v=fbb40891"></script>
-<script src="/assets/folio/shell.js?v=4fbe5d9c"></script>
+<script src="/assets/folio/luxe.js?v=2361946f"></script>
+<script src="/assets/folio/shell.js?v=96b47054"></script>
 <script src="/assets/folio/home.js?v=55956511"></script>
 <script src="/assets/folio/notes-topics.js?v=4b01faf0"></script><script src="/assets/folio/home-shop.js?v=edefcc5c"></script><script src="/assets/folio/free-check.js?v=c443656e"></script>
 <script src="/assets/folio/free-notes.js?v=42697e65" defer></script>
-<script>/* the masjid is a still picture until the visitor moves, touches or scrolls; then the 3D (three.js, ~180 KB zipped) loads and takes over */(function(){var on=0,ev=["pointermove","pointerdown","touchstart","wheel","scroll","keydown"],go=function(){if(on)return;on=1;ev.forEach(function(e){removeEventListener(e,go)});var c=navigator.connection;if(c&&c.saveData)return;(window.requestIdleCallback||function(f){setTimeout(f,200)})(function(){var s=document.createElement("script");s.type="module";s.src="/assets/folio/3d/mosque3d.js?v=cb4ed54e";document.body.appendChild(s)},{timeout:1500})};ev.forEach(function(e){addEventListener(e,go,{passive:true})})})()</script>
+<script>/* the masjid is a still picture first; the 3D (three.js, ~180 KB zipped) then takes over. Laptops: once the visitor has moved and then paused, so it never delays a click. Phones: when they touch the masjid itself */(function(){var st=document.getElementById("stage"),on=0,t=0,ph=matchMedia("(pointer:coarse)").matches,ev=["pointermove","pointerdown","wheel","scroll","keydown"],c=navigator.connection;if(!st||(c&&c.saveData))return;function load(){if(on)return;on=1;ev.forEach(function(e){removeEventListener(e,wait)});var s=document.createElement("script");s.type="module";s.src="/assets/folio/3d/mosque3d.js?v=cb4ed54e";document.body.appendChild(s)}function wait(){clearTimeout(t);t=setTimeout(function(){(window.requestIdleCallback||setTimeout)(load)},700)}if(ph)st.addEventListener("pointerdown",function(){setTimeout(load,80)},{once:true,passive:true});else ev.forEach(function(e){addEventListener(e,wait,{passive:true})})})()</script>
 <script src="/config.js?v=25"></script>
-<!-- campus:tail:start --><script src="/assets/campus/xa.js?v=2e646d46"></script><script src="/assets/campus/join.js?v=76c96665"></script><!-- campus:tail:end -->
+<!-- campus:tail:start --><script src="/assets/campus/xa.js?v=2e646d46"></script><script src="/assets/campus/join.js?v=f65f03f4"></script><!-- campus:tail:end -->
 <script src="/assets/folio/visitor-push.js?v=4bb9312a" defer></script>
 </body>
 </html>

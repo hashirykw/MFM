@@ -47,11 +47,14 @@ $$('[data-year],#yr').forEach(el => { el.textContent = new Date().getFullYear();
       sync(); document.dispatchEvent(new CustomEvent('hma:theme'));
     };
     btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin');
+    /* the button moves at once; the page (every colour on it) follows on the next frame */
+    requestAnimationFrame(() => setTimeout(() => {
     if (reduced || !document.startViewTransition) return apply();
     const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const t = document.startViewTransition(apply);
     t.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    }, 0));
   });
 })();
 
@@ -71,8 +74,10 @@ $$('[data-year],#yr').forEach(el => { el.textContent = new Date().getFullYear();
     [btn, more].forEach(b => b && b.setAttribute('aria-expanded', 'false'));
     if (focus && last && last.focus) last.focus({ preventScroll: true });
   }
-  btn.addEventListener('click', () => isOpen() ? close() : open());
-  more && more.addEventListener('click', () => isOpen() ? close() : open());
+  /* the pressed button paints first, the menu follows on the next frame: taps feel instant on slow phones */
+  const toggle = () => requestAnimationFrame(() => setTimeout(() => isOpen() ? close() : open(), 0));
+  btn.addEventListener('click', toggle);
+  more && more.addEventListener('click', toggle);
   scrim && scrim.addEventListener('click', () => close());
   menu.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a) return;
@@ -151,7 +156,8 @@ $$('[data-count]').forEach(el => { if (!el.closest('[data-cnt-legacy]')) cntIO.o
     const L = window.RA && RA.lenis;
     if (on) {
       y = scrollY;
-      root.style.setProperty('--sbw', Math.max(0, innerWidth - root.clientWidth) + 'px');
+      /* setting a variable on <html> restyles the whole page, so only where there is a scrollbar to make up for (not on phones) */
+      const sb = Math.max(0, innerWidth - root.clientWidth) + 'px'; if (sb !== (root.style.getPropertyValue('--sbw') || '0px')) root.style.setProperty('--sbw', sb);
       root.classList.add('ui-lock'); if (L) L.stop();
     } else {
       root.classList.remove('ui-lock'); if (L) L.start();

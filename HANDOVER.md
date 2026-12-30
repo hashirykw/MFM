@@ -158,7 +158,10 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 - **CSS is packed**: pages load `assets/min/shared.css` + `assets/min/<page>-N.css`, not the source files. After changing ANY css run
   `(cd tools/folio && npm ci)` once, then `node tools/speed/css.mjs`; it re-packs and updates every page's `?v=`. Lists are in `tools/speed/pages.json`.
   (Css named inside JS, like `join.css`, and `fix.html` are not packed: bump `?v=` by hand as before.)
-- **3D starts on the first move, touch or scroll** (home, reviews, 404). Home shows a still of the same masjid first: `assets/folio/img/folio/mosque-{phone,laptop}-{light,dark}.webp`.
+- **3D start**: home on laptops once the visitor moved and paused 0.7 s, on phones only when they touch the masjid itself; reviews and 404 on the first move, touch or scroll. Home shows a still of the same masjid first: `assets/folio/img/folio/mosque-{phone,laptop}-{light,dark}.webp`.
   If the masjid model changes, take new stills. On weak devices `mosque3d.js` lowers its sharpness, then only draws while dragged.
 - Logos are at most 174 px tall (`?v=5`), the small round logo is `mfm-logo-128.webp`, the photo is `nabawi-640/1170.webp`.
 - Test with Lighthouse WITH software 3D (`--enable-unsafe-swiftshader --use-angle=swiftshader`), the way PageSpeed runs it.
+- **Taps (INP)**: Google's Core Web Vitals on 30 Dec were LCP 2.8 s, INP 536 ms, CLS 0.01 (28-day average of real visitors, so changes take up to 4 weeks to show).
+  Rule: a tap must paint first. Heavy work goes in `requestAnimationFrame(() => setTimeout(f, 0))` (sounds in `luxe.js`, menu and theme in `shell.js`, join in `join.js`).
+  Never set a CSS variable on `<html>` during a tap: it restyles the whole page.

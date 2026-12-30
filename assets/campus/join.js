@@ -769,8 +769,10 @@
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-join], a[href='/#register'], a[href='#register']"); if (!a) return;
     const inline = document.getElementById("joinInline");
-    if (inline) { e.preventDefault(); scrollTo({ top: scrollY + inline.getBoundingClientRect().top - 96, behavior: reduce ? "auto" : "smooth" }); return; }
-    e.preventDefault(); open(a.dataset.door || null);
+    const next = f => requestAnimationFrame(() => setTimeout(f, 0));   /* the tap paints first */
+    e.preventDefault();
+    if (inline) return next(() => scrollTo({ top: scrollY + inline.getBoundingClientRect().top - 96, behavior: reduce ? "auto" : "smooth" }));
+    next(() => open(a.dataset.door || null));
   });
   /* the home page: the panel lives in the #register section */
   bringBack();

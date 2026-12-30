@@ -25,20 +25,23 @@
           const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6800; lp.Q.value = .2;
           const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3; comp.attack.value = .004; comp.release.value = .2;
           dry = ctx.createGain(); dry.gain.value = .82; wet = ctx.createGain(); wet.gain.value = .34;
-          const verb = ctx.createConvolver(); verb.buffer = hall(2.4);
+          const verb = ctx.createConvolver(); hall(2.4, b => { verb.buffer = b; });   // the echo joins in when it is ready
           bus.connect(lp); lp.connect(dry); lp.connect(verb); verb.connect(wet); dry.connect(comp); wet.connect(comp); comp.connect(ctx.destination);
         } catch (e) { ctx = null; return null; }
       }
       if (ctx.state === 'suspended') ctx.resume();
       return ctx;
     }
-    function hall(sec) {           // a soft stereo hall: decaying noise, darker as it fades
+    function hall(sec, done) {     // a soft stereo hall: decaying noise, darker as it fades. Made in small steps so a tap never waits for it
       const rate = ctx.sampleRate, len = Math.floor(rate * sec), b = ctx.createBuffer(2, len, rate);
-      for (let ch = 0; ch < 2; ch++) {
-        const d = b.getChannelData(ch); let lp = 0;
-        for (let i = 0; i < len; i++) { const t = i / len, k = .55 - .45 * t; lp = lp + k * ((Math.random() * 2 - 1) - lp); d[i] = lp * Math.pow(1 - t, 2.6) * (i < rate * .012 ? i / (rate * .012) : 1); }
-      }
-      return b;
+      let ch = 0, i = 0, lp = 0, d = b.getChannelData(0);
+      const step = () => {
+        const end = Math.min(len, i + 1500);
+        for (; i < end; i++) { const t = i / len, k = .55 - .45 * t; lp = lp + k * ((Math.random() * 2 - 1) - lp); d[i] = lp * Math.pow(1 - t, 2.6) * (i < rate * .012 ? i / (rate * .012) : 1); }
+        if (i >= len) { if (++ch === 2) return done(b); i = 0; lp = 0; d = b.getChannelData(1); }
+        setTimeout(step, 4);
+      };
+      setTimeout(step, 60);
     }
     function string(freq, bright) {   // Karplus-Strong pluck, cached per pitch
       const key = freq.toFixed(1) + (bright ? 'b' : '');
@@ -113,6 +116,9 @@
       alarm() { [0, .3, .6].forEach(w => bell(P[8], .1, w, .9)); },
       page() { swish(.08, 0); }
     };
+    /* the screen answers first, the sound a moment later: every sound waits for the next painted frame */
+    const later = f => requestAnimationFrame(() => setTimeout(f, 0));
+    ['unlock', 'tap', 'click', 'soft', 'open', 'close', 'chime', 'light', 'dark', 'coin', 'ok', 'err', 'stamp', 'whoosh', 'alarm', 'page'].forEach(k => { const f = api[k]; api[k] = (...a) => { later(() => f(...a)); }; });
     return api;
   })();
   window.MFMSound = S;
