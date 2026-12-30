@@ -77,7 +77,7 @@
   --paper-3:oklch(46% 0.088 158);
   --text:oklch(94% .02 85);
   --text-2:oklch(94% .02 85 / .76);
-  --text-3:oklch(94% .02 85 / .58);
+  --text-3:oklch(94% .02 85 / .68);
   --rule:oklch(94% .02 85 / .13);
   --rule-2:oklch(94% .02 85 / .26);
   --navy:oklch(38.8% 0.079 158);
@@ -558,7 +558,7 @@ html:root body.fp.fp{padding:0!important;margin:0!important;min-height:0!importa
 @media (max-width:760px){:root:root:root:root:root body.fp.fp .sy-bar{border-radius:22px!important}}
 
 /* ---------- the one highlighted card in a row stays dark ink ---------- */
-:root:root:root:root:root body.fp.fp .card.ai-sir{background:oklch(42.6% 0.085 158)!important;border-color:transparent!important;--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .55);--rule:var(--on-dark-rule);--rule-2:oklch(95% .02 85 / .28);--royal:var(--saffron);--royal-soft:oklch(80% .145 80 / .16);color:var(--on-dark)!important}
+:root:root:root:root:root body.fp.fp .card.ai-sir{background:oklch(42.6% 0.085 158)!important;border-color:transparent!important;--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .8);--rule:var(--on-dark-rule);--rule-2:oklch(95% .02 85 / .28);--royal:var(--saffron);--royal-soft:oklch(80% .145 80 / .16);color:var(--on-dark)!important}
 :root:root:root:root:root body.fp.fp .card.ai-sir :is(h3,p,span,b){color:inherit!important;-webkit-text-fill-color:currentColor!important}
 :root:root:root:root:root body.fp.fp .card.ai-sir p{color:var(--on-dark-2)!important}
 
@@ -1307,7 +1307,7 @@ html:root body.fp.fp{padding:0!important;margin:0!important;min-height:0!importa
 @media (max-width:760px){:root:root:root:root:root body.fp.fp .sy-bar{border-radius:22px!important}}
 
 /* ---------- the one highlighted card in a row stays dark ink ---------- */
-:root:root:root:root:root body.fp.fp .card.ai-sir{background:oklch(42.6% 0.085 158)!important;border-color:transparent!important;--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .55);--rule:var(--on-dark-rule);--rule-2:oklch(95% .02 85 / .28);--royal:var(--saffron);--royal-soft:oklch(80% .145 80 / .16);color:var(--on-dark)!important}
+:root:root:root:root:root body.fp.fp .card.ai-sir{background:oklch(42.6% 0.085 158)!important;border-color:transparent!important;--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .8);--rule:var(--on-dark-rule);--rule-2:oklch(95% .02 85 / .28);--royal:var(--saffron);--royal-soft:oklch(80% .145 80 / .16);color:var(--on-dark)!important}
 :root:root:root:root:root body.fp.fp .card.ai-sir :is(h3,p,span,b){color:inherit!important;-webkit-text-fill-color:currentColor!important}
 :root:root:root:root:root body.fp.fp .card.ai-sir p{color:var(--on-dark-2)!important}
 

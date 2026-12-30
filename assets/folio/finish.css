@@ -1,0 +1,43 @@
+/* Last file on every page: dark cards that were left white, and small text that was too faint to read. */
+@layer ckfix{
+/* ---------- dark mode: cards take the card colour */
+:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(.ef-door:not(.on),.way--me,.aff-col,#tmPresets button:not([aria-pressed="true"]),.ev-empty,.fc-card,.pa-auth .perks li,.unit>.u-h){background-color:var(--card)!important;border-color:var(--rule-2)!important;color:var(--text)!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(.unit,.fc-top b,.aff-col h3){color:var(--text)!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body .unit>.u-h svg{stroke:var(--text)}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body .mfaq-h :is(.mfaq-t,.mfaq-t *){color:var(--text)!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body .mfaq-h :is(.mfaq-k,.mfaq-t em,.mfaq-t em *,.mfaq-n){color:#a3c9aa!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body .fc-hw b{color:#a3c9aa!important}
+/* dark words on the light green and gold pieces */
+:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(.fc-tabs li.on,.pd-tag,.way--free .way-t b,.way--free .way-t small,.way--free .way-t,#evAlertBtn .way-t b,#evAlertBtn .way-t small,.mr-roll>header *,.seg-on-green){color:#0d2418!important}
+:root:root:root:root:root:root:root:root body #ptAv{color:#0d2418!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body .mi.here .mi-you{color:#6b4a08!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body .tile-direct .td-t :is(small,i,em){color:#33513f!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(#ptSub,#ptDate,.trk-big span,.nt-count span,.fc-tabs li:not(.on),.lv-ttl small,.lv-cm){color:#a9bdb2!important}
+/* ---------- both themes: soft text on the green panels */
+:root:root:root:root:root:root:root:root body :is(.about-foot .facts dt,.how>.card>.folio,.sy-foot>.card>.folio){color:#bdd2c5!important}
+:root:root:root:root:root:root:root:root[data-theme="light"] body :is(.how>.card>p,.sy-foot>.card>p){color:#e3ece5!important}
+:root:root:root:root:root:root:root:root[data-theme="light"] body :is(.how>.card>.folio,.sy-foot>.card>.folio){color:#cfe0d5!important}
+:root:root:root:root:root:root:root:root[data-theme="light"] body .sy-foot>.card>h3 em{color:#c9ebd0!important}
+/* ---------- light mode: small grey and gold text */
+:root:root:root:root:root:root:root:root[data-theme="light"] body :is(.lv-cm,.lv-me .lv-who small,.lv-lbl span){color:#56635b!important}
+:root:root:root:root:root:root:root:root[data-theme="light"] body .sample-tag{color:#744d04!important}
+:root:root:root:root:root:root:root:root body .m-paper-score small{color:#4d5751!important;opacity:1!important}
+:root:root:root:root:root:root:root:root[data-theme="light"] body :is(.g-mkt .u-k,.g-mkt .tl-b small,.g-mkt .tn){color:#8a5c02!important}
+:root:root:root:root:root:root:root:root[data-theme="light"] body :is(.lv-lbl b,.lv-chip){color:color-mix(in oklch,var(--c) 58%,#0d2418)!important;opacity:1!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(.lv-lbl b,.lv-chip,.lv-av em){color:color-mix(in oklch,var(--c) 45%,#fff)!important;opacity:1!important}
+:root:root:root:root:root:root:root:root body .b-a :is(b,small){color:#0d2418!important}
+:root:root:root:root:root:root:root:root body :is(.b-s,.b-p,.b-h) :is(b,small){color:#fff!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(.w .lbl,.lv-who small,.lv-lbl span,.nt-price small){color:#b3c6bb!important}
+
+:root:root:root:root:root:root:root:root[data-theme="dark"] body .ef-k{color:#a3c9aa!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body .unit .u-chev::before{border-color:var(--text)!important}
+:root:root:root:root:root:root:root:root body :is(.cmp-row>span:first-child,label[for="rvName"],#rvForm .field>label,#rvForm .switch small){color:#c6d8cc!important}
+:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(.w .sub,.nt-pk-b small,.lv-av--me em){color:#bdd0c4!important}
+:root:root:root:root:root:root:root:root body :is(.b-a,.b-s,.b-p) small{opacity:1!important}
+:root:root:root:root:root:root:root:root body .b-p{background-color:#ad5a3c!important}
+:root:root:root:root:root:root:root:root[data-theme="light"] body #comment :is(.muted,.status-pill,span){color:#e3ece5!important}
+}
+/* ---------- review dots: a finger-sized area around the small square */
+.mrw-dot{position:relative}
+.mrw-dot::after{content:"";position:absolute;inset:-8px -3.5px}
+.v-hide{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}

@@ -54,7 +54,7 @@
   --paper-3:oklch(46% 0.088 158);
   --text:oklch(94% .02 85);
   --text-2:oklch(94% .02 85 / .76);
-  --text-3:oklch(94% .02 85 / .58);
+  --text-3:oklch(94% .02 85 / .68);
   --rule:oklch(94% .02 85 / .13);
   --rule-2:oklch(94% .02 85 / .26);
   --navy:oklch(38.8% 0.079 158);
@@ -92,11 +92,11 @@ p{margin:0}
 /* ---------- surfaces ---------- */
 .s-paper,.s-ink,.s-lapis,.s-sandstone{position:relative;isolation:isolate}
 .s-paper{background-color:var(--paper);background-image:linear-gradient(var(--grid-c) 1px,transparent 1px),linear-gradient(90deg,var(--grid-c) 1px,transparent 1px),var(--sheet);background-size:28px 28px,28px 28px,1024px 1024px}
-.s-ink{--paper:oklch(41% 0.082 158);--paper-2:oklch(43.8% 0.085 158);--paper-3:oklch(46% 0.088 158);--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .55);--rule:var(--on-dark-rule);--rule-2:oklch(95% .02 85 / .28);--royal:oklch(72% 0.084 158);--royal-soft:oklch(72% 0.084 158 / .14);--sand:oklch(72% 0.13 78);--emerald:oklch(70% 0.11 158);
+.s-ink{--paper:oklch(41% 0.082 158);--paper-2:oklch(43.8% 0.085 158);--paper-3:oklch(46% 0.088 158);--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .8);--rule:var(--on-dark-rule);--rule-2:oklch(95% .02 85 / .28);--royal:oklch(72% 0.084 158);--royal-soft:oklch(72% 0.084 158 / .14);--sand:oklch(72% 0.13 78);--emerald:oklch(70% 0.11 158);
   background-color:var(--paper);color:var(--text);background-image:linear-gradient(oklch(95% .02 85 / .035) 1px,transparent 1px),linear-gradient(90deg,oklch(95% .02 85 / .035) 1px,transparent 1px),url(/assets/folio/img/paper/paper-dark.webp);background-size:28px 28px,28px 28px,1024px 1024px}
-.s-lapis{--paper:oklch(48.7% 0.1 158);--paper-2:oklch(35% 0.084 158);--paper-3:oklch(40% 0.084 158);--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .6);--rule:var(--on-dark-rule);--rule-2:oklch(95% .02 85 / .3);--royal:var(--saffron);--royal-soft:oklch(80% .145 80 / .16);--sand:oklch(76% 0.12 78);--emerald:oklch(74% 0.11 158);
+.s-lapis{--paper:oklch(48.7% 0.1 158);--paper-2:oklch(35% 0.084 158);--paper-3:oklch(40% 0.084 158);--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .8);--rule:var(--on-dark-rule);--rule-2:oklch(95% .02 85 / .3);--royal:var(--saffron);--royal-soft:oklch(80% .145 80 / .16);--sand:oklch(76% 0.12 78);--emerald:oklch(74% 0.11 158);
   background-color:var(--paper);color:var(--text);background-image:linear-gradient(oklch(95% .02 85 / .05) 1px,transparent 1px),linear-gradient(90deg,oklch(95% .02 85 / .05) 1px,transparent 1px),radial-gradient(120% 80% at 80% 0%,oklch(40% 0.096 158),transparent 60%);background-size:28px 28px,28px 28px,100% 100%}
-.s-sandstone{--paper:oklch(54% 0.13 78);--paper-2:oklch(54% 0.13 78);--paper-3:oklch(54% 0.12 78);--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .66);--rule:oklch(95% .02 85 / .2);--rule-2:oklch(95% .02 85 / .36);--royal:var(--saffron);
+.s-sandstone{--paper:oklch(54% 0.13 78);--paper-2:oklch(54% 0.13 78);--paper-3:oklch(54% 0.12 78);--text:var(--on-dark);--text-2:var(--on-dark-2);--text-3:oklch(95% .02 85 / .8);--rule:oklch(95% .02 85 / .2);--rule-2:oklch(95% .02 85 / .36);--royal:var(--saffron);
   background-color:var(--paper);color:var(--text);background-image:linear-gradient(oklch(95% .02 85 / .06) 1px,transparent 1px),linear-gradient(90deg,oklch(95% .02 85 / .06) 1px,transparent 1px);background-size:28px 28px}
 [data-theme="dark"] .s-lapis{--paper:oklch(45.4% 0.1 158)}
 [data-theme="dark"] .s-sandstone{--paper:oklch(54% 0.11 78)}

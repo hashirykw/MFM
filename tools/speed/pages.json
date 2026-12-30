@@ -11,7 +11,8 @@
     "assets/folio/base.css",
     "assets/folio/bridge.css",
     "assets/cmdk.css",
-    "assets/top.css"
+    "assets/top.css",
+    "assets/folio/finish.css"
    ]
   ],
   "index": [
@@ -21,7 +22,8 @@
     "assets/folio/home-m.css",
     "assets/folio/faq.css",
     "assets/top.css",
-    "assets/campus/campus-folio.css"
+    "assets/campus/campus-folio.css",
+    "assets/folio/finish.css"
    ]
   ],
   "about": [
@@ -36,7 +38,8 @@
    ],
    [
     "assets/campus/campus-folio.css",
-    "assets/folio/trust.css"
+    "assets/folio/trust.css",
+    "assets/folio/finish.css"
    ]
   ],
   "assistant": [
@@ -47,7 +50,8 @@
     "assets/cmdk.css",
     "assets/top.css",
     "assets/folio/pages.css",
-    "assets/folio/reviews.css"
+    "assets/folio/reviews.css",
+    "assets/folio/finish.css"
    ]
   ],
   "contact": [
@@ -59,7 +63,8 @@
     "assets/top.css",
     "assets/folio/faq.css",
     "assets/folio/pages.css",
-    "assets/folio/pages-m.css"
+    "assets/folio/pages-m.css",
+    "assets/folio/finish.css"
    ]
   ],
   "courses": [
@@ -72,7 +77,8 @@
    ],
    [
     "assets/campus/campus-folio.css",
-    "assets/folio/pages-m.css"
+    "assets/folio/pages-m.css",
+    "assets/folio/finish.css"
    ]
   ],
   "crash-course": [
@@ -85,7 +91,8 @@
     "assets/folio/reviews.css",
     "assets/folio/faq.css",
     "assets/folio/pages.css",
-    "assets/folio/pages-m.css"
+    "assets/folio/pages-m.css",
+    "assets/folio/finish.css"
    ]
   ],
   "notes": [
@@ -99,7 +106,8 @@
    [
     "assets/campus/campus-folio.css",
     "assets/folio/notes.css",
-    "assets/folio/pages-m.css"
+    "assets/folio/pages-m.css",
+    "assets/folio/finish.css"
    ]
   ],
   "paper-checker": [
@@ -115,7 +123,8 @@
     "assets/campus/ai.css",
     "assets/campus/campus-folio.css",
     "assets/folio/practice.css",
-    "assets/folio/pages-m.css"
+    "assets/folio/pages-m.css",
+    "assets/folio/finish.css"
    ]
   ],
   "parent": [
@@ -132,7 +141,8 @@
     "assets/campus/portal-shell.css",
     "assets/campus/study.css",
     "assets/campus/live.css",
-    "assets/campus/parent.css"
+    "assets/campus/parent.css",
+    "assets/folio/finish.css"
    ]
   ],
   "past-papers": [
@@ -144,7 +154,8 @@
    ],
    [
     "assets/folio/pages-m.css",
-    "assets/top.css"
+    "assets/top.css",
+    "assets/folio/finish.css"
    ]
   ],
   "portal": [
@@ -161,7 +172,8 @@
     "assets/campus/portal-shell.css",
     "assets/campus/study.css",
     "assets/campus/live.css",
-    "assets/campus/lectures.css"
+    "assets/campus/lectures.css",
+    "assets/folio/finish.css"
    ]
   ],
   "reviews": [
@@ -173,7 +185,8 @@
     "assets/top.css",
     "assets/folio/pages.css",
     "assets/folio/pages-m.css",
-    "assets/folio/reviews.css"
+    "assets/folio/reviews.css",
+    "assets/folio/finish.css"
    ]
   ],
   "syllabus": [
@@ -187,7 +200,8 @@
    [
     "assets/campus/campus-folio.css",
     "assets/folio/pages-m.css",
-    "assets/folio/topic-page.css"
+    "assets/folio/topic-page.css",
+    "assets/folio/finish.css"
    ]
   ]
  }

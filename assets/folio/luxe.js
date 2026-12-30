@@ -307,10 +307,10 @@
       if (c.classList.contains('lx-card') || c.querySelector('input,select,textarea,canvas,form') || c.closest('.lx-pop,.app,.menu,.modal,form,[data-no-pop]')) return;
       if ((c.textContent || '').trim().length < 12) return;
       c.classList.add('lx-card');
-      if (c.tagName !== 'A' && c.tagName !== 'BUTTON') { c.tabIndex = 0; c.setAttribute('role', 'button'); }
-      c.setAttribute('aria-haspopup', 'dialog');
       // its own tag, so no page's span/i/li styles can move or reshape it
-      const m = doc.createElement('mfm-more'); m.setAttribute('aria-hidden', 'true');
+      const m = doc.createElement('mfm-more');
+      if (c.tagName === 'A' || c.tagName === 'BUTTON') { m.setAttribute('aria-hidden', 'true'); c.setAttribute('aria-haspopup', 'dialog'); }
+      else { m.tabIndex = 0; m.setAttribute('role', 'button'); m.setAttribute('aria-haspopup', 'dialog'); const h = c.querySelector('h2,h3,h4,b'); m.setAttribute('aria-label', 'More about ' + ((h && h.textContent.trim()) || 'this')); }
       m.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'; c.appendChild(m);
     });
   }
@@ -321,7 +321,7 @@
     if (e.defaultPrevented) return;                // a drag on the era track is not a tap
     e.preventDefault(); openCard(c);
   });
-  doc.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.lx-card'); if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCard(c); } });
+  doc.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.lx-card'); if (c && (e.target === c || e.target.matches('mfm-more')) && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCard(c); } });
 
   /* ------------------------------------------------------------ a soft ink ripple on every button press */
   doc.addEventListener('pointerdown', e => {

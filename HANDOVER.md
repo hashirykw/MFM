@@ -20,7 +20,7 @@ Built for him by **Sharjeel (Nexlyr)**. Static site on **Vercel** (deploys `main
 1. Edit files. Inner pages get styles from `assets/folio/*.css`; the newest shared additions are in `assets/folio/pages.css`.
 2. Bump the cache-busting `?v=` of any changed CSS/JS in every page. Use the md5 of the file's contents, first 8 characters.
    A short Python loop over `*.html` replacing `(/assets/...\.(css|js))\?v=\w+` does it. `config.js` uses a counter (now `?v=24`).
-3. Bump `VERSION` in `sw.js` (now `mfm-v140`) so installed copies refresh.
+3. Bump `VERSION` in `sw.js` (now `mfm-v189`) so installed copies refresh.
 4. `node tools/check-wording.mjs`, then commit and push to `main`.
 
 ## Map of the site
@@ -157,6 +157,11 @@ Route `**/*supabase.co/**` to fake responses (e.g. `events_public`, `signup_camp
 
 - **CSS is packed**: pages load `assets/min/shared.css` + `assets/min/<page>-N.css`, not the source files. After changing ANY css run
   `(cd tools/folio && npm ci)` once, then `node tools/speed/css.mjs`; it re-packs and updates every page's `?v=`. Lists are in `tools/speed/pages.json`.
+  The pack also drops rules for classes that no page or script mentions. If a class only ever comes from the database, name it once in a comment in the page's script so it is kept.
+  Then run `python3 tools/speed/stamp.py`: it writes the right `?v=` on every css and js link.
+- `assets/folio/finish.css` is the last file on every page: dark mode card colours and readable small text. It sits in the `ckfix` layer, because `!important` there beats every other file. New card with a hard-coded white background? Add it to the list at the top, or it is white on white in dark mode.
+- Pictures: photos have a `-480.webp` copy, book covers have `-front-140.webp` and `-front-280.webp`, the logo has `-128` and `-256`. Replacing a picture means replacing its small copies too.
+- Cards that open a pop-up (`.lx-card`): the plus is the button for keyboards and screen readers; a tap anywhere on the card still opens it.
   (Css named inside JS, like `join.css`, and `fix.html` are not packed: bump `?v=` by hand as before.)
 - **3D start**: home on laptops once the visitor moved and paused 0.7 s, on phones only when they touch the masjid itself; reviews and 404 on the first move, touch or scroll. Home shows a still of the same masjid first: `assets/folio/img/folio/mosque-{phone,laptop}-{light,dark}.webp`.
   If the masjid model changes, take new stills. On weak devices `mosque3d.js` lowers its sharpness, then only draws while dragged.

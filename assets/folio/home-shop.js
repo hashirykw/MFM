@@ -24,6 +24,7 @@ const go = el => { el = typeof el === 'string' ? $(el) : el; if (el) el.scrollIn
 const ARR = '<svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const rs = n => 'Rs ' + Number(n).toLocaleString('en-PK');
 const COVER = c => `/assets/img/books/covers/${c}-front.webp`;
+const SET = (c, w) => ` srcset="${COVER(c).replace('.webp', '-140.webp')} 140w, ${COVER(c).replace('.webp', '-280.webp')} 280w, ${COVER(c)} 420w" sizes="${w}"`;
 
 /* ---------- strict checks ---------- */
 const V = {
@@ -280,7 +281,7 @@ const Cart = (() => {
     else if (parts.length === 1) h += `<ol class="tp-steps">${parts[0][6].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
     if (extra.length) h += `<ol class="tp-steps">${extra.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
     h += `<h4>In the exam</h4><p>${esc(exam)}</p>`;
-    h += `<div class="sm-buy"><img src="${COVER('wb-' + id)}" alt="" width="70" height="99" loading="lazy"><div><small>Paper ${pp} · Section ${n} · recorded lectures</small><b>${esc(title)}</b><span>${ACCESS}. Its workbook is in the Paper ${pp} Workbooks pack (Rs 2,000).</span></div></div>`;
+    h += `<div class="sm-buy"><img src="${COVER('wb-' + id)}"${SET('wb-' + id, '70px')} alt="" width="70" height="99" loading="lazy"><div><small>Paper ${pp} · Section ${n} · recorded lectures</small><b>${esc(title)}</b><span>${ACCESS}. Its workbook is in the Paper ${pp} Workbooks pack (Rs 2,000).</span></div></div>`;
     const btn = (label, cls, fn) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn--sm ' + cls; x.innerHTML = label; x.onclick = fn; return x; };
     const link = (href, label, cls) => { const a = document.createElement('a'); a.href = href; a.className = 'btn btn--sm ' + cls; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = label; return a; };
     window.MFMPop.open(title, h, { kicker: `Paper ${pp} · Section ${n} · ${meta}`, from: b, wide: true, actions: [
@@ -302,7 +303,7 @@ const Cart = (() => {
     grid.innerHTML = P.filter(p => p.k === 'full' || p.k === 'pack').map(p => {
       const f = fmt[p.id] || 'print';
       return `<article class="pd${p.k === 'full' ? ' pd--full' : ''}${p.hot ? ' pd--hot' : ''}${flash ? ' pd--flash' : ''}" data-id="${p.id}">
-        <div class="pd-img pd-img--pack">${p.k === 'full' ? `<img class="pd-photo" src="${p.img}" alt="The MFM Study Pack: notes booklets and workbooks" width="800" height="1132" loading="lazy" decoding="async">` : ''}<span class="pd-fan" style="--n:${p.covers.length}">${p.covers.map((c, k) => `<img src="${COVER(c)}" alt="" width="300" height="424" loading="lazy" decoding="async" style="--k:${k}">`).join('')}</span><span class="pd-tag${p.hot ? ' pd-tag--hot' : ''}">${esc(p.lvl)}</span></div>
+        <div class="pd-img pd-img--pack">${p.k === 'full' ? `<img class="pd-photo" src="${p.img}" alt="The MFM Study Pack: notes booklets and workbooks" width="800" height="1132" loading="lazy" decoding="async">` : ''}<span class="pd-fan" style="--n:${p.covers.length}">${p.covers.map((c, k) => `<img src="${COVER(c)}"${SET(c, '(max-width:700px) 48px, 112px')} alt="" width="300" height="424" loading="lazy" decoding="async" style="--k:${k}">`).join('')}</span><span class="pd-tag${p.hot ? ' pd-tag--hot' : ''}">${esc(p.lvl)}</span></div>
         <div class="pd-b"><small class="pd-code">${esc(p.code)}</small><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.k === 'full' ? '<ul class="pd-inc"><li>Paper 1 Notes</li><li>Paper 2 Notes</li><li>Paper 1 Workbooks</li><li>Paper 2 Workbooks</li></ul>' : ''}
           <p class="pd-price pd-price--set">${rs(p.price)} <small>printed copy, delivered</small></p>
           ${READ[p.id] != null ? `<button class="pd-read" type="button" data-read="${READ[p.id]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Read the soft copy free</button>` : ''}
@@ -339,7 +340,7 @@ const Cart = (() => {
     <button type="button" class="lx-b" data-bund="p2"><small>Paper 2 · 4 sections</small><b>${rs(PAPER)}</b><s>${rs(ONE * 4)}</s><span>Save Rs 1,000 · 40 checks</span></button>
   </div>`;
   g.innerHTML = bundles + `<div class="sx-cols">` + [1, 2].map(pp => `<div class="sx-col"><p class="sx-h"><b>Paper ${pp}</b><span>${pp === 1 ? 'The Qur’an, the Prophet, the first community' : 'The Hadiths, the Caliphs, faith and the Pillars'}</span></p>`
-    + SECTIONS.filter(s => s[1] === pp).map(s => `<article class="sx" data-sec="${code(s)}"><img src="${COVER('wb-' + s[0])}" alt="" width="84" height="119" loading="lazy" decoding="async"><div class="sx-b"><small>Section ${code(s)} · <b class="sx-pr">${rs(ONE)}</b></small><h3>${esc(s[3])}</h3><p>${esc(s[4])}</p></div><div class="sx-act"><button class="btn btn--sm sx-pick" type="button" data-pick="${code(s)}" aria-pressed="false"><span class="sx-off">+ Add</span><span class="sx-on">✓ Added</span></button></div></article>`).join('') + '</div>').join('') + `</div>
+    + SECTIONS.filter(s => s[1] === pp).map(s => `<article class="sx" data-sec="${code(s)}"><img src="${COVER('wb-' + s[0])}"${SET('wb-' + s[0], '84px')} alt="" width="84" height="119" loading="lazy" decoding="async"><div class="sx-b"><small>Section ${code(s)} · <b class="sx-pr">${rs(ONE)}</b></small><h3>${esc(s[3])}</h3><p>${esc(s[4])}</p></div><div class="sx-act"><button class="btn btn--sm sx-pick" type="button" data-pick="${code(s)}" aria-pressed="false"><span class="sx-off">+ Add</span><span class="sx-on">✓ Added</span></button></div></article>`).join('') + '</div>').join('') + `</div>
     <div class="lx-tray" id="lxTray" hidden><div class="lx-t"><b id="lxSum"></b><small id="lxHint"></small></div><div class="lx-tb"><button class="link" type="button" data-lx-clear>Clear</button><button class="btn btn--gold" type="button" data-lx-buy>Buy now ${ARR}</button></div></div>`;
 
   const tray = $('#lxTray');
